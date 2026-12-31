@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head(script)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${page.title}">Code2Job</title>
+    <meta name="description" th:content="${page.description}">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta name="theme-color" content="#2447d8">
+    <link rel="canonical" th:href="${url}">
+    <link rel="icon" type="image/svg+xml" th:href="@{/images/icon.svg}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Code2Job">
+    <meta property="og:title" th:content="${page.title}">
+    <meta property="og:description" th:content="${page.description}">
+    <meta property="og:url" th:content="${url}">
+    <meta property="og:image" th:content="${siteUrl + '/images/share.png'}">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&amp;family=Kalam:wght@400;700&amp;family=Mukta:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script type="application/ld+json" th:utext="${structuredData}"></script>
+    <script defer th:src="@{/js/common.js}"></script>
+    <script defer th:if="${script}" th:src="@{${script}}"></script>
+</head>
+
+<body>
+<th:block th:fragment="header">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+        <div class="wrap top-row">
+            <a class="logo" href="/">Code<span>2</span>Job</a>
+            <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+            <nav id="menu" aria-label="Tools">
+                <a th:each="p : ${T(com.code2job.code2job.web.SitePage).ALL}" th:unless="${p.path == '/'}"
+                   th:href="${p.path}" th:text="${p.menu}" th:attr="aria-current=${page != null and p.path == page.path ? 'page' : null}">Tool</a>
+            </nav>
+        </div>
+    </header>
+</th:block>
+
+<section th:fragment="faq" class="wrap faq">
+    <h2>Common questions</h2>
+    <div>
+        <details th:each="f : ${page.faqs}">
+            <summary th:text="${f.question}">Question</summary>
+            <p th:text="${f.answer}">Answer</p>
+        </details>
+    </div>
+</section>
+
+<footer th:fragment="footer" class="bottom">
+    <div class="wrap">
+        <p><strong>Code2Job</strong> helps you say what you have really done. Always read what the AI wrote before you send it.</p>
+        <p>Drafts stay in this browser. AI answers come from an outside AI service, which may keep the text under its own rules. We take emails, phone numbers and links out of resumes and notes first, and hide passwords in code.
+            <button class="link" type="button" data-clear-drafts>Delete my saved drafts</button></p>
+    </div>
+</footer>
+
+<select th:fragment="languages(id)" th:id="${id}" name="explainIn">
+    <option th:each="l : ${languages}" th:value="${l}" th:text="${l}">English</option>
+</select>
+
+<div th:fragment="background(id, label, placeholder)" class="field">
+    <label th:for="${id}" th:text="${label}">About you</label>
+    <textarea th:id="${id}" name="background" rows="9" maxlength="20000" th:placeholder="${placeholder}"></textarea>
+    <div class="fill-row">
+        <label class="button quiet">Upload resume<input type="file" accept=".pdf,.docx,.txt" th:attr="data-read-into=${id}"></label>
+        <button class="button quiet" type="button" th:attr="data-use-resume=${id}" hidden>Use my Code2Job resume</button>
+    </div>
+</div>
+</body>
+</html>

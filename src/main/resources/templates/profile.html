@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('/js/tools.js')}"></head>
+<body>
+<th:block th:replace="~{layout :: header}"></th:block>
+<main id="main">
+    <section class="wrap intro">
+        <h1>Introduce yourself well, online and in person</h1>
+        <p class="lead">Get LinkedIn headlines, an About section, and a 60-second answer to "Tell me about yourself".</p>
+    </section>
+    <form class="wrap panel tool" data-tool="profile" novalidate>
+        <div class="field"><label for="role">Role you want</label><input id="role" name="role" maxlength="200" placeholder="Frontend developer, HR executive, accountant..."></div>
+        <div th:replace="~{layout :: background('background', 'About you', 'Paste your resume, or write about your studies, work and projects')}"></div>
+        <div class="actions"><button class="button" type="submit">Write my profile</button></div>
+        <p class="error" role="alert"></p>
+    </form>
+    <section class="wrap result" id="result" aria-live="polite"></section>
+    <section th:replace="~{layout :: faq}"></section>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('/js/tools.js')}"></head>
+<body>
+<th:block th:replace="~{layout :: header}"></th:block>
+<main id="main">
+    <section class="wrap intro">
+        <h1>Practise before the real interview</h1>
+        <p class="lead">Get eight questions for your role. Answer in your own words and see what to improve.</p>
+    </section>
+    <form class="wrap panel tool two" data-tool="interview" novalidate>
+        <div class="field"><label for="role">Role</label><input id="role" name="role" maxlength="200" placeholder="Java developer, data analyst, sales executive..."></div>
+        <div class="row">
+            <div class="field"><label for="level">Your level</label>
+                <select id="level" name="level"><option>Student or fresher</option><option>1 to 3 years</option><option>4 to 7 years</option><option>8+ years</option></select></div>
+            <div class="field"><label for="explainIn">Feedback in</label><select th:replace="~{layout :: languages('explainIn')}"></select></div>
+        </div>
+        <div class="full" th:insert="~{layout :: background('background', 'About you (optional)', 'Add your resume to get questions about your own projects')}"></div>
+        <div class="actions"><button class="button" type="submit">Give me questions</button></div>
+        <p class="error" role="alert"></p>
+    </form>
+    <section class="wrap result" id="result" aria-live="polite"></section>
+    <section th:replace="~{layout :: faq}"></section>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

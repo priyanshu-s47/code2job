@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${r.fullName + ' - Resume'}">Resume</title>
+    <style th:inline="text">
+        @page { size: A4; margin: 16mm 17mm; }
+        body { margin: 0; font-family: '[(${font})]'; font-size: 10pt; line-height: 1.42; color: #1c1c1c; }
+        h1 { margin: 0; font-size: 23pt; line-height: 1.15; color: [(${accent})]; }
+        h2 { margin: 12pt 0 5pt; padding-bottom: 2pt; border-bottom: 0.8pt solid [(${accent})]; font-size: 11.5pt; line-height: 1.2; color: [(${accent})]; page-break-after: avoid; }
+        p { margin: 0; }
+        ul { margin: 2pt 0 0; padding-left: 13pt; }
+        li { margin: 0 0 1.5pt; }
+        .headline { margin-top: 2pt; font-size: 12pt; color: #333333; }
+        .contact { margin-top: 3pt; font-size: 9pt; color: #444444; }
+        .entry { margin-top: 6pt; }
+        .head { display: table; width: 100%; page-break-after: avoid; page-break-inside: avoid; }
+        /* Table cells, not a float: floats are written first, and ATS software would read the dates before the name. */
+        .title, .dates { display: table-cell; vertical-align: bottom; }
+        .title { font-weight: 700; font-size: 10.5pt; }
+        .dates { width: 34%; text-align: right; font-size: 9pt; color: #555555; }
+        .place { color: #444444; }
+        body.classic header { text-align: center; }
+        body.classic h1 { color: #000000; }
+        body.classic { font-size: 10.5pt; }
+        body.compact { font-size: 9pt; line-height: 1.32; }
+        body.compact h1 { font-size: 18pt; }
+        body.compact h2 { margin-top: 8pt; font-size: 10.5pt; }
+        body.compact .entry { margin-top: 4pt; }
+        body.compact .title { font-size: 9.5pt; }
+    </style>
+</head>
+<body th:class="${style}">
+<header>
+    <h1 th:text="${r.fullName}">Name</h1>
+    <p class="headline" th:unless="${r.headline.isEmpty()}" th:text="${r.headline}">Role</p>
+    <p class="contact" th:with="parts=${ {r.email, r.phone, r.location} }">
+        <th:block th:each="part : ${parts}" th:unless="${part.isEmpty()}"><span th:text="${part}">part</span> &#160;</th:block>
+        <th:block th:each="link : ${r.links}"><span th:text="${link}">link</span> &#160;</th:block>
+    </p>
+</header>
+
+<section th:unless="${r.summary.isEmpty()}">
+    <h2>Summary</h2>
+    <p th:text="${r.summary}">Summary</p>
+</section>
+
+<section th:unless="${r.skills.isEmpty()}">
+    <h2>Skills</h2>
+    <p th:each="group : ${r.skills}"><b th:unless="${group.name.isEmpty()}" th:text="${group.name + ': '}">Group</b><span th:text="${group.items}">items</span></p>
+</section>
+
+<th:block th:replace="~{:: entries('Experience', ${r.experience})}"></th:block>
+<th:block th:replace="~{:: entries('Projects', ${r.projects})}"></th:block>
+<th:block th:replace="~{:: entries('Education', ${r.education})}"></th:block>
+
+<section th:unless="${r.extras.isEmpty()}">
+    <h2>Additional Information</h2>
+    <ul><li th:each="extra : ${r.extras}" th:text="${extra}">extra</li></ul>
+</section>
+
+<th:block th:if="${false}">
+    <section th:fragment="entries(heading, list)" th:unless="${list.isEmpty()}">
+        <h2 th:text="${heading}">Heading</h2>
+        <div class="entry" th:each="e : ${list}">
+            <div class="head">
+                <span class="title" th:text="${e.title}">title</span>
+                <span class="dates" th:unless="${e.dates.isEmpty()}" th:text="${e.dates}">dates</span>
+            </div>
+            <p class="place" th:unless="${e.place.isEmpty() and e.link.isEmpty()}"><span th:text="${e.place}">place</span><span th:unless="${e.place.isEmpty() or e.link.isEmpty()}"> &#160;|&#160; </span><span th:text="${e.link}">link</span></p>
+            <ul th:unless="${e.bullets.isEmpty()}"><li th:each="b : ${e.bullets}" th:text="${b}">bullet</li></ul>
+        </div>
+    </section>
+</th:block>
+</body>
+</html>

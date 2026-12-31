@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('/js/tools.js')}"></head>
+<body>
+<th:block th:replace="~{layout :: header}"></th:block>
+<main id="main">
+    <section class="wrap intro">
+        <h1>Find the right words for a recruiter</h1>
+        <p class="lead">Choose what you're sending, tell us about you and the job, and get a message you can edit and send.</p>
+    </section>
+    <form class="wrap panel tool two" data-tool="letter" novalidate>
+        <fieldset class="field full">
+            <legend>What are you writing?</legend>
+            <div class="choices">
+                <label><input type="radio" name="type" value="cover_letter" checked><span>Cover letter</span></label>
+                <label><input type="radio" name="type" value="recruiter_email"><span>Email to a recruiter</span></label>
+                <label><input type="radio" name="type" value="linkedin_message"><span>LinkedIn note</span></label>
+                <label><input type="radio" name="type" value="referral_request"><span>Ask for a referral</span></label>
+                <label><input type="radio" name="type" value="follow_up"><span>Follow-up</span></label>
+            </div>
+        </fieldset>
+        <div th:replace="~{layout :: background('background', 'About you', 'Paste your resume, or write a few lines about your work and projects')}"></div>
+        <div class="field">
+            <label for="job">The job</label>
+            <textarea id="job" name="job" rows="9" maxlength="20000" placeholder="Paste the job post, or write the company and role"></textarea>
+        </div>
+        <div class="field">
+            <label for="tone">Tone</label>
+            <select id="tone" name="tone"><option>Friendly and professional</option><option>Formal</option><option>Warm and enthusiastic</option><option>Short and direct</option></select>
+        </div>
+        <div class="actions"><button class="button" type="submit">Write it</button></div>
+        <p class="error" role="alert"></p>
+    </form>
+    <section class="wrap result" id="result" aria-live="polite"></section>
+    <section th:replace="~{layout :: faq}"></section>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>
