@@ -2,74 +2,50 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <title th:text="${r.fullName + ' - Resume'}">Resume</title>
+    <meta name="author" th:content="${r.fullName}"/>
     <style th:inline="text">
-        @page { size: A4; margin: 16mm 17mm; }
-        body { margin: 0; font-family: '[(${font})]'; font-size: 10pt; line-height: 1.42; color: #1c1c1c; }
-        h1 { margin: 0; font-size: 23pt; line-height: 1.15; color: [(${accent})]; }
-        h2 { margin: 12pt 0 5pt; padding-bottom: 2pt; border-bottom: 0.8pt solid [(${accent})]; font-size: 11.5pt; line-height: 1.2; color: [(${accent})]; page-break-after: avoid; }
-        p { margin: 0; }
-        ul { margin: 2pt 0 0; padding-left: 13pt; }
-        li { margin: 0 0 1.5pt; }
-        .headline { margin-top: 2pt; font-size: 12pt; color: #333333; }
-        .contact { margin-top: 3pt; font-size: 9pt; color: #444444; }
-        .entry { margin-top: 6pt; }
-        .head { display: table; width: 100%; page-break-after: avoid; page-break-inside: avoid; }
-        /* Table cells, not a float: floats are written first, and ATS software would read the dates before the name. */
-        .title, .dates { display: table-cell; vertical-align: bottom; }
-        .title { font-weight: 700; font-size: 10.5pt; }
-        .dates { width: 34%; text-align: right; font-size: 9pt; color: #555555; }
-        .place { color: #444444; }
-        body.classic header { text-align: center; }
-        body.classic h1 { color: #000000; }
-        body.classic { font-size: 10.5pt; }
-        body.compact { font-size: 9pt; line-height: 1.32; }
-        body.compact h1 { font-size: 18pt; }
-        body.compact h2 { margin-top: 8pt; font-size: 10.5pt; }
-        body.compact .entry { margin-top: 4pt; }
-        body.compact .title { font-size: 9.5pt; }
+        @page { size: A4; margin: [(${d.margin})]mm; }
+        body { margin: 0; }
+        [(${css})]
     </style>
 </head>
-<body th:class="${style}">
-<header>
-    <h1 th:text="${r.fullName}">Name</h1>
-    <p class="headline" th:unless="${r.headline.isEmpty()}" th:text="${r.headline}">Role</p>
-    <p class="contact" th:with="parts=${ {r.email, r.phone, r.location} }">
-        <th:block th:each="part : ${parts}" th:unless="${part.isEmpty()}"><span th:text="${part}">part</span> &#160;</th:block>
-        <th:block th:each="link : ${r.links}"><span th:text="${link}">link</span> &#160;</th:block>
-    </p>
-</header>
-
-<section th:unless="${r.summary.isEmpty()}">
-    <h2>Summary</h2>
-    <p th:text="${r.summary}">Summary</p>
-</section>
-
-<section th:unless="${r.skills.isEmpty()}">
-    <h2>Skills</h2>
-    <p th:each="group : ${r.skills}"><b th:unless="${group.name.isEmpty()}" th:text="${group.name + ': '}">Group</b><span th:text="${group.items}">items</span></p>
-</section>
-
-<th:block th:replace="~{:: entries('Experience', ${r.experience})}"></th:block>
-<th:block th:replace="~{:: entries('Projects', ${r.projects})}"></th:block>
-<th:block th:replace="~{:: entries('Education', ${r.education})}"></th:block>
-
-<section th:unless="${r.extras.isEmpty()}">
-    <h2>Additional Information</h2>
-    <ul><li th:each="extra : ${r.extras}" th:text="${extra}">extra</li></ul>
-</section>
+<body>
+<div th:class="|cv ${d.layout} top-${d.header} h-${d.heading}|">
+    <div class="cv-head">
+        <div class="cv-who">
+            <h1 class="cv-name" th:text="${r.fullName}">Name</h1>
+            <div class="cv-role" th:unless="${r.headline.isEmpty()}" th:text="${r.headline}">Role</div>
+        </div>
+        <div class="cv-contact" th:unless="${contact.isEmpty()}">
+            <th:block th:each="c : ${contact}"><span class="cv-item" th:insert="~{:: link(${c}, ${headColor})}"></span> </th:block>
+        </div>
+    </div>
+    <div class="cv-cols">
+        <div class="cv-main"><th:block th:each="s : ${main}" th:insert="~{:: section(${s})}"></th:block></div>
+        <div class="cv-side" th:unless="${side.isEmpty()}"><th:block th:each="s : ${side}" th:insert="~{:: section(${s})}"></th:block></div>
+    </div>
+</div>
 
 <th:block th:if="${false}">
-    <section th:fragment="entries(heading, list)" th:unless="${list.isEmpty()}">
-        <h2 th:text="${heading}">Heading</h2>
-        <div class="entry" th:each="e : ${list}">
-            <div class="head">
-                <span class="title" th:text="${e.title}">title</span>
-                <span class="dates" th:unless="${e.dates.isEmpty()}" th:text="${e.dates}">dates</span>
+    <th:block th:fragment="link(l, color)"><svg class="cv-icon" xmlns="http://www.w3.org/2000/svg" th:width="${iconSize}" th:height="${iconSize}" viewBox="0 0 16 16"><path th:attr="d=${icons[l.icon]},fill=${color}"></path></svg><a th:href="${l.href.isEmpty() ? null : l.href}" th:text="${l.text}">link</a></th:block>
+
+    <th:block th:fragment="section(s)">
+        <h2 class="cv-h" th:text="${s.title}">Heading</h2>
+        <div class="cv-p" th:unless="${s.text.isEmpty()}" th:text="${s.text}">Text</div>
+        <th:block th:each="g : ${s.skills}">
+            <div class="cv-skill" th:if="${d.skills.name() == 'rows'}"><b th:unless="${g.name.isEmpty()}" th:text="${g.name + ': '}">Group</b><span th:text="${g.items}">items</span></div>
+            <div class="cv-tags" th:if="${d.skills.name() == 'tags'}"><th:block th:each="t : ${g.items.split('\s*,\s*')}"><span class="cv-tag" th:text="${t}">tag</span> </th:block></div>
+        </th:block>
+        <div th:each="e,i : ${s.entries}" th:class="|cv-entry${i.first ? ' first' : ''}${e.bullets.size() < 5 ? ' cv-keep' : ''}|">
+            <div class="cv-row">
+                <div class="cv-title" th:text="${e.title}">title</div>
+                <div class="cv-date" th:unless="${e.dates.isEmpty()}" th:text="${e.dates}">dates</div>
             </div>
-            <p class="place" th:unless="${e.place.isEmpty() and e.link.isEmpty()}"><span th:text="${e.place}">place</span><span th:unless="${e.place.isEmpty() or e.link.isEmpty()}"> &#160;|&#160; </span><span th:text="${e.link}">link</span></p>
-            <ul th:unless="${e.bullets.isEmpty()}"><li th:each="b : ${e.bullets}" th:text="${b}">bullet</li></ul>
+            <div class="cv-place" th:unless="${e.place.isEmpty() and e.link.isEmpty()}"><span th:text="${e.place}">place</span><th:block th:unless="${e.link.isEmpty()}"> <span th:class="|cv-link${e.place.isEmpty() ? ' alone' : ''}|" th:insert="~{:: link(${linkMaker.apply(e.link)}, ${d.accent})}"></span></th:block></div>
+            <ul class="cv-list" th:unless="${e.bullets.isEmpty()}"><li th:each="b : ${e.bullets}" th:text="${b}">bullet</li></ul>
         </div>
-    </section>
+        <ul class="cv-list" th:unless="${s.bullets.isEmpty()}"><li th:each="b : ${s.bullets}" th:text="${b}">bullet</li></ul>
+    </th:block>
 </th:block>
 </body>
 </html>

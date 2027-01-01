@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${ {'/js/learn.js'} })}"></head>
+<body>
+<th:block th:replace="~{layout :: header}"></th:block>
+<main id="main">
+    <section class="wrap intro">
+        <h1>Learn to code from zero</h1>
+        <p class="lead">You don't need a degree, a strong laptop or perfect English. You need one place to start. Let's find yours.</p>
+    </section>
+
+    <section class="wrap finder">
+        <form id="finder" class="panel">
+            <fieldset>
+                <legend>Why do you want to learn?</legend>
+                <div class="choices">
+                    <label><input type="radio" name="why" value="try" checked><span>I'm curious</span></label>
+                    <label><input type="radio" name="why" value="job"><span>I want a tech job</span></label>
+                    <label><input type="radio" name="why" value="college"><span>College or exams</span></label>
+                    <label><input type="radio" name="why" value="work"><span>To work faster in my current job</span></label>
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>What sounds interesting?</legend>
+                <div class="choices">
+                    <label><input type="radio" name="what" value="any" checked><span>I don't know yet</span></label>
+                    <label><input type="radio" name="what" value="web"><span>Websites and apps</span></label>
+                    <label><input type="radio" name="what" value="data"><span>Data and AI</span></label>
+                    <label><input type="radio" name="what" value="backend"><span>How things work behind the screen</span></label>
+                    <label><input type="radio" name="what" value="low"><span>Devices and machines</span></label>
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>How much time do you have?</legend>
+                <div class="choices">
+                    <label><input type="radio" name="time" value="3"><span>About 3 hours a week</span></label>
+                    <label><input type="radio" name="time" value="6" checked><span>An hour a day</span></label>
+                    <label><input type="radio" name="time" value="15"><span>2 hours a day or more</span></label>
+                </div>
+            </fieldset>
+        </form>
+        <div id="start" class="bubble mentor" aria-live="polite"></div>
+    </section>
+
+    <section class="wrap langs">
+        <h2>Or choose a language yourself</h2>
+        <ul>
+            <li th:each="g : ${guides}"><a th:href="${'/learn/' + g.slug}"><strong th:text="${g.name}">Python</strong><span th:text="${g.goodFor[0]}">Good for</span></a></li>
+        </ul>
+    </section>
+
+    <section class="wrap habits">
+        <h2>How learning to code really works</h2>
+        <ol>
+            <li><h3>Read a little</h3><p>One idea, about ten minutes. More does not stay in your head.</p></li>
+            <li><h3>Write it without looking</h3><p>Close the example and type it from memory. It feels hard because it is working.</p></li>
+            <li><h3>Break it on purpose</h3><p>Change something and guess what happens before you press Run.</p></li>
+            <li><h3>Come back tomorrow</h3><p>Start the next day with yesterday's idea. That is how it becomes yours.</p></li>
+        </ol>
+    </section>
+
+    <section th:replace="~{layout :: faq}"></section>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

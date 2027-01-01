@@ -1,0 +1,67 @@
+/* The printed resume. The browser preview and the PDF use this same file, so what people see is what they get.
+   Keep to simple CSS here: the PDF maker knows tables and blocks, not flexbox or grid.
+   PdfExporter fills in var(--...) and calc(Npt * var(--gap)) before printing. */
+@font-face { font-family: "Liberation Sans"; font-weight: 400; src: local("Arial"), local("Liberation Sans"), url("/paper-fonts/LiberationSans-Regular.ttf"); }
+@font-face { font-family: "Liberation Sans"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), url("/paper-fonts/LiberationSans-Bold.ttf"); }
+@font-face { font-family: "Liberation Serif"; font-weight: 400; src: local("Times New Roman"), local("Liberation Serif"), url("/paper-fonts/LiberationSerif-Regular.ttf"); }
+@font-face { font-family: "Liberation Serif"; font-weight: 700; src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Liberation Serif Bold"), url("/paper-fonts/LiberationSerif-Bold.ttf"); }
+@font-face { font-family: "Lato"; font-weight: 400; src: url("/webjars/lato/0.3.0/font/lato-regular/lato-regular.ttf"); }
+@font-face { font-family: "Lato"; font-weight: 700; src: url("/webjars/lato/0.3.0/font/lato-bold/lato-bold.ttf"); }
+@font-face { font-family: "Source Sans Pro"; font-weight: 400; src: url("/webjars/source-sans-pro/2.0.10/TTF/SourceSansPro-Regular.ttf"); }
+@font-face { font-family: "Source Sans Pro"; font-weight: 700; src: url("/webjars/source-sans-pro/2.0.10/TTF/SourceSansPro-Semibold.ttf"); }
+/* end of fonts */
+
+.cv { margin: 0; font-family: var(--font); font-size: var(--size); line-height: var(--line); color: #1f2326; text-align: left; }
+.cv div, .cv h1, .cv h2, .cv ul, .cv li { margin: 0; padding: 0; font-family: inherit; letter-spacing: 0; }
+.cv a { color: inherit; text-decoration: none; }
+.cv-name { font-size: 2.35em; font-weight: 700; line-height: 1.12; color: var(--accent); }
+.cv .cv-role { margin-top: 2pt; font-size: 1.16em; line-height: 1.3; color: #3c4347; }
+.cv .cv-contact { margin-top: calc(6pt * var(--gap)); font-size: 0.92em; color: #3c4347; }
+.cv-item { display: inline-block; margin-right: 12pt; }
+/* The PDF maker prints every svg as a block unless told otherwise. */
+.cv-icon { display: inline-block; margin-right: 3pt; vertical-align: -1pt; }
+.cv-icon path { fill: var(--accent); }
+
+.cv-h { margin: calc(12pt * var(--gap)) 0 calc(4pt * var(--gap)) 0; font-size: 1.16em; font-weight: 700; line-height: 1.25; color: var(--accent); page-break-after: avoid; }
+.cv .cv-h { margin: calc(12pt * var(--gap)) 0 calc(4pt * var(--gap)) 0; }
+.cv .cv-p { orphans: 3; widows: 3; }
+.cv .cv-entry { margin-top: calc(6pt * var(--gap)); }
+.cv .cv-entry.first { margin-top: 0; }
+.cv-keep { page-break-inside: avoid; }
+.cv-row { display: table; width: 100%; page-break-inside: avoid; page-break-after: avoid; }
+/* Table cells, not a float: floats are written first, and ATS software would read the dates before the title. */
+.cv-title, .cv-date { display: table-cell; vertical-align: bottom; }
+.cv-title { font-size: 1.05em; font-weight: 700; }
+.cv-date { width: 30%; text-align: right; font-size: 0.92em; color: #596268; }
+.cv-place { color: #3c4347; page-break-after: avoid; }
+.cv-link { color: var(--accent); font-size: 0.95em; }
+.cv-place .cv-link { display: inline-block; margin-left: 8pt; }
+.cv-place .cv-link.alone { margin-left: 0; }
+.cv ul.cv-list { margin-top: calc(2pt * var(--gap)); padding-left: 12pt; list-style: disc outside; }
+.cv ul.cv-list li { margin-bottom: calc(1.5pt * var(--gap)); page-break-inside: avoid; orphans: 2; widows: 2; }
+.cv .cv-skill { margin-bottom: calc(1.5pt * var(--gap)); page-break-inside: avoid; }
+.cv-tag { display: inline-block; margin: 0 4pt calc(4pt * var(--gap)) 0; padding: 1pt 6pt; border: 0.7pt solid var(--accent); border-radius: 3pt; font-size: 0.92em; line-height: 1.35; }
+.cv .cv-tags { margin-bottom: calc(1pt * var(--gap)); }
+
+.cv.h-line .cv-h { padding-bottom: 1.5pt; border-bottom: 0.8pt solid var(--accent); }
+.cv.h-bar .cv-h { padding-left: 7pt; border-left: 3pt solid var(--accent); }
+.cv.h-box .cv-h { padding: 2pt 7pt; background: var(--tint); }
+
+.cv.top-center .cv-head { text-align: center; }
+.cv.top-center .cv-item { margin: 0 6pt; }
+.cv.top-split .cv-head { display: table; width: 100%; }
+.cv.top-split .cv-who, .cv.top-split .cv-contact { display: table-cell; vertical-align: top; }
+.cv.top-split .cv-contact { width: 42%; text-align: right; }
+.cv.top-split .cv-item { display: block; margin: 0; }
+.cv.top-band .cv-head { padding: 11pt 14pt; background: var(--accent); color: #ffffff; }
+.cv.top-band .cv-name, .cv.top-band .cv-role, .cv.top-band .cv-contact { color: #ffffff; }
+.cv.top-band .cv-head .cv-icon path { fill: #ffffff; }
+
+.cv.sidebar .cv-cols { display: table; width: 100%; table-layout: fixed; }
+.cv.sidebar .cv-main, .cv.sidebar .cv-side { display: table-cell; vertical-align: top; }
+.cv.sidebar .cv-main { width: 67%; padding-right: 16pt; }
+.cv.sidebar .cv-side { width: 33%; padding-left: 12pt; border-left: 0.8pt solid #d5dadd; font-size: 0.96em; }
+.cv.sidebar .cv-side .cv-title, .cv.sidebar .cv-side .cv-date { display: block; width: auto; text-align: left; }
+.cv.sidebar .cv-side .cv-row { display: block; }
+.cv.sidebar .cv-side .cv-place .cv-link { display: block; margin-left: 0; }
+.cv.sidebar .cv-skill b { display: block; }

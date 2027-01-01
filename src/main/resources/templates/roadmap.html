@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{layout :: head('/js/tools.js')}"></head>
+<head th:replace="~{layout :: head(${ {'/js/tools.js','/js/coach.js'} })}"></head>
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main">
     <section class="wrap intro">
-        <h1>Know what to learn next</h1>
-        <p class="lead">Tell us what you know and where you want to go. Get the gaps, and a weekly plan with something to build each week.</p>
+        <h1>Get a plan you can really follow</h1>
+        <p class="lead">Tell us what you know and where you want to go. Get a weekly plan, and a timetable that fits your days.</p>
     </section>
     <form class="wrap panel tool" data-tool="roadmap" novalidate>
         <div class="field"><label for="role">Role you want</label><input id="role" name="role" maxlength="200" placeholder="Backend developer, data analyst, UI designer..."></div>
@@ -16,10 +16,11 @@
             <div class="field"><label for="hoursPerWeek">Hours a week</label><input id="hoursPerWeek" name="hoursPerWeek" type="number" min="1" max="60" value="10"></div>
             <div class="field"><label for="explainIn">Explain in</label><select th:replace="~{layout :: languages('explainIn')}"></select></div>
         </div>
-        <div class="actions"><button class="button" type="submit">Make my plan</button></div>
+        <div class="actions"><button class="button" type="submit">Make my plan</button><button class="button quiet" type="button" id="openCoach" aria-controls="coach" aria-expanded="false">How should I study this?</button></div>
         <p class="error" role="alert"></p>
     </form>
     <section class="wrap result" id="result" aria-live="polite"></section>
+    <section class="wrap coach" id="coach"></section>
     <section th:replace="~{layout :: faq}"></section>
 </main>
 <footer th:replace="~{layout :: footer}"></footer>

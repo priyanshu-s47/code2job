@@ -14,7 +14,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.json.JsonMapper;
 
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The only class that talks to the AI. Every tool sends instructions plus the
@@ -40,15 +43,37 @@ public class AiClient {
     private final JsonMapper json;
     private final List<String> models;
     private final boolean ready;
+    private final String effort;
+
+    /** Answers that are the same for everyone, such as "explain loops in Hindi". The oldest drop out first. */
+    private final Map<String, Object> shared = Collections.synchronizedMap(new LinkedHashMap<>(64, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, Object> eldest) {
+            return size() > 500;
+        }
+    });
 
     public AiClient(ChatModel chatModel,
                     JsonMapper json,
                     @Value("${code2job.ai.models}") List<String> models,
+                    @Value("${code2job.ai.reasoning-effort:}") String effort,
                     @Value("${spring.ai.openai.api-key}") String apiKey) {
         this.chatModel = chatModel;
         this.json = json;
         this.models = models;
+        this.effort = effort;
         this.ready = !apiKey.isBlank() && !apiKey.equals("not-set");
+    }
+
+    /** Asks once and reuses the answer for every visitor. Never pass a visitor's own text to this. */
+    public <T> T askShared(String instructions, String input, Class<T> answerType) {
+        String key = instructions + '\n' + input;
+        Object known = shared.get(key);
+        if (known == null) {
+            known = ask(instructions, input, answerType);
+            shared.put(key, known);
+        }
+        return answerType.cast(known);
     }
 
     public <T> T ask(String instructions, String input, Class<T> answerType) {
@@ -60,7 +85,8 @@ public class AiClient {
 
         var converter = new BeanOutputConverter<>(answerType, json);
         var messages = List.of(
-                new SystemMessage(COMMON_RULES + instructions + "\n\n" + converter.getFormat()),
+                new SystemMessage(COMMON_RULES + instructions + "\n\nReply with one JSON object of this shape. Text after // explains a field.\n"
+                        + AnswerShape.of(json.readTree(converter.getJsonSchema()))),
                 new UserMessage(input));
 
         RuntimeException lastFailure = null;
@@ -70,9 +96,12 @@ public class AiClient {
                 var options = OpenAiChatOptions.builder()
                         .model(model)
                         .temperature(0.3)
-                        .outputSchema(converter.getJsonSchema())
-                        .build();
-                String text = chatModel.call(new Prompt(List.copyOf(messages), options))
+                        .outputSchema(converter.getJsonSchema());
+                // Less hidden "thinking" is faster and cheaper. Backup models get a plain request, in case the first refuses it.
+                if (!effort.isBlank() && model.equals(models.getFirst())) {
+                    options.reasoningEffort(effort);
+                }
+                String text = chatModel.call(new Prompt(List.copyOf(messages), options.build()))
                         .getResult().getOutput().getText();
                 T answer = text == null || text.isBlank() ? null : converter.convert(text);
                 if (answer != null) {

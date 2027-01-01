@@ -1,9 +1,9 @@
 package com.code2job.code2job.resume;
 
+import com.code2job.code2job.resume.Section.Custom;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -35,8 +36,12 @@ public class ResumeController {
 
     public record ExportRequest(
             @NotNull(message = "The resume is missing.") @Valid Resume resume,
-            @NotNull(message = "Choose a style.") ResumeStyle style,
-            @NotNull(message = "Choose a colour.") @Pattern(regexp = "#[0-9a-fA-F]{6}", message = "Choose a colour from the list.") String accent) {
+            @Size(max = 10, message = "Keep it to 10 extra sections.") List<@Valid Custom> custom,
+            @NotNull(message = "Choose a template.") @Valid Design design) {
+
+        public ExportRequest {
+            custom = custom == null ? List.of() : custom;
+        }
     }
 
     private final ResumeService service;
@@ -67,13 +72,13 @@ public class ResumeController {
     @PostMapping("/pdf")
     public ResponseEntity<byte[]> pdf(@Valid @RequestBody ExportRequest request) {
         Resume resume = named(request.resume());
-        return download(pdf.export(resume, request.style(), request.accent()), resume, "pdf", "application/pdf");
+        return download(pdf.export(resume, request.custom(), request.design()).file(), resume, "pdf", "application/pdf");
     }
 
     @PostMapping("/docx")
     public ResponseEntity<byte[]> word(@Valid @RequestBody ExportRequest request) {
         Resume resume = named(request.resume());
-        return download(word.export(resume, request.style(), request.accent()), resume, "docx",
+        return download(word.export(resume, request.custom(), request.design()), resume, "docx",
                 "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
     }
 

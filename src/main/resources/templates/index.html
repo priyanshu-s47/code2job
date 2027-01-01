@@ -1,69 +1,113 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{layout :: head('/js/home.js')}"></head>
+<head th:replace="~{layout :: head(${ {'/js/runner.js','/js/home.js'} })}"></head>
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main">
-
-    <section class="wrap hero">
-        <div>
-            <h1>Write it rough. We'll help you say it right.</h1>
-            <p class="lead">Free tools for students and working people: build your resume, understand your code, and get ready for the interview. No sign-up.</p>
-            <div class="actions">
-                <a class="button" href="/resume">Build my resume</a>
-                <a class="button quiet" href="/sanitizer">Check my code</a>
-            </div>
+    <section class="hero wrap">
+        <div class="hero-ask">
+            <h1>Stuck? Tell us in your own words.</h1>
+            <p class="lead">Learning to code, making a resume, getting ready for an interview. Type it in any language and we'll show you where to start.</p>
+            <form id="askForm" class="ask-bubble" novalidate>
+                <label class="sr" for="need">What do you need help with?</label>
+                <textarea id="need" rows="2" maxlength="1500" placeholder="I want to learn coding but I don't know where to start"></textarea>
+                <button class="button" type="submit">Help me</button>
+            </form>
+            <div id="reply" class="reply" aria-live="polite" hidden></div>
+            <ul class="say" aria-label="Examples you can click">
+                <li><button type="button">I have never written code</button></li>
+                <li><button type="button" lang="hi">मुझे रिज़्यूमे बनाना है</button></li>
+                <li><button type="button">My code gives an error</button></li>
+                <li><button type="button" lang="hi-Latn">Kal interview hai</button></li>
+                <li><button type="button" lang="ta">எனக்கு Java கற்க வேண்டும்</button></li>
+            </ul>
         </div>
-        <figure class="sheet draft" aria-label="Example: a rough sentence corrected into a resume line">
-            <p class="rough"><span>i made website for college fest where student can register, used java and mysql</span></p>
-            <p class="pen note-1">start with what you did</p>
-            <p class="fixed">Built a registration website for the college fest using <mark>Java</mark> and <mark>MySQL</mark>.</p>
-            <p class="pen note-2">good! how many students used it?</p>
+
+        <figure class="swap">
+            <div class="chips" role="group" aria-label="Choose a language">
+                <button type="button" data-say="hi" aria-pressed="true" lang="hi">हिन्दी</button>
+                <button type="button" data-say="hg" aria-pressed="false">Hinglish</button>
+                <button type="button" data-say="ta" aria-pressed="false" lang="ta">தமிழ்</button>
+                <button type="button" data-say="es" aria-pressed="false" lang="es">Español</button>
+            </div>
+            <div class="bubble me" aria-live="polite">
+                <p data-text="hi" lang="hi">मैंने कॉलेज फेस्ट के लिए वेबसाइट बनाई, जिसमें स्टूडेंट रजिस्टर करते हैं। Java और MySQL से।</p>
+                <p data-text="hg" lang="hi-Latn" hidden>maine college fest ke liye website banayi jisme student register karte hain, java aur mysql se</p>
+                <p data-text="ta" lang="ta" hidden>கல்லூரி விழாவுக்கு ஒரு வெப்சைட் செய்தேன், மாணவர்கள் அதில் பதிவு செய்யலாம். Java, MySQL.</p>
+                <p data-text="es" lang="es" hidden>hice una web para el festival de mi universidad donde se registran los alumnos, con java y mysql</p>
+            </div>
+            <div class="swap-paper">
+                <strong>College Fest Website</strong>
+                <span>Java, MySQL</span>
+                <p>Built a website where students register for the college fest.</p>
+            </div>
+            <figcaption>You write it your way. Your resume says it in clear English.</figcaption>
         </figure>
     </section>
 
-    <section class="wrap stuck">
-        <h2>Where are you stuck?</h2>
-        <ul>
-            <li><a href="/resume"><strong>I don't know what to write in my resume.</strong><span>Tell us about yourself in any words. Get a resume you can edit and download as PDF or Word.</span></a></li>
-            <li><a href="/sanitizer"><strong>My code runs, but I don't really understand it.</strong><span>See what is inside it, which exceptions it can throw, and fix it yourself with hints.</span></a></li>
-            <li><a href="/ats"><strong>I apply everywhere and nobody replies.</strong><span>Compare your resume with the job description and see which keywords are missing.</span></a></li>
-            <li><a href="/interview"><strong>I go blank in interviews.</strong><span>Practise real questions for your role and get feedback on every answer.</span></a></li>
-            <li><a href="/cover-letter"><strong>I don't know how to message a recruiter.</strong><span>Get a cover letter, email, referral request or follow-up that sounds like you.</span></a></li>
-            <li><a href="/profile"><strong>My LinkedIn looks empty.</strong><span>Get headlines, an About section and an answer to "Tell me about yourself".</span></a></li>
-            <li><a href="/roadmap"><strong>I don't know what to learn next.</strong><span>Find the skills you are missing and follow a plan, week by week.</span></a></li>
-        </ul>
+    <section class="wrap continue" id="continue" hidden></section>
+
+    <section class="wrap path">
+        <h2>From your first line of code to your first job</h2>
+        <ol>
+            <li>
+                <h3>Learn it</h3>
+                <p>Start from zero or fill the gaps. You always see what to do next.</p>
+                <ul>
+                    <li><a href="/learn">Find out where to start</a></li>
+                    <li><a href="/tutor">Practise with a tutor, and run your code</a></li>
+                    <li><a href="/sanitizer">Understand and fix code you already have</a></li>
+                    <li><a href="/roadmap">Get a weekly plan and a timetable</a></li>
+                </ul>
+            </li>
+            <li>
+                <h3>Show it</h3>
+                <p>Turn what you did into words an employer understands.</p>
+                <ul>
+                    <li><a href="/resume">Make a resume in your own language</a></li>
+                    <li><a href="/profile">Fill your LinkedIn profile</a></li>
+                    <li><a href="/ats">See if your resume fits a job</a></li>
+                </ul>
+            </li>
+            <li>
+                <h3>Get the job</h3>
+                <p>Write to the right people and practise before it counts.</p>
+                <ul>
+                    <li><a href="/cover-letter">Write to a recruiter</a></li>
+                    <li><a href="/interview">Practise interview questions</a></li>
+                    <li><a href="/mentor">Ask a mentor anything</a></li>
+                </ul>
+            </li>
+        </ol>
     </section>
 
-    <section class="band">
-        <div class="wrap tutor-demo">
+    <section class="board">
+        <div class="wrap try">
             <div>
-                <h2>Code makes more sense in your own language</h2>
-                <p>Pick a language and a level. The code tutor explains what each part does, what can go wrong, and lets you try the fix before it shows the answer.</p>
-                <a class="button light" href="/sanitizer">Open the code tutor</a>
+                <h2>Your first program, right here</h2>
+                <p>Change the name to yours and press Run. That's all it takes to begin.</p>
+                <a class="button" href="/learn">Learn to code</a>
             </div>
-            <div class="sheet">
-                <pre><code>Map&lt;String, Integer&gt; marks = load();
-<mark>int total = marks.get(name);</mark></code></pre>
-                <div class="choices" role="group" aria-label="Explanation language">
-                    <button type="button" data-say="en" aria-pressed="true">English</button>
-                    <button type="button" data-say="hi" aria-pressed="false" lang="hi">हिन्दी</button>
-                    <button type="button" data-say="hg" aria-pressed="false">Hinglish</button>
-                    <button type="button" data-say="es" aria-pressed="false" lang="es">Español</button>
-                </div>
-                <div class="pen" aria-live="polite">
-                    <p data-text="en">If name is not in the map, get() returns null. Java cannot turn null into an int, so you get a NullPointerException.</p>
-                    <p data-text="hi" lang="hi" hidden>अगर name map में नहीं है, तो get() null देता है। Java null को int में नहीं बदल सकता, इसलिए NullPointerException आता है।</p>
-                    <p data-text="hg" hidden>Agar name map mein nahi hai, toh get() null return karta hai. Java null ko int nahi bana sakta, isliye NullPointerException aata hai.</p>
-                    <p data-text="es" lang="es" hidden>Si name no está en el mapa, get() devuelve null. Java no puede convertir null en int, así que lanza una NullPointerException.</p>
-                </div>
-            </div>
+            <form id="tryForm" class="try-box" th:attr="data-js=@{/runner/javascript.js}">
+                <label class="sr" for="tryCode">Code</label>
+                <textarea id="tryCode" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">const name = "Asha";
+
+for (let day = 1; day &lt;= 3; day++) {
+  console.log("Day " + day + ": " + name + " writes code");
+}</textarea>
+                <button class="button" type="submit">Run</button>
+                <output id="tryOut" aria-live="polite">The result appears here.</output>
+            </form>
         </div>
     </section>
 
-    <section class="wrap promise">
-        <h2>It's your story, so we keep it true</h2>
-        <p>The AI is told to use only the facts you give it. If something is missing, it asks you. It should never add a company, a skill or a number that isn't yours. AI does make mistakes, so read the result once before you send it.</p>
+    <section class="wrap asked">
+        <h2>Questions people are shy to ask</h2>
+        <ul>
+            <li th:each="a : ${answers}" th:if="${#lists.contains({'how-to-start-learning-coding','is-coding-worth-it-with-ai','stuck-in-tutorials','weak-english-interview','no-reply-to-job-applications','learn-coding-without-computer-science-degree'}, a.slug)}">
+                <a th:href="${'/mentor/' + a.slug}" th:text="${a.question}">How do I start?</a></li>
+        </ul>
+        <a class="button quiet" href="/mentor">See all questions</a>
     </section>
 
     <section th:replace="~{layout :: faq}"></section>

@@ -39,6 +39,14 @@ const C2J = (() => {
 
     const post = async (url, body) => (await request(url, body)).json();
 
+    /* The same question on the same page gets the same answer, without asking the AI again. */
+    const answers = new Map();
+    async function postOnce(url, body) {
+        const key = url + JSON.stringify(body);
+        if (!answers.has(key)) answers.set(key, await post(url, body));
+        return answers.get(key);
+    }
+
     /** Runs a task with the button showing progress, and shows any problem next to it. */
     async function busy(button, label, errorBox, task) {
         if (button.getAttribute("aria-busy") === "true") return;
@@ -88,7 +96,7 @@ const C2J = (() => {
         const saved = store.get(key) || {};
         for (const [name, value] of Object.entries(saved)) {
             const field = form.elements[name];
-            if (field) field.value = value;
+            if (field && value !== "") field.value = value;
         }
         form.addEventListener("input", () => {
             const values = Object.fromEntries(new FormData(form));
@@ -122,10 +130,29 @@ const C2J = (() => {
         menu.setAttribute("aria-expanded", open);
     });
 
+    const groups = $$(".menu-group");
+    groups.forEach(group => $("button", group).addEventListener("click", () => {
+        const opening = !group.classList.contains("open");
+        groups.forEach(other => toggleGroup(other, other === group && opening));
+    }));
+    function toggleGroup(group, open) {
+        group.classList.toggle("open", open);
+        $("button", group).setAttribute("aria-expanded", open);
+    }
+    document.addEventListener("click", event => { if (!event.target.closest(".menu-group")) groups.forEach(group => toggleGroup(group, false)); });
+    document.addEventListener("keydown", event => {
+        if (event.key !== "Escape") return;
+        const open = groups.find(group => group.classList.contains("open"));
+        if (open) { toggleGroup(open, false); $("button", open).focus(); }
+    });
+
+    // Fonts arrive after the page is readable.
+    $$("link[data-fonts]").forEach(link => link.media = "all");
+
     $("[data-clear-drafts]")?.addEventListener("click", event => {
-        if (!confirm("Delete the drafts saved in this browser? This cannot be undone.")) return;
+        if (!confirm("Delete your resume, plan, lessons and drafts from this browser? This cannot be undone.")) return;
         store.clear();
-        event.target.replaceWith("Drafts deleted. Reload the page to start fresh.");
+        event.target.replaceWith("Deleted. Reload the page to start fresh.");
     });
 
     $$("[data-read-into]").forEach(input => input.addEventListener("change", () => {
@@ -144,5 +171,5 @@ const C2J = (() => {
         button.addEventListener("click", () => fill(document.getElementById(button.dataset.useResume), resumeText()));
     });
 
-    return {$, $$, el, list, request, post, busy, copyButton, store, remember, resumeText};
+    return {$, $$, el, list, request, post, postOnce, busy, copyButton, store, remember, resumeText};
 })();

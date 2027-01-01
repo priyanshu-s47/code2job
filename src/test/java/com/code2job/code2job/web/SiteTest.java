@@ -1,5 +1,6 @@
 package com.code2job.code2job.web;
 
+import com.code2job.code2job.learn.Content;
 import com.openai.core.http.Headers;
 import com.openai.errors.UnexpectedStatusCodeException;
 import org.junit.jupiter.api.Test;
@@ -42,6 +43,12 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 class SiteTest {
 
+    private static final String DESIGN = """
+            {"layout": "single", "header": "left", "heading": "line", "skills": "rows", "links": "address", "font": "lato", "accent": "#1f4e8c",
+             "size": 10, "spacing": 1, "margin": 16, "order": ["summary"]}""";
+
+    @Autowired
+    Content content;
     @Autowired
     MockMvc web;
     @Autowired
@@ -150,11 +157,73 @@ class SiteTest {
     void missingInputIsExplained() throws Exception {
         send("/api/sanitizer/analyze", "{\"code\": \" \"}")
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.message").value("Write or paste some code first."));
-        send("/api/resume/pdf", "{\"resume\": {}, \"style\": \"modern\", \"accent\": \"#2447d8\"}")
+        send("/api/resume/pdf", "{\"resume\": {}, \"design\": " + DESIGN + "}")
                 .andExpect(status().isUnprocessableContent()).andExpect(jsonPath("$.message").value("Add your name before you download."));
-        send("/api/resume/pdf", "{\"resume\": {\"fullName\": \"A\"}, \"style\": \"modern\", \"accent\": \"red;} body{\"}")
+        send("/api/resume/pdf", "{\"resume\": {\"fullName\": \"A\"}, \"design\": " + DESIGN.replace("#1f4e8c", "red;} body{") + "}")
                 .andExpect(status().isBadRequest());
         send("/api/letter", "{\"type\": \"poem\"}").andExpect(status().isBadRequest()).andExpect(jsonPath("$.message").exists());
+    }
+
+    @Test
+    void languageGuidesAndMentorAnswersAreRealPages() throws Exception {
+        String sitemap = web.perform(get("/sitemap.xml")).andReturn().getResponse().getContentAsString();
+        for (var guide : content.guides()) {
+            String html = web.perform(get("/learn/" + guide.slug())).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+            assertEquals(1, html.split("<h1").length - 1, guide.slug());
+            assertTrue(html.split("Your turn: ").length > 5, guide.slug());
+            assertTrue(guide.title().length() <= 70 && guide.description().length() <= 170, guide.slug());
+            assertTrue(sitemap.contains("https://site.test/learn/" + guide.slug()));
+        }
+        for (var answer : content.answers()) {
+            String html = web.perform(get("/mentor/" + answer.slug())).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+            assertEquals(1, html.split("<h1").length - 1, answer.slug());
+            assertTrue(sitemap.contains("https://site.test/mentor/" + answer.slug()));
+            for (String link : answer.links()) {
+                assertTrue(PageController.LINK_NAMES.containsKey(link), link);
+                web.perform(get(link)).andExpect(status().isOk());
+            }
+        }
+        web.perform(get("/learn/cobol")).andExpect(status().isNotFound());
+        web.perform(get("/mentor/nothing")).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void lessonExplanationsAreAskedOnceAndShared() throws Exception {
+        answer("{\"answer\": \"A loop repeats.\", \"example\": \"\", \"next\": \"Try it.\"}");
+        for (int i = 0; i < 3; i++) {
+            send("/api/tutor/explain", "{\"lesson\": \"loops\", \"language\": \"python\", \"explainIn\": \"Hindi (हिन्दी)\"}")
+                    .andExpect(status().isOk()).andExpect(jsonPath("$.answer").value("A loop repeats."));
+        }
+        verify(model, times(1)).call(any(Prompt.class));
+        send("/api/tutor/explain", "{\"lesson\": \"join\", \"language\": \"java\"}").andExpect(status().isUnprocessableContent());
+    }
+
+    @Test
+    void mentorGetsTheQuestionWithoutContactDetails() throws Exception {
+        answer("{\"answer\": \"Haan, ho sakta hai.\", \"steps\": [\"Ek\"], \"today\": \"Likho\", \"tool\": \"learn\"}");
+        send("/api/mentor/ask", "{\"question\": \"main Ravi 9876543210, coding seekh sakta hoon?\"}")
+                .andExpect(status().isOk()).andExpect(jsonPath("$.tool").value("learn"));
+        var sent = ArgumentCaptor.forClass(Prompt.class);
+        verify(model).call(sent.capture());
+        String prompt = sent.getValue().getContents();
+        assertFalse(prompt.contains("9876543210"), prompt);
+        assertTrue(prompt.contains("tool: \"resume\"|\"ats\""), prompt);
+        assertFalse(prompt.contains("$schema"), "the long JSON schema must not be sent as text");
+    }
+
+    @Test
+    void typedCodeRunsUnderItsOwnRules() throws Exception {
+        String page = web.perform(get("/tutor")).andReturn().getResponse().getHeader("Content-Security-Policy");
+        String worker = web.perform(get("/runner/javascript.js")).andExpect(status().isOk()).andReturn().getResponse().getHeader("Content-Security-Policy");
+        // The tutor asks for the file by its fingerprinted name, so the rules are checked on that one.
+        String tutor = web.perform(get("/tutor")).andReturn().getResponse().getContentAsString();
+        var framePath = java.util.regex.Pattern.compile("data-page=\"([^\"]+)\"").matcher(tutor);
+        assertTrue(framePath.find());
+        String frame = web.perform(get(framePath.group(1))).andExpect(status().isOk()).andReturn().getResponse().getHeader("Content-Security-Policy");
+        assertFalse(page.contains("unsafe-eval"), page);
+        assertTrue(worker.contains("default-src 'none'") && !worker.contains("connect-src 'self'"), worker);
+        assertTrue(frame.startsWith("sandbox allow-scripts;") && !frame.contains("allow-same-origin"), frame);
+        send("/api/run", "{\"language\": \"cobol\", \"code\": \"x\"}").andExpect(status().isUnprocessableContent());
     }
 
     private void answer(String text) {

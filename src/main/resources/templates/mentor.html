@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${ {'/js/mentor.js'} })}"></head>
+<body>
+<th:block th:replace="~{layout :: header}"></th:block>
+<main id="main">
+    <section class="wrap intro">
+        <h1>Ask the question you're stuck on</h1>
+        <p class="lead">About learning, studies, jobs or interviews. In English, हिन्दी, Hinglish, தமிழ் or whatever you speak. No question is too small.</p>
+    </section>
+
+    <section class="wrap chat">
+        <div id="talk" class="talk" aria-live="polite"></div>
+        <form id="mentorForm" class="ask-bubble" novalidate>
+            <label class="sr" for="question">Your question</label>
+            <textarea id="question" rows="3" maxlength="1500" placeholder="I finished B.Com and want to move into tech. Is that possible?"></textarea>
+            <button class="button" type="submit">Ask</button>
+        </form>
+        <p class="error" role="alert"></p>
+    </section>
+
+    <section class="wrap answers-list" id="library">
+        <h2>Questions beginners often have</h2>
+        <div th:each="topic : ${ {'Starting out','Studying well','Choosing a path','Getting hired','Interviews'} }" class="topic">
+            <h3 th:text="${topic}">Starting out</h3>
+            <div>
+                <details th:each="a : ${answers}" th:if="${a.topic == topic}" th:attr="data-words=${a.question + ' ' + a.words}" th:id="${a.slug}">
+                    <summary th:text="${a.question}">Question</summary>
+                    <p th:text="${a.summary}">Short answer</p>
+                    <a th:href="${'/mentor/' + a.slug}" th:attr="aria-label=${'Steps for: ' + a.question}">See the steps</a>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section th:replace="~{layout :: faq}"></section>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

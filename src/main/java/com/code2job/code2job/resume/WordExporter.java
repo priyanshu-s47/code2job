@@ -29,9 +29,9 @@ public class WordExporter {
     private static final int PAGE_WIDTH = 11906;
     private static final int PAGE_HEIGHT = 16838;
 
-    public byte[] export(Resume resume, ResumeStyle style, String accent) {
+    public byte[] export(Resume resume, List<Section.Custom> custom, Design design) {
         try (var doc = new XWPFDocument(); var out = new ByteArrayOutputStream()) {
-            new Writer(doc, style, accent.substring(1)).write(resume);
+            new Writer(doc, design).write(resume, custom);
             doc.getProperties().getCoreProperties().setTitle(resume.fullName() + " - Resume");
             doc.write(out);
             return out.toByteArray();
@@ -43,18 +43,18 @@ public class WordExporter {
     private static final class Writer {
 
         private final XWPFDocument doc;
-        private final ResumeStyle style;
+        private final Design design;
         private final String accent;
         private final double size;
         private final int margin;
         private final BigInteger bullets;
 
-        Writer(XWPFDocument doc, ResumeStyle style, String accent) {
+        Writer(XWPFDocument doc, Design design) {
             this.doc = doc;
-            this.style = style;
-            this.accent = accent;
-            this.size = style == ResumeStyle.compact ? 9.5 : 10.5;
-            this.margin = style == ResumeStyle.compact ? 800 : 1000;
+            this.design = design;
+            this.accent = design.accent().substring(1);
+            this.size = Math.round(design.size() * 2) / 2.0;
+            this.margin = (int) Math.round(design.margin() * 56.7);
 
             var section = doc.getDocument().getBody().addNewSectPr();
             var page = section.addNewPgSz();
@@ -66,17 +66,17 @@ public class WordExporter {
 
             var styles = doc.createStyles();
             var fonts = styles.getDefaultRunStyle();
-            styles.setDefaultFonts(fonts(style.wordFont));
+            styles.setDefaultFonts(fonts(design.font().wordName));
             styles.addStyle(heading("Title", "Title", 0));
             styles.addStyle(heading("Heading1", "heading 1", 1));
             this.bullets = bulletList();
         }
 
-        void write(Resume r) {
-            boolean centered = style == ResumeStyle.classic;
+        void write(Resume r, List<Section.Custom> custom) {
+            boolean centered = design.header() == Design.Header.center;
 
             var name = paragraph("Title", 0, 0);
-            run(name, r.fullName(), true, style == ResumeStyle.compact ? 19 : 23, centered ? "000000" : accent);
+            run(name, r.fullName(), true, Math.round(size * 2.3), accent);
             var lines = new ArrayList<>(List.of(name));
 
             if (!r.headline().isEmpty()) {
@@ -84,45 +84,42 @@ public class WordExporter {
                 run(headline, r.headline(), false, size + 1.5, "333333");
                 lines.add(headline);
             }
-            String contact = String.join("  |  ", Stream.concat(Stream.of(r.email(), r.phone(), r.location()), r.links().stream())
-                    .filter(s -> !s.isEmpty()).toList());
+            var contact = PdfExporter.contact(r, design);
             if (!contact.isEmpty()) {
                 var line = paragraph(null, 0, 60);
-                run(line, contact, false, size - 0.5, "444444");
+                for (int i = 0; i < contact.size(); i++) {
+                    if (i > 0) {
+                        run(line, "  |  ", false, size - 0.5, "999999");
+                    }
+                    var item = contact.get(i);
+                    // Spaces that do not break keep "My blog" or a phone number on one line.
+                    link(line, new PaperLink(item.icon(), item.text().replace(' ', '\u00A0'), item.href()), size - 0.5);
+                }
                 lines.add(line);
             }
             if (centered) {
                 lines.forEach(p -> p.setAlignment(ParagraphAlignment.CENTER));
             }
 
-            if (!r.summary().isEmpty()) {
-                section("Summary");
-                run(paragraph(null, 0, 40), r.summary(), false, size, null);
-            }
-            if (!r.skills().isEmpty()) {
-                section("Skills");
-                for (var group : r.skills()) {
+            // A side column becomes normal sections here, because columns are hard to edit in Word.
+            for (var section : Section.of(r, custom, design, design.order())) {
+                section(section.title());
+                if (!section.text().isEmpty()) {
+                    run(paragraph(null, 0, 40), section.text(), false, size, null);
+                }
+                for (var group : section.skills()) {
                     var line = paragraph(null, 0, 20);
                     if (!group.name().isEmpty()) {
                         run(line, group.name() + ": ", true, size, null);
                     }
                     run(line, group.items(), false, size, null);
                 }
-            }
-            entries("Experience", r.experience());
-            entries("Projects", r.projects());
-            entries("Education", r.education());
-            if (!r.extras().isEmpty()) {
-                section("Additional Information");
-                r.extras().forEach(this::bullet);
+                entries(section.entries());
+                section.bullets().forEach(this::bullet);
             }
         }
 
-        private void entries(String title, List<Resume.Entry> entries) {
-            if (entries.isEmpty()) {
-                return;
-            }
-            section(title);
+        private void entries(List<Resume.Entry> entries) {
             for (var entry : entries) {
                 var line = paragraph(null, 60, 0);
                 line.setKeepNext(true);
@@ -134,9 +131,14 @@ public class WordExporter {
                     line.createRun().addTab();
                     run(line, entry.dates(), false, size - 0.5, "555555");
                 }
-                String place = String.join("  |  ", Stream.of(entry.place(), entry.link()).filter(s -> !s.isEmpty()).toList());
-                if (!place.isEmpty()) {
-                    run(paragraph(null, 0, 20), place, false, size, "444444");
+                if (!entry.place().isEmpty() || !entry.link().isEmpty()) {
+                    var below = paragraph(null, 0, 20);
+                    below.setKeepNext(!entry.bullets().isEmpty());
+                    run(below, entry.place(), false, size, "444444");
+                    if (!entry.link().isEmpty()) {
+                        run(below, entry.place().isEmpty() ? "" : "   ", false, size, null);
+                        link(below, PaperLink.of(entry.link(), design.links(), true), size);
+                    }
                 }
                 entry.bullets().forEach(this::bullet);
             }
@@ -159,13 +161,24 @@ public class WordExporter {
             run(p, text, false, size, null);
         }
 
+        private void link(XWPFParagraph p, PaperLink link, double points) {
+            if (link.href().isEmpty()) {
+                run(p, link.text(), false, points, "444444");
+                return;
+            }
+            var run = p.createHyperlinkRun(link.href());
+            run.setText(link.text());
+            run.setFontSize(points);
+            run.setColor(link.href().startsWith("http") ? accent : "444444");
+        }
+
         private XWPFParagraph paragraph(String styleId, int before, int after) {
             var p = doc.createParagraph();
             if (styleId != null) {
                 p.setStyle(styleId);
             }
-            p.setSpacingBefore(before);
-            p.setSpacingAfter(after);
+            p.setSpacingBefore((int) (before * design.spacing()));
+            p.setSpacingAfter((int) (after * design.spacing()));
             return p;
         }
 

@@ -64,6 +64,11 @@
             <version>1.5.8</version>
         </dependency>
         <dependency>
+            <groupId>io.github.openhtmltopdf</groupId>
+            <artifactId>openhtmltopdf-svg-support</artifactId>
+            <version>1.5.8</version>
+        </dependency>
+        <dependency>
             <groupId>org.apache.poi</groupId>
             <artifactId>poi-ooxml</artifactId>
             <version>5.5.1</version>
@@ -72,6 +77,18 @@
             <groupId>com.github.librepdf</groupId>
             <artifactId>openpdf-fonts-extra</artifactId>
             <version>3.0.8</version>
+        </dependency>
+
+        <!-- Resume fonts. The PDF embeds the .ttf files and the live preview loads the same ones. -->
+        <dependency>
+            <groupId>org.webjars</groupId>
+            <artifactId>lato</artifactId>
+            <version>0.3.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.webjars.npm</groupId>
+            <artifactId>source-sans-pro</artifactId>
+            <version>2.0.10</version>
         </dependency>
 
         <dependency>
@@ -90,9 +107,34 @@
 
     <build>
         <plugins>
+            <!-- com.example is the AWS practice app from labs/. It needs JPA, which this site does not use. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>com/example/**</exclude>
+                    </excludes>
+                    <testExcludes>
+                        <testExclude>com/example/**</testExclude>
+                    </testExcludes>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>com.code2job.code2job.Code2jobApplication</mainClass>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>com/example/**</exclude>
+                    </excludes>
+                </configuration>
             </plugin>
         </plugins>
     </build>

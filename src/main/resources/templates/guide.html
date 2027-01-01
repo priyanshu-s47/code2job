@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${ {} })}"></head>
+<body>
+<th:block th:replace="~{layout :: header}"></th:block>
+<main id="main">
+    <section class="wrap intro">
+        <nav class="crumbs" aria-label="You are here"><a href="/learn">Learn to code</a></nav>
+        <h1 th:text="${guide.slug == 'c' ? 'Learn C programming from zero' : 'Learn ' + guide.name + ' from zero'}">Learn Python</h1>
+        <p class="lead" th:text="${guide.intro}">Intro</p>
+        <a class="button" th:href="${'/tutor#' + guide.slug}">Start lesson 1</a>
+    </section>
+
+    <section class="wrap split-list">
+        <div><h2>It's a good choice for</h2><ul class="ticks"><li th:each="g : ${guide.goodFor}" th:text="${g}">web</li></ul></div>
+        <div><h2>Build these three, in this order</h2><ol class="plain-steps"><li th:each="p : ${guide.projects}" th:text="${p}">project</li></ol></div>
+    </section>
+
+    <section class="wrap lessons">
+        <h2 th:text="${guide.name + ' lessons'}">Lessons</h2>
+        <p class="lead">Read the idea, look at the example, then write your own. The tutor runs it and checks it.</p>
+        <article th:each="l : ${lessons}">
+            <div>
+                <h3 th:text="${l.title}">Loops</h3>
+                <p th:text="${l.idea}">idea</p>
+                <p><strong>Your turn: </strong><span th:text="${l.task}">task</span></p>
+                <a th:href="${'/tutor#' + guide.slug + '/' + l.id}" th:text="${'Practise this'}" th:attr="aria-label=${'Practise: ' + l.title}">Practise this</a>
+            </div>
+            <pre class="code-block" tabindex="0" th:text="${l.example[guide.slug]}">code</pre>
+        </article>
+    </section>
+
+    <section class="wrap mistakes">
+        <h2>Mistakes almost everyone makes</h2>
+        <dl><div th:each="m : ${guide.mistakes}"><dt th:text="${m[0]}">mistake</dt><dd th:text="${m[1]}">fix</dd></div></dl>
+    </section>
+
+    <section th:replace="~{layout :: faq}"></section>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

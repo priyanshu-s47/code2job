@@ -51,7 +51,7 @@ public record Resume(
                 .filter(e -> !(e.title() + e.place() + String.join("", e.bullets())).isEmpty()).toList();
     }
 
-    private static List<String> texts(List<String> list) {
+    static List<String> texts(List<String> list) {
         return list == null ? List.of() : list.stream().map(Resume::text).filter(s -> !s.isEmpty()).toList();
     }
 

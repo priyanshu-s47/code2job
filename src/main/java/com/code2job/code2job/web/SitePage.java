@@ -1,50 +1,80 @@
 package com.code2job.code2job.web;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
- * Every public page in one list. The menu, page titles, FAQs, structured data,
+ * Every fixed page in one list. The menu, page titles, FAQs, structured data,
  * sitemap.xml and llms.txt are all made from it, so they cannot drift apart.
+ * Language guides and mentor answers come from the files in resources/content.
  */
-public record SitePage(String path, String template, String menu, String title, String description, List<Faq> faqs) {
+public record SitePage(String path, String template, String group, String menu, String title, String description, List<Faq> faqs) {
 
     public record Faq(String question, String answer) {
     }
 
+    public static final String LEARN = "Learn";
+    public static final String HIRED = "Get hired";
+    public static final List<String> GROUPS = List.of(LEARN, HIRED);
+
     public static final List<SitePage> ALL = List.of(
 
-            new SitePage("/", "index", "Home",
-                    "Code2Job: free AI resume builder, code tutor and ATS checker",
-                    "Free career tools for students and working professionals. Turn rough notes into a resume, understand your code in your own language, check your ATS match and practise interviews.",
+            new SitePage("/", "index", "", "Home",
+                    "Code2Job: learn coding, build your resume, get hired | Free",
+                    "Learn to code with a patient tutor, understand your own code, make a resume in your own language and practise interviews. Free, no sign-up.",
                     List.of(
                             new Faq("Is Code2Job free?",
                                     "Yes. Every tool is free and you do not need an account. Everyone shares one AI limit, so at busy times you may have to wait a minute."),
+                            new Faq("Can I write in my own language?",
+                                    "Yes. Write your resume notes and your questions in Hindi, Tamil, Hinglish, Spanish or any language you think in. The resume comes out in English. Code explanations come in 17 languages."),
+                            new Faq("I have never written code. Where do I start?",
+                                    "Open \"Learn to code\" and answer three short questions. You get a language, a first lesson and a plan. The first program takes about five minutes."),
                             new Faq("Will the AI add things I never did?",
-                                    "It is told to use only the facts you give it. It asks you questions when something is missing. AI can still make mistakes, so read everything before you send it."),
+                                    "It is told to use only the facts you give it, and it asks you when something is missing. AI can still make mistakes, so read everything before you send it."),
                             new Faq("What happens to my information?",
-                                    "We do not store it. Your drafts are saved in your own browser. Your text goes to an outside AI service to get an answer, and that service may keep it under its own rules. We take emails, phone numbers and links out of resumes and notes first."),
-                            new Faq("Which languages can it explain in?",
-                                    "English, Hindi, Hinglish, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Punjabi, Urdu, Spanish, French, Portuguese, Arabic and Indonesian."))),
+                                    "We do not save it on our server. Your drafts and progress stay in your own browser. Text for the AI goes to an outside AI service, which may keep it under its own rules. We take emails, phone numbers and links out of resumes and notes first."),
+                            new Faq("Does it work on a phone?",
+                                    "Yes, every page does. For writing longer code or editing a resume on the page itself, a laptop is more comfortable."))),
 
-            new SitePage("/resume", "resume", "Resume",
-                    "Free AI resume builder with PDF and Word download | Code2Job",
-                    "Write about yourself in your own words and get a clean, ATS-friendly resume. Edit it live, pick a style, and download it as PDF or an editable Word file. Free, no sign-up.",
+            new SitePage("/learn", "learn", LEARN, "Learn to code",
+                    "Learn to code from zero, free: where to start and what to do next",
+                    "Not sure where to start with coding? Answer three questions and get a first language, a plan and lessons you can practise in the browser. Free for beginners.",
                     List.of(
-                            new Faq("How do I make a resume with no work experience?",
-                                    "Lead with projects, education and skills. College projects, internships, freelance work and volunteering all count. Say what you made, what you used and what came out of it."),
-                            new Faq("Can I edit the Word file after I download it?",
-                                    "Yes. It uses normal headings, paragraphs and bullet lists, with no tables or text boxes, so you can edit it in Word, Google Docs or LibreOffice."),
-                            new Faq("Are these resume styles ATS-friendly?",
-                                    "Yes. All three styles use one column, standard section names and real text, which is what applicant tracking systems read most reliably."),
-                            new Faq("Should a resume be one page or two?",
-                                    "One page is right for students and most people with under five years of experience. Use two pages when you have more relevant work to show."))),
+                            new Faq("What is the easiest way to start learning to code?",
+                                    "Choose one language, practise about 45 minutes a day, and write code from memory after each lesson. Most people find Python the easiest start."),
+                            new Faq("Do I need a powerful laptop?",
+                                    "No. The lessons here run in a browser. Python, JavaScript and SQL even run on your own device, so nothing has to be installed."),
+                            new Faq("How long until I can build something?",
+                                    "With an hour a day, most beginners can build a small program they are proud of in about a month."),
+                            new Faq("Do I need to be good at maths?",
+                                    "No. Web, backend and mobile work need patience and clear thinking more than maths. Machine learning and graphics are the exceptions."),
+                            new Faq("Should I pay for a course?",
+                                    "Not at the beginning. Use free material until you know that you enjoy it and which direction you want. A course cannot practise for you."))),
 
-            new SitePage("/sanitizer", "sanitizer", "Code tutor",
-                    "Free AI code checker that teaches you: exceptions, bugs and fixes | Code2Job",
-                    "Write or paste code and see what is inside it, which exceptions it can throw, and what to fix. Explained simply in Hindi, Tamil, Spanish and more. Try the fix yourself and get it checked.",
+            new SitePage("/tutor", "tutor", LEARN, "Code tutor",
+                    "Free online code tutor and compiler for beginners | Code2Job",
+                    "Practise Python, Java, JavaScript, C, C++ and SQL online. Run your code, get it checked, see errors in simple words and always know what to do next.",
+                    List.of(
+                            new Faq("Which languages can I run here?",
+                                    "Lessons cover Python, JavaScript, Java, C, C++ and SQL. In free practice you can also run HTML and CSS, TypeScript, C#, Go, Rust, PHP, Ruby and Swift."),
+                            new Faq("Where does my code run?",
+                                    "Python, JavaScript, SQL and HTML run inside your own browser. Other languages are sent to Wandbox, a free public compiler, so do not put passwords or private code in them."),
+                            new Faq("Why is the first Python run slow?",
+                                    "Your browser downloads Python once, about 10 MB. After that it starts quickly."),
+                            new Faq("Will the tutor write the answer for me?",
+                                    "No. It explains the error or gives a hint, and you write the fix. That is the part that makes you better."),
+                            new Faq("Is my progress saved?",
+                                    "Yes, in this browser. If you clear your browser data or change device, you start again."))),
+
+            new SitePage("/sanitizer", "sanitizer", LEARN, "Code checker",
+                    "Free AI code checker: find bugs, exceptions and fixes | Code2Job",
+                    "Paste your code and see what is inside it, which exceptions it can throw, and what to fix. Explained in Hindi, Tamil, Spanish and more. Try the fix yourself.",
                     List.of(
                             new Faq("Which programming languages does it understand?",
                                     "All common ones, including Java, Python, JavaScript, TypeScript, C, C++, C#, Go, PHP, Kotlin and SQL."),
+                            new Faq("What is the difference between the code checker and the code tutor?",
+                                    "The tutor teaches you step by step with small lessons. The checker reads code you already have and shows what it does, what can go wrong and how to improve it."),
                             new Faq("How do I find which exceptions my code can throw?",
                                     "Paste the code and open the Exceptions tab. It lists the exceptions your code throws, the ones it already handles, and the ones nothing handles yet, with the line and the input that triggers each one."),
                             new Faq("Why does it ask me to write the fix myself?",
@@ -52,9 +82,41 @@ public record SitePage(String path, String template, String menu, String title, 
                             new Faq("Is it safe to paste my company's code?",
                                     "Do not paste code you are not allowed to share. The text goes to an outside AI service. We hide values that look like passwords and keys, but no filter catches everything."))),
 
-            new SitePage("/ats", "ats", "ATS check",
-                    "Free ATS resume checker: match your resume to a job description | Code2Job",
-                    "Compare your resume with a job description. See your keyword match score, which required skills are missing, and what to change before you apply. Free, no sign-up.",
+            new SitePage("/roadmap", "roadmap", LEARN, "Learning plan",
+                    "Free coding roadmap with a weekly study timetable | Code2Job",
+                    "Tell us what you know and the job you want. Get a week-by-week plan, a study timetable that fits your days, and a calendar file you can add to your phone.",
+                    List.of(
+                            new Faq("How long does it take to become job-ready?",
+                                    "It depends on where you start and how many hours you have. The plan tells you honestly if the time you chose looks too short."),
+                            new Faq("How do I organise my study time?",
+                                    "Press \"How should I study this?\". Choose your free days and a start time. You get a timetable with learning, practice, building and review, and you can add it to your calendar."),
+                            new Faq("Should I learn everything in the job description?",
+                                    "No. Learn the required skills that show up in most job posts for the role, and build something with them. Bonus skills can wait."),
+                            new Faq("What if I miss a week?",
+                                    "Continue where you stopped and move the plan by a week. Do not try to do two weeks in one, because you will remember neither."))),
+
+            new SitePage("/resume", "resume", HIRED, "Resume",
+                    "Free resume builder: write in any language, edit, download PDF",
+                    "Write about yourself in your own language and get a clean English resume. Choose a template or make your own, edit it on the page, download PDF or Word.",
+                    List.of(
+                            new Faq("Can I write my details in Hindi or another language?",
+                                    "Yes. Write in any language, even mixed. The resume is written in English, because most employers and job sites expect that."),
+                            new Faq("How do I make my own template?",
+                                    "Open the Design tab. Change the heading, colour, font, spacing and columns until you like it, then press \"Save as my template\". It appears next to our templates in this browser."),
+                            new Faq("How do I make a resume with no work experience?",
+                                    "Lead with projects, education and skills. College projects, internships, freelance work and volunteering all count. Say what you made, what you used and what came out of it."),
+                            new Faq("Can job software (ATS) read these templates?",
+                                    "All of them contain real text. One-column templates are read most reliably. Two-column templates look good for people, but some older systems mix up the columns."),
+                            new Faq("What if one line moves to the next page?",
+                                    "The PDF takes care of it. If only a few lines are left over, spacing and text size are adjusted slightly so they fit."),
+                            new Faq("Can I edit the Word file after I download it?",
+                                    "Yes. It uses normal headings, paragraphs and bullet lists, with no tables or text boxes, so you can edit it in Word, Google Docs or LibreOffice. To keep it that easy, the Word file always has one column. Download the PDF when you want the exact design."),
+                            new Faq("Should a resume be one page or two?",
+                                    "One page is right for students and most people with under five years of experience. Use two pages when you have more relevant work to show."))),
+
+            new SitePage("/ats", "ats", HIRED, "ATS check",
+                    "Free ATS resume checker: match your resume to a job | Code2Job",
+                    "Compare your resume with a job description. See your keyword match score, which required skills are missing, and what to change before you apply. Free.",
                     List.of(
                             new Faq("What is an ATS?",
                                     "An applicant tracking system is the software companies use to collect applications. Recruiters search and filter in it, often by keywords from the job description."),
@@ -62,10 +124,12 @@ public record SitePage(String path, String template, String menu, String title, 
                                     "We list the keywords in the job description and look for each one in your resume. Required keywords count double. It is an estimate: every company sets up its own system differently."),
                             new Faq("What is a good ATS score?",
                                     "There is no official pass mark. Aim to cover the required keywords that are true for you. Do not add skills you do not have, because the interview will show it."),
+                            new Faq("Should I change my resume for every job?",
+                                    "Change the summary, the order of your skills and one or two bullets. Ten minutes is enough. Keep one full version and copy it for each job."),
                             new Faq("Why can the checker not read my PDF?",
                                     "It is probably a scan or an image. Job sites cannot read those either. Export the PDF again from Word or from our resume builder."))),
 
-            new SitePage("/cover-letter", "cover-letter", "Letters",
+            new SitePage("/cover-letter", "cover-letter", HIRED, "Letters",
                     "Free AI cover letter and recruiter email writer | Code2Job",
                     "Write a cover letter, recruiter email, LinkedIn message, referral request or follow-up that sounds like you. Based only on your real experience. Free, no sign-up.",
                     List.of(
@@ -74,9 +138,22 @@ public record SitePage(String path, String template, String menu, String title, 
                             new Faq("How long should a message to a recruiter be?",
                                     "Under 120 words. Say which role, give one or two reasons you fit, and ask one clear question."),
                             new Faq("How do I ask for a referral?",
-                                    "Ask someone who can judge your work, name the exact role, attach your resume, and make it easy for them to say no."))),
+                                    "Ask someone who can judge your work, name the exact role, attach your resume, and make it easy for them to say no."),
+                            new Faq("When should I follow up?",
+                                    "About a week after you apply, and two to three days after an interview. One polite follow-up is enough."))),
 
-            new SitePage("/interview", "interview", "Interview",
+            new SitePage("/profile", "profile", HIRED, "LinkedIn",
+                    "Free LinkedIn headline, About and self-introduction writer | Code2Job",
+                    "Get three LinkedIn headlines, an About section and a 60-second answer to 'Tell me about yourself', written from your real background. Free, no sign-up.",
+                    List.of(
+                            new Faq("What should a student write in a LinkedIn headline?",
+                                    "The role you want, your two or three strongest skills, and what you are building or studying now. 'Student at X University' alone does not help recruiters find you."),
+                            new Faq("How do I answer 'Tell me about yourself'?",
+                                    "In about a minute: what you do now, one thing you did that fits this job, and why you want this role. Leave out family details and your full history."),
+                            new Faq("Do I need to post on LinkedIn to get a job?",
+                                    "No. A complete profile and short personal messages help more. If you like writing, post what you built and what you learned."))),
+
+            new SitePage("/interview", "interview", HIRED, "Interview",
                     "Free AI mock interview practice with feedback | Code2Job",
                     "Get interview questions for your role and level, type your answers, and see what worked and what to improve. Feedback in your own language. Free, no sign-up.",
                     List.of(
@@ -85,24 +162,21 @@ public record SitePage(String path, String template, String menu, String title, 
                             new Faq("What if I do not know the answer in a technical interview?",
                                     "Say what you do know, think aloud, and explain how you would find out. That is better than guessing with confidence."),
                             new Faq("How do I practise if my English is weak?",
-                                    "Write your answer in the simplest English you can and choose feedback in your own language. Read the stronger version aloud until it feels natural."))),
+                                    "Write your answer in the simplest English you can and choose feedback in your own language. Read the stronger version aloud until it feels natural."),
+                            new Faq("How many questions should I practise?",
+                                    "Prepare five stories from your own work well. They answer most questions you will get, and that is better than reading a hundred sample answers."))),
 
-            new SitePage("/profile", "profile", "LinkedIn",
-                    "Free LinkedIn headline, About and self-introduction writer | Code2Job",
-                    "Get three LinkedIn headlines, an About section and a 60-second answer to 'Tell me about yourself', written from your real background. Free, no sign-up.",
+            new SitePage("/mentor", "mentor", "", "Ask a mentor",
+                    "Ask a coding and career mentor: free honest answers | Code2Job",
+                    "How do I start coding? Which language first? Why does nobody reply to my applications? Honest answers with clear steps. Ask in any language. Free.",
                     List.of(
-                            new Faq("What should a student write in a LinkedIn headline?",
-                                    "The role you want, your two or three strongest skills, and what you are building or studying now. 'Student at X University' alone does not help recruiters find you."),
-                            new Faq("How do I answer 'Tell me about yourself'?",
-                                    "In about a minute: what you do now, one thing you did that fits this job, and why you want this role. Leave out family details and your full history."))),
-
-            new SitePage("/roadmap", "roadmap", "Roadmap",
-                    "Free skill gap check and weekly learning roadmap | Code2Job",
-                    "Tell us what you know and the job you want. Get the skills you are missing and a week-by-week plan with something to build each week. Free, no sign-up.",
-                    List.of(
-                            new Faq("How long does it take to become job-ready?",
-                                    "It depends on where you start and how many hours you have. The plan tells you honestly if the time you chose looks too short."),
-                            new Faq("Should I learn everything in the job description?",
-                                    "No. Learn the required skills that show up in most job posts for the role, and build something with them. Bonus skills can wait.")))
+                            new Faq("Who answers my question?",
+                                    "First we look through answers we wrote ourselves. If none fits, an AI mentor answers you directly. It is not a person, so check important decisions with someone who knows you."),
+                            new Faq("Can I ask in Hindi, Tamil or Hinglish?",
+                                    "Yes. Ask in the language you think in. The AI mentor answers in the same one. The answers we wrote are in English."),
+                            new Faq("Are my questions saved?",
+                                    "Not on our server. The conversation stays on the page until you close it. Questions to the AI go to an outside AI service, and we take out emails, phone numbers and links first.")))
     );
+
+    static final Map<String, SitePage> BY_PATH = ALL.stream().collect(Collectors.toMap(SitePage::path, p -> p));
 }

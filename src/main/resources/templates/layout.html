@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 
-<head th:fragment="head(script)">
+<head th:fragment="head(scripts)">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${page.title}">Code2Job</title>
     <meta name="description" th:content="${page.description}">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-    <meta name="theme-color" content="#2447d8">
+    <meta name="theme-color" content="#12382f">
     <link rel="canonical" th:href="${url}">
     <link rel="icon" type="image/svg+xml" th:href="@{/images/icon.svg}">
     <meta property="og:type" content="website">
@@ -17,13 +17,13 @@
     <meta property="og:url" th:content="${url}">
     <meta property="og:image" th:content="${siteUrl + '/images/share.png'}">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&amp;family=Kalam:wght@400;700&amp;family=Mukta:wght@400;600;700&amp;display=swap">
     <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Loaded as "print" first, so the page never waits for fonts. common.js switches it on. -->
+    <link rel="stylesheet" data-fonts media="print" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&amp;family=Laila:wght@600;700&amp;display=swap">
     <script type="application/ld+json" th:utext="${structuredData}"></script>
     <script defer th:src="@{/js/common.js}"></script>
-    <script defer th:if="${script}" th:src="@{${script}}"></script>
+    <script defer th:each="s : ${scripts}" th:src="@{${s}}"></script>
 </head>
 
 <body>
@@ -33,9 +33,15 @@
         <div class="wrap top-row">
             <a class="logo" href="/">Code<span>2</span>Job</a>
             <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-            <nav id="menu" aria-label="Tools">
-                <a th:each="p : ${T(com.code2job.code2job.web.SitePage).ALL}" th:unless="${p.path == '/'}"
-                   th:href="${p.path}" th:text="${p.menu}" th:attr="aria-current=${page != null and p.path == page.path ? 'page' : null}">Tool</a>
+            <nav id="menu" aria-label="Main">
+                <div class="menu-group" th:each="g : ${T(com.code2job.code2job.web.SitePage).GROUPS}">
+                    <button type="button" aria-expanded="false" th:text="${g}">Learn</button>
+                    <ul>
+                        <li th:each="p : ${T(com.code2job.code2job.web.SitePage).ALL}" th:if="${p.group == g}"><a th:href="${p.path}" th:text="${p.menu}"
+                            th:attr="aria-current=${page != null and p.path == page.path ? 'page' : null}">Tool</a></li>
+                    </ul>
+                </div>
+                <a class="menu-mentor" href="/mentor">Ask a mentor</a>
             </nav>
         </div>
     </header>
@@ -44,18 +50,30 @@
 <section th:fragment="faq" class="wrap faq">
     <h2>Common questions</h2>
     <div>
-        <details th:each="f : ${page.faqs}">
+        <details th:each="f,i : ${page.faqs}" name="faq" th:open="${i.first}">
             <summary th:text="${f.question}">Question</summary>
             <p th:text="${f.answer}">Answer</p>
         </details>
+        <p class="faq-more">Something else on your mind? <a href="/mentor">Ask a mentor</a></p>
     </div>
 </section>
 
 <footer th:fragment="footer" class="bottom">
     <div class="wrap">
-        <p><strong>Code2Job</strong> helps you say what you have really done. Always read what the AI wrote before you send it.</p>
-        <p>Drafts stay in this browser. AI answers come from an outside AI service, which may keep the text under its own rules. We take emails, phone numbers and links out of resumes and notes first, and hide passwords in code.
-            <button class="link" type="button" data-clear-drafts>Delete my saved drafts</button></p>
+        <div class="foot-about">
+            <a class="logo" href="/">Code<span>2</span>Job</a>
+            <p>Free help for anyone who wants to learn coding and find work. Always read what the AI wrote before you use it.</p>
+        </div>
+        <div th:each="g : ${T(com.code2job.code2job.web.SitePage).GROUPS}">
+            <h2 th:text="${g}">Learn</h2>
+            <ul><li th:each="p : ${T(com.code2job.code2job.web.SitePage).ALL}" th:if="${p.group == g}"><a th:href="${p.path}" th:text="${p.menu}">Tool</a></li></ul>
+        </div>
+        <div th:if="${guides}">
+            <h2>Languages</h2>
+            <ul><li th:each="g : ${guides}"><a th:href="${'/learn/' + g.slug}" th:text="${'Learn ' + g.name}">Learn Python</a></li></ul>
+        </div>
+        <p class="foot-note">Your drafts and progress stay in this browser. AI answers come from an outside AI service, which may keep the text under its own rules. We take emails, phone numbers and links out of resumes and questions first, and hide passwords in code.
+            <button class="link" type="button" data-clear-drafts>Delete everything saved here</button></p>
     </div>
 </footer>
 
@@ -70,6 +88,7 @@
         <label class="button quiet">Upload resume<input type="file" accept=".pdf,.docx,.txt" th:attr="data-read-into=${id}"></label>
         <button class="button quiet" type="button" th:attr="data-use-resume=${id}" hidden>Use my Code2Job resume</button>
     </div>
+    <span class="help">Any language is fine.</span>
 </div>
 </body>
 </html>

@@ -1,5 +1,5 @@
 (() => {
-    const {$, $$, el, list, post, busy, copyButton, remember} = C2J;
+    const {$, el, list, post, postOnce, busy, copyButton, remember} = C2J;
 
     const form = $("#codeForm");
     const code = $("#code");
@@ -76,7 +76,7 @@ public class MarksReport {
         busy($("[type=submit]", form), "Reading your code", $(".error", form), async () => {
             const source = code.value;
             const language = form.explainIn.value;
-            const review = await post("/api/sanitizer/analyze", {
+            const review = await postOnce("/api/sanitizer/analyze", {
                 code: source, goal: form.goal.value, explainIn: language, deep: form.depth.value === "deep"
             });
             show(review, source, language);
@@ -166,7 +166,7 @@ public class MarksReport {
         attempt.spellcheck = false;
         indentWithTab(attempt);
         const hints = challenge.hints || [];
-        const shown = el("ol", {class: "pen"});
+        const shown = el("ol", {});
         const hintButton = el("button", {class: "button quiet", type: "button", hidden: !hints.length}, "Give me a hint");
         hintButton.addEventListener("click", () => {
             shown.append(el("li", {}, hints[shown.children.length]));
@@ -184,7 +184,7 @@ public class MarksReport {
                 el("p", {}, reply.verdict),
                 reply.goodPoints?.length ? list(reply.goodPoints, "ticks") : null,
                 reply.toFix?.length ? [el("strong", {}, "Still to fix"), list(reply.toFix)] : null,
-                !reply.solved && reply.nextHint ? el("p", {class: "pen"}, reply.nextHint) : null));
+                !reply.solved && reply.nextHint ? el("p", {}, el("strong", {}, "Hint: "), reply.nextHint) : null));
         }));
 
         return el("div", {class: "stack"},

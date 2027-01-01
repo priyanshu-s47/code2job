@@ -1,6 +1,6 @@
 /* ATS check, letters, interview, LinkedIn and roadmap: a form, one request, one result. */
 (() => {
-    const {$, el, list, post, busy, copyButton, remember} = C2J;
+    const {$, el, list, post, postOnce, busy, copyButton, remember, store} = C2J;
 
     const form = $("[data-tool]");
     const result = $("#result");
@@ -16,7 +16,7 @@
 
         ats: {
             busy: "Comparing",
-            send: f => post("/api/ats/analyze", {resume: f.background.value, jobDescription: f.jobDescription.value}),
+            send: f => postOnce("/api/ats/analyze", {resume: f.background.value, jobDescription: f.jobDescription.value}),
             show: r => {
                 const words = (items, className) => el("ul", {class: `words ${className}`}, items.map(k => el("li", {}, k.term + (k.required ? "" : " (bonus)"))));
                 const bar = el("i");
@@ -45,31 +45,31 @@
             show: r => [el("div", {class: "panel"},
                 r.subject ? editable("Subject", r.subject, 1) : null,
                 editable("Message", r.body, 14),
-                r.beforeSending?.length ? el("div", {class: "asks"}, el("h3", {}, "Before you send it"), list(r.beforeSending, "pen")) : null)]
+                r.beforeSending?.length ? el("div", {class: "asks"}, el("h3", {}, "Before you send it"), list(r.beforeSending)) : null)]
         },
 
         profile: {
             busy: "Writing",
-            send: f => post("/api/profile", {background: f.background.value, role: f.role.value}),
+            send: f => postOnce("/api/profile", {background: f.background.value, role: f.role.value}),
             show: r => [
                 el("div", {class: "panel"}, el("h2", {}, "Headlines"),
                     (r.headlines || []).map(h => el("div", {class: "copyable"}, el("p", {class: "text"}, h), copyButton(() => h)))),
                 el("div", {class: "panel"}, editable("About section", r.about, 10)),
-                el("div", {class: "panel"}, editable("\"Tell me about yourself\"", r.introduction, 8), el("p", {class: "pen"}, "read it aloud twice, then change any word you wouldn't say")),
+                el("div", {class: "panel"}, editable("\"Tell me about yourself\"", r.introduction, 8), el("p", {class: "help"}, "Read it aloud twice, then change any word you wouldn't say.")),
                 r.tips?.length ? el("div", {class: "stack"}, el("h2", {}, "Improve your profile"), list(r.tips)) : null]
         },
 
         roadmap: {
             busy: "Planning",
-            send: f => post("/api/roadmap", {current: f.background.value, role: f.role.value, weeks: Number(f.weeks.value),
+            send: f => postOnce("/api/roadmap", {current: f.background.value, role: f.role.value, weeks: Number(f.weeks.value),
                 hoursPerWeek: Number(f.hoursPerWeek.value), explainIn: f.explainIn.value}),
-            show: r => [el("div", {class: "panel"},
+            show: r => [el("h2", {}, "Your plan"), el("div", {class: "panel"},
                 el("p", {class: "text"}, r.summary),
                 el("div", {class: "columns"},
                     el("div", {class: "stack"}, el("h3", {}, "Learn these"), el("ul", {class: "words missing"}, (r.gaps || []).map(g => el("li", {}, g)))),
                     el("div", {class: "stack"}, el("h3", {}, "You already have"), el("ul", {class: "words"}, (r.alreadyHave || []).map(g => el("li", {}, g))))),
-                el("ol", {class: "weeks"}, (r.plan || []).map(w => el("li", {class: "week"},
-                    el("span", {class: "when"}, `Week ${w.week}`),
+                el("ol", {class: "weeks"}, (r.plan || []).map(w => el("li", {class: `week ${isDone(w.week) ? "done" : ""}`},
+                    el("div", {class: "when"}, `Week ${w.week}`, doneBox(w.week)),
                     el("div", {class: "stack"}, el("h3", {}, w.focus), list(w.learn), el("p", {}, el("strong", {}, "Build: "), w.build))))),
                 el("div", {}, copyButton(() => (r.plan || []).map(w => `Week ${w.week}: ${w.focus}\n${(w.learn || []).map(x => "- " + x).join("\n")}\nBuild: ${w.build}`).join("\n\n"), "Copy the plan")))]
         },
@@ -105,6 +105,18 @@
             el("div", {}, button), error, feedback);
     }
 
+    /* Which weeks of the plan are finished. Kept with the plan in this browser. */
+    const isDone = week => Boolean(store.get("plan")?.done?.[week]);
+    function doneBox(week) {
+        const box = el("input", {type: "checkbox", checked: isDone(week)});
+        box.addEventListener("change", () => {
+            const plan = store.get("plan");
+            store.set("plan", {...plan, done: {...plan.done, [week]: box.checked}});
+            box.closest(".week").classList.toggle("done", box.checked);
+        });
+        return el("label", {}, box, "Done");
+    }
+
     const tool = tools[form.dataset.tool];
     remember(form, form.dataset.tool);
 
@@ -112,8 +124,13 @@
         event.preventDefault();
         busy($("[type=submit]", form), tool.busy, $(".error", form), async () => {
             const reply = await tool.send(form.elements);
+            if (form.dataset.tool === "roadmap") store.set("plan", {reply, done: {}});
             result.replaceChildren(...tool.show(reply).filter(Boolean));
             result.scrollIntoView({block: "start"});
         });
     });
+
+    // The last plan is still here on the next visit.
+    const saved = form.dataset.tool === "roadmap" && store.get("plan")?.reply;
+    if (saved) result.replaceChildren(...tool.show(saved).filter(Boolean));
 })();

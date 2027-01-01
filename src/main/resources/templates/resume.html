@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{layout :: head('/js/resume.js')}"></head>
+<head th:replace="~{layout :: head(${ {'/js/resume-paper.js','/js/resume.js'} })}"></head>
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main">
+    <link rel="stylesheet" th:href="@{/css/paper.css}">
+    <script type="application/json" id="icons" th:utext="${icons}"></script>
+
     <section class="wrap intro" id="startIntro">
-        <h1>Tell us about yourself. We'll make the resume.</h1>
-        <p class="lead">Write the way you'd tell a friend. Spelling doesn't matter, and any language is fine.</p>
+        <h1>Tell us about yourself in your own language</h1>
+        <p class="lead">Write the way you talk. Spelling doesn't matter. We turn it into a clean English resume that you can change, line by line.</p>
     </section>
 
     <div class="wrap start" id="start">
@@ -17,7 +20,17 @@
             </div>
             <div class="field">
                 <label for="notes">About you</label>
-                <textarea id="notes" name="notes" rows="11" maxlength="20000" placeholder="My name is Priya, I live in Pune. I finished B.Tech in computer science in 2025 from ABC College with 8.1 CGPA. I made a hostel complaint app in Spring Boot and MySQL where students log problems and the warden closes them. I know Java, SQL, Git..."></textarea>
+                <div class="chips" role="group" aria-label="Show an example in">
+                    <span>Show an example in</span>
+                    <button type="button" data-example="en" aria-pressed="true">English</button>
+                    <button type="button" data-example="hi" lang="hi" aria-pressed="false">हिन्दी</button>
+                    <button type="button" data-example="hg" aria-pressed="false">Hinglish</button>
+                    <button type="button" data-example="ta" lang="ta" aria-pressed="false">தமிழ்</button>
+                    <button type="button" data-example="bn" lang="bn" aria-pressed="false">বাংলা</button>
+                    <button type="button" data-example="es" lang="es" aria-pressed="false">Español</button>
+                </div>
+                <textarea id="notes" name="notes" rows="10" maxlength="20000"></textarea>
+                <span class="help">Every language works, also mixed ones. The finished resume is in English.</span>
                 <div class="fill-row">
                     <label class="button quiet">Upload my old resume<input type="file" accept=".pdf,.docx,.txt" data-read-into="notes"></label>
                 </div>
@@ -28,28 +41,29 @@
             </div>
             <p class="error" role="alert"></p>
         </form>
-        <aside class="reminder">
+        <aside class="bubble mentor reminder">
             <h2>Not sure what to say?</h2>
-            <ul class="pen">
-                <li>name, city, phone, email</li>
-                <li>what you studied, where, when</li>
-                <li>jobs or internships, and what you did there</li>
-                <li>things you made, even small ones</li>
-                <li>tools and skills you have used</li>
-                <li>certificates, prizes, languages</li>
+            <ul>
+                <li>Name, city, phone, email</li>
+                <li>What you studied, where and when</li>
+                <li>Jobs or internships, and what you did</li>
+                <li>Things you made, even small ones</li>
+                <li>Tools and skills you have used</li>
+                <li>Links: LinkedIn, GitHub, your work</li>
+                <li>Certificates, prizes, languages</li>
             </ul>
         </aside>
     </div>
 
-    <div class="wrap builder" id="builder" hidden>
+    <section class="wrap gallery" id="gallery">
+        <h2>Pick a look. You can change everything later.</h2>
+        <div id="galleryList" class="gallery-list"></div>
+    </section>
+
+    <div class="wrap wide builder" id="builder" data-view="edit" hidden>
         <div class="builder-bar">
-            <h2>Your resume</h2>
-            <div class="choices" role="group" aria-label="Style" id="styles">
-                <button type="button" data-style="modern" aria-pressed="true">Modern</button>
-                <button type="button" data-style="classic" aria-pressed="false">Classic</button>
-                <button type="button" data-style="compact" aria-pressed="false">Compact</button>
-            </div>
-            <div class="swatches" role="group" aria-label="Colour" id="accents"></div>
+            <p class="page-count" id="pageCount" role="status"></p>
+            <button class="button quiet small" type="button" id="fit" hidden>Fit it on fewer pages</button>
             <div class="downloads">
                 <button class="button" type="button" data-download="pdf">Download PDF</button>
                 <button class="button quiet" type="button" data-download="docx">Download Word</button>
@@ -58,10 +72,22 @@
         </div>
         <div class="view-switch choices" role="group" aria-label="View">
             <button type="button" data-view="edit" aria-pressed="true">Edit</button>
-            <button type="button" data-view="preview" aria-pressed="false">Preview</button>
+            <button type="button" data-view="preview" aria-pressed="false">See the page</button>
         </div>
-        <form id="editor" class="edit-side" novalidate autocomplete="off"></form>
-        <div class="paper-side"><article id="paper" class="paper" aria-label="Resume preview"></article></div>
+        <div class="edit-side">
+            <div class="side-tabs" role="tablist" aria-label="Edit your resume">
+                <button type="button" role="tab" id="t-write" aria-controls="p-write" aria-selected="true">Write</button>
+                <button type="button" role="tab" id="t-design" aria-controls="p-design" aria-selected="false">Design</button>
+                <button type="button" role="tab" id="t-sections" aria-controls="p-sections" aria-selected="false">Sections</button>
+            </div>
+            <form id="p-write" role="tabpanel" aria-labelledby="t-write" class="side-panel" novalidate autocomplete="off"></form>
+            <div id="p-design" role="tabpanel" aria-labelledby="t-design" class="side-panel" hidden></div>
+            <div id="p-sections" role="tabpanel" aria-labelledby="t-sections" class="side-panel" hidden></div>
+        </div>
+        <div class="paper-side">
+            <p class="help paper-tip">Click any text on the page to change it.</p>
+            <div id="paper" class="sheet-page" aria-label="Your resume"></div>
+        </div>
     </div>
 
     <section th:replace="~{layout :: faq}"></section>

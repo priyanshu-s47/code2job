@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${ {'/js/runner.js','/js/tutor.js'} })}"></head>
+<body>
+<th:block th:replace="~{layout :: header}"></th:block>
+<main id="main">
+    <section class="wrap intro short">
+        <h1>Learn by writing code</h1>
+        <p class="lead">Read a little, try it, run it. Your tutor tells you what to do next, in your language.</p>
+    </section>
+
+    <div class="wrap tutor" id="tutor" th:attr="data-lessons=@{/content/lessons.json},data-javascript=@{/runner/javascript.js},data-python=@{/runner/python.js},data-sql=@{/runner/sql.js},data-page=@{/runner/page.html}">
+        <aside class="lesson-side">
+            <div class="field">
+                <label for="lang">I'm learning</label>
+                <select id="lang">
+                    <optgroup label="Lessons and practice"><option th:each="g : ${guides}" th:value="${g.slug}" th:text="${g.name}" th:attr="data-starter=${g.starter}">Python</option></optgroup>
+                    <optgroup label="Free practice">
+                        <option value="html">HTML and CSS</option><option value="typescript">TypeScript</option><option value="csharp">C#</option><option value="go">Go</option>
+                        <option value="rust">Rust</option><option value="php">PHP</option><option value="ruby">Ruby</option><option value="swift">Swift</option>
+                    </optgroup>
+                </select>
+            </div>
+            <div class="field">
+                <label for="explainIn">Explain in</label>
+                <select th:replace="~{layout :: languages('explainIn')}"></select>
+            </div>
+            <details class="lesson-menu" open>
+                <summary>Lessons <span id="count"></span></summary>
+                <ol id="lessonList"></ol>
+            </details>
+        </aside>
+
+        <div class="lesson-main">
+            <section id="lesson" class="lesson"></section>
+
+            <p id="nextStep" class="bubble mentor next-step" role="status"></p>
+
+            <div class="coder">
+                <div class="coder-bar">
+                    <label for="code">Your code</label>
+                    <button class="link" type="button" id="reset">Start over</button>
+                </div>
+                <div class="editor">
+                    <div class="gutter" aria-hidden="true">1</div>
+                    <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="12000" wrap="off"></textarea>
+                </div>
+                <details class="input-box" id="inputBox"><summary>Input for the program</summary>
+                    <label class="sr" for="input">Input, one value per line</label>
+                    <textarea id="input" rows="2" placeholder="One value per line, as if you typed it while the program runs"></textarea></details>
+                <div class="actions">
+                    <button class="button" type="button" id="run">Run</button>
+                    <button class="button quiet" type="button" id="check">Check my answer</button>
+                    <button class="link" type="button" id="hint">Give me a hint</button>
+                </div>
+                <p class="error" role="alert" id="error"></p>
+                <div id="output" class="output" aria-live="polite"><p>Press Run to see what your code does.</p></div>
+                <p class="help" id="where"></p>
+            </div>
+
+            <form id="askTutor" class="ask-tutor">
+                <label for="question">Ask the tutor about this code</label>
+                <div class="ask-line"><input id="question" maxlength="600" placeholder="Why does my loop stop early?"><button class="button" type="submit">Ask</button></div>
+                <p class="error" role="alert"></p>
+                <div id="answers" class="answers" aria-live="polite"></div>
+            </form>
+        </div>
+    </div>
+
+    <section th:replace="~{layout :: faq}"></section>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

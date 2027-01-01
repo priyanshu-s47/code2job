@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{layout :: head('/js/sanitizer.js')}"></head>
+<head th:replace="~{layout :: head(${ {'/js/sanitizer.js'} })}"></head>
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main">
@@ -13,7 +13,7 @@
         <form id="codeForm" class="panel" novalidate>
             <div class="panel-head">
                 <label for="code">Your code</label>
-                <button class="link" type="button" id="example">Try an example</button>
+                <button class="link" type="button" id="example">Show me an example</button>
             </div>
             <div class="editor">
                 <div class="gutter" aria-hidden="true">1</div>
