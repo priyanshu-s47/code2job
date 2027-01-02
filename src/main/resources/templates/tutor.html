@@ -29,6 +29,7 @@
                 <summary>Lessons <span id="count"></span></summary>
                 <ol id="lessonList"></ol>
             </details>
+            <p class="side-links"><a href="/programs">Coding programs</a> <a href="/questions" id="topicLink">Interview questions</a></p>
         </aside>
 
         <div class="lesson-main">
@@ -51,23 +52,25 @@
                 <div class="actions">
                     <button class="button" type="button" id="run">Run</button>
                     <button class="button quiet" type="button" id="check">Check my answer</button>
+                    <button class="button quiet" type="button" id="watch">Watch it step by step</button>
                     <button class="link" type="button" id="hint">Give me a hint</button>
                 </div>
                 <p class="error" role="alert" id="error"></p>
                 <div id="output" class="output" aria-live="polite"><p>Press Run to see what your code does.</p></div>
+                <div id="steps" class="watch" hidden></div>
                 <p class="help" id="where"></p>
             </div>
 
             <form id="askTutor" class="ask-tutor">
-                <label for="question">Ask the tutor about this code</label>
-                <div class="ask-line"><input id="question" maxlength="600" placeholder="Why does my loop stop early?"><button class="button" type="submit">Ask</button></div>
+                <label for="question">Ask the tutor anything</label>
+                <div class="ask-line"><input id="question" maxlength="600" placeholder="What is a constructor? Why does my loop stop early?"><button class="button" type="submit">Ask</button></div>
                 <p class="error" role="alert"></p>
                 <div id="answers" class="answers" aria-live="polite"></div>
             </form>
         </div>
     </div>
 
-    <section th:replace="~{layout :: faq}"></section>
+    <th:block th:replace="~{layout :: faq}"></th:block>
 </main>
 <footer th:replace="~{layout :: footer}"></footer>
 </body>

@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{layout :: head(${ {'/js/sanitizer.js'} })}"></head>
+<head th:replace="~{layout :: head(${ {'/js/runner.js','/js/sanitizer.js'} })}"></head>
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main">
-    <section class="wrap intro">
-        <h1>Understand your code, then make it better</h1>
-        <p class="lead">Write your own code here, even if it's messy or broken. You learn the most from code you typed yourself. We'll show you what is inside it, what can go wrong, and help you fix it.</p>
+    <section class="wrap intro short">
+        <h1>Ask anything about your code</h1>
+        <p class="lead">Paste your code, even if it's messy or broken. Then ask whatever you like, in your own language.</p>
     </section>
 
-    <div class="wrap studio">
-        <form id="codeForm" class="panel" novalidate>
+    <div class="wrap studio" id="studio" th:attr="data-javascript=@{/runner/javascript.js},data-python=@{/runner/python.js},data-sql=@{/runner/sql.js}">
+        <form id="codeForm" novalidate>
             <div class="panel-head">
                 <label for="code">Your code</label>
                 <button class="link" type="button" id="example">Show me an example</button>
@@ -20,40 +20,60 @@
                 <textarea id="code" name="code" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="30000" wrap="off"
                           placeholder="Start typing your code, or paste it here"></textarea>
             </div>
-            <p class="help">Any programming language works. Don't paste real passwords, keys or private company code.</p>
-            <div class="row">
-                <div class="field"><label for="explainIn">Explain in</label><select th:replace="~{layout :: languages('explainIn')}"></select></div>
-                <fieldset class="field">
-                    <legend>How much detail?</legend>
-                    <div class="choices">
-                        <label><input type="radio" name="depth" value="easy" checked><span>Easy</span></label>
-                        <label><input type="radio" name="depth" value="deep"><span>Deep</span></label>
-                    </div>
-                </fieldset>
+            <div id="quick" class="quick" aria-live="polite"><p class="help">Any programming language works. Don't paste real passwords, keys or private company code.</p></div>
+            <div class="actions">
+                <button class="button" type="submit">Check my code</button>
+                <button class="button quiet" type="button" id="run">Run</button>
             </div>
-            <div class="field">
-                <label for="goal">What is it for? <small>Optional</small></label>
-                <input id="goal" name="goal" maxlength="1000" placeholder="College project, exam practice, office code review...">
-            </div>
-            <button class="button" type="submit">Check my code</button>
             <p class="error" role="alert"></p>
+            <div id="output" class="output" aria-live="polite" hidden></div>
+            <details class="more-options">
+                <summary>More options for the check</summary>
+                <div class="row">
+                    <fieldset class="field">
+                        <legend>How much detail?</legend>
+                        <div class="choices">
+                            <label><input type="radio" name="depth" value="easy" checked><span>Easy</span></label>
+                            <label><input type="radio" name="depth" value="deep"><span>Deep</span></label>
+                        </div>
+                    </fieldset>
+                    <div class="field">
+                        <label for="goal">What is it for?</label>
+                        <input id="goal" name="goal" maxlength="1000" placeholder="College project, exam practice, office code review...">
+                    </div>
+                </div>
+            </details>
         </form>
 
-        <section id="result" class="result" aria-live="polite">
-            <div class="empty">
-                <h2>What you'll get</h2>
-                <ul class="ticks">
-                    <li>A plain explanation of what your code does</li>
-                    <li>Every exception it throws, handles or misses</li>
-                    <li>Bugs, security and speed problems, line by line</li>
-                    <li>A small task so you write the fix yourself</li>
-                    <li>A better version, and lines for your resume</li>
-                </ul>
+        <section class="code-talk" aria-label="Ask about your code">
+            <div class="code-talk-head">
+                <h2>Your question</h2>
+                <div class="inline-field"><label for="explainIn">Explain in</label><select th:replace="~{layout :: languages('explainIn')}"></select></div>
             </div>
+            <form id="askCode" class="ask-bubble" novalidate>
+                <label class="sr" for="question">Ask about this code</label>
+                <textarea id="question" rows="2" maxlength="1000" placeholder="Why is the total wrong? What happens in line 9? Kya main isko chhota kar sakta hoon?"></textarea>
+                <button class="button" type="submit">Ask</button>
+            </form>
+            <p class="error" role="alert" id="askError"></p>
+            <div class="chips" id="ideas" aria-label="Questions you can click">
+                <button type="button" data-ask="Explain this code line by line.">Explain it line by line</button>
+                <button type="button" data-ask="Why does this code not work, or give a wrong result? Show the line.">Why doesn't it work?</button>
+                <button type="button" data-ask="Go through this code with a small example input and show how each variable changes.">Show me with an example</button>
+                <button type="button" data-ask="Make this code shorter and easier to read, with the same result.">Make it shorter</button>
+                <button type="button" data-ask="Add short helpful comments to this code.">Add comments</button>
+                <button type="button" data-ask="Write this code in Python.">Write it in Python</button>
+                <button type="button" data-ask="Write this code in Java.">Write it in Java</button>
+                <button type="button" data-ask="What is the time and memory complexity, and can it be faster?">How fast is it?</button>
+                <button type="button" data-ask="Which five questions could an interviewer ask about this code? Add short answers.">What could an interviewer ask?</button>
+                <button type="button" data-ask="Which inputs should I test, and what should come out?">What should I test?</button>
+            </div>
+            <div id="talk" class="talk" aria-live="polite"></div>
         </section>
     </div>
+    <section id="result" class="wrap result" aria-live="polite"></section>
 
-    <section th:replace="~{layout :: faq}"></section>
+    <th:block th:replace="~{layout :: faq}"></th:block>
 </main>
 <footer th:replace="~{layout :: footer}"></footer>
 </body>

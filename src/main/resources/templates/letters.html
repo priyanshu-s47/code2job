@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${ {} })}"></head>
+<body>
+<th:block th:replace="~{layout :: header}"></th:block>
+<main id="main">
+    <section class="wrap intro">
+        <h1>Letters that are nearly finished</h1>
+        <p class="lead">Choose one, fill in the blanks, copy it. No AI and no waiting, and nothing you type leaves your device.</p>
+    </section>
+    <section class="wrap index" th:each="g : ${ {'Applying','Job offer','Leave','Leaving a job','College'} }">
+        <h2 th:text="${g}">Group</h2>
+        <ul class="index-list"><li th:each="l : ${letters}" th:if="${l.group == g}"><a th:href="${'/letters/' + l.slug}"><strong th:text="${l.name}">Letter</strong></a></li></ul>
+    </section>
+    <section class="wrap"><p class="bubble mentor">Writing to a recruiter about one certain job? <a href="/cover-letter">Get a letter made from your own experience</a></p></section>
+
+    <th:block th:replace="~{layout :: faq}"></th:block>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

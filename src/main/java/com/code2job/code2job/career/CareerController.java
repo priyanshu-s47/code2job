@@ -2,6 +2,7 @@ package com.code2job.code2job.career;
 
 import com.code2job.code2job.ai.AiClient;
 import com.code2job.code2job.ai.PrivateDetails;
+import com.code2job.code2job.learn.Content;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
@@ -16,8 +17,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
-/** Letters, interview practice, LinkedIn profile and learning plan: one prompt and one typed answer each. */
+/** Letters, interview practice, profiles and learning plan: one prompt and one typed answer each. */
 @RestController
 @RequestMapping("/api")
 public class CareerController {
@@ -83,14 +85,16 @@ public class CareerController {
 
     public record ProfileRequest(
             @NotBlank(message = BACKGROUND) @Size(max = 20_000, message = LONG) String background,
-            @NotBlank(message = ROLE) @Size(max = 200, message = "Keep the role short.") String role) {
+            @NotBlank(message = ROLE) @Size(max = 200, message = "Keep the role short.") String role,
+            @Size(max = 30, message = "Choose a site from the list.") String site) {
+    }
+
+    public record ProfileText(@JsonPropertyDescription("The part name exactly as asked") String name, String text) {
     }
 
     public record Profile(
-            @JsonPropertyDescription("3 different LinkedIn headlines, each under 200 characters") List<String> headlines,
-            @JsonPropertyDescription("LinkedIn About section, first person, 120 to 200 words") String about,
-            @JsonPropertyDescription("A spoken answer to 'Tell me about yourself', about 60 seconds") String introduction,
-            @JsonPropertyDescription("3 to 5 specific profile improvements") List<String> tips) {
+            @JsonPropertyDescription("One for each part, in the same order") List<ProfileText> parts,
+            @JsonPropertyDescription("2 to 4 specific improvements only this person can make") List<String> tips) {
     }
 
     public record RoadmapRequest(
@@ -113,9 +117,11 @@ public class CareerController {
     }
 
     private final AiClient ai;
+    private final Content content;
 
-    public CareerController(AiClient ai) {
+    public CareerController(AiClient ai, Content content) {
         this.ai = ai;
+        this.content = content;
     }
 
     @PostMapping("/letter")
@@ -151,7 +157,10 @@ public class CareerController {
 
     @PostMapping("/profile")
     public Profile profile(@Valid @RequestBody ProfileRequest r) {
-        return ai.ask("Help the person present themselves on LinkedIn and when they introduce themselves in an interview.",
+        var site = content.sites().stream().filter(s -> s.slug().equals(r.site())).findFirst().orElse(content.sites().getFirst());
+        String parts = site.parts().stream().map(p -> "- " + p.name() + " (under " + p.limit() + " characters): " + p.ask())
+                .collect(Collectors.joining("\n"));
+        return ai.ask("Write this person's profile for " + site.name() + ", in English. Write these parts:\n" + parts,
                 "Role I want: " + r.role() + "\n\nABOUT ME:\n" + safe(r.background()), Profile.class);
     }
 

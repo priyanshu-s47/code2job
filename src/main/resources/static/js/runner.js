@@ -10,7 +10,7 @@ const C2JRun = (() => {
         delete workers[language];
     }
 
-    function inBrowser(language, file, code, input, onWait) {
+    function inBrowser(language, file, code, input, onWait, watch) {
         return new Promise(resolve => {
             const old = workers[language];
             const current = workers[language] = old || {worker: new Worker(file), ready: language !== "python"};
@@ -19,7 +19,7 @@ const C2JRun = (() => {
             const finish = result => {
                 clearTimeout(clock);
                 if (result.fresh || language === "javascript") stop(language);
-                resolve({ok: result.ok, output: output.slice(0, MAX), error: result.error || "", tables: result.tables});
+                resolve({ok: result.ok, output: output.slice(0, MAX), error: result.error || "", tables: result.tables, steps: result.steps});
             };
             const start = () => clock = setTimeout(() => {
                 stop(language);
@@ -39,7 +39,7 @@ const C2JRun = (() => {
             };
             if (current.ready) start();
             else onWait?.("Getting Python ready. This takes a moment the first time.");
-            current.worker.postMessage({code, input});
+            current.worker.postMessage({code, input, watch});
         });
     }
 
@@ -51,6 +51,9 @@ const C2JRun = (() => {
         const result = await C2J.post("/api/run", {language, code, input});
         return result.ask ? askCompiler(result.ask) : result;
     }
+
+    /** Runs Python and writes down every step: the line, the variables and what was printed so far. */
+    const watch = (code, input, files, onWait) => inBrowser("python", files.python, code, input, onWait, true);
 
     /** Our server was over its limit, so this browser sends the program to the same free compiler itself. */
     async function askCompiler({url, body}) {
@@ -68,5 +71,5 @@ const C2JRun = (() => {
         };
     }
 
-    return {run};
+    return {run, watch};
 })();

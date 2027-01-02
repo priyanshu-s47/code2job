@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${ {} })}"></head>
+<body>
+<th:block th:replace="~{layout :: header}"></th:block>
+<main id="main">
+    <section class="wrap intro">
+        <h1>Interview questions, answered simply</h1>
+        <p class="lead">Short answers in simple English, so that you can say them in your own words. Choose a subject.</p>
+    </section>
+    <section class="wrap index" th:each="g : ${ {'For every job','Programming languages','Data and databases','Web and cloud','Computer science basics'} }">
+        <h2 th:text="${g}">Group</h2>
+        <ul class="index-list"><li th:each="t : ${topics}" th:if="${t.group == g}"><a th:href="${'/questions/' + t.slug}"><strong th:text="${t.name}">Java</strong><span lang="en" th:text="${t.questions[0].q}">First question</span></a></li></ul>
+    </section>
+    <section class="wrap"><p class="bubble mentor">Your job isn't here? <a href="/interview">Get questions made for your role</a></p></section>
+
+    <th:block th:replace="~{layout :: faq}"></th:block>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

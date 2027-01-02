@@ -20,7 +20,11 @@
         <p class="error" role="alert"></p>
     </form>
     <section class="wrap result" id="result" aria-live="polite"></section>
-    <section th:replace="~{layout :: faq}"></section>
+    <section class="wrap also">
+        <h2>Or learn from ready questions and answers</h2>
+        <ul><li th:each="t : ${topics}"><a th:href="${'/questions/' + t.slug}" th:text="${t.name}">Java</a></li></ul>
+    </section>
+    <th:block th:replace="~{layout :: faq}"></th:block>
 </main>
 <footer th:replace="~{layout :: footer}"></footer>
 </body>

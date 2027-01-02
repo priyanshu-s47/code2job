@@ -1,0 +1,37 @@
+# Runs on GitHub after every push: tests, then the Docker image, then one real visit to it.
+name: Check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+      - run: mvn -B test
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t code2job .
+      - name: Start it and open some pages
+        run: |
+          docker run -d --name code2job --memory 640m -p 8080:8080 code2job
+          curl --retry 30 --retry-delay 2 --retry-all-errors -fsS -o /dev/null http://localhost:8080/robots.txt
+          for page in / /hi /tutor /questions/java /letters /calculators/in-hand-salary; do
+            curl -fsS -o /dev/null "http://localhost:8080$page"
+          done
+      - name: Show the log if something failed
+        if: failure()
+        run: docker logs code2job

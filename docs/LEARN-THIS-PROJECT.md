@@ -23,7 +23,11 @@ This guide explains your own website to you. You know some Spring already, so we
 | 10 | Colours, letters and phones |
 | 11 | Tests |
 | 12 | How people find you on Google |
-| 13 | Going live |
+| 13 | One site, nine languages |
+| 14 | Questions, programs, letters and calculators |
+| 15 | Ask anything about code, and watch it run |
+| 16 | Docker, from zero |
+| 17 | Going live |
 
 Start the site first. Open a terminal in the project folder:
 
@@ -208,11 +212,12 @@ The method `ask` does five things:
 4. **Try the first model.** If it fails, try the next one.
 5. **Turn the JSON into a Java object.**
 
-**Six ways this site saves tokens**
+**Seven ways this site saves tokens**
 
 | What | Where |
 |---|---|
 | Our own answers, lessons, hints and error explanations come first | `answers.json`, `lessons.json`, `tutor.js` |
+| 191 ready questions are searched before the AI is asked, see part 14 | `learn/KnownAnswers.java` |
 | The answer's shape is described in few words. For a resume this part went from 3,587 characters to 1,095 | `ai/AnswerShape.java` |
 | "Explain this lesson in Hindi" is asked once, then shared with everybody | `askShared` in `AiClient` |
 | The model is told to think less before it answers | `code2job.ai.reasoning-effort` |
@@ -381,7 +386,7 @@ mvn test
 
 Open `learn/RunControllerTest.java` in `src/test`. The last test starts a pretend compiler that answers once and then says "I am tired". The test then checks two things: the same program is sent only once, and the next program is handed to the browser.
 
-`SiteTest` uses a fake AI, so tests need no key and cost nothing. It also checks that contact details never reach the AI.
+`SiteTest` uses a fake AI, so tests need no key and cost nothing. It also checks that contact details never reach the AI, that every page opens in all nine languages, and that every address in the search box works. `WordsTest` checks the translations, and `ContentTest` the questions, programs and letters.
 
 **Habit to learn:** when you find a bug, first write a test that fails because of it. Then fix it. The bug can never come back quietly. We did this with the icons: in an early version every small icon in the PDF stood on its own line. The test is `iconsStayOnTheLineOfTheirText`.
 
@@ -414,25 +419,219 @@ Expect weeks or months, not days. Small questions ("how to start coding after B.
 
 ---
 
-## Part 13. Going live
+## Part 13. One site, nine languages
 
-1. Get a domain and a server or hosting that runs Java. Your AWS labs are good practice for this.
-2. Build one file:
+Open `/hi`. It is the same home page in Hindi. There is no second set of HTML files. This is the trick:
 
-   ```powershell
-   mvn clean package
-   ```
+```text
+/hi/tutor  ->  LanguageFilter   remembers "hi" and passes on "/tutor"
+           ->  PageController   makes the normal English page
+           ->  TranslateDialect looks up every sentence on its way out
+```
 
-3. On the server, set the environment variables: `SITE_URL`, `AI_PROVIDER`, and `HF_TOKEN` or `GOOGLE_API_KEY`. Never write a key into a file that goes to Git.
-4. Start it: `java -jar code2job-0.0.1-SNAPSHOT.jar`. The file is in the `target` folder.
-5. Use HTTPS. Without it, browsers show a warning, and copying to the clipboard does not work.
-6. Open `/api/ai/test` to see if the AI answers.
+The lookup lists are in `src/main/resources/i18n`, one file for each language. Open `hi.json`:
 
-`mvn clean` deletes the `target` folder. If you still need `target/app.jar` from your lab, copy it somewhere else first.
+```json
+"Check my code": "मेरा code चेक करें",
+"{0} out of 5": "5 में से {0}",
+```
+
+- The English sentence is the key. So you write a page in plain English, and nothing else changes.
+- `{0}` is a gap for a number or a name. It must stay in every translation.
+- No translation for a sentence? Then it stays English. Nothing breaks.
+
+JavaScript also writes text. For that, each language page loads `/hi/words.js`, and the function `t()` in `common.js` does the same lookup in the browser.
+
+Some things stay English on purpose: interview answers, letters and resumes, because you need them in English. Code stays as it is too.
+
+**A careful word.** An AI wrote these translations. They read well, but ask a friend who grew up with the language to read a page. Fixing a sentence means changing one line in one file.
+
+**To add a language**
+
+1. Copy `es.json`, name it after the new language, such as `kn.json`, and translate the right side of each line.
+2. Add one line to the list `LANGUAGES` in `web/Words.java`.
+3. Run the tests. They tell you if a page title or a `{0}` is missing.
+
+**Try it.** Find a sentence on `/hinglish` that you would say differently. Change it in `hinglish.json`, restart, and look.
 
 ---
 
-## A plan for your next two weeks
+## Part 14. Questions, programs, letters and calculators
+
+People search for small, exact things: "difference between list and tuple", "palindrome program in C", "resignation letter", "CTC to in hand". Each one now has its own page, and none of them uses AI.
+
+| Page | Where the text lives |
+|---|---|
+| `/questions/java` and 15 more | `content/questions.json` |
+| `/programs/palindrome-number` and 21 more | `content/programs.json`, in five languages each |
+| `/letters/resignation-letter` and 14 more | `content/letters.json` |
+| `/profile/naukri` and 6 more | `content/profiles.json` |
+| `/calculators/...`, six of them | the texts in `SitePage.java`, the maths in `static/js/calculator.js` |
+| `/tracker` | `static/js/tracker.js`. The list is saved in the visitor's browser |
+
+`Content.java` reads the JSON files once, when the site starts. Then they wait in memory. That is why these pages are fast.
+
+**A letter** is text with gaps. `{name}` is a gap. A line that starts with `?reason|` disappears when the field `reason` is empty, so the letter never has a hole in it.
+
+**Known answers.** When somebody types "polymorphism kya hai" in the tutor or under their code, the browser first asks `/api/known`. `learn/KnownAnswers.java` compares the words with our 191 questions. Does one fit well? Then the visitor gets it at once, for zero tokens. If the question is about *their own* code ("why does my loop stop"), it says "I don't know", and only then the AI is asked.
+
+**The salary calculator** uses the tax rules for April 2026 to March 2027. The numbers are in `incomeTax` in `calculator.js`. **Check them every year after the budget in February**, and change the year in `SitePage.java` too.
+
+**Try it.** Add one question to `questions.json` that somebody really asked you in an interview. Then type it in the search box at the top of the site.
+
+---
+
+## Part 15. Ask anything about code, and watch it run
+
+**The code checker, `/sanitizer`.** You paste code, and two things happen without AI:
+
+1. `languageOf` in `sanitizer.js` guesses the programming language from small signs, such as `public class` or `def`.
+2. `CHECKS` is a list of about 22 common mistakes. Each one is a pattern and a sentence. Example: `i <= list.size()` in a loop gives "This loop goes one step too far".
+
+Then you can ask anything. Known question? Answered at once. Otherwise the code and the question go to the AI, together with your last question, so you can go on with "and why?".
+
+**Watch it step by step, in `/tutor`.** This is the best way to understand a loop. Python has a built-in function, `sys.settrace`, that calls you before each line runs. In `static/runner/python.js` we use it to write down the line number and all variables:
+
+```text
+line 1   numbers = [3, 1, 2]
+line 2   numbers = [3, 1, 2]   i = 0
+```
+
+The page then shows these notes one by one, like a film you can stop. It records 300 steps at most, so an endless loop stops too. It runs in the browser, so it is free. It works for Python only.
+
+**Try it.** Open `/programs/bubble-sort`, press "Change it in the tutor", then "Watch it step by step". Before every press, guess which value will change.
+
+---
+
+## Part 16. Docker, from zero
+
+**The problem.** The site runs on your laptop. On a server it may fail: another Java version, a missing file, another folder. Docker solves this. It packs your program together with everything it needs.
+
+Three words:
+
+- **Image**: a packed box with your app, Java and a small Linux. It never changes.
+- **Container**: a running copy of that box.
+- **Dockerfile**: the recipe for the box.
+
+Open `Dockerfile`. It has two steps.
+
+**Step 1 builds the app.**
+
+| Line | What it does |
+|---|---|
+| `FROM maven:3.9-eclipse-temurin-25 AS build` | Start with a box that has Maven and the JDK. Call it "build" |
+| `WORKDIR /src` | Work in this folder |
+| `COPY pom.xml .` and `COPY src ./src` | Put our files into the box |
+| `RUN ... mvn ... package` | Make the jar. The cache keeps downloaded libraries for next time |
+| `RUN java -Djarmode=tools ... extract` | Split the jar: our code on one side, libraries on the other |
+
+**Step 2 makes the small box that goes online.**
+
+| Line | What it does |
+|---|---|
+| `FROM eclipse-temurin:25-jre` | Start again with only Java. Maven and the source stay behind |
+| `RUN useradd ...` and `USER 10001` | Don't run as the administrator. If somebody breaks in, they can do less |
+| `COPY --from=build ...` | Take only the finished files from step 1. Libraries come first, because they rarely change and Docker can reuse that layer |
+| `ENV JAVA_TOOL_OPTIONS=...` | Java may use half of the memory for your objects. It needs the rest for itself |
+| `EXPOSE 8080` | A note: the app listens here |
+| `HEALTHCHECK` | Every 30 seconds Docker opens `/robots.txt`. No answer three times: "unhealthy" |
+| `CMD [...]` | The command that starts the app |
+
+The other files:
+
+- **`.dockerignore`**: what must not go into the box, above all `.env` with your key.
+- **`compose.yaml`**: starts the app with your settings, so you don't type a long command. With `--profile https` it also starts **Caddy**, a small program that gets a free HTTPS certificate for your domain.
+- **`.env.example`**: a form. Copy it to `.env` and write your key there. Git ignores `.env`.
+- **`render.yaml`**: the same information for the hosting company Render.
+- **`.github/workflows/check.yml`**: after every push, GitHub runs all tests, builds the image, starts it and opens six pages.
+
+With Docker on your computer, two commands are enough:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+```powershell
+docker compose up --build
+```
+
+Then open http://localhost:8080. Other useful commands: `docker compose logs -f app` shows what the app says, `docker compose down` stops it, `docker ps` lists what is running.
+
+**Your laptop has 8 GB of memory, and Docker Desktop needs a good part of it.** You don't have to install it. Push to GitHub, open the *Actions* tab, and GitHub builds the image for you. A green tick means that the box works.
+
+**Try it.** Close this page and write down, from memory, why the Dockerfile has two `FROM` lines. Interviewers ask this often. The answer: the first box is big and has tools, the second is small and safer.
+
+---
+
+## Part 17. Going live
+
+Before you start: never write a key into a file that goes to Git.
+
+### Way 1: Render, the easy one
+
+1. Push the project to GitHub.
+2. On [render.com](https://render.com), choose **New**, then **Blueprint**, and pick your repository. Render reads `render.yaml`.
+3. It asks for `SITE_URL` and `GOOGLE_API_KEY`. For the first start you can use the address that Render gives you.
+4. Wait for the build, then open your address.
+
+A free plan goes to sleep when nobody visits, and the next visitor waits about a minute. Look at their page for today's limits.
+
+### Way 2: your own AWS server, the one that teaches you most
+
+Do `labs/lab-01-first-server.md` first. Then make a new EC2 server with these choices:
+
+| Setting | Value |
+|---|---|
+| Image | Ubuntu 24.04 |
+| Disk | 16 GB |
+| Firewall | SSH (22) from **My IP**. HTTP (80) and HTTPS (443) from anywhere |
+
+1. Give the server a fixed address (**Elastic IP**). At the company where you bought your domain, add an **A record** that points to it.
+2. Connect with SSH and install Docker:
+
+   ```bash
+   sudo apt update && sudo apt install -y docker.io docker-compose-v2 docker-buildx git
+   sudo usermod -aG docker ubuntu
+   ```
+
+   Log out and in again, so that the second line counts.
+3. A small server has 1 GB of memory, and Maven wants more while it builds. Lend it some disk:
+
+   ```bash
+   sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
+   echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+   ```
+
+4. Get the project and fill in your settings:
+
+   ```bash
+   git clone YOUR_REPOSITORY_ADDRESS code2job && cd code2job
+   cp .env.example .env && nano .env
+   ```
+
+5. Start everything:
+
+   ```bash
+   docker compose --profile https up --build -d
+   ```
+
+6. Open `https://your-domain`. To publish a change later: `git pull`, then step 5 again.
+
+AWS can cost money. Set the budget alert from lab 1, and stop what you don't use.
+
+### After every start, check this
+
+- `/` opens, and the lock sign for HTTPS is there. Without HTTPS the copy buttons don't work.
+- `/api/ai/test` says that the AI answers.
+- `/sitemap.xml` shows **your** address. If not, `SITE_URL` is wrong.
+
+### Without Docker
+
+`mvn package` makes `target/code2job-0.0.1-SNAPSHOT.jar`. Set the same variables and run `java -jar` with that file. Don't use `mvn clean` while you still need `target/app.jar` from your lab, because it deletes the whole `target` folder.
+
+---
+
+## A plan for your next three weeks
 
 | Day | Do this |
 |---|---|
@@ -449,6 +648,13 @@ Expect weeks or months, not days. Small questions ("how to start coding after B.
 | 11 | Part 10 |
 | 12 | Part 11. Break a test on purpose |
 | 13 | Part 12 |
-| 14 | Build something new: a page `/typing` or your own idea, from `SitePage` to the test |
+| 14 | Rest |
+| 15 | Part 13. Improve five sentences in your language |
+| 16 | Part 14. Add a question and a letter |
+| 17 | Part 15. Watch three programs step by step |
+| 18 | Part 16. Write the Dockerfile again without looking |
+| 19 | Part 17. Way 1 |
+| 20 | Part 17. Way 2 |
+| 21 | Build something new: a page `/typing` or your own idea, from `SitePage` to the test |
 
-Day 14 matters most. When you can add a page alone, this is no longer a project somebody made for you. It is yours, and you can explain it in an interview.
+Day 21 matters most. When you can add a page alone, this is no longer a project somebody made for you. It is yours, and you can explain it in an interview.

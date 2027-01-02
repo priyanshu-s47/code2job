@@ -1,9 +1,11 @@
 (() => {
-    const {$, el, list, post, postOnce, busy, copyButton, remember} = C2J;
+    const {$, $$, el, list, t, post, postOnce, known, openInTutor, busy, copyButton, remember} = C2J;
 
     const form = $("#codeForm");
     const code = $("#code");
     const gutter = $(".gutter");
+    const explainIn = $("#explainIn");
+    const error = $("#codeForm > .error");
     const result = $("#result");
 
     const EXAMPLE = `import java.io.*;
@@ -62,20 +64,21 @@ public class MarksReport {
     remember(form, "code");
     drawGutter();
     indentWithTab(code);
-    code.addEventListener("input", drawGutter);
+    let pause;
+    code.addEventListener("input", () => { drawGutter(); clearTimeout(pause); pause = setTimeout(quickLook, 500); });
     code.addEventListener("scroll", () => gutter.scrollTop = code.scrollTop);
 
     $("#example").addEventListener("click", () => {
-        if (code.value.trim() && !confirm("Replace your code with the example?")) return;
+        if (code.value.trim() && !confirm(t("Replace your code with the example?"))) return;
         code.value = EXAMPLE;
         code.dispatchEvent(new Event("input", {bubbles: true}));
     });
 
     form.addEventListener("submit", event => {
         event.preventDefault();
-        busy($("[type=submit]", form), "Reading your code", $(".error", form), async () => {
+        busy($("[type=submit]", form), "Reading your code", error, async () => {
             const source = code.value;
-            const language = form.explainIn.value;
+            const language = explainIn.value;
             const review = await postOnce("/api/sanitizer/analyze", {
                 code: source, goal: form.goal.value, explainIn: language, deep: form.depth.value === "deep"
             });
@@ -127,8 +130,7 @@ public class MarksReport {
                 ["Your turn", practice(review.challenge, source, language)],
                 ["Better code", betterCode(review)],
                 ["For my resume", resumeTab]
-            ]),
-            askBox(source, language));
+            ]));
         result.scrollIntoView({block: "start"});
     }
 
@@ -207,23 +209,142 @@ public class MarksReport {
         return el("div", {}, gate, answer);
     }
 
-    function askBox(source, language) {
-        const input = el("input", {id: "question", maxLength: 1000, placeholder: "Why do we need try-catch here?"});
-        const button = el("button", {class: "button", type: "submit"}, "Ask");
-        const error = el("p", {class: "error", role: "alert"});
-        const answers = el("div", {class: "stack", "aria-live": "polite"});
-        const box = el("form", {class: "ask stack"},
-            el("div", {class: "field"}, el("label", {htmlFor: "question"}, "Still confused? Ask about this code"), input), button, error, answers);
-        box.addEventListener("submit", event => {
-            event.preventDefault();
-            busy(button, "Thinking", error, async () => {
-                const question = input.value;
-                const reply = await post("/api/sanitizer/ask", {code: source, question, explainIn: language});
-                answers.prepend(el("div", {class: "finding stack"}, el("h3", {}, question), el("p", {class: "text"}, reply.answer),
-                    reply.example ? el("pre", {class: "code-block", tabIndex: 0}, reply.example) : null));
-                input.value = "";
-            });
-        });
-        return box;
+    /* ---------- quick look: common mistakes, found here without AI ---------- */
+
+    const NAMES = {java: "Java", python: "Python", javascript: "JavaScript", typescript: "TypeScript", c: "C", cpp: "C++", csharp: "C#", sql: "SQL", go: "Go", rust: "Rust", php: "PHP", ruby: "Ruby", swift: "Swift", html: "HTML"};
+    const SIGNS = [
+        ["php", /<\?php/], ["html", /^\s*<(!doctype|html|div|body|head)/i], ["csharp", /\busing System\b|Console\.Write/], ["cpp", /#include\s*<(iostream|vector|string|bits|map|algorithm)>|std::|cout\s*<</],
+        ["c", /#include\s*<\w+\.h>|\bprintf\s*\(/], ["java", /\b(public|private|protected|static)\s+[\w<>\[\]]+\s+\w+\s*\(|System\.out|import java|public class/], ["go", /^package \w+|\bfunc \w+\(.*\)\s*\w*\s*\{|fmt\./m],
+        ["rust", /\bfn \w+|println!/], ["swift", /\bimport (Foundation|UIKit|SwiftUI)|\bguard let\b/], ["sql", /^\s*(select|insert|update|delete|create table|with)\b/i],
+        ["typescript", /:\s*(string|number|boolean)\b|\binterface \w+ \{/], ["javascript", /\b(const|let|var)\s+\w+|=>|console\.log|function\s*\w*\(/], ["ruby", /^\s*(puts |def \w+\s*$|end\s*$)/m], ["python", /^\s*(def |import |from \w+ import|print\(|for \w+ in |if .*:\s*$|class \w+.*:\s*$|\w+ = )/m]];
+    const languageOf = text => SIGNS.find(([, sign]) => sign.test(text))?.[0] || "";
+
+    const CHECKS = [
+        ["*", /(password|passwd|secret|api_?key|token)\w*\s*[:=]\s*["'][^"'\s]{4,}["']/i, "A password or key is written in the code. Read it from a setting outside the code."],
+        ["java", /[=!]=\s*"|"\s*[=!]=/, "Text is compared with ==. In Java use .equals()."],
+        ["java javascript typescript csharp cpp c", /<=\s*\w+\.(length|size|Count|Length)\b/, "This loop goes one step too far. The last position is the length minus 1, so use < and not <=."],
+        ["java csharp javascript typescript", /catch\s*\([^)]*\)\s*\{\s*\}/, "An empty catch hides the error. At least write it to the log."],
+        ["java", /new\s+(FileReader|FileInputStream|BufferedReader|FileWriter|Scanner\s*\(\s*new\s+File)/, "This file must be closed. Open it in try ( ... ) and Java closes it for you.", /try\s*\(/],
+        ["java", /(Integer\.parseInt|Double\.parseDouble)\s*\(/, "This stops with NumberFormatException when the text is not a number.", /NumberFormatException|catch\s*\(\s*(Exception|RuntimeException|IllegalArgumentException)/],
+        ["java python javascript typescript php csharp", /["'][^"'\n]*\b(SELECT|INSERT INTO|UPDATE|DELETE FROM)\b[^"'\n]*["']\s*(\+|%|\.)\s*\$?\w/i, "SQL is glued together with text. Someone can type SQL into it. Use parameters."],
+        ["python", /^\s*except\s*:/m, "except without a name catches everything, even a typo. Name the error, such as except ValueError."],
+        ["python", /def \w+\([^)]*=\s*(\[\]|\{\})/, "A list or dictionary as default is shared by all calls. Use None and create it inside."],
+        ["python", /[=!]=\s*None\b/, "Compare with None by using is None."],
+        ["python", /^\s*(if|elif|else|for|while|def|class|try|except|finally)\b[^#:\n]*$/m, "This line should end with a colon."],
+        ["python", /(int|float)?\binput\([^)]*\)\s*[<>+\-*\/]/, "input() gives text. Put int( ) around it before you calculate.", /(int|float)\(\s*input/],
+        ["javascript typescript", /[^=!]==[^=]|!=[^=]/, "== changes the types before it compares. Use ===."],
+        ["javascript typescript", /\bvar\s+\w+/, "Use let or const. var ignores blocks and surprises people."],
+        ["javascript typescript", /\.innerHTML\s*\+?=\s*(?!["'`]{2})/, "innerHTML runs whatever is inside. For plain text use textContent."],
+        ["c cpp", /\bgets\s*\(/, "gets() can write past the end of the array. Use fgets()."],
+        ["c", /scanf\s*\(\s*"[^"]*%(d|f|c|lf)[^"]*"\s*,\s*[a-zA-Z]/, "scanf needs the address of the variable. Put & in front of it."],
+        ["c cpp", /\bmalloc\s*\(/, "This memory is never given back. Call free() when you are done.", /\bfree\s*\(/],
+        ["c cpp java javascript csharp", /\bif\s*\(\s*\w+\s*=\s*[\w"']+\s*\)/, "One = stores a value. To compare, write ==."],
+        ["c cpp java javascript csharp", /\b(for|while)\s*\([^;{}]*(;[^;]*;[^)]*)?\)\s*;\s*(\n|\{)/, "There is a semicolon right after the loop, so the loop does nothing."],
+        ["sql", /^\s*(delete\s+from|update)\b(?![\s\S]*\bwhere\b)/i, "There is no WHERE, so this changes every row."],
+        ["sql", /=\s*null\b/i, "Nothing is ever = NULL. Write IS NULL."]
+    ];
+
+    /** The line of a bracket without a partner, or null. Text and comments don't count. */
+    function openBracket(text, lang) {
+        const clean = text.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, " ")).replace(lang === "python" || lang === "ruby" ? /#.*/g : /\/\/.*/g, "").replace(/(["'`])(?:\\.|(?!\1)[^\\\n])*\1/g, "");
+        const pairs = {")": "(", "]": "[", "}": "{"}, open = [];
+        let line = 1;
+        for (const sign of clean) {
+            if (sign === "\n") line++;
+            else if ("([{".includes(sign)) open.push([sign, line]);
+            else if (pairs[sign]) { if (open.at(-1)?.[0] !== pairs[sign]) return [sign, line]; open.pop(); }
+        }
+        return open.at(-1) || null;
     }
+
+    function quickLook() {
+        const text = code.value, lang = languageOf(text), box = $("#quick");
+        $("#run").hidden = Boolean(text.trim()) && !NAMES[lang];
+        if (text.trim().length < 15) { box.replaceChildren(el("p", {class: "help"}, "Any programming language works. Don't paste real passwords, keys or private company code.")); return; }
+        const lineOf = at => text.slice(0, at).split("\n").length;
+        const found = [];
+        const bracket = lang !== "html" && openBracket(text, lang);
+        if (bracket) found.push([bracket[1], `The bracket ${bracket[0]} has no partner.`]);
+        for (const [langs, sign, say, unless] of CHECKS) {
+            if (langs !== "*" && !langs.split(" ").includes(lang)) continue;
+            const match = sign.exec(text);
+            if (match && !unless?.test(text)) found.push([lineOf(match.index + match[0].search(/\S/)), say]);
+        }
+        box.replaceChildren(
+            el("p", {}, el("strong", {}, lang ? `${NAMES[lang]}, ${text.trimEnd().split("\n").length} lines.` : `${text.trimEnd().split("\n").length} lines.`), " ",
+                el("span", {}, found.length ? "We noticed this right away:" : "No common mistake at first sight.")),
+            found.length ? el("ul", {}, found.slice(0, 6).map(([line, say]) => el("li", {}, lineButton(line), " ", el("span", {}, say)))) : "");
+    }
+
+    /* ---------- run ---------- */
+
+    const files = {...$("#studio").dataset};
+    const output = $("#output");
+    $("#run").addEventListener("click", () => busy($("#run"), "Running", error, async () => {
+        const lang = languageOf(code.value);
+        if (!code.value.trim()) throw new Error("Write or paste some code first.");
+        if (lang === "html") { openInTutor("html", code.value); return; }
+        const say = text => { output.hidden = false; output.replaceChildren(el("p", {}, text)); };
+        const result = await C2JRun.run(lang, code.value, "", files, say).catch(problem => { output.hidden = true; throw problem; });
+        output.hidden = false;
+        output.replaceChildren(...[result.output && el("pre", {}, result.output), result.error && el("pre", {class: result.ok ? "" : "bad"}, result.error),
+            !result.output && !result.error && el("p", {}, "It ran without an error, but printed nothing."),
+            result.error && !result.ok && el("button", {class: "button quiet small", type: "button", onclick: () => ask("Explain this error and how to fix it: " + result.error.slice(-600), "What does this error mean?")}, "Explain this error")].filter(Boolean));
+    }));
+
+    /* ---------- ask anything ---------- */
+
+    const question = $("#question");
+    const talk = $("#talk");
+    let last = null;
+
+    /** Lines the visitor has marked in the editor, as " (lines 3 to 7)". */
+    function marked() {
+        const {selectionStart: from, selectionEnd: to, value} = code;
+        if (from === to) return "";
+        const line = at => value.slice(0, at).split("\n").length;
+        return ` (lines ${line(from)} to ${line(to)})`;
+    }
+
+    async function ask(text, shown = text) {
+        const button = $("#askCode button");
+        busy(button, "Thinking", $("#askError"), async () => {
+            if (!text.trim()) { question.focus(); return; }
+            // "What is a constructor?" is answered from our own notes. Only questions about this code go to the AI.
+            const ready = shown === question.value.trim() && !marked() ? await known(text, languageOf(code.value)) : null;
+            if (!ready && !code.value.trim()) throw new Error("Paste your code first. Then ask about it.");
+            const mine = el("div", {class: "bubble me"}, shown + marked());
+            talk.append(mine);
+            const askAi = async () => {
+                const reply = await post("/api/sanitizer/ask", {code: code.value, question: text + marked(), explainIn: explainIn.value, previousQuestion: last?.question, previousAnswer: last?.answer});
+                last = {question: text.slice(0, 900), answer: reply.answer.slice(0, 1500)};
+                answer(reply);
+            };
+            try {
+                if (ready) {
+                    const more = el("button", {class: "link", type: "button"}, "That's not it, ask the AI");
+                    more.addEventListener("click", () => busy(more, "Thinking", $("#askError"), async () => { await askAi(); more.remove(); }));
+                    answer({answer: ready.answer, example: ready.code}, more);
+                } else await askAi();
+                question.value = "";
+                question.placeholder = t("Ask more about this, or something new");
+            } catch (problem) { mine.remove(); throw problem; }
+        });
+    }
+
+    function answer(reply, extra) {
+        const bubble = el("div", {class: "bubble mentor stack"}, el("p", {class: "text"}, reply.answer),
+            reply.example ? [el("pre", {class: "code-block", tabIndex: 0}, reply.example), el("div", {class: "actions"}, copyButton(() => reply.example, "Copy code"),
+                NAMES[languageOf(reply.example)] ? el("button", {class: "link", type: "button", onclick: () => openInTutor(languageOf(reply.example), reply.example)}, "Try it in the tutor") : null)] : null, extra);
+        talk.append(bubble);
+        bubble.scrollIntoView({block: "nearest"});
+    }
+
+    $("#askCode").addEventListener("submit", event => { event.preventDefault(); ask(question.value.trim()); });
+    question.addEventListener("keydown", event => {
+        if (event.key === "Enter" && !event.shiftKey && !event.isComposing) { event.preventDefault(); ask(question.value.trim()); }
+    });
+    $$("#ideas button").forEach(button => button.addEventListener("click", () => ask(button.dataset.ask, button.textContent)));
+
+    quickLook();
 })();

@@ -42,12 +42,14 @@ public class SanitizerController {
     public record QuestionRequest(
             @NotBlank(message = "The code is missing.") @Size(max = 30_000, message = TOO_LONG) String code,
             @NotBlank(message = "Type a question first.") @Size(max = 1000, message = "Keep the question under 1,000 characters.") String question,
-            @Size(max = 40, message = "Pick a language from the list.") String explainIn) {
+            @Size(max = 40, message = "Pick a language from the list.") String explainIn,
+            @Size(max = 1000) String previousQuestion,
+            @Size(max = 2000) String previousAnswer) {
     }
 
     public record Answer(
-            @JsonPropertyDescription("A clear answer in plain text, short paragraphs") String answer,
-            @JsonPropertyDescription("A small code example, or empty") String example) {
+            @JsonPropertyDescription("Under 150 words unless they ask for every line. Plain text, short paragraphs") String answer,
+            @JsonPropertyDescription("Code only if it helps. Complete code if they ask to change, shorten, comment or translate theirs") String example) {
     }
 
     private final SanitizerService service;

@@ -1,6 +1,6 @@
 /* ATS check, letters, interview, LinkedIn and roadmap: a form, one request, one result. */
 (() => {
-    const {$, el, list, post, postOnce, busy, copyButton, remember, store} = C2J;
+    const {$, $$, el, list, post, postOnce, busy, copyButton, remember, store} = C2J;
 
     const form = $("[data-tool]");
     const result = $("#result");
@@ -9,7 +9,11 @@
     function editable(title, text, rows = 12) {
         const id = "e" + Math.random().toString(36).slice(2);
         const area = el("textarea", {id, rows, value: text || ""});
-        return el("div", {class: "copyable"}, el("h3", {}, el("label", {htmlFor: id}, title)), area, copyButton(() => area.value));
+        const count = el("span", {class: "help"});
+        const measure = () => count.textContent = `${area.value.length} characters`;
+        area.addEventListener("input", measure);
+        measure();
+        return el("div", {class: "copyable"}, el("h3", {}, el("label", {htmlFor: id}, title)), area, el("div", {class: "actions"}, copyButton(() => area.value), count));
     }
 
     const tools = {
@@ -50,12 +54,10 @@
 
         profile: {
             busy: "Writing",
-            send: f => postOnce("/api/profile", {background: f.background.value, role: f.role.value}),
+            send: f => postOnce("/api/profile", {background: f.background.value, role: f.role.value, site: f.site.value}),
             show: r => [
-                el("div", {class: "panel"}, el("h2", {}, "Headlines"),
-                    (r.headlines || []).map(h => el("div", {class: "copyable"}, el("p", {class: "text"}, h), copyButton(() => h)))),
-                el("div", {class: "panel"}, editable("About section", r.about, 10)),
-                el("div", {class: "panel"}, editable("\"Tell me about yourself\"", r.introduction, 8), el("p", {class: "help"}, "Read it aloud twice, then change any word you wouldn't say.")),
+                el("h2", {}, form.querySelector("[name=site]:checked + span").textContent),
+                el("div", {class: "panel"}, (r.parts || []).map(part => editable(part.name, part.text, Math.min(12, Math.max(2, Math.ceil(part.text.length / 75)))))),
                 r.tips?.length ? el("div", {class: "stack"}, el("h2", {}, "Improve your profile"), list(r.tips)) : null]
         },
 
@@ -129,6 +131,23 @@
             result.scrollIntoView({block: "start"});
         });
     });
+
+    /* Profile checklists: they follow the chosen site and remember the ticks. */
+    const lists = $$("[data-site]");
+    if (lists.length) {
+        const ticks = store.get("profile-ticks") || {};
+        lists.forEach(box => $$("input", box).forEach((tick, i) => {
+            const key = box.dataset.site + i;
+            tick.checked = Boolean(ticks[key]);
+            tick.addEventListener("change", () => { ticks[key] = tick.checked; store.set("profile-ticks", ticks); });
+        }));
+        const follow = () => lists.forEach(box => box.hidden = box.dataset.site !== form.site.value);
+        // On a page such as /profile/naukri the page decides, not the last visit.
+        const page = /\/profile\/([\w-]+)$/.exec(location.pathname)?.[1];
+        if (page) form.site.value = page;
+        form.addEventListener("change", follow);
+        follow();
+    }
 
     // The last plan is still here on the next visit.
     const saved = form.dataset.tool === "roadmap" && store.get("plan")?.reply;

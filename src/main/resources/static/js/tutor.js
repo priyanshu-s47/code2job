@@ -1,5 +1,5 @@
 (async () => {
-    const {$, el, post, postOnce, busy, store} = C2J;
+    const {$, el, t, post, postOnce, known, busy, store} = C2J;
 
     const root = $("#tutor");
     const files = {...root.dataset};
@@ -49,7 +49,7 @@
         [/too long|never ends|Stopped/, () => "Check your loop. Does the value in its condition change each time, so that it can end?"]
     ];
 
-    const state = {lang: "python", lesson: {}, done: {}, code: {}, explainIn: "English", ...store.get("tutor")};
+    const state = {lang: "python", lesson: {}, done: {}, code: {}, explainIn: "", ...store.get("tutor")};
     const lessons = await fetch(files.lessons).then(r => r.json()).catch(() => []);
     const save = () => store.set("tutor", state);
     const lessonsOf = language => lessons.filter(l => l.example[language]);
@@ -106,6 +106,8 @@
         $("#inputBox").open = Boolean(input.value);
         $("#inputBox").hidden = ["sql", "html"].includes(state.lang);
         $("#check").hidden = $("#hint").hidden = !lesson;
+        $("#watch").hidden = state.lang !== "python";
+        $("#steps").hidden = true;
         output.replaceChildren(el("p", {}, "Press Run to see what your code does."));
         error.textContent = "";
         $("#answers").replaceChildren();
@@ -128,7 +130,7 @@
             more.replaceChildren(tutorSays(reply));
         }));
         const tryIt = el("button", {class: "link", type: "button", onclick: () => {
-            if (code.value.trim() !== starter().trim() && !doneList().includes(lesson.id) && !confirm("Replace your code with the example?")) return;
+            if (code.value.trim() !== starter().trim() && !doneList().includes(lesson.id) && !confirm(t("Replace your code with the example?"))) return;
             code.value = example;
             input.value = lesson.input || "";
             $("#inputBox").open = Boolean(lesson.input);
@@ -207,6 +209,49 @@
             else guide("It runs. Change one thing and guess the result before you press Run.");
         });
     });
+
+    /* ---------- one step at a time ---------- */
+
+    $("#watch").addEventListener("click", () => busy($("#watch"), "Recording the steps", error, async () => {
+        const result = await C2JRun.watch(code.value, input.value, files, waiting);
+        output.replaceChildren(result.output ? el("pre", {}, result.output) : el("p", {}, "It printed nothing."));
+        if (!result.steps?.length) { showRun(result); return; }
+        const steps = result.steps;
+        const lines = code.value.split("\n").map((text, i) => el("span", {class: "line"}, el("i", {}, String(i + 1)), text || " "));
+        const where = el("p", {class: "watch-where", role: "status"});
+        const vars = el("table", {});
+        const printed = el("pre", {class: "printed"});
+        const slider = el("input", {type: "range", min: 0, max: steps.length - 1, value: 0, "aria-label": "Step"});
+        const back = el("button", {class: "button quiet small", type: "button"}, "Back");
+        const ahead = el("button", {class: "button small", type: "button"}, "Next step");
+        let at = 0;
+        const show = to => {
+            at = Math.max(0, Math.min(steps.length - 1, to));
+            slider.value = at;
+            const [line, event, name, values, length] = steps[at];
+            const before = steps[at - 1]?.[2] === name ? steps[at - 1][3] : {};
+            lines.forEach((node, i) => node.classList.toggle("now", i === line - 1));
+            where.replaceChildren(el("strong", {}, `Step ${at + 1} of ${steps.length}`), " ",
+                el("span", {}, event === "return" ? (name ? `${name} is finished and goes back.` : "The program is finished.") : `Line ${line} runs next.`));
+            vars.replaceChildren(...Object.entries(values).map(([key, value]) => el("tr", {class: before[key] !== value ? "changed" : ""}, el("th", {translate: "no"}, key), el("td", {translate: "no"}, value))));
+            printed.textContent = result.output.slice(0, length) || " ";
+            back.disabled = at === 0;
+            ahead.disabled = at === steps.length - 1;
+            const box = lines[line - 1]?.parentElement;
+            if (box) box.scrollTop = lines[line - 1].offsetTop - box.clientHeight / 2;
+        };
+        slider.addEventListener("input", () => show(Number(slider.value)));
+        back.addEventListener("click", () => show(at - 1));
+        ahead.addEventListener("click", () => show(at + 1));
+        $("#steps").replaceChildren(
+            el("div", {class: "watch-bar"}, back, ahead, slider), where,
+            el("div", {class: "watch-view"}, el("pre", {class: "code-block"}, lines),
+                el("div", {class: "stack"}, el("h3", {}, "Variables now"), vars, el("h3", {}, "Printed so far"), printed)),
+            result.error ? el("p", {class: "said"}, result.error) : "");
+        $("#steps").hidden = false;
+        show(0);
+        guide("Press Next step and watch the yellow line. Before each press, guess which value will change.");
+    }));
 
     $("#check").addEventListener("click", () => busy($("#check"), "Checking", error, async () => {
         const lesson = current();
@@ -300,7 +345,7 @@
     });
 
     $("#reset").addEventListener("click", () => {
-        if (code.value.trim() !== starter().trim() && !confirm("Clear your code for this lesson?")) return;
+        if (code.value.trim() !== starter().trim() && !confirm(t("Clear your code for this lesson?"))) return;
         delete state.code[key()];
         save();
         draw();
@@ -314,14 +359,22 @@
         const question = $("#question").value.trim();
         if (!question) { $("#question").focus(); return; }
         busy($("button", ask), "Thinking", $(".error", ask), async () => {
-            const reply = await help("question", question);
-            $("#answers").prepend(el("div", {class: "stack"}, el("p", {}, el("strong", {}, question)), tutorSays(reply)));
+            const ready = await known(question, state.lang);
+            const box = el("div", {class: "stack"}, el("p", {translate: "no"}, el("strong", {}, question)));
+            const askAi = async () => box.append(tutorSays(await help("question", question)));
+            if (ready) {
+                const problem = el("p", {class: "error", role: "alert"});
+                const more = el("button", {class: "link", type: "button"}, "That's not it, ask the AI tutor");
+                more.addEventListener("click", () => busy(more, "Thinking", problem, async () => { await askAi(); more.remove(); }));
+                box.append(tutorSays({answer: ready.answer, example: ready.code}), more, problem);
+            } else await askAi();
+            $("#answers").prepend(box);
             $("#question").value = "";
         });
     });
 
     lang.addEventListener("change", () => open(lang.value));
-    explainIn.value = state.explainIn;
+    if (state.explainIn) explainIn.value = state.explainIn;
     explainIn.addEventListener("change", () => { state.explainIn = explainIn.value; save(); });
     if (matchMedia("(max-width: 1000px)").matches) $(".lesson-menu").open = false;
 
@@ -331,5 +384,16 @@
         open(known ? language : state.lang, known && lessonsOf(language).some(l => l.id === lesson) ? lesson : undefined);
     }
     addEventListener("hashchange", fromAddress);
+
+    // A program sent here from another page opens in free practice.
+    try {
+        const sent = JSON.parse(sessionStorage.getItem("c2j-code"));
+        sessionStorage.removeItem("c2j-code");
+        if (sent && [...lang.options].some(o => o.value === sent.lang)) {
+            state.lesson[sent.lang] = "free";
+            state.code[`${sent.lang}/free`] = sent.code;
+            history.replaceState(null, "", "#" + sent.lang);
+        }
+    } catch { /* open as usual */ }
     fromAddress();
 })();

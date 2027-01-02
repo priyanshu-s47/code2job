@@ -226,6 +226,56 @@ class SiteTest {
         send("/api/run", "{\"language\": \"cobol\", \"code\": \"x\"}").andExpect(status().isUnprocessableContent());
     }
 
+    @ParameterizedTest
+    @MethodSource("com.code2job.code2job.web.WordsTest#languages")
+    void everyLanguageHasItsOwnPages(Words.Language language) throws Exception {
+        for (String path : List.of("", "/sanitizer", "/questions/java", "/calculators/in-hand-salary", "/letters/resignation-letter")) {
+            String html = web.perform(get(language.prefix() + path)).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+            assertTrue(html.contains("<html lang=\"" + language.tag() + "\""), path);
+            assertTrue(html.contains("href=\"" + language.prefix() + "/letters\""), "links must stay in the language");
+            assertFalse(html.contains("Skip to content"), path);
+        }
+        String home = web.perform(get(language.prefix())).andReturn().getResponse().getContentAsString();
+        assertTrue(home.contains("<link rel=\"canonical\" href=\"https://site.test" + language.prefix() + "\">"), "canonical");
+        assertTrue(home.contains("hreflang=\"hi-Latn\" href=\"https://site.test/hinglish\""), "hreflang");
+        web.perform(get(language.prefix() + "/words.js")).andExpect(status().isOk()).andExpect(content().string(containsString("C2J_WORDS")));
+        web.perform(get(language.prefix() + "/nope")).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void everythingInTheSearchOpens() throws Exception {
+        var found = json.readTree(web.perform(get("/search.json")).andExpect(status().isOk()).andReturn().getResponse().getContentAsString());
+        assertTrue(found.size() > 250, "only " + found.size());
+        var paths = new java.util.TreeSet<String>();
+        found.forEach(e -> e.forEach(v -> {
+            if (v.isString() && v.stringValue().startsWith("/")) {
+                paths.add(v.stringValue().split("#")[0]);
+            }
+        }));
+        assertTrue(paths.size() > 80, paths.toString());
+        for (String path : paths) {
+            web.perform(get(path)).andExpect(status().isOk());
+        }
+    }
+
+    @Test
+    void knownQuestionsNeverReachTheAi() throws Exception {
+        web.perform(get("/api/known").param("q", "What is a constructor?")).andExpect(status().isOk()).andExpect(jsonPath("$.answer").exists());
+        web.perform(get("/api/known").param("q", "why does my loop stop")).andExpect(status().isNoContent());
+        org.mockito.Mockito.verifyNoInteractions(model);
+    }
+
+    @Test
+    void profileAsksForThePartsOfTheChosenSite() throws Exception {
+        answer("{\"parts\": [{\"name\": \"Resume headline\", \"text\": \"Java developer\"}], \"tips\": [\"t\"]}");
+        send("/api/profile", "{\"background\": \"Java\", \"role\": \"Dev\", \"site\": \"naukri\"}")
+                .andExpect(status().isOk()).andExpect(jsonPath("$.parts[0].text").value("Java developer"));
+        var sent = ArgumentCaptor.forClass(Prompt.class);
+        verify(model).call(sent.capture());
+        var naukri = content.sites().stream().filter(s -> s.slug().equals("naukri")).findFirst().orElseThrow();
+        naukri.parts().forEach(p -> assertTrue(sent.getValue().getContents().contains(p.name()), p.name()));
+    }
+
     private void answer(String text) {
         org.mockito.Mockito.reset(model);
         when(model.call(any(Prompt.class))).thenReturn(reply(text));

@@ -3,6 +3,7 @@ package com.code2job.code2job.web;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * Every fixed page in one list. The menu, page titles, FAQs, structured data,
@@ -16,7 +17,8 @@ public record SitePage(String path, String template, String group, String menu, 
 
     public static final String LEARN = "Learn";
     public static final String HIRED = "Get hired";
-    public static final List<String> GROUPS = List.of(LEARN, HIRED);
+    public static final String QUICK = "Quick help";
+    public static final List<String> GROUPS = List.of(LEARN, HIRED, QUICK);
 
     public static final List<SitePage> ALL = List.of(
 
@@ -66,6 +68,17 @@ public record SitePage(String path, String template, String group, String menu, 
                                     "No. It explains the error or gives a hint, and you write the fix. That is the part that makes you better."),
                             new Faq("Is my progress saved?",
                                     "Yes, in this browser. If you clear your browser data or change device, you start again."))),
+
+            new SitePage("/programs", "programs", LEARN, "Coding programs",
+                    "Coding programs with output: Python, Java, JavaScript, C, C++",
+                    "Prime number, palindrome, Fibonacci, patterns, sorting and more. Each program in five languages, explained step by step. Run it in the browser. Free.",
+                    List.of(
+                            new Faq("Which programs are asked most in interviews?",
+                                    "Start with prime number, palindrome, Fibonacci, reverse a string, second largest number and star patterns. They test loops, conditions and clear thinking."),
+                            new Faq("Should I learn these programs by heart?",
+                                    "No. Understand the idea, close the page and write it from memory. In an interview they change one small thing, and then memory alone doesn't help."),
+                            new Faq("Are the outputs real?",
+                                    "Yes. We ran every program in every language, and you can press Run to see it yourself."))),
 
             new SitePage("/sanitizer", "sanitizer", LEARN, "Code checker",
                     "Free AI code checker: find bugs, exceptions and fixes | Code2Job",
@@ -129,7 +142,20 @@ public record SitePage(String path, String template, String group, String menu, 
                             new Faq("Why can the checker not read my PDF?",
                                     "It is probably a scan or an image. Job sites cannot read those either. Export the PDF again from Word or from our resume builder."))),
 
-            new SitePage("/cover-letter", "cover-letter", HIRED, "Letters",
+            new SitePage("/questions", "questions", HIRED, "Interview questions",
+                    "Interview questions and answers: HR, Java, Python, SQL and more",
+                    "Short, clear answers to real interview questions for freshers and working people. Practise one by one and mark what you know. No sign-up, no AI needed.",
+                    List.of(
+                            new Faq("How should I use these questions?",
+                                    "Read the question, answer it aloud, and only then open the answer. Mark what you knew. Next day, practise only the ones you didn't."),
+                            new Faq("How many questions are enough?",
+                                    "Know the questions for your main language and the HR questions really well. Forty good answers help more than four hundred you have only read."),
+                            new Faq("Can I use these answers word by word?",
+                                    "Use the idea and add your own example. Interviewers hear the same internet answer many times a day, and a small story of your own stands out."),
+                            new Faq("I am not from IT. Is there something for me?",
+                                    "Yes. Start with \"HR and fresher\" and \"Customer support and BPO\". For any other job, the interview practice page asks questions made for your role."))),
+
+            new SitePage("/cover-letter", "cover-letter", HIRED, "Cover letter",
                     "Free AI cover letter and recruiter email writer | Code2Job",
                     "Write a cover letter, recruiter email, LinkedIn message, referral request or follow-up that sounds like you. Based only on your real experience. Free, no sign-up.",
                     List.of(
@@ -142,10 +168,14 @@ public record SitePage(String path, String template, String group, String menu, 
                             new Faq("When should I follow up?",
                                     "About a week after you apply, and two to three days after an interview. One polite follow-up is enough."))),
 
-            new SitePage("/profile", "profile", HIRED, "LinkedIn",
-                    "Free LinkedIn headline, About and self-introduction writer | Code2Job",
-                    "Get three LinkedIn headlines, an About section and a 60-second answer to 'Tell me about yourself', written from your real background. Free, no sign-up.",
+            new SitePage("/profile", "profile", HIRED, "Job profiles",
+                    "Profile writer for Naukri, LinkedIn, Indeed, GitHub and Upwork",
+                    "Write your Naukri headline, LinkedIn About, Internshala answers, GitHub README or Upwork overview from your real background. With checklists. Free.",
                     List.of(
+                            new Faq("Can I use the same text on every site?",
+                                    "Better not. Naukri recruiters search by skills, LinkedIn shows two lines first, and on GitHub people look at projects. Write once about yourself, then get a version for each site."),
+                            new Faq("What is a good resume headline for Naukri as a fresher?",
+                                    "Your degree, your strongest skills and one proof. For example: B.Tech CSE 2026, Java and SQL, built a fee-tracking app used by my college office."),
                             new Faq("What should a student write in a LinkedIn headline?",
                                     "The role you want, your two or three strongest skills, and what you are building or studying now. 'Student at X University' alone does not help recruiters find you."),
                             new Faq("How do I answer 'Tell me about yourself'?",
@@ -153,7 +183,7 @@ public record SitePage(String path, String template, String group, String menu, 
                             new Faq("Do I need to post on LinkedIn to get a job?",
                                     "No. A complete profile and short personal messages help more. If you like writing, post what you built and what you learned."))),
 
-            new SitePage("/interview", "interview", HIRED, "Interview",
+            new SitePage("/interview", "interview", HIRED, "Interview practice",
                     "Free AI mock interview practice with feedback | Code2Job",
                     "Get interview questions for your role and level, type your answers, and see what worked and what to improve. Feedback in your own language. Free, no sign-up.",
                     List.of(
@@ -165,6 +195,39 @@ public record SitePage(String path, String template, String group, String menu, 
                                     "Write your answer in the simplest English you can and choose feedback in your own language. Read the stronger version aloud until it feels natural."),
                             new Faq("How many questions should I practise?",
                                     "Prepare five stories from your own work well. They answer most questions you will get, and that is better than reading a hundred sample answers."))),
+
+            new SitePage("/letters", "letters", QUICK, "Ready letters",
+                    "Ready letters and emails: resignation, leave, offers and more",
+                    "Fill in a few blanks and get a finished letter: resignation, sick leave, internship, offer, experience letter. Copy it or download it for Word. Free, no AI.",
+                    List.of(
+                            new Faq("Do these letters use AI?",
+                                    "No. They are written by us, and your details are put in by your own browser. Nothing you type here leaves your device."),
+                            new Faq("Can I change the text?",
+                                    "Yes. The finished letter is a normal text box. Change any word before you copy it or download it."),
+                            new Faq("Should I send it as an email or a Word file?",
+                                    "Email is fine for most offices. Use the Word file when the company, school or college asks for a signed letter."),
+                            new Faq("What if I need a letter that isn't here?",
+                                    "Use the cover letter page for letters to recruiters, or ask the mentor for any other one."))),
+
+            new SitePage("/calculators", "calculators", QUICK, "Calculators",
+                    "Salary, CGPA and career calculators for India | Code2Job",
+                    "In-hand salary, CGPA to percentage, salary hike, attendance, last working day and total experience. Quick, clear and free. Nothing is sent or saved.",
+                    List.of(
+                            new Faq("Is what I type saved anywhere?",
+                                    "No. Each calculator runs in your own browser. Nothing is sent to us."),
+                            new Faq("Are the results exact?",
+                                    "CGPA, hike, dates and attendance are exact for the rule you choose. Take-home pay is a close estimate, because each company builds its salary in its own way."))),
+
+            new SitePage("/tracker", "tracker", QUICK, "Job tracker",
+                    "Free job application tracker with follow-up reminders | Code2Job",
+                    "Keep all your job applications in one list: where you applied, what happened, and who to write to today. Free, no sign-up, stays in your browser.",
+                    List.of(
+                            new Faq("Where is my list saved?",
+                                    "In this browser on this device. Press \"Download as Excel file\" now and then to keep a copy."),
+                            new Faq("When should I follow up?",
+                                    "About a week after you apply. The list shows you which applications are ready for a reminder, with a message you can copy."),
+                            new Faq("How many jobs should I apply to?",
+                                    "Five good applications a day, with the resume adjusted a little each time, usually bring more replies than fifty fast ones."))),
 
             new SitePage("/mentor", "mentor", "", "Ask a mentor",
                     "Ask a coding and career mentor: free honest answers | Code2Job",
@@ -178,5 +241,69 @@ public record SitePage(String path, String template, String group, String menu, 
                                     "Not on our server. The conversation stays on the page until you close it. Questions to the AI go to an outside AI service, and we take out emails, phone numbers and links first.")))
     );
 
-    static final Map<String, SitePage> BY_PATH = ALL.stream().collect(Collectors.toMap(SitePage::path, p -> p));
+    /** One page for each calculator. They are linked from /calculators and are not in the menu. */
+    public static final List<SitePage> CALCULATORS = List.of(
+
+            new SitePage("/calculators/in-hand-salary", "calculator", "", "In-hand salary",
+                    "In-hand salary calculator India 2026-27: CTC to take-home",
+                    "Enter your CTC and see your monthly take-home pay after PF, professional tax and income tax in the new regime, for April 2026 to March 2027.",
+                    List.of(
+                            new Faq("What is the difference between CTC and in-hand salary?",
+                                    "CTC is everything the company spends on you, including its PF share and gratuity. In-hand is what reaches your bank account after PF, tax and other deductions."),
+                            new Faq("Up to what salary is there no income tax?",
+                                    "In the new regime, a salaried person pays no income tax up to ₹12.75 lakh of yearly salary in 2026-27. That is ₹12 lakh of taxable income plus the standard deduction of ₹75,000."),
+                            new Faq("How much PF is deducted?",
+                                    "12% of basic pay. Since 17 September 2026 the limit for compulsory PF is ₹25,000 a month, so many companies deduct at most ₹3,000. Some deduct 12% of the full basic."),
+                            new Faq("Why is my real salary slip different?",
+                                    "Companies split the salary in different ways, and some include insurance, food cards or a bonus in the CTC. Ask HR for the salary breakup before you accept."))),
+
+            new SitePage("/calculators/cgpa-to-percentage", "calculator", "", "CGPA to percentage",
+                    "CGPA to percentage calculator with formula",
+                    "Change CGPA to percentage with the rule of your board or university: CBSE 9.5, times 10, or minus 0.75. Also percentage to CGPA.",
+                    List.of(
+                            new Faq("How do I change CGPA to percentage?",
+                                    "Many boards and colleges use CGPA × 9.5. Some universities use (CGPA − 0.75) × 10 or CGPA × 10. Your mark sheet or university website says which one is valid for you."),
+                            new Faq("What is 8.5 CGPA in percentage?",
+                                    "With × 9.5 it is 80.75%. With (CGPA − 0.75) × 10 it is 77.5%. With × 10 it is 85%."),
+                            new Faq("What should I write on a resume?",
+                                    "Write what is on your mark sheet, for example 8.2 CGPA. Change it to a percentage only if the form asks for it."))),
+
+            new SitePage("/calculators/salary-hike", "calculator", "", "Salary hike",
+                    "Salary hike calculator: new salary and percentage",
+                    "Find your hike in percent, or your new salary after a hike. Also shows how much more you get each month.",
+                    List.of(
+                            new Faq("How do I calculate a salary hike?",
+                                    "(New salary − old salary) ÷ old salary × 100. From ₹5 lakh to ₹6.5 lakh is a hike of 30%."),
+                            new Faq("Should I compare CTC or in-hand pay?",
+                                    "Compare both. A higher CTC with a large bonus or a second PF share can bring hardly more money each month."))),
+
+            new SitePage("/calculators/notice-period", "calculator", "", "Last working day",
+                    "Notice period calculator: find your last working day",
+                    "Enter your resignation date and notice period and see your last working day, with leave or buyout days taken off.",
+                    List.of(
+                            new Faq("Does the notice period include weekends?",
+                                    "Usually yes, because most contracts count calendar days. Read your appointment letter, because it decides."),
+                            new Faq("Can I leave earlier?",
+                                    "Ask. Many companies let you use leave days or pay for the remaining days. Get the agreed last day in writing."))),
+
+            new SitePage("/calculators/experience", "calculator", "", "Total experience",
+                    "Work experience calculator: years and months",
+                    "Add the start and end date of each job and get your total work experience in years and months for forms and resumes.",
+                    List.of(
+                            new Faq("Should I count internships?",
+                                    "Mention them separately. Many forms ask for full-time experience only."),
+                            new Faq("How do I write experience in a form?",
+                                    "2 years 6 months is usually written as 2.5 years. If the form has separate boxes, fill in years and months."))),
+
+            new SitePage("/calculators/attendance", "calculator", "", "Attendance 75%",
+                    "75% attendance calculator: how many classes can I miss?",
+                    "Enter classes held and attended. See your percentage, how many classes you can miss, or how many you must attend to reach 75%.",
+                    List.of(
+                            new Faq("How many classes can I miss and stay above 75%?",
+                                    "Enter your numbers and the calculator counts it for you. If you attended 60 of 70 classes, you can miss the next 10 and still be at 75%."),
+                            new Faq("How is attendance calculated?",
+                                    "Classes attended ÷ classes held × 100.")))
+    );
+
+    static final Map<String, SitePage> BY_PATH = Stream.concat(ALL.stream(), CALCULATORS.stream()).collect(Collectors.toMap(SitePage::path, p -> p));
 }

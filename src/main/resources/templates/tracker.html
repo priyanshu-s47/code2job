@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${ {'/js/tracker.js'} })}"></head>
+<body>
+<th:block th:replace="~{layout :: header}"></th:block>
+<main id="main">
+    <section class="wrap intro short">
+        <h1>Every job you applied to, in one list</h1>
+        <p class="lead">Add each application here. Come back and see who to write to today.</p>
+    </section>
+    <form class="wrap panel tracker-form" id="tracker" novalidate>
+        <div class="row">
+            <div class="field"><label for="company">Company</label><input id="company" name="company" maxlength="100" required></div>
+            <div class="field"><label for="role">Job</label><input id="role" name="role" maxlength="100" required></div>
+            <div class="field"><label for="date">Applied on</label><input id="date" name="date" type="date" required></div>
+        </div>
+        <div class="row">
+            <div class="field"><label for="link">Link to the job</label><input id="link" name="link" type="url" maxlength="500" placeholder="https://"></div>
+            <div class="field"><label for="note">Note</label><input id="note" name="note" maxlength="300" placeholder="Referred by Neha, salary 6 to 8 lakh"></div>
+        </div>
+        <div class="actions"><button class="button" type="submit">Add to my list</button></div>
+        <p class="error" role="alert"></p>
+    </form>
+    <section class="wrap" id="jobs" aria-live="polite"></section>
+
+    <th:block th:replace="~{layout :: faq}"></th:block>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

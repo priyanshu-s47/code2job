@@ -4,13 +4,23 @@
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main">
-    <section class="hero wrap">
-        <div class="hero-ask">
-            <h1>Stuck? Tell us in your own words.</h1>
-            <p class="lead">Learning to code, making a resume, getting ready for an interview. Type it in any language and we'll show you where to start.</p>
+    <section class="hero">
+        <div class="wrap">
+            <!-- Chalk drawing: code, then a resume, then the badge of a first job. -->
+            <svg class="chalk" viewBox="0 0 380 360" aria-hidden="true" fill="none" stroke="#e9f5ee" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 34c32-5 92-6 124-2 4 24 5 54 1 78-38 5-88 5-124 1-4-25-5-52-1-77z"/><path d="M66 134l38-1M84 113l1 20"/>
+                <path d="M62 56L46 72l17 15M106 55l16 17-15 16"/><path stroke="#ffb81c" d="M91 50L78 94"/>
+                <path stroke="#ffb81c" stroke-dasharray="1 13" stroke-width="5" d="M168 72c44-6 82 8 96 42"/><path stroke="#ffb81c" d="M250 104l15 14 9-19"/>
+                <path d="M214 136l74-3 24 22 3 92c-32 4-70 4-101 1-3-38-3-76 0-112z"/><path d="M288 134l1 22 23-1"/><path d="M232 170l34-1M232 188l62-2M232 205l60-1"/><path stroke="#ffb81c" stroke-width="5" d="M252 224l9 9 19-20"/>
+                <path stroke="#ffb81c" stroke-dasharray="1 13" stroke-width="5" d="M204 226c-34 4-54 16-68 36"/><path stroke="#ffb81c" d="M134 243l1 20 20-3"/>
+                <path d="M62 196l22 62M112 195l-20 63"/><path d="M38 262c32-4 70-4 100-1 3 24 3 52 0 77-32 4-68 4-100 0-3-26-3-52 0-76z"/><path d="M78 262l1 9 19-1 0-9"/>
+                <path d="M64 292c0-8 16-8 16 0s-16 9-16 0zM58 320c3-13 26-13 29 0"/><path d="M100 290l24-1M100 306l20-1"/>
+            </svg>
+            <h1>What do you need help with today?</h1>
+            <p class="lead">Coding, a resume, an interview, a letter, your salary. Type it in any language and we'll take you to the right place.</p>
             <form id="askForm" class="ask-bubble" novalidate>
                 <label class="sr" for="need">What do you need help with?</label>
-                <textarea id="need" rows="2" maxlength="1500" placeholder="I want to learn coding but I don't know where to start"></textarea>
+                <textarea id="need" rows="1" maxlength="1500" placeholder="I want to learn coding but I don't know where to start"></textarea>
                 <button class="button" type="submit">Help me</button>
             </form>
             <div id="reply" class="reply" aria-live="polite" hidden></div>
@@ -22,63 +32,74 @@
                 <li><button type="button" lang="ta">எனக்கு Java கற்க வேண்டும்</button></li>
             </ul>
         </div>
-
-        <figure class="swap">
-            <div class="chips" role="group" aria-label="Choose a language">
-                <button type="button" data-say="hi" aria-pressed="true" lang="hi">हिन्दी</button>
-                <button type="button" data-say="hg" aria-pressed="false">Hinglish</button>
-                <button type="button" data-say="ta" aria-pressed="false" lang="ta">தமிழ்</button>
-                <button type="button" data-say="es" aria-pressed="false" lang="es">Español</button>
-            </div>
-            <div class="bubble me" aria-live="polite">
-                <p data-text="hi" lang="hi">मैंने कॉलेज फेस्ट के लिए वेबसाइट बनाई, जिसमें स्टूडेंट रजिस्टर करते हैं। Java और MySQL से।</p>
-                <p data-text="hg" lang="hi-Latn" hidden>maine college fest ke liye website banayi jisme student register karte hain, java aur mysql se</p>
-                <p data-text="ta" lang="ta" hidden>கல்லூரி விழாவுக்கு ஒரு வெப்சைட் செய்தேன், மாணவர்கள் அதில் பதிவு செய்யலாம். Java, MySQL.</p>
-                <p data-text="es" lang="es" hidden>hice una web para el festival de mi universidad donde se registran los alumnos, con java y mysql</p>
-            </div>
-            <div class="swap-paper">
-                <strong>College Fest Website</strong>
-                <span>Java, MySQL</span>
-                <p>Built a website where students register for the college fest.</p>
-            </div>
-            <figcaption>You write it your way. Your resume says it in clear English.</figcaption>
-        </figure>
     </section>
 
     <section class="wrap continue" id="continue" hidden></section>
 
-    <section class="wrap path">
-        <h2>From your first line of code to your first job</h2>
-        <ol>
-            <li>
-                <h3>Learn it</h3>
-                <p>Start from zero or fill the gaps. You always see what to do next.</p>
-                <ul>
-                    <li><a href="/learn">Find out where to start</a></li>
-                    <li><a href="/tutor">Practise with a tutor, and run your code</a></li>
-                    <li><a href="/sanitizer">Understand and fix code you already have</a></li>
-                    <li><a href="/roadmap">Get a weekly plan and a timetable</a></li>
-                </ul>
-            </li>
-            <li>
-                <h3>Show it</h3>
-                <p>Turn what you did into words an employer understands.</p>
-                <ul>
-                    <li><a href="/resume">Make a resume in your own language</a></li>
-                    <li><a href="/profile">Fill your LinkedIn profile</a></li>
-                    <li><a href="/ats">See if your resume fits a job</a></li>
-                </ul>
-            </li>
-            <li>
-                <h3>Get the job</h3>
-                <p>Write to the right people and practise before it counts.</p>
-                <ul>
-                    <li><a href="/cover-letter">Write to a recruiter</a></li>
-                    <li><a href="/interview">Practise interview questions</a></li>
-                    <li><a href="/mentor">Ask a mentor anything</a></li>
-                </ul>
-            </li>
-        </ol>
+    <section class="wrap doors">
+        <div>
+            <h2>I want to learn</h2>
+            <ul>
+                <li><a href="/learn"><strong>Start coding from zero</strong><span>Three questions, then your first lesson</span></a></li>
+                <li><a href="/tutor"><strong>Practise with the code tutor</strong><span>Write, run, and see what to do next</span></a></li>
+                <li><a href="/programs"><strong>Coding programs with output</strong><span>Prime, palindrome, patterns, in five languages</span></a></li>
+                <li><a href="/sanitizer"><strong>Ask anything about my code</strong><span>Paste it, find the mistake, understand it</span></a></li>
+                <li><a href="/roadmap"><strong>A plan for my weeks</strong><span>With a timetable for your calendar</span></a></li>
+            </ul>
+        </div>
+        <div>
+            <h2>I want a job</h2>
+            <ul>
+                <li><a href="/resume"><strong>Make my resume</strong><span>Write in your language, get it in English</span></a></li>
+                <li><a href="/questions"><strong>Interview questions and answers</strong><span>HR, Java, Python, SQL and more</span></a></li>
+                <li><a href="/interview"><strong>Practise an interview</strong><span>Type your answer, get honest feedback</span></a></li>
+                <li><a href="/profile"><strong>My Naukri and LinkedIn profile</strong><span>Also Indeed, GitHub and Upwork</span></a></li>
+                <li><a href="/ats"><strong>Does my resume fit this job?</strong><span>See which words are missing</span></a></li>
+            </ul>
+        </div>
+        <div>
+            <h2>I need it quickly</h2>
+            <ul>
+                <li><a href="/letters/resignation-letter"><strong>Resignation letter</strong><span>Fill in the blanks, copy, done</span></a></li>
+                <li><a href="/calculators/in-hand-salary"><strong>My in-hand salary</strong><span>From CTC to what reaches your bank</span></a></li>
+                <li><a href="/calculators/cgpa-to-percentage"><strong>CGPA to percentage</strong><span>With the rule of your board</span></a></li>
+                <li><a href="/letters"><strong>Leave, offer and other letters</strong><span>Fifteen ready letters</span></a></li>
+                <li><a href="/tracker"><strong>Keep track of my applications</strong><span>And know who to write to today</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="wrap own-words">
+        <div class="own-head">
+            <h2>Your English doesn't have to be perfect</h2>
+            <p class="lead">For your resume, write the way you talk, in any language. We turn it into clear English that an employer understands. Here is an example.</p>
+            <a class="button" href="/resume">Make my resume</a>
+        </div>
+        <figure class="swap">
+            <div class="swap-side">
+                <h3>1. You write this</h3>
+                <div class="chips" role="group" aria-label="See the example in another language">
+                    <button type="button" data-say="hi" aria-pressed="true" lang="hi">हिन्दी</button>
+                    <button type="button" data-say="hg" aria-pressed="false">Hinglish</button>
+                    <button type="button" data-say="ta" aria-pressed="false" lang="ta">தமிழ்</button>
+                    <button type="button" data-say="es" aria-pressed="false" lang="es">Español</button>
+                </div>
+                <div class="bubble me" aria-live="polite">
+                    <p data-text="hi" lang="hi">मैंने कॉलेज फेस्ट के लिए वेबसाइट बनाई, जिसमें स्टूडेंट रजिस्टर करते हैं। Java और MySQL से।</p>
+                    <p data-text="hg" lang="hi-Latn" hidden>maine college fest ke liye website banayi jisme student register karte hain, java aur mysql se</p>
+                    <p data-text="ta" lang="ta" hidden>கல்லூரி விழாவுக்கு ஒரு வெப்சைட் செய்தேன், மாணவர்கள் அதில் பதிவு செய்யலாம். Java, MySQL.</p>
+                    <p data-text="es" lang="es" hidden>hice una web para el festival de mi universidad donde se registran los alumnos, con java y mysql</p>
+                </div>
+            </div>
+            <div class="swap-side">
+                <h3>2. Your resume says this</h3>
+                <div class="swap-paper" lang="en">
+                    <strong>College Fest Website</strong>
+                    <span>Java, MySQL</span>
+                    <p>Built a website where students register for the college fest.</p>
+                </div>
+            </div>
+        </figure>
     </section>
 
     <section class="board">
@@ -101,16 +122,31 @@ for (let day = 1; day &lt;= 3; day++) {
         </div>
     </section>
 
-    <section class="wrap asked">
-        <h2>Questions people are shy to ask</h2>
-        <ul>
-            <li th:each="a : ${answers}" th:if="${#lists.contains({'how-to-start-learning-coding','is-coding-worth-it-with-ai','stuck-in-tutorials','weak-english-interview','no-reply-to-job-applications','learn-coding-without-computer-science-degree'}, a.slug)}">
-                <a th:href="${'/mentor/' + a.slug}" th:text="${a.question}">How do I start?</a></li>
-        </ul>
-        <a class="button quiet" href="/mentor">See all questions</a>
+    <section class="wrap lists">
+        <h2>Questions you'll meet sooner or later</h2>
+        <div class="lists-three">
+            <div>
+                <h3>In the interview</h3>
+                <ul><li th:each="t : ${topics}" th:if="${#lists.contains({'hr','java','python','javascript','sql','customer-support'}, t.slug)}">
+                    <a th:href="${'/questions/' + t.slug}" th:text="${t.questions[0].q}">Question</a></li></ul>
+                <a class="more" href="/questions">All interview questions</a>
+            </div>
+            <div>
+                <h3>In the coding round</h3>
+                <ul><li th:each="p : ${programs}" th:if="${#lists.contains({'prime-number','palindrome-number','fibonacci-series','star-pyramid','second-largest','anagram'}, p.slug)}">
+                    <a th:href="${'/programs/' + p.slug}" th:text="${p.name}">Program</a></li></ul>
+                <a class="more" href="/programs">All programs</a>
+            </div>
+            <div>
+                <h3>At night, in your head</h3>
+                <ul><li th:each="a : ${answers}" th:if="${#lists.contains({'how-to-start-learning-coding','is-coding-worth-it-with-ai','stuck-in-tutorials','weak-english-interview','no-reply-to-job-applications','learn-coding-without-computer-science-degree'}, a.slug)}">
+                    <a th:href="${'/mentor/' + a.slug}" th:text="${a.question}">How do I start?</a></li></ul>
+                <a class="more" href="/mentor">All mentor answers</a>
+            </div>
+        </div>
     </section>
 
-    <section th:replace="~{layout :: faq}"></section>
+    <th:block th:replace="~{layout :: faq}"></th:block>
 </main>
 <footer th:replace="~{layout :: footer}"></footer>
 </body>

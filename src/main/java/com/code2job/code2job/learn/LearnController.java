@@ -7,9 +7,12 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -66,10 +69,18 @@ public class LearnController {
 
     private final AiClient ai;
     private final Content content;
+    private final KnownAnswers known;
 
-    public LearnController(AiClient ai, Content content) {
+    public LearnController(AiClient ai, Content content, KnownAnswers known) {
         this.ai = ai;
         this.content = content;
+        this.known = known;
+    }
+
+    /** An answer we already wrote, or nothing. The tutor and the mentor ask here before they ask the AI. */
+    @GetMapping("/known")
+    public ResponseEntity<KnownAnswers.Found> known(@RequestParam String q, @RequestParam(required = false) String topic) {
+        return known.find(q, topic).map(ResponseEntity::ok).orElse(ResponseEntity.noContent().build());
     }
 
     /** One explanation per lesson, language and spoken language, shared by everyone. */

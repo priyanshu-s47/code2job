@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${ {'/js/runner.js','/js/program.js'} })}"></head>
+<body>
+<th:block th:replace="~{layout :: header}"></th:block>
+<main id="main">
+    <section class="wrap intro short">
+        <nav class="crumbs" aria-label="You are here"><a href="/programs">Coding programs</a></nav>
+        <h1 th:text="${program.name}">Prime number</h1>
+        <p class="lead" lang="en" th:text="${program.idea}">idea</p>
+    </section>
+    <section class="wrap program" id="program" th:attr="data-javascript=@{/runner/javascript.js},data-python=@{/runner/python.js}">
+        <div class="program-side">
+            <h2>How it works</h2>
+            <ol class="plain-steps" lang="en"><li th:each="s : ${program.steps}" th:text="${s}">step</li></ol>
+            <h2>Output</h2>
+            <pre class="printed" th:text="${program.output}">output</pre>
+            <div class="bubble mentor">
+                <p><strong>Next question in the interview</strong></p>
+                <p lang="en" th:text="${program.next}">next</p>
+            </div>
+        </div>
+        <div class="program-code">
+            <div class="choices" role="tablist" aria-label="Choose a language">
+                <button type="button" role="tab" data-lang="python" aria-selected="true">Python</button>
+                <button type="button" role="tab" data-lang="java" aria-selected="false">Java</button>
+                <button type="button" role="tab" data-lang="javascript" aria-selected="false">JavaScript</button>
+                <button type="button" role="tab" data-lang="c" aria-selected="false">C</button>
+                <button type="button" role="tab" data-lang="cpp" aria-selected="false">C++</button>
+            </div>
+            <pre class="code-block" tabindex="0" th:each="c : ${program.code}" th:attr="data-code=${c.key}" th:hidden="${c.key != 'python'}" th:text="${c.value}">code</pre>
+            <div class="actions" id="programActions">
+                <button class="button" type="button" id="run">Run</button>
+                <button class="button quiet" type="button" id="try">Change it in the tutor</button>
+            </div>
+            <p class="error" role="alert" id="error"></p>
+            <div id="output" class="output" aria-live="polite" hidden></div>
+            <p class="bubble mentor">Now close the code and write it from memory. That's when you learn it. <a th:href="${'/programs/' + nextProgram.slug}"><span>Next program:</span> <span th:text="${nextProgram.name}">Next</span></a></p>
+        </div>
+    </section>
+
+    <th:block th:replace="~{layout :: faq}"></th:block>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

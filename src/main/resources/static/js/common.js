@@ -1,6 +1,50 @@
 /* Shared helpers. Everything from the AI is added as text, never as HTML. */
 const C2J = (() => {
 
+    /* ---------- language ---------- */
+
+    const PREFIX = document.documentElement.dataset.prefix || "";
+    const WORDS = window.C2J_WORDS || {};
+    const literal = text => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    // "Hint: {0}" also fits "Hint: use a loop". What stands at {0} is translated too, when we know it.
+    const PATTERNS = Object.entries(WORDS).filter(([english]) => english.includes("{0}"))
+        .map(([english, said]) => [new RegExp("^" + english.split(/\{\d\}/).map(literal).join("([\\s\\S]+?)") + "$"), said]);
+
+    function t(text) {
+        const english = text.trim();
+        if (!english || !PREFIX) return text;
+        if (WORDS[english]) return text.replace(english, () => WORDS[english]);
+        for (const [pattern, said] of PATTERNS) {
+            const m = pattern.exec(english);
+            if (m) return said.replace(/\{(\d)\}/g, (_, i) => t(m[Number(i) + 1]));
+        }
+        return text;
+    }
+
+    const link = path => PREFIX + path;
+
+    /* Scripts write English. This puts it into the visitor's language before it is painted, and leaves code and people's own text alone. */
+    const OWN = "pre, code, textarea, output, .sheet-page, .bubble.me, [translate=no]";
+    function translateNode(node) {
+        if (node.nodeType === Node.TEXT_NODE) {
+            if (node.parentElement?.closest(OWN)) return;
+            const said = t(node.data);
+            if (said !== node.data) node.data = said;
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+            for (const name of ["placeholder", "aria-label", "title"]) if (node.hasAttribute(name)) {
+                const said = t(node.getAttribute(name));
+                if (said !== node.getAttribute(name)) node.setAttribute(name, said);
+            }
+            if (node.matches("a[href^='/']") && !node.hreflang && !node.getAttribute("href").startsWith(PREFIX + "/")) node.setAttribute("href", link(node.getAttribute("href")));
+            if (!node.matches(OWN)) node.childNodes.forEach(translateNode);
+        }
+    }
+    if (PREFIX) new MutationObserver(changes => changes.forEach(change =>
+        change.type === "childList" ? change.addedNodes.forEach(translateNode) : translateNode(change.target)))
+        .observe(document.body, {childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["placeholder"]});
+
+    /* ---------- small helpers ---------- */
+
     const $ = (selector, root = document) => root.querySelector(selector);
     const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
@@ -78,6 +122,20 @@ const C2J = (() => {
         return button;
     }
 
+    /** An answer we already wrote, or null. Costs no AI. */
+    async function known(question, topic = "") {
+        try {
+            const response = await fetch("/api/known?" + new URLSearchParams({q: question.slice(0, 200), topic}));
+            return response.status === 200 ? await response.json() : null;
+        } catch { return null; }
+    }
+
+    /** Hands a program to the tutor's free practice. It stays in this browser tab. */
+    function openInTutor(lang, code) {
+        try { sessionStorage.setItem("c2j-code", JSON.stringify({lang, code})); } catch { /* the tutor just opens empty */ }
+        location.href = link("/tutor#" + lang);
+    }
+
     /* Drafts live in this browser only. Storage can be full or blocked, and the tools must still work. */
     const store = {
         get(key) {
@@ -146,11 +204,67 @@ const C2J = (() => {
         if (open) { toggleGroup(open, false); $("button", open).focus(); }
     });
 
+    /* ---------- search: one small list, searched in the browser ---------- */
+
+    const search = $("#search");
+    const box = $("#searchText");
+    const found = $("#found");
+    let everything = null;
+    const plain = text => text.toLowerCase().normalize("NFKC");
+
+    async function openSearch() {
+        search.showModal();
+        box.select();
+        everything ||= fetch(link("/search.json")).then(r => r.json()).then(list => list.map(([title, path, kind, words]) =>
+            ({title, path, kind, name: plain(title), all: plain(title + " " + kind + " " + words)}))).catch(() => { everything = null; return []; });
+        showFound();
+    }
+
+    async function showFound() {
+        const list = await everything || [];
+        const asked = plain(box.value).split(/[^\p{L}\p{M}\p{N}+#]+/u).filter(Boolean);
+        const score = e => asked.reduce((sum, word) => sum + (e.name.split(" ").includes(word) ? 5 : e.name.includes(word) ? 3 : e.all.includes(word) ? 1 : -4), e.path.includes("#") ? -1 : 0);
+        const hits = asked.length ? list.map(e => [score(e), e]).filter(([n]) => n > 0).sort((a, b) => b[0] - a[0]).slice(0, 12).map(([, e]) => e)
+            : list.filter(e => ["/resume", "/calculators/in-hand-salary", "/questions/hr", "/letters/resignation-letter", "/programs/prime-number", "/learn/python"].includes(e.path));
+        found.replaceChildren(...hits.map(e => el("li", {}, el("a", {href: link(e.path), onclick: () => search.close()}, el("strong", {}, e.title), el("span", {}, e.kind)))),
+            asked.length ? el("li", {}, el("a", {href: "/mentor", onclick: () => { try { sessionStorage.setItem("c2j-question", box.value); } catch { /* opens empty */ } }},
+                el("strong", {}, "Ask the mentor this question"), el("span", {}, "AI"))) : "");
+    }
+
+    if (search) {
+        $("[data-search]").addEventListener("click", openSearch);
+        box.addEventListener("input", showFound);
+        box.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); $("a", found)?.click(); } });
+        search.addEventListener("click", event => { if (event.target === search) search.close(); });
+        document.addEventListener("keydown", event => {
+            if (event.key === "/" && !event.target.closest("input, textarea, select, [contenteditable]")) { event.preventDefault(); openSearch(); }
+        });
+    }
+
+    /* ---------- language of the site ---------- */
+
+    $$("a[data-code]").forEach(a => a.addEventListener("click", () => store.set("site-language", a.dataset.code)));
+    document.addEventListener("click", event => { const pick = $(".lang-pick[open]"); if (pick && !pick.contains(event.target)) pick.open = false; });
+
+    const inOwnLanguage = $(`.lang-pick a[data-code="${PREFIX.slice(1) || "en"}"]`);
+    $$("select[name=explainIn]").forEach(select => {
+        const option = [...select.options].find(o => o.value.includes(inOwnLanguage?.textContent || "English"));
+        if (option) select.value = option.value;
+    });
+
+    // Offer the visitor's own language once. Never switch without asking.
+    const mine = !PREFIX && !store.get("site-language") && navigator.languages?.map(l => l.slice(0, 2)).find(l => l !== "en");
+    const offer = mine && $(`.lang-pick a[data-code="${mine}"]`);
+    const INVITE = {hi: "यह साइट हिन्दी में भी है।", bn: "এই সাইট বাংলাতেও আছে।", mr: "ही साइट मराठीतही आहे.", te: "ఈ సైట్ తెలుగులో కూడా ఉంది.", ta: "இந்தத் தளம் தமிழிலும் உள்ளது.", gu: "આ સાઇટ ગુજરાતીમાં પણ છે.", es: "Este sitio también está en español."};
+    if (offer) $(".top").after(el("div", {class: "offer", lang: mine}, el("span", {}, INVITE[mine]),
+        el("a", {class: "button small", href: offer.getAttribute("href"), hreflang: mine, onclick: () => store.set("site-language", mine)}, offer.textContent),
+        el("button", {class: "link", type: "button", onclick: event => { store.set("site-language", "en"); event.target.parentElement.remove(); }}, "Stay in English")));
+
     // Fonts arrive after the page is readable.
     $$("link[data-fonts]").forEach(link => link.media = "all");
 
     $("[data-clear-drafts]")?.addEventListener("click", event => {
-        if (!confirm("Delete your resume, plan, lessons and drafts from this browser? This cannot be undone.")) return;
+        if (!confirm(t("Delete your resume, plan, lessons and drafts from this browser? This cannot be undone."))) return;
         store.clear();
         event.target.replaceWith("Deleted. Reload the page to start fresh.");
     });
@@ -171,5 +285,5 @@ const C2J = (() => {
         button.addEventListener("click", () => fill(document.getElementById(button.dataset.useResume), resumeText()));
     });
 
-    return {$, $$, el, list, request, post, postOnce, busy, copyButton, store, remember, resumeText};
+    return {$, $$, el, list, t, link, request, post, postOnce, known, openInTutor, busy, copyButton, store, remember, resumeText};
 })();

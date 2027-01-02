@@ -76,8 +76,11 @@ public class SanitizerService {
 
         String instructions = TUTOR + "Answer the learner's question about their code.\n" + inLanguage(request.explainIn());
 
+        String before = request.previousQuestion() == null || request.previousQuestion().isBlank() ? ""
+                : "\n\nEarlier I asked: " + request.previousQuestion() + "\nYou said: " + request.previousAnswer();
+
         return ai.ask(instructions,
-                "My code, with line numbers:\n" + numbered(request.code()) + "\n\nMy question: " + request.question(),
+                "My code, with line numbers:\n" + numbered(request.code()) + before + "\n\nMy question: " + request.question(),
                 Answer.class);
     }
 

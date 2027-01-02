@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${ {'/js/calculator.js'} })}"></head>
+<body>
+<th:block th:replace="~{layout :: header}"></th:block>
+<main id="main">
+    <section class="wrap intro short">
+        <nav class="crumbs" aria-label="You are here"><a href="/calculators">Calculators</a></nav>
+        <h1 th:text="${page.menu}">Salary</h1>
+        <p class="lead" th:text="${page.description}">What it does</p>
+    </section>
+    <div class="wrap calc">
+        <form class="panel" id="calc" th:attr="data-calc=${#strings.substringAfter(page.path, '/calculators/')}" th:switch="${page.menu}" novalidate>
+            <th:block th:case="'In-hand salary'">
+                <div class="field"><label for="ctc">Yearly CTC in rupees</label><input id="ctc" name="ctc" type="number" inputmode="decimal" value="800000" min="0" step="10000"></div>
+                <div class="field"><label for="bonus">Of this, yearly bonus or variable pay</label><input id="bonus" name="bonus" type="number" inputmode="decimal" value="0" min="0" step="5000"><span class="help">It is usually paid once a year, so it isn't in your monthly pay.</span></div>
+                <div class="field"><label for="basic">Basic pay, percent of CTC</label><input id="basic" name="basic" type="number" inputmode="decimal" value="50" min="10" max="100"><span class="help">Since the new labour rules, usually 50.</span></div>
+                <fieldset><legend>How is PF deducted?</legend><div class="choices"><label><input type="radio" name="pf" value="limit" checked><span>Up to the limit, ₹3,000 a month</span></label><label><input type="radio" name="pf" value="full"><span>12% of full basic pay</span></label><label><input type="radio" name="pf" value="none"><span>No PF</span></label></div></fieldset>
+                <fieldset><legend>Is gratuity part of the CTC?</legend><div class="choices"><label><input type="radio" name="gratuity" value="yes" checked><span>Yes</span></label><label><input type="radio" name="gratuity" value="no"><span>No</span></label></div></fieldset>
+                <div class="field"><label for="pt">Professional tax a month</label><input id="pt" name="pt" type="number" inputmode="decimal" value="200" min="0"><span class="help">₹200 in many states, 0 in some.</span></div>
+            </th:block>
+            <th:block th:case="'CGPA to percentage'">
+                <div class="field"><label for="cgpa">CGPA</label><input id="cgpa" name="cgpa" type="number" inputmode="decimal" value="8.2" min="0" max="10" step="0.01"></div>
+                <fieldset><legend>Which rule does your board use?</legend><div class="choices"><label><input type="radio" name="rule" value="9.5" checked><span>CGPA × 9.5</span></label><label><input type="radio" name="rule" value="10"><span>CGPA × 10</span></label><label><input type="radio" name="rule" value="minus"><span>(CGPA − 0.75) × 10</span></label></div></fieldset>
+                <div class="field"><label for="percent">Or the other way: percentage</label><input id="percent" name="percent" type="number" inputmode="decimal" value="" min="0" max="100" step="0.01"></div>
+            </th:block>
+            <th:block th:case="'Salary hike'">
+                <div class="field"><label for="old">Present yearly salary</label><input id="old" name="old" type="number" inputmode="decimal" value="500000" min="0" step="10000"></div>
+                <div class="field"><label for="new">New yearly salary</label><input id="new" name="new" type="number" inputmode="decimal" value="650000" min="0" step="10000"></div>
+                <div class="field"><label for="hike">Or the hike in percent</label><input id="hike" name="hike" type="number" inputmode="decimal" value="" step="1"></div>
+            </th:block>
+            <th:block th:case="'Last working day'">
+                <div class="field"><label for="start">Day you resign</label><input id="start" name="start" type="date"></div>
+                <div class="field"><label for="days">Notice period in days</label><input id="days" name="days" type="number" inputmode="decimal" value="30" min="0" max="365"></div>
+                <div class="field"><label for="less">Days taken off (leave or buyout)</label><input id="less" name="less" type="number" inputmode="decimal" value="0" min="0" max="365"></div>
+            </th:block>
+            <th:block th:case="'Total experience'">
+                <div id="jobs" class="stack"></div>
+                <div><button class="button quiet small" type="button" id="addJob">Add another job</button></div>
+            </th:block>
+            <th:block th:case="'Attendance 75%'">
+                <div class="field"><label for="held">Classes held so far</label><input id="held" name="held" type="number" inputmode="decimal" value="70" min="0"></div>
+                <div class="field"><label for="went">Classes you attended</label><input id="went" name="went" type="number" inputmode="decimal" value="50" min="0"></div>
+                <div class="field"><label for="need">Attendance you need, percent</label><input id="need" name="need" type="number" inputmode="decimal" value="75" min="1" max="99"></div>
+            </th:block>
+        </form>
+        <div class="calc-answer" id="answer" aria-live="polite"></div>
+    </div>
+    <section class="wrap also">
+        <h2>Other calculators</h2>
+        <ul><li th:each="c : ${calculators}" th:if="${c.path != page.path}"><a th:href="${c.path}" th:text="${c.menu}">Salary</a></li></ul>
+    </section>
+
+    <th:block th:replace="~{layout :: faq}"></th:block>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

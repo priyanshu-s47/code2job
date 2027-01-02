@@ -35,7 +35,15 @@
         <dl><div th:each="m : ${guide.mistakes}"><dt th:text="${m[0]}">mistake</dt><dd th:text="${m[1]}">fix</dd></div></dl>
     </section>
 
-    <section th:replace="~{layout :: faq}"></section>
+    <section class="wrap read-on">
+        <h2>Go further, free</h2>
+        <ul class="ticks">
+            <li><a th:href="${guide.more[1]}" target="_blank" rel="noopener" th:text="${guide.more[0]}">Official tutorial</a></li>
+            <li><a href="/programs">Coding programs with output</a></li>
+            <li th:each="t : ${topics}" th:if="${t.slug == guide.slug}"><a th:href="${'/questions/' + t.slug}" lang="en" th:text="${t.title}">Interview questions</a></li>
+        </ul>
+    </section>
+    <th:block th:replace="~{layout :: faq}"></th:block>
 </main>
 <footer th:replace="~{layout :: footer}"></footer>
 </body>

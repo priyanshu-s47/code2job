@@ -1,0 +1,15 @@
+# For render.com: New > Blueprint > choose this repository. Render reads this file and builds the Dockerfile.
+# It asks you for the values marked "sync: false", so no key is ever written here.
+services:
+  - type: web
+    name: code2job
+    runtime: docker
+    plan: free
+    healthCheckPath: /robots.txt
+    envVars:
+      - key: SITE_URL
+        sync: false
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GOOGLE_API_KEY
+        sync: false

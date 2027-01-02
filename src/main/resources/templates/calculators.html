@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${ {} })}"></head>
+<body>
+<th:block th:replace="~{layout :: header}"></th:block>
+<main id="main">
+    <section class="wrap intro">
+        <h1>Quick answers in numbers</h1>
+        <p class="lead">What will reach my bank account? What is my percentage? When is my last day?</p>
+    </section>
+    <section class="wrap index"><ul class="index-list"><li th:each="c : ${calculators}"><a th:href="${c.path}"><strong th:text="${c.menu}">Salary</strong><span th:text="${c.faqs[0].question}">What</span></a></li></ul></section>
+
+    <th:block th:replace="~{layout :: faq}"></th:block>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

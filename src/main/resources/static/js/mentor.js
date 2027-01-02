@@ -1,5 +1,5 @@
 (() => {
-    const {$, $$, el, list, post, busy} = C2J;
+    const {$, $$, el, post, known: written, busy} = C2J;
     const form = $("#mentorForm");
     const box = $("#question");
     const talk = $("#talk");
@@ -50,10 +50,12 @@
         const button = $("button", form);
         if (!question) { box.focus(); return; }
         const match = last ? null : known(question);
+        let ready = null;
         busy(button, "Thinking", error, async () => {
             const mine = say("me", question);
             box.value = "";
-            if (!match) {
+            if (!match && !last) ready = await written(question);
+            if (!match && !ready) {
                 try {
                     await askAi(question);
                     box.placeholder = "Ask more about this, or something new";
@@ -68,8 +70,10 @@
             const more = el("button", {class: "link", type: "button"}, "That's not it, ask the AI mentor");
             const problem = el("p", {class: "error", role: "alert"});
             more.addEventListener("click", () => busy(more, "Thinking", problem, async () => { await askAi(question); more.remove(); }));
-            say("mentor", el("p", {}, el("strong", {}, $("summary", match).textContent)), el("p", {}, $("p", match).textContent),
+            if (match) say("mentor", el("p", {}, el("strong", {}, $("summary", match).textContent)), el("p", {}, $("p", match).textContent),
                 el("div", {class: "actions"}, el("a", {class: "button", href: $("a", match).getAttribute("href")}, "See the steps"), more), problem);
+            else say("mentor", el("p", {}, el("strong", {}, ready.question)), el("p", {class: "text"}, ready.answer), ready.code ? el("pre", {class: "code-block", tabIndex: 0}, ready.code) : null,
+                el("div", {class: "actions"}, el("a", {class: "button", href: ready.path}, "More questions like this"), more), problem);
         });
     });
     box.addEventListener("keydown", event => {

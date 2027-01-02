@@ -67,7 +67,7 @@ public class RequestLimitFilter extends OncePerRequestFilter {
 
     /** Running code and making a PDF cost us no AI, and someone who practises does it often, so they count apart. */
     private boolean overLimit(String visitor, String path) {
-        boolean light = path.equals("/api/run") || path.equals("/api/resume/pdf") || path.equals("/api/resume/docx");
+        boolean light = path.equals("/api/run") || path.equals("/api/known") || path.equals("/api/resume/pdf") || path.equals("/api/resume/docx");
         long now = System.currentTimeMillis() / 60_000;
         Minute minute = current;
         if (minute.number() != now) {

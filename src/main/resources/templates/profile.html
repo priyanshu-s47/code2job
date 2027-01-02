@@ -5,17 +5,31 @@
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main">
     <section class="wrap intro">
-        <h1>Introduce yourself well, online and in person</h1>
-        <p class="lead">Get LinkedIn headlines, an About section, and a 60-second answer to "Tell me about yourself".</p>
+        <nav class="crumbs" aria-label="You are here" th:if="${site}"><a href="/profile">Job profiles</a></nav>
+        <h1 th:text="${site == null ? 'A profile that gets you found' : site.name}">Profile</h1>
+        <p class="lead" th:text="${site == null ? 'Naukri, LinkedIn, Indeed and the others all want different things. Write about yourself once, and get the right text for each.' : site.why}">Why</p>
     </section>
     <form class="wrap panel tool" data-tool="profile" novalidate>
+        <fieldset>
+            <legend>Where is your profile?</legend>
+            <div class="choices"><label th:each="s,i : ${sites}"><input type="radio" name="site" th:value="${s.slug}" th:checked="${site == null ? i.first : site.slug == s.slug}"><span th:text="${s.name}">LinkedIn</span></label></div>
+        </fieldset>
         <div class="field"><label for="role">Role you want</label><input id="role" name="role" maxlength="200" placeholder="Frontend developer, HR executive, accountant..."></div>
         <div th:replace="~{layout :: background('background', 'About you', 'Paste your resume, or write about your studies, work and projects')}"></div>
         <div class="actions"><button class="button" type="submit">Write my profile</button></div>
         <p class="error" role="alert"></p>
     </form>
     <section class="wrap result" id="result" aria-live="polite"></section>
-    <section th:replace="~{layout :: faq}"></section>
+    <section class="wrap checklists">
+        <h2>Check your profile yourself</h2>
+        <p class="lead">Tick what you have done. No AI needed.</p>
+        <div th:each="s : ${sites}" th:attr="data-site=${s.slug}" th:hidden="${site == null ? s.slug != 'linkedin' : s.slug != site.slug}">
+            <h3 th:text="${s.name}">LinkedIn</h3>
+            <ul><li th:each="c : ${s.checklist}"><label><input type="checkbox"> <span th:text="${c}">A clear photo</span></label></li></ul>
+        </div>
+    </section>
+
+    <th:block th:replace="~{layout :: faq}"></th:block>
 </main>
 <footer th:replace="~{layout :: footer}"></footer>
 </body>

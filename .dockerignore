@@ -1,0 +1,6 @@
+# Only what the build needs goes into Docker. Secrets and old builds stay outside.
+*
+!pom.xml
+!src
+src/test
+src/main/java/com/example

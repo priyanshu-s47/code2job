@@ -9,6 +9,7 @@
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <meta name="theme-color" content="#12382f">
     <link rel="canonical" th:href="${url}">
+    <th:block th:if="${#lists.size(translations) > 1}"><link rel="alternate" th:each="l : ${translations}" th:hreflang="${l.tag}" th:href="${siteUrl + l.prefix + (page.path == '/' and l.code != 'en' ? '' : page.path)}"></th:block>
     <link rel="icon" type="image/svg+xml" th:href="@{/images/icon.svg}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Code2Job">
@@ -22,46 +23,72 @@
     <!-- Loaded as "print" first, so the page never waits for fonts. common.js switches it on. -->
     <link rel="stylesheet" data-fonts media="print" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&amp;family=Laila:wght@600;700&amp;display=swap">
     <script type="application/ld+json" th:utext="${structuredData}"></script>
+    <script defer th:if="${lang != 'en'}" th:src="${'/' + lang + '/words.js'}"></script>
     <script defer th:src="@{/js/common.js}"></script>
     <script defer th:each="s : ${scripts}" th:src="@{${s}}"></script>
 </head>
 
 <body>
-<th:block th:fragment="header">
+<th:block th:fragment="header" th:with="here=${page == null ? '/' : page.path}, now=${T(com.code2job.code2job.web.Words).language(lang)}">
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
         <div class="wrap top-row">
-            <a class="logo" href="/">Code<span>2</span>Job</a>
-            <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+            <a class="logo" href="/" aria-label="Code2Job home">Code<span>2</span>Job</a>
             <nav id="menu" aria-label="Main">
                 <div class="menu-group" th:each="g : ${T(com.code2job.code2job.web.SitePage).GROUPS}">
                     <button type="button" aria-expanded="false" th:text="${g}">Learn</button>
                     <ul>
                         <li th:each="p : ${T(com.code2job.code2job.web.SitePage).ALL}" th:if="${p.group == g}"><a th:href="${p.path}" th:text="${p.menu}"
-                            th:attr="aria-current=${page != null and p.path == page.path ? 'page' : null}">Tool</a></li>
+                            th:attr="aria-current=${p.path == here ? 'page' : null}">Tool</a></li>
                     </ul>
                 </div>
                 <a class="menu-mentor" href="/mentor">Ask a mentor</a>
             </nav>
+            <div class="top-tools">
+                <button class="search-button" type="button" data-search aria-label="Search the site"><span>Search</span></button>
+                <details class="lang-pick">
+                    <summary aria-label="Change the language of the site" th:text="${now.name}">English</summary>
+                    <ul><li th:each="l : ${T(com.code2job.code2job.web.Words).LANGUAGES}"><a th:href="${l.prefix.empty ? here : l.prefix + (here == '/' ? '' : here)}" th:hreflang="${l.tag}" th:lang="${l.tag}"
+                        th:data-code="${l.code}" th:text="${l.name}" th:attr="aria-current=${l.code == now.code ? 'true' : null}">English</a></li></ul>
+                </details>
+                <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+            </div>
         </div>
     </header>
+    <dialog id="search" class="search" aria-label="Search the site">
+        <form method="dialog">
+            <input type="search" id="searchText" autocomplete="off" placeholder="Try: salary, palindrome, resignation" aria-label="What are you looking for?">
+            <button class="button quiet small">Close</button>
+        </form>
+        <ul id="found" aria-live="polite"></ul>
+    </dialog>
 </th:block>
 
-<section th:fragment="faq" class="wrap faq">
-    <h2>Common questions</h2>
-    <div>
-        <details th:each="f,i : ${page.faqs}" name="faq" th:open="${i.first}">
-            <summary th:text="${f.question}">Question</summary>
-            <p th:text="${f.answer}">Answer</p>
-        </details>
-        <p class="faq-more">Something else on your mind? <a href="/mentor">Ask a mentor</a></p>
-    </div>
-</section>
+<th:block th:fragment="faq">
+    <section class="wrap faq" th:if="${!page.faqs.empty}">
+        <h2>Common questions</h2>
+        <div>
+            <details th:each="f,i : ${page.faqs}" name="faq" th:open="${i.first}">
+                <summary th:text="${f.question}">Question</summary>
+                <p th:text="${f.answer}">Answer</p>
+            </details>
+            <p class="faq-more">Something else on your mind? <a href="/mentor">Ask a mentor</a></p>
+        </div>
+    </section>
+    <section class="wrap also" th:if="${page.path != '/' and !#lists.isEmpty(near)}">
+        <h2>People also ask</h2>
+        <ul><li th:each="a : ${near}"><a th:href="${'/mentor/' + a.slug}" th:text="${a.question}">How do I start?</a></li></ul>
+    </section>
+</th:block>
 
 <footer th:fragment="footer" class="bottom">
-    <div class="wrap">
+    <div class="wrap foot-ask">
+        <p>Didn't find it? Ask in your own words.</p>
+        <a class="button" href="/mentor">Ask a mentor</a>
+    </div>
+    <div class="wrap foot-links">
         <div class="foot-about">
-            <a class="logo" href="/">Code<span>2</span>Job</a>
+            <a class="logo" href="/" aria-label="Code2Job home">Code<span>2</span>Job</a>
             <p>Free help for anyone who wants to learn coding and find work. Always read what the AI wrote before you use it.</p>
         </div>
         <div th:each="g : ${T(com.code2job.code2job.web.SitePage).GROUPS}">
@@ -70,8 +97,12 @@
         </div>
         <div th:if="${guides}">
             <h2>Languages</h2>
-            <ul><li th:each="g : ${guides}"><a th:href="${'/learn/' + g.slug}" th:text="${'Learn ' + g.name}">Learn Python</a></li></ul>
+            <ul><li th:each="g : ${guides}"><a th:href="${'/learn/' + g.slug}" th:text="${g.name}">Python</a></li></ul>
         </div>
+        <nav class="foot-row" aria-label="Interview questions" th:if="${topics}"><strong>Interview questions</strong>
+            <a th:each="t : ${topics}" th:href="${'/questions/' + t.slug}" th:text="${t.name}">Java</a></nav>
+        <nav class="foot-row" aria-label="This site in your language"><strong>This site in your language</strong>
+            <a th:each="l : ${T(com.code2job.code2job.web.Words).LANGUAGES}" th:href="${l.prefix.empty ? '/' : l.prefix}" th:hreflang="${l.tag}" th:lang="${l.tag}" th:data-code="${l.code}" th:text="${l.name}">English</a></nav>
         <p class="foot-note">Your drafts and progress stay in this browser. AI answers come from an outside AI service, which may keep the text under its own rules. We take emails, phone numbers and links out of resumes and questions first, and hide passwords in code.
             <button class="link" type="button" data-clear-drafts>Delete everything saved here</button></p>
     </div>

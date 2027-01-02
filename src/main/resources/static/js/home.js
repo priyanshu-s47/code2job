@@ -1,10 +1,18 @@
 (() => {
-    const {$, $$, el, store} = C2J;
+    const {$, $$, el, link, store} = C2J;
 
     /* ---------- "Tell us in your own words" ---------- */
 
     // Plain word lists, so the first answer is instant and costs nothing. Whatever we don't understand goes to the mentor.
     const WAYS = [
+        {words: /resign|istifa|इस्तीफ|त्यागपत्र|renuncia/i, say: "Here is a ready resignation letter. Fill in the blanks and copy it.", links: [["/letters/resignation-letter", "Write my resignation"], ["/calculators/notice-period", "Find my last working day"]]},
+        {words: /\bleave\b|chutti|छुट्टी|sick|application for/i, say: "These letters are nearly finished. Fill in your dates and copy.", links: [["/letters/sick-leave-application", "Sick leave"], ["/letters/leave-application", "Other leave"]]},
+        {words: /salary|ctc|in.?hand|take.?home|\bhike|वेतन|सैलरी|tankha|sueldo/i, say: "Enter the yearly amount and see what reaches your bank each month.", links: [["/calculators/in-hand-salary", "My in-hand salary"], ["/calculators/salary-hike", "Salary hike"]]},
+        {words: /cgpa|percentage|प्रतिशत/i, say: "Choose the rule of your board and get your percentage.", links: [["/calculators/cgpa-to-percentage", "CGPA to percentage"]]},
+        {words: /attendance|हाज़िरी|हाजिरी/i, say: "See how many classes you can still miss, or must attend.", links: [["/calculators/attendance", "Check my attendance"]]},
+        {words: /palindrome|prime number|fibonacci|factorial|armstrong|pattern|program for|program of/i, say: "That one is ready in five languages, with an explanation and a Run button.", links: [["/programs", "See all programs"]]},
+        {words: /naukri|नौकरी डॉट|indeed|internshala|upwork|fiverr|git ?hub/i, say: "Write about yourself once, and get the right text for each site.", links: [["/profile", "Write my profile"]]},
+        {words: /(interview|java|python|sql|react|hr).*(question|sawal|सवाल)|(question|sawal|सवाल).*(interview|java|python|sql|react|hr)/i, say: "Short answers you can say in your own words. Practise them one by one.", links: [["/questions", "Interview questions"], ["/interview", "Practise an interview"]]},
         {words: /resume|résumé|\bcv\b|bio-?data|curr[ií]culum|रिज़?्?यू?मे|रेज़?्यूमे|बायोडाटा|সিভি|রেজ্?যুমে|ரெஸ்யூ|రెజ్యూ|ರೆಸ್ಯೂ|റെസ്യൂ|રેઝ્યુ|سي.?في/i,
             say: "Let's make your resume. Write about yourself in any language, we write it in English.", links: [["/resume", "Make my resume"], ["/ats", "Check it against a job"]]},
         {words: /interview|entrevista|इंटरव्यू|साक्षात्कार|நேர்காணல்|ఇంటర్వ్యూ|ইন্টারভিউ|introduce|introduction/i,
@@ -35,7 +43,7 @@
         const ask = el("button", {class: way ? "link" : "button", type: "button", onclick: () => {
             // Handed over inside this browser tab, not in the address, because people write personal things.
             try { sessionStorage.setItem("c2j-question", text); } catch { /* the mentor page just opens empty */ }
-            location.href = "/mentor";
+            location.href = link("/mentor");
         }}, way ? "Ask the mentor instead" : "Ask the mentor");
         reply.replaceChildren(el("div", {class: "bubble mentor"},
             el("p", {}, way ? way.say : "That's a question for the mentor. You get an answer in the language you wrote in."),
@@ -61,7 +69,7 @@
     const plan = store.get("plan");
     const resume = store.get("resume")?.resume;
     const done = lessons?.done?.[lessons.lang]?.length || 0;
-    const next = done && names[lessons.lang] ? [`Welcome back. You finished ${done} ${names[lessons.lang]} ${done === 1 ? "lesson" : "lessons"}.`, "/tutor", "Next lesson"]
+    const next = done && names[lessons.lang] ? [`Welcome back. Lessons you finished in ${names[lessons.lang]}: ${done}.`, "/tutor", "Next lesson"]
         : plan?.reply?.plan?.length ? [`Welcome back. Your plan has ${plan.reply.plan.length} weeks, and ${Object.values(plan.done || {}).filter(Boolean).length} are done.`, "/roadmap", "Open my plan"]
         : resume?.fullName ? ["Welcome back. Your resume is still here.", "/resume", "Continue my resume"] : null;
     if (next) {

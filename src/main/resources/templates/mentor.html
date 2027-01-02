@@ -27,13 +27,13 @@
                 <details th:each="a : ${answers}" th:if="${a.topic == topic}" th:attr="data-words=${a.question + ' ' + a.words}" th:id="${a.slug}">
                     <summary th:text="${a.question}">Question</summary>
                     <p th:text="${a.summary}">Short answer</p>
-                    <a th:href="${'/mentor/' + a.slug}" th:attr="aria-label=${'Steps for: ' + a.question}">See the steps</a>
+                    <a th:href="${'/mentor/' + a.slug}">See the steps</a>
                 </details>
             </div>
         </div>
     </section>
 
-    <section th:replace="~{layout :: faq}"></section>
+    <th:block th:replace="~{layout :: faq}"></th:block>
 </main>
 <footer th:replace="~{layout :: footer}"></footer>
 </body>
