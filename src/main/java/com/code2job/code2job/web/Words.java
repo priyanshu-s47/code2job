@@ -11,6 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.regex.MatchResult;
 import java.util.regex.Pattern;
@@ -22,8 +23,21 @@ import java.util.regex.Pattern;
 @Component
 public class Words {
 
-    /** tag goes into the html lang attribute, explainIn is the matching choice in the "Explain in" lists. */
-    public record Language(String code, String tag, String name, String explainIn) {
+    /** tag goes into the html lang attribute, explainIn is the matching choice in the "Explain in" lists. from: the language this one is written from, by Romanizer. */
+    public record Language(String code, String tag, String name, String explainIn, String from) {
+        Language(String code, String tag, String name, String explainIn) {
+            this(code, tag, name, explainIn, null);
+        }
+
+        /** An Indian language in English letters. */
+        public boolean roman() {
+            return tag.endsWith("-Latn");
+        }
+
+        public boolean rightToLeft() {
+            return code.equals("ur");
+        }
+
         public String prefix() {
             return code.equals("en") ? "" : "/" + code;
         }
@@ -38,7 +52,14 @@ public class Words {
             new Language("te", "te", "తెలుగు", "Telugu (తెలుగు)"),
             new Language("ta", "ta", "தமிழ்", "Tamil (தமிழ்)"),
             new Language("gu", "gu", "ગુજરાતી", "Gujarati (ગુજરાતી)"),
-            new Language("es", "es", "Español", "Spanish (Español)"));
+            new Language("ur", "ur", "اردو", "Urdu (اردو)"),
+            new Language("es", "es", "Español", "Spanish (Español)"),
+            new Language("banglish", "bn-Latn", "Banglish", "Banglish (Bengali in English letters)", "bn"),
+            new Language("minglish", "mr-Latn", "Minglish", "Minglish (Marathi in English letters)", "mr"),
+            new Language("tenglish", "te-Latn", "Tenglish", "Tenglish (Telugu in English letters)", "te"),
+            new Language("tanglish", "ta-Latn", "Tanglish", "Tanglish (Tamil in English letters)", "ta"),
+            new Language("gujlish", "gu-Latn", "Gujlish", "Gujlish (Gujarati in English letters)", "gu"),
+            new Language("spanglish", "es-US", "Spanglish", "Spanglish (Spanish mixed with English)"));
 
     private final Map<String, Map<String, String>> translations = new HashMap<>();
     private final Map<String, String> scripts = new HashMap<>();
@@ -55,20 +76,23 @@ public class Words {
         }
         String source = used.toString().replace("\\\"", "\"").replace("\\n", "\n");
 
+        Map<String, Map<String, String>> spellings = json.readValue(new ClassPathResource("i18n/roman.json").getContentAsByteArray(), new TypeReference<>() { });
         for (Language language : LANGUAGES) {
-            var file = new ClassPathResource("i18n/" + language.code() + ".json");
-            Map<String, String> words = file.exists()
-                    ? json.readValue(file.getContentAsByteArray(), new TypeReference<Map<String, String>>() { }) : Map.of();
+            Map<String, String> words = new HashMap<>(), all = new HashMap<>();
+            if (language.from() != null) {
+                // The same sentences in other letters. A file of its own can still say some of them better.
+                var romanizer = new Romanizer(language.from(), spellings.get(language.from()));
+                translations.get(language.from()).forEach((english, said) -> all.put(english, inLetters(romanizer, english, said)));
+                read(json, language.from()).keySet().forEach(english -> words.put(english, all.get(english)));
+            }
+            words.putAll(read(json, language.code()));
+            all.putAll(words);
             // The courses are long, so their sentences have their own files.
-            var all = new HashMap<>(words);
-            for (String folder : List.of("dsa", "course")) {
-                var course = new ClassPathResource("i18n/" + folder + "/" + language.code() + ".json");
-                if (course.exists()) {
-                    all.putAll(json.readValue(course.getContentAsByteArray(), new TypeReference<Map<String, String>>() { }));
-                }
+            for (String folder : List.of("dsa/", "course/")) {
+                all.putAll(read(json, folder + language.code()));
             }
             translations.put(language.code(), all);
-            named.put(language.code(), all.entrySet().stream().filter(e -> e.getKey().contains("{language}")).map(e -> new Named(
+            named.put(language.code(), all.entrySet().stream().filter(e -> e.getKey().contains("{language}") || e.getKey().startsWith("{name}")).map(e -> new Named(
                     Pattern.compile("^\\Q" + e.getKey().replace("{name}", "\\E(?<name>.+)\\Q").replace("{language}", "\\E(?<language>\\S+)\\Q") + "\\E$"),
                     e.getValue(), e.getKey().contains("{name}"))).toList());
             var forScripts = new TreeMap<String, String>();
@@ -79,6 +103,23 @@ public class Words {
             });
             scripts.put(language.code(), "window.C2J_WORDS=" + json.writeValueAsString(forScripts) + ";");
         }
+    }
+
+    private static Map<String, String> read(JsonMapper json, String name) throws IOException {
+        var file = new ClassPathResource("i18n/" + name + ".json");
+        return file.exists() ? json.readValue(file.getContentAsByteArray(), new TypeReference<>() { }) : Map.of();
+    }
+
+    /** Indian scripts have no capitals. "is your last working day" stands in the middle of a sentence, so it stays small. */
+    private static String inLetters(Romanizer romanizer, String english, String said) {
+        String latin = romanizer.write(said);
+        return Character.isLowerCase(english.charAt(0)) && !latin.isEmpty() && !latin.startsWith(said.substring(0, 1))
+                ? latin.substring(0, 1).toLowerCase() + latin.substring(1) : latin;
+    }
+
+    /** Everything we can say in this language. */
+    Map<String, String> of(String code) {
+        return translations.get(code);
     }
 
     public static Language language(String code) {
@@ -96,6 +137,16 @@ public class Words {
     private static final Pattern MARATHI = Pattern.compile("(?<!\\p{M}|\\p{L})(आहे|आहेत|काय|कसे|कसा|कशी|म्हणजे|कोण|कुठे|मला|तुम्हाला|नाही|होते|आणि)(?!\\p{M}|\\p{L})(?!.*(है|हैं|था|थे))");
     private static final Pattern HINDI = Pattern.compile("(?<!\\p{M}|\\p{L})(है|हैं|क्या|था|थे|में|नहीं|और|कैसे)(?!\\p{M}|\\p{L})");
     private static final Pattern URDU = Pattern.compile("[ٹڈڑےںہکی]");
+
+    /** Words that give away an Indian language typed in English letters. Left out: short ones that are also words of other languages, such as "la" and "mate". */
+    private static final Map<String, Pattern> ROMAN = Map.of(
+            "minglish", Pattern.compile("(?iu)\\b(aahe|ahe|aahet|ahet|kay|kasa|kashi|kase|kashe|mala|tumhi|tumhala|mhanje|mhanun|karaycha|karaychi|karayche|karava|karave|karavi|pahije|konta|konti|kuthe|kadhi|sanga|aani|ani|madhe|madhye|zala|jhala|majha|maza|mazha|majhi|tujha|hoto|hotat|lihaycha|lihaychi|shikaycha|shikayche|sathi)\\b"),
+            "banglish", Pattern.compile("(?iu)\\b(kivabe|kibhabe|kibabe|keno|kothay|kobe|amar|amake|apni|apnar|tomar|bolun|korbo|korte|korben|korun|kore|hobe|holo|achhe|jonno|jonyo|ekta|kemon|bujhiye|theke|likhbo|likhte|parbo|shikhbo|shikhte|lagbe|bolte|kake|koto)\\b"),
+            "tenglish", Pattern.compile("(?iu)\\b(ante|enti|emiti|yela|ela|enduku|ekkada|eppudu|evaru|naaku|naku|nenu|meeru|nuvvu|cheyali|cheyyali|cheyadam|cheppandi|cheppu|undi|unnayi|ledu|kavali|gurinchi|rayali|raayali|nerchukovali|avutundi|vastundi|entha|chesthe|telugulo)\\b"),
+            "tanglish", Pattern.compile("(?iu)\\b(enna|ennanga|epdi|eppadi|yeppadi|enga|eppo|yaar|enaku|enakku|unaku|venum|vendum|sollu|sollunga|iruku|irukku|illa|panna|pannanum|pannunga|panradhu|panrathu|pandradhu|seivathu|seiya|endral|endraal|romba|ezhuthuvathu|ezhudhuradhu|ezhudha|eludhuvathu|padikanum|kathukanum|katthukkanum|evlo|evvalavu|theriyuma|tamilla)\\b"),
+            "gujlish", Pattern.compile("(?iu)\\b(shu|chhe|kevi|kevu|kevo|tamne|tamari|etle|karvu|karvi|karvo|lakhvu|lakhvo|lakhvi|banavvu|banavvo|shikhvu|kyare|ketla|ketlo|ketli|joie|joiye|joiae|samjavo|nathi|maate|thay|mari|maro|mane|kem)\\b"));
+    /** Everyday English inside a Spanish sentence. "loop" and "email" are not here: people in Madrid say them too. */
+    private static final Pattern MIXED = Pattern.compile("(?iu)\\b(resume|job|jobs|interview|boss|raise|free|paycheck|my|the|to|skills|apply|aplicar for|how|get|need|with)\\b");
 
     /** Languages we don't translate the pages into, but people ask in them and Wikipedia has them. */
     private static final Map<String, Pattern> OTHERS = Map.of(
@@ -115,22 +166,40 @@ public class Words {
             }
         }
         long hinglish = HINGLISH.matcher(text).results().count(), spanish = SPANISH.matcher(text).results().count(), english = ENGLISH.matcher(text).results().count();
-        long most = Math.max(hinglish, Math.max(spanish, english));
+        String roman = null;
+        long typed = 0;
+        for (var language : ROMAN.entrySet()) {
+            long count = language.getValue().matcher(text).results().count();
+            if (count > typed || count > 0 && count == typed && language.getKey().equals(page)) {
+                typed = count;
+                roman = language.getKey();
+            }
+        }
+        long most = Math.max(Math.max(hinglish, typed), Math.max(spanish, english));
         for (var other : OTHERS.entrySet()) {
             if (other.getValue().matcher(text).results().count() > most) {
                 return other.getKey();
             }
         }
-        return most == 0 ? page : most == english ? "en" : most == hinglish ? "hinglish" : "es";
+        return most == 0 ? page : most == english ? "en" : most == typed && (most > hinglish || roman.equals(page)) ? roman : most == hinglish ? "hinglish"
+                : page.equals("spanglish") || MIXED.matcher(text).find() ? "spanglish" : "es";
     }
 
-    /** The letters an answer must have: "Tamil" for a Tamil question, "Roman" for Hinglish, null when any Latin text may be right. */
+    /** Wikipedia has no Hinglish and no Tanglish. Their words for a subject are mostly English. */
+    public static String wikipediaOf(String language) {
+        return language.equals("spanglish") ? "es" : language(language).roman() ? "en" : language;
+    }
+
+    /** The letters an answer must have: "Tamil" for a Tamil question, "Roman" for Hinglish or Tanglish, null when any Latin text may be right. */
     public static String lettersOf(String question, String language) {
         return question.codePoints().filter(Character::isLetter).mapToObj(Character.UnicodeScript::of).filter(SCRIPTS::containsKey).findFirst()
                 .map(script -> SCRIPTS.get(script).equals("ja") || script == Character.UnicodeScript.HAN ? "the same"
                         : script.name().charAt(0) + script.name().substring(1).toLowerCase())
-                .orElse(language.equals("hinglish") ? "Roman" : null);
+                .orElse(language(language).roman() ? "Roman" : null);
     }
+
+    private static final Set<Character.UnicodeScript> INDIAN = Set.of(Character.UnicodeScript.DEVANAGARI, Character.UnicodeScript.BENGALI,
+            Character.UnicodeScript.TELUGU, Character.UnicodeScript.TAMIL, Character.UnicodeScript.GUJARATI);
 
     /** False when a Hinglish question got Devanagari, a Tamil one got no Tamil, or a weak model mixed two alphabets inside one word. */
     public static boolean writtenIn(String letters, String answer) {
@@ -138,13 +207,13 @@ public class Words {
             return true;
         }
         boolean roman = letters.equals("Roman");
-        var script = Character.UnicodeScript.forName(roman ? "DEVANAGARI" : letters);
         for (String word : answer.split("[\\s\\p{Punct}]+")) {
             if (word.codePoints().filter(Character::isLetter).mapToObj(Character.UnicodeScript::of).filter(SCRIPTS::containsKey).distinct().count() > 1) {
                 return false;
             }
         }
-        long count = answer.codePoints().filter(c -> Character.UnicodeScript.of(c) == script).count();
+        var right = roman ? INDIAN : Set.of(Character.UnicodeScript.forName(letters));
+        long count = answer.codePoints().filter(c -> right.contains(Character.UnicodeScript.of(c))).count();
         return roman ? count < 6 : count * 4 >= answer.codePoints().filter(Character::isLetter).count();
     }
 
@@ -178,7 +247,8 @@ public class Words {
             var match = sentence.english().matcher(english);
             if (match.matches()) {
                 String name = sentence.withName() ? translations.get(code).get(match.group("name")) : "";
-                return name == null ? null : sentence.said().replace("{name}", name).replace("{language}", match.group("language"));
+                String language = match.namedGroups().containsKey("language") ? match.group("language") : "";
+                return name == null ? null : sentence.said().replace("{name}", name).replace("{language}", language);
             }
         }
         return null;

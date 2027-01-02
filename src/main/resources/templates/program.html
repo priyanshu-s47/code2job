@@ -4,20 +4,22 @@
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main">
-    <section class="wrap intro short">
+    <section class="scene file">
+        <div class="wrap intro short">
         <nav class="crumbs" aria-label="You are here"><a href="/programs">Coding programs</a></nav>
         <h1 th:text="${program.name}">Prime number</h1>
-        <p class="lead" lang="en" th:text="${program.idea}">idea</p>
+        <p class="lead" th:text="${program.idea}">idea</p>
+        </div>
     </section>
     <section class="wrap program" id="program" th:attr="data-javascript=@{/runner/javascript.js},data-python=@{/runner/python.js}">
         <div class="program-side">
             <h2>How it works</h2>
-            <ol class="plain-steps" lang="en"><li th:each="s : ${program.steps}" th:text="${s}">step</li></ol>
+            <ol class="plain-steps"><li th:each="s : ${program.steps}" th:text="${s}">step</li></ol>
             <h2>Output</h2>
             <pre class="printed" th:text="${program.output}">output</pre>
             <div class="bubble mentor">
                 <p><strong>Next question in the interview</strong></p>
-                <p lang="en" th:text="${program.next}">next</p>
+                <p th:text="${program.next}">next</p>
             </div>
         </div>
         <div class="program-code">

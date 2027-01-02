@@ -138,7 +138,7 @@ public class LearnController {
     public List<KnownAnswers.Found> near(@RequestParam String q, @RequestParam(required = false) String topic,
                                          @RequestParam(defaultValue = "en") String lang) {
         String spoken = Words.languageOf(q, lang);
-        return Stream.concat(wikipedia.find(PrivateDetails.removeFrom(q).text(), spoken.equals("hinglish") ? "en" : spoken).stream(),
+        return Stream.concat(wikipedia.find(PrivateDetails.removeFrom(q).text(), Words.wikipediaOf(spoken)).stream(),
                 known.near(q, topic).stream().map(f -> say(spoken, f))).toList();
     }
 
@@ -241,9 +241,12 @@ public class LearnController {
         boolean shared = before.isEmpty() && r.question().length() < 150 && safe(r.question()).equals(r.question()) && !OWN.matcher(r.question()).find();
         String lang = Words.languageOf(r.question(), "en");
         String letters = Words.lettersOf(r.question(), lang);
-        String input = asked + (letters == null ? "" : "\n(Write all of the answer in the language of my question, in " + letters + " letters.)");
+        // "Tanglish (Tamil in English letters)" tells a model more than "the language of my question".
+        String tongue = "Roman".equals(letters) || lang.equals("spanglish") ? Words.language(lang).explainIn() : "the language of my question";
+        String input = asked + (letters == null && !lang.equals("spanglish") ? "" : "\n(Write all of the answer in " + tongue
+                + (letters == null ? "" : ", in " + letters + " letters") + ".)");
         Supplier<String> notes = () -> {
-            String found = shared ? wikipedia.notes(r.question(), lang.equals("hinglish") ? "en" : lang) : "";
+            String found = shared ? wikipedia.notes(r.question(), Words.wikipediaOf(lang)) : "";
             return found.isEmpty() ? "" : "\n\n(Background for you, from Wikipedia today. I did not write it and can't see it. Use only what fits my question and never mention it:\n" + found + ")";
         };
         MentorAnswer answer = answer(instructions, input, notes, shared);
@@ -264,7 +267,7 @@ public class LearnController {
             People ask you anything: code, school and college subjects, science, maths, history, language, exams, jobs, everyday life.
             Here the person's message is a question for you, and you answer it from your own knowledge.
             - Answer the question that was asked, directly and correctly, whatever the subject. Never say that it is not your subject and never answer a different question.
-            - Write every field in exactly the language and script of the question: Hindi in Devanagari for Hindi, Roman letters for Hinglish, Tamil for Tamil, and so on for every language.
+            - Write every field in exactly the language and script of the question: Hindi in Devanagari for Hindi, Roman letters for Hinglish, Tanglish and the like, Tamil for Tamil, and so on for every language.
             - If the question is unclear, answer the most likely meaning and say in one sentence which meaning you took.
             - Solve maths carefully and check the result before you write it.
             - If you are not sure, say so. Never guess a name, number, date, link or quote.

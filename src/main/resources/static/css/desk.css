@@ -1,0 +1,348 @@
+/* Code2Job, second part: every page is a thing you know from school or from the street outside it.
+   The first screen of a page (.scene) shows that thing, and the work below it happens on the same paper.
+   Everything is drawn with CSS, so a page needs no pictures. */
+:root {
+    --rule: #b9d4ec;      /* the blue lines of a notebook */
+    --margin: #e5737f;    /* its red margin */
+    --pen: #1d3f8f;       /* a blue ball pen */
+    --red-pen: #c62b2b;   /* the teacher's pen */
+    --kraft: #c59763;     /* brown paper around a notebook */
+    --row: 2.6rem;
+}
+
+.scene { position: relative; overflow: clip; margin-bottom: clamp(1.8rem, 4vw, 3rem); padding: clamp(1.1rem, 3vw, 2.4rem) 0; }
+.scene > .intro, .scene > .intro.short { position: relative; padding: clamp(1.4rem, 3.5vw, 2.6rem) clamp(1.2rem, 4vw, 3rem); }
+.scene h1 { max-width: 17em; }
+.scene .lead { margin-top: .7rem; }
+.scene .crumbs { margin-bottom: .6rem; }
+.scene .crumbs, .scene .crumbs a { color: inherit; }
+.scene svg { display: block; }
+.scene + .wrap:is(.langs, .habits, .index) { padding-top: 0; }
+
+/* A ruler under the menu. The marker slides along while you read. */
+.top { border-bottom: 0; }
+.top::after { content: ""; position: absolute; inset: 100% 0 auto; height: 11px; pointer-events: none;
+    background: repeating-linear-gradient(90deg, #12382f 0 1.5px, transparent 1.5px 80px) 0 0 / 100% 9px no-repeat,
+        repeating-linear-gradient(90deg, #12382f99 0 1px, transparent 1px 8px) 0 0 / 100% 5px no-repeat, #ffd877; box-shadow: 0 2px 3px #12382f2e; }
+.top::before { content: ""; position: absolute; z-index: 1; top: 100%; inset-inline-start: 0; width: 100%; height: 11px; background: #c62b2b4d; transform: scaleX(0); transform-origin: left; pointer-events: none; }
+[dir=rtl] .top::before { transform-origin: right; }
+@supports (animation-timeline: scroll()) { .top::before { animation: measure linear both; animation-timeline: scroll(root); } }
+@keyframes measure { to { transform: none; } }
+#main { padding-top: 11px; }
+
+/* Start to learn: the four-line notebook in which everybody wrote their first letters */
+.fourline { padding-block: 0; border-bottom: 1px solid var(--line); background: #fff; }
+.fourline > .intro { padding-inline: 0; }
+.scene.fourline h1 { --tall: 1.72em; max-width: none; margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%); color: var(--pen); font: 700 clamp(2.1rem, 1.1rem + 4.4vw, 4.6rem)/1.72 var(--hand); text-wrap: wrap;
+    background: repeating-linear-gradient(transparent 0 calc(var(--tall) * .2 - 1.5px), var(--margin) 0 calc(var(--tall) * .2), transparent 0 calc(var(--tall) * .43 - 1.5px), var(--rule) 0 calc(var(--tall) * .43), transparent 0 calc(var(--tall) * .7 - 1.5px), var(--rule) 0 calc(var(--tall) * .7), transparent 0 calc(var(--tall) * .93 - 1.5px), var(--margin) 0 calc(var(--tall) * .93), transparent 0 var(--tall)); }
+.fourline .lead { margin-top: 1.3rem; }
+
+/* A notebook in brown paper, with a label on it */
+.cover, .langs a { background: linear-gradient(90deg, #0003, #0000 9px 15px, #0002 16px, #0000 26px), radial-gradient(70% 90% at 85% 12%, #ffffff30, transparent), repeating-linear-gradient(88deg, #0000 0 5px, #7a522412 5px 6px), var(--kraft); }
+.scene.cover { padding-block: clamp(1.4rem, 4vw, 3rem); }
+.cover > .intro { max-width: 860px; padding: clamp(1.2rem, 3vw, 2rem) clamp(1.2rem, 4vw, 2.6rem) !important; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 6px #fff, inset 0 0 0 8px var(--red-pen), inset 0 0 0 10px #fff, inset 0 0 0 11px var(--red-pen), 0 2px 5px #4a2b0a4d; }
+.cover h1 { color: var(--pen); font-family: var(--hand); padding-bottom: .1em; border-bottom: 2px dotted #8fa3bd; }
+.cover.book { background: linear-gradient(90deg, #0006, #0000 12px 18px, #0003 19px, #0000 32px), repeating-linear-gradient(45deg, #ffffff0a 0 2px, #0000 2px 5px), #27577a; }
+
+.langs ul { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.6rem 1.4rem; }
+.langs a { position: relative; display: flex; align-items: flex-start; aspect-ratio: 4 / 5; padding: 18% 10% 0 15%; border-radius: 3px 9px 9px 3px; box-shadow: 3px 3px 0 #fff, 4px 4px 0 #cbb79e, 7px 7px 0 #fff, 8px 8px 0 #cbb79e, 0 14px 22px -10px #4a2b0a80; transition: transform .18s; }
+.langs a { flex-direction: column; }
+.langs a:hover { background-color: #d1a470; color: inherit; transform: rotate(-1.5deg) translateY(-4px); }
+.langs a strong, .langs a span { width: 100%; padding-inline: .9rem; background: #fff; border: solid #3a63a8; }
+.langs a strong { padding-top: .7rem; border-width: 2px 2px 0; border-radius: 6px 6px 0 0; color: var(--pen); font: 700 1.75rem/1.25 var(--hand); }
+.langs a span { padding-bottom: .8rem; border-width: 0 2px 2px; border-radius: 0 0 6px 6px; color: var(--text); font-size: 1rem; line-height: 1.35; }
+.langs li:nth-child(3n+2) a :is(strong, span) { border-color: var(--red-pen); }
+.langs li:nth-child(3n) a :is(strong, span) { border-color: #2c7a4f; }
+.langs .after-language { aspect-ratio: auto; display: flex; flex-direction: row; align-items: center; margin-top: 2.2rem; padding: 1.3rem 1.6rem; border-radius: 8px; background: #a8483b; box-shadow: none; }
+.langs .after-language:hover { background: #943c30; transform: none; }
+.langs .after-language :is(strong, span) { width: auto; padding: 0; border: 0; background: none; color: #fff; }
+.langs .after-language strong { font-size: 2.3rem; }
+.langs .after-language span { font-size: 1.12rem; }
+
+/* A page of a ruled notebook */
+.ruled, .diary, .rough-page { background: linear-gradient(90deg, transparent 0 var(--edge, 0), var(--margin) 0 calc(var(--edge, 0px) + 2px), transparent 0) no-repeat, repeating-linear-gradient(#fff 0 calc(var(--row) - 1.5px), var(--rule) 0 var(--row)); }
+[dir=rtl] :is(.ruled, .diary, .rough-page) { background: linear-gradient(270deg, transparent 0 var(--edge, 0), var(--margin) 0 calc(var(--edge, 0px) + 2px), transparent 0) no-repeat, repeating-linear-gradient(#fff 0 calc(var(--row) - 1.5px), var(--rule) 0 var(--row)); }
+.ruled { --edge: max(1rem, calc(50% - 560px)); padding-block: 0; border-bottom: 1px solid var(--line); }
+.ruled > .intro, .ruled > .intro.short { padding: calc(var(--row) * .5) 0 var(--row) clamp(1.2rem, 3vw, 2rem); }
+.ruled h1 { color: var(--pen); font-family: var(--hand); font-size: clamp(2.2rem, 1.4rem + 3vw, 3.5rem) !important; line-height: calc(var(--row) * 1.5); }
+.ruled .lead { margin-top: 0; line-height: var(--row); }
+.ruled .crumbs { margin: 0; line-height: var(--row); }
+
+.dsa-picture .bubble { padding: 1.9rem 1.6rem 1.5rem; border-radius: 2px 2px 26px 2px; background: linear-gradient(135deg, #0000 calc(100% - 22px), #0000001a 0) , #ffe792; box-shadow: 0 12px 18px -12px #0006; transform: rotate(-1.1deg); }
+.dsa-picture .bubble::before, .reminder::before { content: ""; position: absolute; top: -13px; left: 50%; width: 110px; height: 27px; margin-left: -55px; background: #ffffff80; border-inline: 1px dashed #0002; box-shadow: 0 1px 2px #0002; transform: rotate(1.5deg); backdrop-filter: blur(1px); }
+.stage { background: linear-gradient(#d5e8dc 1px, transparent 1px) 0 0 / 18px 18px, linear-gradient(90deg, #d5e8dc 1px, transparent 1px) 0 0 / 18px 18px, #fff; }
+
+/* Mistakes: the teacher went over them with a red pen */
+.mistakes dt { position: relative; padding-inline-start: 2rem; }
+.mistakes dt::before, .mistakes dt::after { content: ""; position: absolute; inset-inline-start: .55rem; top: .25rem; width: 3px; height: 1.15rem; border-radius: 3px; background: var(--red-pen); transform: rotate(42deg); }
+.mistakes dt::after { transform: rotate(-38deg); }
+
+/* The index at the front of a notebook */
+.dsa-topics ol { padding-inline: 4.5rem 1.2rem; }
+.dsa-topics > section { position: relative; margin-top: 2.4rem; border: 1px solid #a9c4dc; border-radius: 3px; background: linear-gradient(90deg, transparent 4.25rem, var(--margin) 0 calc(4.25rem + 2px), transparent 0), #fff; box-shadow: 0 16px 26px -22px #12382f; }
+[dir=rtl] .dsa-topics > section { background: linear-gradient(270deg, transparent 4.25rem, var(--margin) 0 calc(4.25rem + 2px), transparent 0), #fff; }
+.dsa-topics h2 { padding: 1.1rem 1.2rem .5rem 4.9rem; border-bottom: 2px solid var(--margin); color: var(--pen); font-family: var(--hand); }
+[dir=rtl] .dsa-topics h2 { padding-inline: 4.9rem 1.2rem; }
+.dsa-topics li { position: relative; border: 0; }
+.dsa-topics li + li::before { content: ""; position: absolute; inset: 0 -1.2rem auto -4.5rem; border-top: 1.5px solid var(--rule); }
+[dir=rtl] .dsa-topics li + li::before { inset-inline: -4.5rem -1.2rem; }
+.dsa-topics li::marker { color: var(--pen); font-family: var(--hand); font-size: 1.15rem; }
+.dsa-topics > section:first-of-type { margin-top: 2rem; }
+
+/* A question paper */
+.scene.exam { background: #e4ebe7; margin-bottom: 0; padding-bottom: 0; }
+.exam > .intro, .exam > .intro.short { padding: 1.2rem clamp(1rem, 3vw, 2.4rem) 1rem; background: #fff; border-bottom: 5px double var(--ink); text-align: center; box-shadow: 0 -3px 12px #12382f21; }
+.exam h1 { max-width: none; }
+.exam .problem-meta { justify-content: center; margin-top: .5rem; }
+.exam .level { border: 1.5px solid currentColor; border-radius: 0; background: none !important; }
+.exam + .practice { width: 100%; max-width: none; margin-bottom: 0; padding: 2rem max(1rem, calc(50% - 560px)) 3rem; background: linear-gradient(#e4ebe7, #e4ebe7) ; }
+.exam + .practice > * { padding: clamp(1rem, 2.5vw, 1.8rem); background: #fff; box-shadow: 0 3px 12px #12382f21; }
+.story { font-family: var(--display); font-size: 1.25rem; font-weight: 600; line-height: 1.55; }
+.hints li { border-radius: 2px 2px 16px 2px; background: #ffe792; box-shadow: 0 8px 12px -10px #0007; }
+.hints li:nth-child(odd) { transform: rotate(-.6deg); }
+
+/* DSA: hopscotch on a red oxide floor */
+.yard { margin-bottom: 2rem; background: radial-gradient(60% 80% at 15% 20%, #ffffff14, transparent), radial-gradient(40% 60% at 85% 90%, #0002, transparent), repeating-linear-gradient(12deg, #ffffff06 0 3px, #0000 3px 11px), #a4453a; color: #fff; }
+.yard > .intro, .yard > .intro.short { padding: .6rem 0 0; }
+.yard h1 { color: #fff; font-family: var(--hand); }
+.yard .lead { color: #ffeee9; }
+.hop-ground { overflow-x: auto; padding: 1rem .3rem 3rem; scrollbar-color: #ffffff80 transparent; scrollbar-width: thin; }
+.hop { --size: 60px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(50px, 1fr); grid-template-rows: repeat(4, calc(var(--size) / 2)); min-width: max-content; margin: 0; padding: 0; list-style: none; }
+.hop li { grid-row: span 2; }
+.hop li.one { grid-row: 2 / span 2; }
+.hop li:not(.one) { grid-row: 3 / span 2; }
+.hop li.one + li { grid-row: 1 / span 2; }
+.hop a { position: relative; display: grid; place-items: center; height: 100%; margin: -1.5px; border: 3px solid #fffffff0; border-radius: 3px 5px 2px 6px; color: #fff; font: 700 1.35rem/1 var(--hand); text-decoration: none; background: linear-gradient(0deg, #ffffff59 calc(var(--done, 0) * 100%), transparent 0); filter: drop-shadow(0 0 1px #fff8); }
+.hop li:nth-child(even) a { border-radius: 6px 2px 5px 3px; }
+.hop a:hover, .hop a:focus-visible { z-index: 2; background: #fff; color: #8c3429; outline-color: #fff; }
+.hop a::after { content: attr(aria-label); position: absolute; z-index: 3; top: calc(100% + 9px); inset-inline-start: 0; display: none; padding: .35rem .7rem .2rem; border-radius: 6px; background: #fff; color: #8c3429; font: 600 1rem/1.3 var(--body); white-space: nowrap; }
+.hop li:nth-last-child(-n+6) a::after { inset-inline: auto 0; }
+.hop a:hover::after, .hop a:focus-visible::after { display: block; }
+
+/* The tutor: a school bench with things scratched into it */
+.bench { background: repeating-linear-gradient(178deg, #0000 0 13px, #7a3f1014 13px 15px, #0000 15px 31px, #7a3f100f 31px 32px), linear-gradient(#d9a365, #c98d4d); box-shadow: inset 0 -12px 0 #9c6530, inset 0 -14px 0 #7d4c20; }
+.scene.bench { padding-bottom: calc(clamp(1.1rem, 3vw, 2.4rem) + 12px); }
+.bench > .intro, .bench > .intro.short { padding-inline: 0; }
+.bench h1 { color: #43230a; text-shadow: 0 1.5px 0 #f3cd9a; }
+.bench .lead { color: #3a1f0a; }
+.carved { position: absolute; inset-inline-end: 0; top: 50%; width: 270px; transform: translateY(-50%) rotate(-4deg); filter: drop-shadow(0 1.5px 0 #f3cd9a); }
+.carved path { fill: none; stroke: #7b481b; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.carved text { fill: #7b481b; font: 700 27px var(--hand); }
+.lesson { padding: clamp(1rem, 2.5vw, 1.8rem); border: 1px solid #a9c4dc; border-radius: 3px; background: #fff; box-shadow: 0 16px 26px -22px #12382f; }
+.lesson h2 { color: var(--pen); font-family: var(--hand); }
+
+/* Everywhere you write code: a slate in a wooden frame */
+.editor { border: 9px solid; border-color: #b9783a #96592a #7d4820 #a96b32; border-radius: 9px; }
+
+/* Code checked with a red pen */
+.marked { background: linear-gradient(#dfeae4 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(90deg, #dfeae4 1px, transparent 1px) 0 0 / 22px 22px, #fff; border-bottom: 1px solid var(--line); }
+.marked > .intro, .marked > .intro.short { padding-inline: 0; }
+.marked .intro > :not(svg) { max-width: min(33rem, 100%); }
+.bench .intro > :not(svg), .pairs-up .intro > :not(svg) { max-width: min(38rem, 100%); }
+.redpen { position: absolute; inset-inline-end: 0; top: 50%; width: 385px; transform: translateY(-50%) rotate(-2deg); overflow: visible; }
+.redpen text { fill: var(--ink); font: 600 19px var(--code); white-space: pre; }
+.red { fill: none; stroke: var(--red-pen); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.redpen .red-word { fill: var(--red-pen); font: 700 34px var(--hand); }
+.red, .match-lines path, .match-miss { stroke-dasharray: 1; animation: draw .7s .35s ease-out backwards; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* Programs: the practical file with its lace */
+.file { background: radial-gradient(circle at 34px 26%, #fff 0 6px, #0005 6px 7.5px, transparent 8px), radial-gradient(circle at 34px 74%, #fff 0 6px, #0005 6px 7.5px, transparent 8px), linear-gradient(90deg, #0002 0 62px, #0004 62px 64px, transparent 64px), repeating-linear-gradient(45deg, #ffffff0d 0 1px, transparent 1px 4px), #356a94; }
+.file::before { content: ""; position: absolute; left: 31px; top: 26%; width: 7px; height: 48%; border-radius: 4px; background: repeating-linear-gradient(-45deg, #e03c3c 0 5px, #fff 5px 8px); }
+.file > .intro, .file > .intro.short { width: min(860px, 100% - 7rem); background: #fff; border: 2px solid #1e2f3d; outline: 1px solid #1e2f3d; outline-offset: -8px; }
+.file h1 { max-width: none; }
+.experiments .index-list { counter-reset: experiment; }
+.experiments .index-list li { counter-increment: experiment; }
+.experiments .index-list a { padding-inline-start: 3.6rem; }
+.experiments .index-list a::before { content: counter(experiment); position: absolute; inset-inline-start: 0; top: .85rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding-top: .15rem; border: 2px solid #356a94; border-radius: 3px; color: #356a94; font: 700 1.2rem/1 var(--hand); }
+.experiments .index-list span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+
+/* Questions: a pile of books. Each subject is a back you can read. */
+.library { padding-bottom: 0; background: linear-gradient(#f2f7f4 0 calc(100% - 30px), #4f8f7c 0 calc(100% - 26px), #a9d0c1 0); }
+.library > .intro { padding-inline: 0; padding-bottom: 50px; }
+.shelf { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: .6rem 2rem; align-items: end; }
+.shelf h2 { margin: 0 0 1.3rem; }
+.shelf .index-list { display: block; border-bottom: 14px solid #96592a; border-image: linear-gradient(#b9783a, #7d4820) 1; }
+.shelf li { --book: #27577a; }
+.shelf li:nth-child(6n+2) { --book: #a33c33; }
+.shelf li:nth-child(6n+3) { --book: #1f6b4f; }
+.shelf li:nth-child(6n+4) { --book: #6a3f78; }
+.shelf li:nth-child(6n+5) { --book: #8a5310; }
+.shelf li:nth-child(6n) { --book: #37474f; }
+.shelf li:nth-child(4n+1) { margin-inline: 3% 7%; }
+.shelf li:nth-child(4n+2) { margin-inline: 0 4%; }
+.shelf li:nth-child(4n+3) { margin-inline: 6% 1%; }
+.shelf li:nth-child(4n) { margin-inline: 2% 10%; }
+.shelf li a { display: flex; align-items: center; gap: .1rem 1.4rem; min-height: 62px; padding: .6rem 1.5rem .5rem 2.3rem; border: 0; border-radius: 9px 3px 3px 9px; color: #fff; transition: translate .2s;
+    background: linear-gradient(#ffffff38, transparent 22% 76%, #0005), linear-gradient(90deg, transparent 15px, #f5c45c 15px 18px, transparent 18px calc(100% - 18px), #f5c45c calc(100% - 18px) calc(100% - 15px), transparent 0), var(--book); }
+[dir=rtl] .shelf li a { border-radius: 3px 9px 9px 3px; padding: .6rem 2.3rem .5rem 1.5rem; }
+.shelf li a:hover { translate: 14px 0; }
+[dir=rtl] .shelf li a:hover { translate: -14px 0; }
+.shelf li a::after { display: none; }
+.shelf li strong { flex: none; color: #fff; font: 700 1.3rem/1.25 var(--display); }
+.shelf li span { overflow: hidden; color: #ffffffe0; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Letters: an airmail envelope, a stamp, a postmark */
+.mail, .postcard { background: linear-gradient(#dfe9e4, #cfddd6); }
+.mail > .intro, .mail > .intro.short, .letter-paper { border: 0; background: linear-gradient(#fff, #fff) padding-box, repeating-linear-gradient(-45deg, #c62b2b 0 14px, #fff 14px 24px, #2a5aa5 24px 38px, #fff 38px 48px) border-box; border: 11px solid transparent; border-radius: 5px; box-shadow: 0 14px 26px -18px #12382fb3; }
+.mail .intro > :not(.stamp), .postcard .intro > :not(.stamp) { max-width: min(36rem, 100% - 13rem); }
+.stamp { position: absolute; inset-inline-end: 1.4rem; top: 1.2rem; width: clamp(130px, 17vw, 190px); transform: rotate(3deg); }
+.stamp-paper { fill: #fff; filter: drop-shadow(0 1px 2px #0006); }
+.postmark { stroke: #37474f; stroke-width: 2.5; opacity: .75; }
+.postmark-word { fill: #37474f; font: 700 19px var(--display); text-anchor: middle; }
+.envelopes .index-list { grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 1.2rem; margin-top: 1rem; }
+.envelopes .index-list a { display: grid; align-content: end; min-height: 138px; padding: 4.4rem 1.1rem .8rem; border: 1.5px solid #b9a78a; border-radius: 4px; background: conic-gradient(from -60deg at 50% 62px, #efe3cd 120deg, transparent 0) 0 0 / 100% 62px no-repeat, #faf5ea; box-shadow: 0 10px 16px -13px #4a2b0a; }
+.envelopes .index-list a::before { content: ""; position: absolute; left: 50%; top: 42px; width: 30px; height: 30px; margin-left: -15px; border-radius: 47% 53% 50% 50%; background: radial-gradient(circle at 40% 35%, #e8665c, #a8281f 70%); box-shadow: 0 2px 3px #0005; transition: transform .2s; }
+.envelopes .index-list a::after { display: none; }
+.envelopes .index-list a:hover::before { transform: scale(1.18) rotate(-12deg); }
+.postcard > .intro { background: linear-gradient(90deg, transparent calc(100% - 15.5rem), #b88a2c 0 calc(100% - 15.5rem + 2px), transparent 0), repeating-linear-gradient(transparent 0 38px, #b88a2c 38px 40px) calc(100% - 1.4rem) calc(100% - 1.6rem) / 12.5rem 120px no-repeat, #f8dc8c; border: 1px solid #c79f45; border-radius: 4px; box-shadow: 0 14px 26px -18px #12382fb3; }
+[dir=rtl] .postcard > .intro { background: #f8dc8c; }
+.postcard .intro > :not(.stamp) { max-width: min(38rem, 100% - 17rem); }
+
+/* Calculators: one big calculator */
+.machine { background: linear-gradient(#dfe9e4, #cfddd6); }
+.machine > .intro, .machine > .intro.short { padding: clamp(1.3rem, 3vw, 2.2rem); border: clamp(12px, 2vw, 20px) solid #2b3532; border-radius: 22px 22px 0 0; background: linear-gradient(#0003, transparent 14px), repeating-linear-gradient(#0000 0 3px, #0000000a 3px 4px), #c8d8b4; }
+.scene.machine { margin-bottom: 0; padding-bottom: 0; }
+.machine h1, .machine .lead, .machine .crumbs { color: #1c2b17; }
+.machine h1 { max-width: none; }
+.keys { margin-top: -1px; padding-bottom: 2.6rem; background: #cfddd6; }
+.keys > .wrap, .keys .index-list { max-width: none; }
+.keys .index-list { grid-template-columns: repeat(5, 1fr); gap: .9rem; width: min(1120px, 100% - 2.5rem); margin-inline: auto; padding: clamp(.9rem, 2vw, 1.5rem); border-radius: 0 0 26px 26px; background: #2b3532; box-shadow: 0 24px 34px -24px #12382f; }
+.keys .index-list a { height: 100%; min-height: 104px; padding: .8rem 1rem .6rem; border: 0; border-radius: 11px; background: linear-gradient(#f5f8f6, #dfe7e2); box-shadow: 0 5px 0 #98a8a0; transition: translate .08s, box-shadow .08s; }
+.keys .index-list li:first-child a { background: linear-gradient(#ffc848, #ffb01a); box-shadow: 0 5px 0 #b97a00; }
+.keys .index-list li:first-child span { color: #3f2e00; }
+.keys .index-list a:hover { translate: 0 2px; box-shadow: 0 3px 0 #98a8a0; }
+.keys .index-list a:active { translate: 0 5px; box-shadow: none; }
+.keys .index-list a::after { display: none; }
+.machine.small { margin-bottom: 2.2rem; }
+.machine.small > .intro { border-radius: 22px; }
+.machine.small { padding-bottom: clamp(1.1rem, 3vw, 2.4rem); }
+/* and the bill it prints */
+.calc-answer { position: relative; padding: 1.6rem clamp(1.1rem, 3vw, 2rem) 2.4rem; background: #fff; filter: drop-shadow(0 2px 7px #12382f38); mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 18px 9px repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat; }
+.calc-answer .calc-rows :is(th, td) { border-bottom-style: dashed; }
+.calc-answer .sum :is(th, td) { border-bottom: 3px double var(--ink); }
+
+/* Resume: the rough page, before the fair copy */
+.scene.rough { margin-bottom: 0; }
+.rough { padding-bottom: 0; }
+.rough > .intro { padding-inline: 0; padding-bottom: 1.4rem; }
+#draftForm { position: relative; padding-top: 3.4rem; border: 1px solid #a9c4dc; border-radius: 2px; box-shadow: 0 18px 28px -22px #12382f; }
+#draftForm::before { content: ""; position: absolute; inset: -9px 0 auto; height: 34px; background: radial-gradient(circle at 15px 22px, #dfe7e3 0 6px, #97a8a0 6px 7px, transparent 7.5px) 0 0 / 30px 34px repeat-x, linear-gradient(90deg, transparent 12.5px, #7b8b84 12.5px 17.5px, transparent 17.5px) 0 0 / 30px 22px repeat-x; }
+#notes { --row: 2.1rem; min-height: calc(var(--row) * 9); padding: 0 1rem 0 1.1rem; border-radius: 2px; color: var(--pen); font: 400 1.2rem/2.1rem var(--hand); background: repeating-linear-gradient(#fff 0 calc(var(--row) - 1.5px), var(--rule) 0 var(--row)) local; }
+.reminder { border-radius: 2px 2px 26px 2px !important; background: #ffe792 !important; box-shadow: 0 12px 18px -12px #0006; transform: rotate(1.2deg); }
+
+/* ATS: match the following */
+.pairs-up { border-bottom: 1px solid var(--line); background: linear-gradient(#eaf3ee, #fff); }
+.pairs-up > .intro { padding-inline: 0; }
+.match { position: absolute; inset-inline-end: 0; top: 50%; width: min(390px, 34%); transform: translateY(-50%); overflow: visible; }
+.match text { fill: var(--ink); font: 700 25px var(--hand); }
+.match-lines path { fill: none; stroke: var(--pen); stroke-width: 3; stroke-linecap: round; }
+.match-miss { fill: none; stroke: var(--red-pen); stroke-width: 3.5; stroke-linecap: round; animation-delay: 1s; }
+
+/* Interview: the admit card. Profile: the identity card. */
+.admit { background: linear-gradient(#dfe9e4, #cfddd6); }
+.admit > .intro { padding-inline-end: 15rem; border-radius: 4px; background: radial-gradient(circle at 0 50%, #d5e1db 13px, transparent 14px), radial-gradient(circle at 100% 50%, #d5e1db 13px, transparent 14px), repeating-linear-gradient(135deg, #0c6b4c0d 0 2px, transparent 2px 9px), #fff; border-top: 12px solid var(--leaf); box-shadow: 0 14px 26px -18px #12382fb3; }
+.photo { position: absolute; width: 124px; border: 4px solid #fff; outline: 1.5px solid #8ba199; }
+.admit .photo { inset-inline-end: 3.2rem; top: 50%; transform: translateY(-50%) rotate(2deg); }
+.scene.badge { padding-top: 54px; background: linear-gradient(#dfe9e4, #cfddd6); }
+.badge::before { content: ""; position: absolute; left: 50%; top: 0; width: 74px; height: 64px; margin-left: -37px; background: linear-gradient(76deg, transparent 12px, #b3261e 12px 30px, transparent 31px), linear-gradient(-76deg, transparent 12px, #c93a31 12px 30px, transparent 31px); }
+.badge > .intro { padding-top: 3.9rem; padding-inline-end: 14rem; border-radius: 16px; background: radial-gradient(44px 8px at 50% 21px, #b9c9c1 97%, transparent), linear-gradient(var(--ink) 0 42px, #fff 42px); box-shadow: 0 14px 26px -18px #12382fb3; }
+.badge .photo { inset-inline-end: 2.6rem; top: 66px; }
+.badge .intro { min-height: 246px; }
+
+/* A plan: the yellow board of a railway station, and the track behind it */
+.station { padding-bottom: 74px; background: linear-gradient(#cfe4f1, #eef5f4 72%, #d9d2c3 72%); }
+.station > .intro { padding-block: clamp(1.3rem, 3vw, 2.2rem); border: 7px solid #17211e; border-radius: 4px; background: #ffc61a; text-align: center; box-shadow: 0 10px 0 -3px #0000, -34vw 0 0 -400px #000; }
+.station > .intro::before, .station > .intro::after { content: ""; position: absolute; top: calc(100% + 7px); width: 17px; height: 60px; background: linear-gradient(90deg, #66736e, #a9b5b0 45%, #56625d); }
+.station > .intro::before { left: 12%; }
+.station > .intro::after { right: 12%; }
+.station h1, .station .lead { margin-inline: auto; color: #17211e; }
+.track { position: absolute; inset: auto 0 0; height: 32px; background: linear-gradient(#59534b 0 5px, transparent 5px 22px, #59534b 22px 27px, transparent 27px), repeating-linear-gradient(90deg, #7b5a3c 0 15px, transparent 15px 42px); }
+.weeks { position: relative; margin-inline-start: 1.1rem; padding-inline-start: 2.3rem; }
+.weeks::before { content: ""; position: absolute; inset: 1.6rem auto 1rem; inset-inline-start: -8px; width: 20px; background: linear-gradient(90deg, #59534b 0 3px, transparent 3px 17px, #59534b 17px), repeating-linear-gradient(#a98a68 0 7px, transparent 7px 19px); }
+.weeks li.week { position: relative; }
+.weeks li.week::before { content: ""; position: absolute; inset-inline-start: calc(-2.3rem - 11px); top: 1.45rem; width: 26px; height: 26px; border: 5px solid #17211e; border-radius: 50%; background: #ffc61a; }
+.weeks li.week.done::before { background: var(--leaf); }
+
+/* Applications: the red account book of a shop */
+.ledger { background: linear-gradient(90deg, #0003 0 20px, #0000 20px), repeating-linear-gradient(0deg, #0000 0 14px, #fff5 14px 22px) 26px 0 / 3px 100% no-repeat, repeating-linear-gradient(45deg, #ffffff0a 0 1px, #0000 1px 4px), repeating-linear-gradient(-45deg, #0000000f 0 1px, #0000 1px 4px), #b02a25; }
+.scene.ledger { margin-bottom: 0; }
+.ledger > .intro, .ledger > .intro.short { padding-block: 1rem; }
+.ledger h1 { color: #ffe3a1; }
+.ledger .lead { color: #fff1ec; }
+.ledger + .tracker-form { position: relative; z-index: 1; margin-top: -1px; border: 1px solid #c9b88c; border-top: 0; border-radius: 0 0 5px 5px; background: linear-gradient(90deg, transparent 9px, #e0a8a0 0 10.5px, transparent 0 13px, #e0a8a0 0 14.5px, transparent 0), #fffdf6; box-shadow: 0 18px 28px -22px #12382f; }
+.jobs-list { padding: 0 1.2rem; border: 1px solid #c9b88c; background: #fffdf6; }
+.jobs-list > li:first-child { border-top: 0; }
+.jobs-list > li { border-top-color: #e6b9b2; }
+
+/* An answer: a page from the school diary, signed by the teacher */
+.diary { --edge: 3.4rem; margin-top: clamp(1.4rem, 4vw, 3rem); padding: calc(var(--row) * .5) clamp(1.2rem, 4vw, 3rem) var(--row) 5rem; border: 1px solid #a9c4dc; border-radius: 3px; box-shadow: 0 18px 30px -24px #12382f; }
+[dir=rtl] .diary { padding-inline: 5rem clamp(1.2rem, 4vw, 3rem); }
+.diary h1 { color: var(--pen); font-family: var(--hand); line-height: calc(var(--row) * 1.25); }
+.diary .lead { line-height: var(--row); margin: .6rem 0 var(--row); }
+.diary .steps { counter-reset: step; margin: 0 0 var(--row); padding: 0; list-style: none; line-height: var(--row); }
+.diary .steps li { position: relative; padding: 0; counter-increment: step; }
+.diary .steps li::before { content: counter(step); position: absolute; inset-inline-start: -3.75rem; width: 2.1rem; height: 2.1rem; margin-top: .25rem; border: 2.5px solid var(--red-pen); border-radius: 50% 46% 52% 48%; color: var(--red-pen); font: 700 1.25rem/1.75rem var(--hand); text-align: center; transform: rotate(-7deg); }
+
+/* 404: absent */
+.register { background: #f2f7f4; }
+.register > .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem clamp(1.5rem, 5vw, 4rem); align-items: center; padding-inline: 0; }
+.attendance { width: 100%; border-collapse: collapse; background: #fff; color: var(--pen); font: 400 1.35rem/1.2 var(--hand); box-shadow: 0 16px 28px -20px #12382f; transform: rotate(-1.6deg); }
+.attendance :is(th, td) { padding: .7rem .5rem .55rem; border: 1.5px solid var(--rule); text-align: center; font-weight: 400; }
+.attendance td:nth-child(2) { border-inline: 2px solid var(--margin); text-align: start; }
+.absent b { display: inline-grid; place-items: center; width: 2.3rem; height: 2.3rem; margin: -.4rem; border: 3px solid var(--red-pen); border-radius: 50% 44% 55% 48%; color: var(--red-pen); transform: rotate(-9deg); }
+
+/* Home: three notices on the board in the corridor */
+.pinboard { margin-top: -1px; padding: clamp(2rem, 5vw, 3.6rem) 0; background: radial-gradient(#0000001f 1px, transparent 1.4px) 0 0 / 7px 7px, radial-gradient(#ffffff2b 1px, transparent 1.4px) 3px 4px / 9px 9px, #c99a63; box-shadow: inset 0 9px 0 #8a5226, inset 0 12px 8px #0003, inset 0 -9px 0 #8a5226; }
+.pinboard .doors { gap: 2.4rem clamp(1.2rem, 3vw, 2.2rem); padding-top: 0; align-items: start; }
+.pinboard .doors > div { position: relative; padding: 2.3rem 1.5rem 1.2rem; background: #fff; box-shadow: 0 12px 18px -10px #4a2b0aa6; transform: rotate(-.7deg); }
+.pinboard .doors > div:nth-child(2) { background: #fff8dd; transform: rotate(.5deg) translateY(10px); }
+.pinboard .doors > div:nth-child(3) { background: #e9f4ff; transform: rotate(-.4deg); }
+.pinboard .doors > div::before { content: ""; position: absolute; top: 11px; left: 50%; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #ff9d92 0 14%, #d3352a 45%, #96190f); box-shadow: 3px 7px 4px #0005; }
+.pinboard .doors > div:nth-child(2)::before { background: radial-gradient(circle at 36% 30%, #a8dcff 0 14%, #2a6bb8 45%, #123f78); }
+.pinboard .doors > div:nth-child(3)::before { background: radial-gradient(circle at 36% 30%, #b5f0cf 0 14%, #16875a 45%, #07513a); }
+.pinboard .doors h2 { border-bottom-width: 3px; font-family: var(--hand); font-size: 1.8rem; }
+.pinboard .doors li:last-child a { border-bottom: 0; }
+
+@media (max-width: 1000px) {
+    .carved, .redpen, .match { display: none; }
+    .keys .index-list { grid-template-columns: repeat(3, 1fr); }
+    .pinboard .doors { grid-template-columns: 1fr; max-width: 560px; }
+    .pinboard .doors > div { transform: none !important; }
+}
+@media (max-width: 760px) {
+    .mail .intro > :not(.stamp), .postcard .intro > :not(.stamp) { max-width: none; }
+    .stamp { position: static; width: 120px; margin: 0 0 -.4rem auto; }
+    .postcard > .intro { background: #f8dc8c; }
+    .admit > .intro, .badge > .intro { padding-inline-end: 1.2rem; }
+    .admit .photo, .badge .photo { position: static; width: 84px; margin-block: 1rem .9rem; transform: none; }
+    .file > .intro, .file > .intro.short { width: auto; margin-inline: 3.4rem 1rem; }
+    .file { background-position: -14px 0, -14px 0, -14px 0, 0 0, 0 0; }
+    .file::before { left: 17px; }
+    .langs ul { grid-template-columns: 1fr 1fr; gap: 1.2rem 1rem; }
+    .langs a { aspect-ratio: auto; min-height: 210px; padding: 2rem .8rem 1rem 1.3rem; }
+    .langs a strong { font-size: 1.3rem; }
+    .langs a :is(strong, span) { padding-inline: .6rem; }
+    .langs a span { font-size: .93rem; }
+    .langs .after-language { min-height: 0; flex-direction: column; align-items: start; padding: 1.1rem 1.3rem; }
+    .dsa-topics > section, [dir=rtl] .dsa-topics > section { background: linear-gradient(90deg, transparent 3.1rem, var(--margin) 0 calc(3.1rem + 2px), transparent 0), #fff; }
+    [dir=rtl] .dsa-topics > section { background: linear-gradient(270deg, transparent 3.1rem, var(--margin) 0 calc(3.1rem + 2px), transparent 0), #fff; }
+    .dsa-topics h2, [dir=rtl] .dsa-topics h2 { padding-inline: 3.6rem .8rem; }
+    .dsa-topics ol { padding-inline: 3.2rem .8rem; }
+    .dsa-topics li + li::before, [dir=rtl] .dsa-topics li + li::before { inset-inline: -3.2rem -.8rem; }
+    .shelf li a { flex-direction: column; align-items: stretch; justify-content: center; }
+    .shelf { grid-template-columns: minmax(0, 1fr); }
+    .shelf h2 { margin: 0; }
+    .shelf li { margin-inline: 0 !important; }
+    .diary, [dir=rtl] .diary { --edge: 2.5rem; padding-inline: 3.2rem 1rem; }
+    .diary .steps li::before { inset-inline-start: -2.95rem; width: 1.9rem; height: 1.9rem; line-height: 1.5rem; }
+    .register > .intro { grid-template-columns: minmax(0, 1fr); }
+    .keys .index-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; width: calc(100% - 2rem); }
+    .keys .index-list a { padding-inline: .8rem; overflow-wrap: anywhere; }
+    .exam + .practice > * { padding: 1.1rem 1rem; }
+    .station > .intro { text-align: start; }
+}
+
+/* Nastaliq hangs below and rises above the lines, so Urdu is written without them. */
+html[lang=ur] .scene.fourline h1 { background: none; line-height: 2; }
+html[lang=ur] :is(.ruled, .diary) { background-size: auto, 0 0; }

@@ -40,7 +40,9 @@ public class PageController {
     static final List<String> LANGUAGES = List.of("English", "Hindi (हिन्दी)", "Hinglish", "Bengali (বাংলা)",
             "Marathi (मराठी)", "Telugu (తెలుగు)", "Tamil (தமிழ்)", "Gujarati (ગુજરાતી)", "Kannada (ಕನ್ನಡ)",
             "Malayalam (മലയാളം)", "Punjabi (ਪੰਜਾਬੀ)", "Urdu (اردو)", "Spanish (Español)", "French (Français)",
-            "Portuguese (Português)", "Arabic (العربية)", "Indonesian (Bahasa Indonesia)");
+            "Portuguese (Português)", "Arabic (العربية)", "Indonesian (Bahasa Indonesia)", "Banglish (Bengali in English letters)",
+            "Minglish (Marathi in English letters)", "Tenglish (Telugu in English letters)", "Tanglish (Tamil in English letters)",
+            "Gujlish (Gujarati in English letters)", "Spanglish (Spanish mixed with English)");
 
     /** What to write on the links under a mentor answer. */
     static final Map<String, String> LINK_NAMES = Map.ofEntries(
@@ -152,7 +154,7 @@ public class PageController {
         // The demo is shown in the chosen language if it has one, otherwise in Python.
         model.addAttribute("demoIn", topic.langs().contains(slug) ? slug : topic.langs().getFirst());
         model.addAttribute("view", inPage(topic.view()));
-        return show(page, lesson(page, topic.name(), "Lesson", guide.name() + " programming"), List.of("Learn to code", guide.name(), topic.name()), model);
+        return show(page, topic.picture(), lesson(page, topic.name(), "Lesson", guide.name() + " programming"), List.of("Learn to code", guide.name(), topic.name()), model);
     }
 
     @GetMapping("/learn/{slug}/{name}/{task}")
@@ -181,7 +183,7 @@ public class PageController {
             model.addAttribute("shops", shops.get("tables"));
         }
         model.addAttribute("data", inPage(data));
-        String shown = show(page, lesson(page, problem.name(), "Practice problem", guide.name() + " programming"),
+        String shown = show(page, problem.story(), lesson(page, problem.name(), "Practice problem", guide.name() + " programming"),
                 List.of("Learn to code", guide.name(), topic.name(), problem.name()), model);
         if (!problem.answer().containsKey(slug)) {
             // Without an answer of its own this page is a copy for a search engine. It gets the page that has the answers.
@@ -215,12 +217,13 @@ public class PageController {
     String answer(@PathVariable String slug, Model model) {
         var answer = content.answers().stream().filter(a -> a.slug().equals(slug)).findFirst()
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
-        String title = answer.question().length() > 60 ? answer.question() : answer.question() + " | Code2Job";
+        String question = words.say((String) model.getAttribute("lang"), answer.question());
+        String title = question.length() > 60 ? question : question + " | Code2Job";
         var page = new SitePage("/mentor/" + slug, "answer", "", answer.question(), title, answer.summary(), List.of());
         model.addAttribute("answer", answer);
         model.addAttribute("linkNames", LINK_NAMES);
         model.addAttribute("related", content.answers().stream().filter(a -> a.topic().equals(answer.topic()) && a != answer).limit(4).toList());
-        return show(page, Map.of("@type", "Article", "headline", answer.question(), "description", answer.summary(),
+        return show(page, answer.summary(), Map.of("@type", "Article", "headline", answer.question(), "description", answer.summary(),
                 "url", siteUrl + page.path(), "author", Map.of("@type", "Organization", "name", "Code2Job", "url", siteUrl + "/")),
                 List.of("Ask a mentor", answer.question()), model);
     }
@@ -248,7 +251,7 @@ public class PageController {
                 programTitle(program), program.idea(), List.of());
         model.addAttribute("program", program);
         model.addAttribute("nextProgram", content.programs().get((at + 1) % content.programs().size()));
-        return show(page, Map.of("@type", "LearningResource", "name", program.name(), "url", siteUrl + page.path(), "description", program.idea(),
+        return show(page, program.idea(), Map.of("@type", "LearningResource", "name", program.name(), "url", siteUrl + page.path(), "description", program.idea(),
                 "learningResourceType", "Example", "educationalLevel", "Beginner", "inLanguage", "en", "isAccessibleForFree", true),
                 List.of("Coding programs", program.name()), model);
     }
@@ -266,7 +269,7 @@ public class PageController {
         model.addAttribute("after", at == topics.size() - 1 ? null : topics.get(at + 1));
         model.addAttribute("number", at + 1);
         model.addAttribute("view", inPage(topic.view()));
-        return show(page, lesson(page, topic.name(), "Lesson", "Data structures and algorithms"), List.of("DSA", topic.name()), model);
+        return show(page, topic.picture(), lesson(page, topic.name(), "Lesson", "Data structures and algorithms"), List.of("DSA", topic.name()), model);
     }
 
     @GetMapping("/dsa/{slug}/{name}")
@@ -285,7 +288,7 @@ public class PageController {
         model.addAttribute("next", at + 1 < topic.problems().size() ? topic.problems().get(at + 1) : null);
         model.addAttribute("data", inPage(Map.of("topic", slug, "slug", name, "fn", problem.fn(), "params", problem.params(),
                 "returns", problem.returns(), "tests", problem.tests())));
-        return show(page, lesson(page, problem.name(), "Practice problem", "Data structures and algorithms"), List.of("DSA", topic.name(), problem.name()), model);
+        return show(page, problem.story(), lesson(page, problem.name(), "Practice problem", "Data structures and algorithms"), List.of("DSA", topic.name(), problem.name()), model);
     }
 
     private static String readable(JsonNode value) {
@@ -406,28 +409,27 @@ public class PageController {
     String sitemap() {
         Stream<SitePage> fixed = Stream.concat(SitePage.ALL.stream(), SitePage.CALCULATORS.stream());
         return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
-                + Stream.of(fixed.flatMap(p -> translations(p).map(language -> address(language, p.path()))),
-                        content.answers().stream().flatMap(a -> Words.LANGUAGES.stream().filter(l -> words.has(l.code(), a.question()))
-                                .map(l -> address(l, "/mentor/" + a.slug()))),
-                        content.guides().stream().flatMap(g -> Stream.concat(inEveryLanguage("/learn/" + g.slug(), g.title()),
+                + Stream.of(fixed.flatMap(p -> speakers(p.title(), p.title()).map(language -> address(language, p.path()))),
+                        content.answers().stream().flatMap(a -> inEveryLanguage("/mentor/" + a.slug(), a.question(), a.summary())),
+                        content.guides().stream().flatMap(g -> Stream.concat(inEveryLanguage("/learn/" + g.slug(), g.title(), g.title()),
                                 content.course(g.slug()).stream().flatMap(t -> Stream.concat(
-                                        inEveryLanguage("/learn/" + g.slug() + "/" + t.slug(), courseTitle(t, g)),
+                                        inEveryLanguage("/learn/" + g.slug() + "/" + t.slug(), courseTitle(t, g), t.picture()),
                                         t.problems().stream().filter(p -> p.answer().containsKey(g.slug()))
-                                                .flatMap(p -> inEveryLanguage("/learn/" + g.slug() + "/" + t.slug() + "/" + p.slug(), courseTitle(p, g))))))),
-                        content.topics().stream().flatMap(t -> inEveryLanguage("/questions/" + t.slug(), t.title())),
+                                                .flatMap(p -> inEveryLanguage("/learn/" + g.slug() + "/" + t.slug() + "/" + p.slug(), courseTitle(p, g), p.story())))))),
+                        content.topics().stream().flatMap(t -> inEveryLanguage("/questions/" + t.slug(), t.title(), t.title())),
                         content.dsa().stream().flatMap(t -> Stream.concat(
-                                inEveryLanguage("/dsa/" + t.slug(), dsaTitle(t)),
-                                t.problems().stream().flatMap(p -> inEveryLanguage("/dsa/" + t.slug() + "/" + p.slug(), dsaTitle(p))))),
-                        content.programs().stream().flatMap(p -> inEveryLanguage("/programs/" + p.slug(), programTitle(p))),
-                        content.letters().stream().flatMap(l -> inEveryLanguage("/letters/" + l.slug(), l.title())),
-                        content.sites().stream().flatMap(s -> inEveryLanguage("/profile/" + s.slug(), s.title()))).flatMap(urls -> urls)
+                                inEveryLanguage("/dsa/" + t.slug(), dsaTitle(t), t.picture()),
+                                t.problems().stream().flatMap(p -> inEveryLanguage("/dsa/" + t.slug() + "/" + p.slug(), dsaTitle(p), p.story())))),
+                        content.programs().stream().flatMap(p -> inEveryLanguage("/programs/" + p.slug(), programTitle(p), p.idea())),
+                        content.letters().stream().flatMap(l -> inEveryLanguage("/letters/" + l.slug(), l.title(), l.title())),
+                        content.sites().stream().flatMap(s -> inEveryLanguage("/profile/" + s.slug(), s.title(), s.title()))).flatMap(urls -> urls)
                 .map(url -> "  <url><loc>" + url + "</loc></url>\n").collect(Collectors.joining())
                 + "</urlset>\n";
     }
 
     /** The English address, and one for each language the page is translated into. */
-    private Stream<String> inEveryLanguage(String path, String title) {
-        return Words.LANGUAGES.stream().filter(l -> words.has(l.code(), title)).map(l -> address(l, path));
+    private Stream<String> inEveryLanguage(String path, String title, String body) {
+        return speakers(title, body).map(l -> address(l, path));
     }
 
     /** A plain-text guide to the site for AI assistants, see llmstxt.org. */
@@ -437,6 +439,8 @@ public class PageController {
         var text = new StringBuilder("# Code2Job\n\n> ").append(SitePage.ALL.getFirst().description()).append("\n\n## Tools\n\n");
         SitePage.ALL.stream().skip(1).forEach(p -> text.append("- [").append(shortTitle(p))
                 .append("](").append(siteUrl).append(p.path()).append("): ").append(p.description()).append('\n'));
+        text.append("\n## The site in other languages\n\n");
+        Words.LANGUAGES.stream().skip(1).forEach(l -> text.append("- [").append(l.explainIn()).append("](").append(address(l, "/")).append(")\n"));
         text.append("\n## Language guides\n\n");
         content.guides().forEach(g -> text.append("- [Learn ").append(g.name()).append("](").append(siteUrl).append("/learn/").append(g.slug())
                 .append("): ").append(g.description()).append(" Topics: ")
@@ -464,22 +468,32 @@ public class PageController {
     }
 
     private String show(SitePage page, Map<String, Object> main, List<String> trail, Model model) {
+        return show(page, page.title(), main, trail, model);
+    }
+
+    /** body: a sentence from the middle of the page. It tells whether the lesson itself is translated, or only the words around it. */
+    private String show(SitePage page, String body, Map<String, Object> main, List<String> trail, Model model) {
         String code = (String) model.getAttribute("lang");
         var language = Words.language(code);
         model.addAttribute("page", page);
         model.addAttribute("heading", words.say(code, page.title()).replace(" | Code2Job", ""));
-        // A page whose text is still English belongs to the English address, so search engines don't see it twice.
-        model.addAttribute("url", address(words.has(code, page.title()) || page.template().equals("answer") && words.has(code, page.menu())
-                ? language : Words.LANGUAGES.getFirst(), page.path()));
-        var translations = translations(page).toList();
+        // A page whose text is still English belongs to the English address. Otherwise a Tamil search would end at an English lesson.
+        var translations = translations(page, body).toList();
+        var shown = translations.contains(language) ? language : Words.LANGUAGES.getFirst();
+        model.addAttribute("url", address(shown, page.path()));
         model.addAttribute("translations", translations);
         model.addAttribute("near", content.answers().stream().filter(a -> a.links().contains(page.path())).limit(6).toList());
-        model.addAttribute("structuredData", structuredData(page, main, trail, translations.contains(language) ? language : Words.LANGUAGES.getFirst()));
+        model.addAttribute("structuredData", structuredData(page, main, trail, shown));
         return page.template();
     }
 
-    private Stream<Words.Language> translations(SitePage page) {
-        return Words.LANGUAGES.stream().filter(l -> words.has(l.code(), page.title()) || page.template().equals("answer") && words.has(l.code(), page.menu()));
+    private Stream<Words.Language> translations(SitePage page, String body) {
+        return speakers(page.template().equals("answer") ? page.menu() : page.title(), body);
+    }
+
+    /** The languages that can say the title and the text of a page. */
+    private Stream<Words.Language> speakers(String title, String body) {
+        return Words.LANGUAGES.stream().filter(l -> words.has(l.code(), title) && words.has(l.code(), body));
     }
 
     private String address(Words.Language language, String path) {

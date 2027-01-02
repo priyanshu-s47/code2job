@@ -4,11 +4,13 @@
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main" th:attr="data-course=${guide.slug}">
-    <section class="wrap intro">
+    <section class="scene cover">
+        <div class="wrap intro">
         <nav class="crumbs" aria-label="You are here"><a href="/learn">Learn to code</a></nav>
         <h1 th:text="${guide.slug == 'c' ? 'Learn C programming from zero' : 'Learn ' + guide.name + ' from zero'}">Learn Python</h1>
         <p class="lead" th:text="${guide.intro}">Intro</p>
         <p id="topicNext" class="bubble mentor next-step" role="status">New here? Go from top to bottom. Each topic needs only the ones above it. <a class="button small" th:href="${'/learn/' + guide.slug + '/' + course[0].slug}">Start with topic 1</a></p>
+        </div>
     </section>
 
     <div class="wrap dsa-topics">

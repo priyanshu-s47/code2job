@@ -21,9 +21,11 @@
     <meta property="og:image" th:content="${siteUrl + '/images/share.png'}">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link rel="stylesheet" th:href="@{/css/desk.css}">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Loaded as "print" first, so the page never waits for fonts. common.js switches it on. -->
     <link rel="stylesheet" data-fonts media="print" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&amp;family=Kalam:wght@400;700&amp;family=Kavivanar&amp;family=Laila:wght@600;700&amp;display=swap">
+    <link rel="stylesheet" data-fonts media="print" th:if="${lang == 'ur'}" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&amp;family=Noto+Nastaliq+Urdu:wght@400;700&amp;display=swap">
     <script type="application/ld+json" th:utext="${structuredData}"></script>
     <script defer th:if="${lang != 'en'}" th:src="${'/' + lang + '/words.js'}"></script>
     <script defer th:src="@{/js/common.js}"></script>

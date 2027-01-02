@@ -6,15 +6,22 @@
     <meta name="robots" content="noindex">
     <title>Page not found | Code2Job</title>
     <link rel="stylesheet" th:href="@{/css/app.css}">
-    <link rel="stylesheet" data-fonts media="print" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&amp;family=Laila:wght@600;700&amp;display=swap">
+    <link rel="stylesheet" th:href="@{/css/desk.css}">
+    <link rel="stylesheet" data-fonts media="print" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&amp;family=Kalam:wght@400;700&amp;family=Laila:wght@600;700&amp;display=swap">
     <script defer th:src="@{/js/common.js}"></script>
 </head>
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
-<main id="main" class="wrap intro">
+<main id="main" class="scene register">
+    <div class="wrap intro">
+    <!-- The attendance register: everybody is present, only this page is absent. -->
+    <table class="attendance" aria-hidden="true" translate="no"><tr><th>1</th><td>/learn</td><td>P</td><td>P</td><td>P</td></tr><tr><th>2</th><td>/resume</td><td>P</td><td>P</td><td>P</td></tr><tr><th>3</th><td>/tutor</td><td>P</td><td>P</td><td>P</td></tr>
+        <tr class="absent"><th>4</th><td th:text="${status ?: 404}">404</td><td>P</td><td>P</td><td><b>A</b></td></tr></table>
+    <div>
     <h1 th:text="${status == 404 ? 'We could not find that page' : 'This page did not load'}">We could not find that page</h1>
     <p class="lead" th:text="${status == 404 ? 'The address may be mistyped. Every tool is in the menu above.' : 'Something broke on our side. Reload the page in a moment.'}">Every tool is in the menu above.</p>
     <a class="button" href="/">Go to the home page</a>
+    </div></div>
 </main>
 </body>
 </html>

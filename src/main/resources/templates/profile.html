@@ -4,10 +4,13 @@
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main">
-    <section class="wrap intro">
+    <section class="scene badge">
+        <div class="wrap intro">
         <nav class="crumbs" aria-label="You are here" th:if="${site}"><a href="/profile">Job profiles</a></nav>
         <h1 th:text="${site == null ? 'A profile that gets you found' : site.name}">Profile</h1>
         <p class="lead" th:text="${site == null ? 'Naukri, LinkedIn, Indeed and the others all want different things. Write about yourself once, and get the right text for each.' : site.why}">Why</p>
+            <th:block th:replace="~{art :: photo}"></th:block>
+        </div>
     </section>
     <form class="wrap panel tool" data-tool="profile" novalidate>
         <fieldset>

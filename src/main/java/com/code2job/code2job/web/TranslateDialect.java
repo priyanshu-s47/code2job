@@ -105,7 +105,8 @@ public class TranslateDialect implements IPostProcessorDialect {
         private <T extends IProcessableElementTag> T translated(T tag) {
             var make = context.getModelFactory();
             if (tag.getElementCompleteName().equals("html")) {
-                return make.setAttribute(make.setAttribute(tag, "lang", language.tag()), "data-prefix", language.prefix());
+                tag = make.setAttribute(make.setAttribute(tag, "lang", language.tag()), "data-prefix", language.prefix());
+                return language.rightToLeft() ? make.setAttribute(tag, "dir", "rtl") : tag;
             }
             for (String name : SPOKEN) {
                 String value = tag.getAttributeValue(name);

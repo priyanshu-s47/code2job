@@ -4,9 +4,12 @@
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main">
-    <section class="wrap intro">
+    <section class="scene station">
+        <div class="wrap intro">
         <h1>Get a plan you can really follow</h1>
         <p class="lead">Tell us what you know and where you want to go. Get a weekly plan, and a timetable that fits your days.</p>
+        </div>
+        <th:block th:replace="~{art :: track}"></th:block>
     </section>
     <form class="wrap panel tool" data-tool="roadmap" novalidate>
         <div class="field"><label for="role">Role you want</label><input id="role" name="role" maxlength="200" placeholder="Backend developer, data analyst, UI designer..."></div>

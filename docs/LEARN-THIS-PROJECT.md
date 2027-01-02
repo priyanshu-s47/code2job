@@ -23,12 +23,16 @@ This guide explains your own website to you. You know some Spring already, so we
 | 10 | Colours, letters and phones |
 | 11 | Tests |
 | 12 | How people find you on Google |
-| 13 | One site, nine languages |
+| 13 | One site, many languages |
 | 14 | Questions, programs, letters and calculators |
 | 15 | Ask anything about code, and watch it run |
 | 16 | Docker, from zero |
 | 17 | Going live |
 | 18 | DSA: pictures that move, and code that is checked |
+| 19 | The fake AI, and a tutor that needs no AI |
+| 20 | How Google finds the pages |
+| 21 | Any question, any language, and the blackboard |
+| 22 | Sixteen languages, and a page that looks like a thing |
 
 Start the site first. Open a terminal in the project folder:
 
@@ -421,7 +425,7 @@ Expect weeks or months, not days. Small questions ("how to start coding after B.
 
 ---
 
-## Part 13. One site, nine languages
+## Part 13. One site, many languages
 
 Open `/hi`. It is the same home page in Hindi. There is no second set of HTML files. This is the trick:
 
@@ -854,6 +858,70 @@ The microphone and the voice are part of the browser (`SpeechRecognition` and `s
 
 ---
 
+## Part 22. Sixteen languages, and a page that looks like a thing
+
+### Languages that are mixed
+
+People don't type "proper" Tamil into Google. Many write *Java eppadi kathukkuradhu*: Tamil words in English letters. That is called Tanglish, as Hinglish is for Hindi. The site has these:
+
+| Written by hand (AI, one file each) | Made by the program from that file |
+|---|---|
+| Hindi, Hinglish, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Spanish, Spanglish | Banglish, Minglish, Tenglish, Tanglish, Gujlish |
+
+`Romanizer.java` does the second column. It reads each letter and writes its sound: `क` is "ka", `ि` turns it into "ki". Some words sound wrong that way. People write "bubble sort", not "babal sart". Those words stand in `i18n/roman.json`, and the list wins over the rules.
+
+So a fix in `ta.json` also fixes Tanglish. That is why we don't keep five more files.
+
+### When may Google see a page in Tamil?
+
+Every page opens in every language. But if only the title is Tamil and the lesson is English, Google sees a copy of the English page. Too many copies hurt the whole site. So `speakers()` in `PageController` asks two questions:
+
+1. Is the title translated?
+2. Is a sentence from the middle of the page translated?
+
+Two times yes: the page tells Google "I am the Tamil one" (`canonical`), all languages point to each other (`hreflang`), and it stands in the sitemap. Otherwise it says "the real page is the English one".
+
+`/ta/learn/java` is translated. `/ta/learn/java/loops` is not: the full lessons exist in English, Hindi and Hinglish. Translate `i18n/course/ta.json`, and those pages join by themselves. Nobody has to change Java.
+
+**An honest word.** This makes it *possible* to be found. Nobody can promise a place on page one. That takes a live site, weeks or months, and other sites that link to you.
+
+### From right to left
+
+Urdu starts on the right. `<html dir="rtl">` turns the page around. CSS must then say "start" and "end", not "left" and "right":
+
+```css
+.box { margin-inline-start: 1rem; }  /* right side in Urdu, left side in English */
+```
+
+We hid a link with `left: -999px`. In Urdu that made every page 999 pixels too wide. `inset-inline-start: -999px` fixed it.
+
+### Every page is a thing you know
+
+Open `desk.css`. Each page has a class `scene` and one more word:
+
+| Page | It is | Class |
+|---|---|---|
+| Home | Blackboard and notice board | `slate`, `pinboard` |
+| Learn to code | Four-line notebook, books in brown paper | `fourline`, `langs` |
+| DSA | Hopscotch on a red floor | `yard`, `hop` |
+| A problem | Question paper | `exam` |
+| Code tutor | School bench with carvings | `bench` |
+| Programs | Practical file | `file` |
+| Interview questions | Library shelf | `library`, `shelf` |
+| Letters | Airmail envelope | `mail` |
+| Calculators | A calculator | `machine`, `keys` |
+| Roadmap | Railway station board | `station` |
+| Job tracker | Red account book of a shop | `ledger` |
+| Page not found | Attendance register, 404 is absent | `register` |
+
+There is no picture file in it. The lines of a notebook are one `repeating-linear-gradient`. The stamp and the face are small SVG drawings in `art.html`.
+
+The rule behind it: the top of the page may be playful, the part where you work stays calm.
+
+**Try it.** Change `--rule` in `desk.css` and reload a lesson. Then find out which pages changed, and why.
+
+---
+
 ## A plan for your next three weeks
 
 | Day | Do this |
@@ -882,6 +950,7 @@ The microphone and the voice are part of the browser (`SpeechRecognition` and `s
 | 22 | Part 19. Start the site with `AI_PROVIDER=none` and learn one topic |
 | 23 | Part 20. Read the source of one page as Google sees it |
 | 24 | Part 21. Ask the board in three languages, then add the green chalk |
-| 25 | Build something new: a page `/typing` or your own idea, from `SitePage` to the test |
+| 25 | Part 22. Put three better spellings into `roman.json` |
+| 26 | Build something new: a page `/typing` or your own idea, from `SitePage` to the test |
 
-Day 25 matters most. When you can add a page alone, this is no longer a project somebody made for you. It is yours, and you can explain it in an interview.
+Day 26 matters most. When you can add a page alone, this is no longer a project somebody made for you. It is yours, and you can explain it in an interview.

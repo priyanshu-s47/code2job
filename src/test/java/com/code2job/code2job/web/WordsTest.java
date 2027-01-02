@@ -2,7 +2,9 @@ package com.code2job.code2job.web;
 
 import com.code2job.code2job.learn.Content;
 import com.code2job.code2job.web.Words.Language;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.core.io.ClassPathResource;
@@ -22,6 +24,40 @@ import static org.junit.jupiter.api.Assertions.*;
 class WordsTest {
 
     private final JsonMapper json = new JsonMapper();
+    private static final Words WORDS;
+
+    static {
+        try {
+            WORDS = new Words(new JsonMapper());
+        } catch (IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
+    }
+
+    /** Marathi, Bengali, Telugu, Tamil and Gujarati in English letters, the way people type them. */
+    @ParameterizedTest
+    @CsvSource({"mr, हे कसं करायचं ते पाहा, He kasa karaycha te paha", "mr, तुमच्या शब्दांत लिहा, Tumchya shabdant liha",
+            "bn, এটা কীভাবে কাজ করে, Eta kibhabe kaj kore", "te, మీరు ఎలా నేర్చుకోవాలి, Meeru ela nerchukovaali",
+            "ta, இது எப்படி வேலை செய்யுது, Idhu eppadi velai seyyudhu", "gu, તમે શું કરો છો, Tame shu karo chho"})
+    void romanLettersLookTheWayPeopleType(String language, String said, String latin) {
+        assertEquals(latin, new Romanizer(language, Map.of()).write(said));
+    }
+
+    /** One Tamil letter in the middle of a Tanglish sentence looks like a mistake. */
+    @Test
+    void romanPagesHaveOnlyEnglishLetters() {
+        Words.LANGUAGES.stream().filter(l -> l.from() != null).forEach(l -> WORDS.of(l.code()).forEach((english, said) ->
+                assertTrue(said.equals(english) || said.codePoints().noneMatch(c -> c >= 0x0980 && c < 0x0E00), l.code() + ": " + said)));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"loop mhanje kay aahe, minglish", "resume kasa lihaycha, minglish", "loop kivabe kaj kore, banglish", "java loop ante enti, tenglish",
+            "java la loop epdi work aagudhu, tanglish", "array enna, tanglish", "java ma array shu chhe, gujlish", "loop kya hota hai, hinglish",
+            "cómo hacer un resume para mi primer job, spanglish", "qué es un bucle en python, es", "what is a loop, en", "pourquoi le ciel est bleu, fr",
+            "java میں loop کیا ہے, ur"})
+    void mixedLanguagesAreRecognised(String question, String language) {
+        assertEquals(language, Words.languageOf(question, "en"));
+    }
 
     static Stream<Language> languages() {
         return Words.LANGUAGES.stream().skip(1);
@@ -30,8 +66,7 @@ class WordsTest {
     @ParameterizedTest
     @MethodSource("languages")
     void translationsAreCompleteAndKeepTheirPlaceholders(Language language) throws IOException {
-        Map<String, String> words = json.readValue(new ClassPathResource("i18n/" + language.code() + ".json").getContentAsByteArray(),
-                new TypeReference<>() { });
+        Map<String, String> words = WORDS.of(language.code());
         words.forEach((english, said) -> {
             assertFalse(said.isBlank(), english);
             assertEquals(placeholders(english), placeholders(said), english);

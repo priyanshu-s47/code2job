@@ -1,6 +1,6 @@
 /* The blackboard: a question in chalk, the answer below it. On the home page, on the mentor page, and in the window that opens on every other page. */
 const C2JAsk = (() => {
-    const {$, $$, el, post, known: written, busy, store, copyButton} = C2J;
+    const {$, $$, locale, el, post, known: written, busy, store, copyButton} = C2J;
 
     const TOOLS = {resume: ["/resume", "Make my resume"], ats: ["/ats", "Compare my resume with a job"], letters: ["/cover-letter", "Write a message"],
         interview: ["/interview", "Practise an interview"], linkedin: ["/profile", "Write my profile"], roadmap: ["/roadmap", "Make a weekly plan"],
@@ -19,7 +19,7 @@ const C2JAsk = (() => {
 
     const SCRIPTS = [[/[\u0B80-\u0BFF]/, "ta"], [/[\u0C00-\u0C7F]/, "te"], [/[\u0980-\u09FF]/, "bn"], [/[\u0A80-\u0AFF]/, "gu"], [/[\u0A00-\u0A7F]/, "pa"], [/[\u0C80-\u0CFF]/, "kn"],
         [/[\u0D00-\u0D7F]/, "ml"], [/[\u0900-\u097F]/, "hi"], [/[\u0600-\u06FF]/, "ur"], [/[\u3040-\u30FF]/, "ja"], [/[\uAC00-\uD7AF]/, "ko"], [/[\u4E00-\u9FFF]/, "zh"], [/[\u0400-\u04FF]/, "ru"]];
-    const HINGLISH = /\b(hai|hain|kya|nahi|aur|mein|ke|ka|ki|ko|karo|hota)\b/gi;
+    const ROMAN = /\b(hai|hain|kya|nahi|aur|mein|ke|ka|ki|ko|karo|hota|aahe|aani|mhanje|ahe|kore|ekta|theke|hoy|undi|ante|chala|enna|irukku|oru|illa|chhe|ane|mate|etle)\b/gi;
 
     function readButton(text) {
         if (!("speechSynthesis" in window)) return null;
@@ -28,7 +28,7 @@ const C2JAsk = (() => {
             const talking = speechSynthesis.speaking;
             speechSynthesis.cancel();
             if (talking && button.dataset.on) return;
-            const lang = SCRIPTS.find(([letters]) => letters.test(text))?.[1] || (text.match(HINGLISH)?.length > 2 ? "en-IN" : /[¿¡ñ]/.test(text) ? "es" : document.documentElement.lang.slice(0, 2) === "es" ? "es" : "en");
+            const lang = SCRIPTS.find(([letters]) => letters.test(text))?.[1] || (text.match(ROMAN)?.length > 2 ? "en-IN" : /[¿¡ñ]/.test(text) ? "es" : document.documentElement.lang.slice(0, 2) === "es" ? "es" : "en");
             const voices = speechSynthesis.getVoices();
             const voice = voices.find(v => v.lang.replace("_", "-").startsWith(lang)) || (lang === "en-IN" && voices.find(v => v.lang.startsWith("en")));
             if (voices.length && !voice) { button.replaceWith(el("span", {class: "help"}, "This device has no voice for this language.")); return; }
@@ -52,9 +52,9 @@ const C2JAsk = (() => {
         let ear = null;
         button.addEventListener("click", () => {
             if (ear) { ear.stop(); return; }
-            const page = document.documentElement.lang, before = box.value.trim();
+            const before = box.value.trim();
             ear = new Ear();
-            ear.lang = page === "hi-Latn" ? "en-IN" : page === "en" ? navigator.language || "en-IN" : page === "es" ? "es-ES" : page + "-IN";
+            ear.lang = locale === "en" ? navigator.language || "en-IN" : locale === "es" ? "es-ES" : locale.includes("-") ? locale : locale + "-IN";
             ear.interimResults = true;
             ear.onresult = event => { box.value = (before + " " + [...event.results].map(r => r[0].transcript).join("")).trim(); };
             ear.onerror = event => { if (event.error === "not-allowed") error.textContent = "The microphone is blocked. Allow it next to the address of this page."; };
@@ -160,7 +160,7 @@ const C2JAsk = (() => {
         takeChalk(CHALKS[store.get("chalk")] ? store.get("chalk") : "yellow");
         const mic = micButton(box, error);
         if (mic) button.before(mic);
-        $$("[data-date]", board).forEach(place => { place.textContent = new Date().toLocaleDateString(document.documentElement.lang === "hi-Latn" ? "en-IN" : document.documentElement.lang === "en" ? undefined : document.documentElement.lang, {day: "numeric", month: matchMedia("(max-width: 600px)").matches ? "short" : "long", year: "numeric"}); });
+        $$("[data-date]", board).forEach(place => { place.textContent = new Date().toLocaleDateString(locale === "en" ? undefined : locale, {day: "numeric", month: matchMedia("(max-width: 600px)").matches ? "short" : "long", year: "numeric"}); });
 
         form.addEventListener("submit", event => { event.preventDefault(); ask(box.value.trim()); });
         box.addEventListener("keydown", event => {

@@ -4,11 +4,13 @@
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main">
-    <section class="wrap intro">
+    <section class="scene library">
+        <div class="wrap intro">
         <h1>Interview questions, answered simply</h1>
         <p class="lead">Short answers in simple English, so that you can say them in your own words. Choose a subject.</p>
+        </div>
     </section>
-    <section class="wrap index" th:each="g : ${ {'For every job','Programming languages','Data and databases','Web and cloud','Computer science basics'} }">
+    <section class="wrap index shelf" th:each="g : ${ {'For every job','Programming languages','Data and databases','Web and cloud','Computer science basics'} }">
         <h2 th:text="${g}">Group</h2>
         <ul class="index-list"><li th:each="t : ${topics}" th:if="${t.group == g}"><a th:href="${'/questions/' + t.slug}"><strong th:text="${t.name}">Java</strong><span lang="en" th:text="${t.questions[0].q}">First question</span></a></li></ul>
     </section>

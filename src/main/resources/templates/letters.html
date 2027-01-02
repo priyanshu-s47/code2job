@@ -4,11 +4,14 @@
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main">
-    <section class="wrap intro">
+    <section class="scene mail">
+        <div class="wrap intro">
         <h1>Letters that are nearly finished</h1>
         <p class="lead">Choose one, fill in the blanks, copy it. No AI and no waiting, and nothing you type leaves your device.</p>
+            <th:block th:replace="~{art :: stamp}"></th:block>
+        </div>
     </section>
-    <section class="wrap index" th:each="g : ${ {'Applying','Job offer','Leave','Leaving a job','College'} }">
+    <section class="wrap index envelopes" th:each="g : ${ {'Applying','Job offer','Leave','Leaving a job','College'} }">
         <h2 th:text="${g}">Group</h2>
         <ul class="index-list"><li th:each="l : ${letters}" th:if="${l.group == g}"><a th:href="${'/letters/' + l.slug}"><strong th:text="${l.name}">Letter</strong></a></li></ul>
     </section>

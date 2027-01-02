@@ -4,9 +4,12 @@
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main">
-    <section class="wrap intro">
+    <section class="scene admit">
+        <div class="wrap intro">
         <h1>Practise before the real interview</h1>
         <p class="lead">Get eight questions for your role. Answer in your own words and see what to improve.</p>
+            <th:block th:replace="~{art :: photo}"></th:block>
+        </div>
     </section>
     <form class="wrap panel tool two" data-tool="interview" novalidate>
         <div class="field"><label for="role">Role</label><input id="role" name="role" maxlength="200" placeholder="Java developer, data analyst, sales executive..."></div>

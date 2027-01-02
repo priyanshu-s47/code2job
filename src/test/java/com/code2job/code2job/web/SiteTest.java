@@ -409,6 +409,23 @@ class SiteTest {
     }
 
     @Test
+    void onlyPagesThatAreReallyTranslatedAreOfferedToGoogle() throws Exception {
+        String sitemap = web.perform(get("/sitemap.xml")).andReturn().getResponse().getContentAsString();
+        for (Words.Language language : Words.LANGUAGES) {
+            if (language.prefix().isEmpty()) continue;
+            for (String path : List.of("/learn", "/learn/java", "/programs/prime-number", "/mentor/how-to-start-learning-coding", "/letters/resignation-letter")) {
+                String url = "https://site.test" + language.prefix() + path;
+                assertTrue(sitemap.contains("<loc>" + url + "</loc>"), url);
+                web.perform(get(language.prefix() + path)).andExpect(content().string(containsString("rel=\"canonical\" href=\"" + url + "\"")));
+            }
+        }
+        // The lesson itself is English there, so Google is sent to the English page.
+        assertFalse(sitemap.contains("https://site.test/ta/learn/java/loops<"));
+        web.perform(get("/ta/learn/java/loops")).andExpect(content().string(containsString("rel=\"canonical\" href=\"https://site.test/learn/java/loops\"")));
+        web.perform(get("/ur/mentor/how-to-start-learning-coding")).andExpect(content().string(containsString("dir=\"rtl\"")));
+    }
+
+    @Test
     void everythingInTheSearchOpens() throws Exception {
         var found = json.readTree(web.perform(get("/search.json")).andExpect(status().isOk()).andReturn().getResponse().getContentAsString());
         assertTrue(found.size() > 250, "only " + found.size());

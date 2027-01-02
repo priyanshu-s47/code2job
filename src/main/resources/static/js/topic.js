@@ -202,6 +202,9 @@ const C2JTopic = (() => {
             next ? el("a", {class: "button small", href: base + next.dataset.problem}, "Solve the next one") : "");
     }
 
+    /* The hopscotch: a square fills up with chalk while you solve the 15 problems of its topic. */
+    $$("[data-hop]").forEach(square => square.style.setProperty("--done", saved.done.filter(id => id.startsWith(square.dataset.hop + "/")).length / 15));
+
     const find = $("#dsaText");
     if (find) {
         let level = "", list;

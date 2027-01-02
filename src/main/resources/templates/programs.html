@@ -4,13 +4,15 @@
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main">
-    <section class="wrap intro">
+    <section class="scene file">
+        <div class="wrap intro">
         <h1>Coding programs you should be able to write</h1>
         <p class="lead">The small programs that come up in college exams and coding rounds. Read the idea, try it yourself, then compare.</p>
+        </div>
     </section>
-    <section class="wrap index" th:each="level : ${ {'Easy','Medium'} }">
+    <section class="wrap index experiments" th:each="level : ${ {'Easy','Medium'} }">
         <h2 th:text="${level == 'Easy' ? 'Start with these' : 'Then try these'}">Easy</h2>
-        <ul class="index-list"><li th:each="p : ${programs}" th:if="${p.level == level}"><a th:href="${'/programs/' + p.slug}"><strong th:text="${p.name}">Prime</strong><span lang="en" th:text="${#strings.substringBefore(p.idea, '. ') ?: p.idea}">idea</span></a></li></ul>
+        <ul class="index-list"><li th:each="p : ${programs}" th:if="${p.level == level}"><a th:href="${'/programs/' + p.slug}"><strong th:text="${p.name}">Prime</strong><span th:text="${p.idea}">idea</span></a></li></ul>
     </section>
 
     <th:block th:replace="~{layout :: faq}"></th:block>

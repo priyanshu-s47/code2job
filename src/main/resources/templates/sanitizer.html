@@ -4,9 +4,12 @@
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main">
-    <section class="wrap intro short">
+    <section class="scene marked">
+        <div class="wrap intro short">
         <h1>Ask anything about your code</h1>
         <p class="lead">Paste your code, even if it's messy or broken. Then ask whatever you like, in your own language.</p>
+            <th:block th:replace="~{art :: redpen}"></th:block>
+        </div>
     </section>
 
     <div class="wrap studio" id="studio" th:attr="data-javascript=@{/runner/javascript.js},data-python=@{/runner/python.js},data-sql=@{/runner/sql.js}">

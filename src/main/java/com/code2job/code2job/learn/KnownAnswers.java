@@ -36,6 +36,7 @@ public class KnownAnswers {
             + "कोणी कुठे केव्हा होते होता माहिती तुम्हाला কে কোথায় কখন "
             + "ఏమిటి అంటే ఎలా ఎందుకు ఏంటి చెప్పండి என்ன என்றால் எப்படி ஏன் சொல்லுங்கள் શું છે એટલે કેવી રીતે કેમ સમજાવો "
             + "তৈরি করেন করে ఎవరు ఎక్కడ எங்கே யார் எப்போது કોણ ક્યાં ક્યારે quién cuál cuándo dónde "
+            + "aahe ahe aahet mhanje kay kasa kashi kase sanga kivabe kibhabe keno apni bolun hoy mane ante enti yela enduku cheppandi undi enna epdi eppadi yen sollunga irukku endral shu chhe etle kem kevi rite samjavo "
             + "qué es son cómo por el la los las un una de del para significa").split(" ")));
 
     /** Questions about somebody's own code or life need a real look. */

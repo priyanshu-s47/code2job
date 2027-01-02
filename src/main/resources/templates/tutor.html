@@ -4,9 +4,12 @@
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main">
-    <section class="wrap intro short">
+    <section class="scene bench">
+        <div class="wrap intro short">
         <h1>Learn by writing code</h1>
         <p class="lead">Read a little, try it, run it. Your tutor tells you what to do next, in your language.</p>
+            <th:block th:replace="~{art :: carved}"></th:block>
+        </div>
     </section>
 
     <div class="wrap tutor" id="tutor" th:attr="data-lessons=@{/content/lessons.json},data-javascript=@{/runner/javascript.js},data-python=@{/runner/python.js},data-sql=@{/runner/sql.js},data-page=@{/runner/page.html}">

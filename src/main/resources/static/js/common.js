@@ -22,6 +22,8 @@ const C2J = (() => {
     }
 
     const link = path => PREFIX + path;
+    // For dates and the microphone. A browser knows Tamil and English, but not Tamil in English letters.
+    const locale = document.documentElement.lang.endsWith("-Latn") ? "en-IN" : document.documentElement.lang;
 
     /* Scripts write English. This puts it into the visitor's language before it is painted, and leaves code and people's own text alone. */
     const OWN = "pre, code, textarea, output, .sheet-page, .bubble.me, [translate=no]";
@@ -302,8 +304,8 @@ const C2J = (() => {
     // Offer the visitor's own language once. Never switch without asking.
     const mine = !PREFIX && !store.get("site-language") && navigator.languages?.map(l => l.slice(0, 2)).find(l => l !== "en");
     const offer = mine && $(`.lang-pick a[data-code="${mine}"]`);
-    const INVITE = {hi: "यह साइट हिन्दी में भी है।", bn: "এই সাইট বাংলাতেও আছে।", mr: "ही साइट मराठीतही आहे.", te: "ఈ సైట్ తెలుగులో కూడా ఉంది.", ta: "இந்தத் தளம் தமிழிலும் உள்ளது.", gu: "આ સાઇટ ગુજરાતીમાં પણ છે.", es: "Este sitio también está en español."};
-    if (offer) $(".top").after(el("div", {class: "offer", lang: mine}, el("span", {}, INVITE[mine]),
+    const INVITE = {hi: "यह साइट हिन्दी में भी है।", bn: "এই সাইট বাংলাতেও আছে।", mr: "ही साइट मराठीतही आहे.", te: "ఈ సైట్ తెలుగులో కూడా ఉంది.", ta: "இந்தத் தளம் தமிழிலும் உள்ளது.", gu: "આ સાઇટ ગુજરાતીમાં પણ છે.", es: "Este sitio también está en español.", ur: "یہ سائٹ اردو میں بھی ہے۔"};
+    if (offer) $(".top").after(el("div", {class: "offer", lang: mine, dir: mine === "ur" ? "rtl" : "ltr"}, el("span", {}, INVITE[mine]),
         el("a", {class: "button small", href: offer.getAttribute("href"), hreflang: mine, onclick: () => store.set("site-language", mine)}, offer.textContent),
         el("button", {class: "link", type: "button", onclick: event => { store.set("site-language", "en"); event.target.parentElement.remove(); }}, "Stay in English")));
 
@@ -332,5 +334,5 @@ const C2J = (() => {
         button.addEventListener("click", () => fill(document.getElementById(button.dataset.useResume), resumeText()));
     });
 
-    return {$, $$, el, list, rich, t, link, ask, request, post, postOnce, known, near, ai, openInTutor, busy, copyButton, store, remember, resumeText};
+    return {$, $$, el, list, rich, t, link, locale, ask, request, post, postOnce, known, near, ai, openInTutor, busy, copyButton, store, remember, resumeText};
 })();

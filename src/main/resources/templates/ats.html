@@ -4,9 +4,12 @@
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main">
-    <section class="wrap intro">
+    <section class="scene pairs-up">
+        <div class="wrap intro">
         <h1>Check your resume against the job</h1>
         <p class="lead">Recruiters search applications by keyword. See which of their words your resume already has, and which ones it's missing.</p>
+            <th:block th:replace="~{art :: match}"></th:block>
+        </div>
     </section>
     <form class="wrap panel tool two" data-tool="ats" novalidate>
         <div th:replace="~{layout :: background('resumeText', 'Your resume', 'Paste your resume here, or upload the file')}"></div>

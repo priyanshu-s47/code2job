@@ -2,7 +2,9 @@
 
 Free help for anyone who wants to learn coding and find a job. Ask in your own language, practise real code, and make a resume that looks right.
 
-The whole site speaks nine languages: English, Hindi, Hinglish, Bengali, Marathi, Telugu, Tamil, Gujarati and Spanish.
+The site speaks sixteen languages: English, Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu and Spanish, and the way people really type them: Hinglish, Banglish, Minglish, Tenglish, Tanglish, Gujlish and Spanglish. Each has its own pages for Google, as far as they are translated.
+
+Every page looks like a thing from an Indian school or street: a blackboard, a four-line notebook, hopscotch, a question paper, a railway station board. All of it is CSS and small SVG drawings.
 
 New here? [docs/LEARN-THIS-PROJECT.md](docs/LEARN-THIS-PROJECT.md) explains the whole project step by step, in simple English.
 
@@ -20,7 +22,7 @@ Built with Java 25, Spring Boot 4, Spring AI, Thymeleaf, and an AI model if you 
 | `/questions`, `/questions/<subject>` | 191 interview questions with short answers in 16 subjects, and a one-by-one practice mode |
 | `/`, `/mentor`, `/mentor/<question>` | A blackboard for any question, in any language. Sums are calculated, the rest is answered by the AI in the language of the question, with Wikipedia as its source for facts. Microphone, reading aloud, four chalks and a duster |
 | `/resume` | Turns notes in any language into an English resume. 12 templates, editing on the page, own templates, own sections, PDF and Word |
-| `/sanitizer` | Ask anything about your code. Common mistakes appear at once, without AI. The full check shows what is inside the code, which exceptions it throws, handles or misses, and what to fix. Asks the learner to write the fix, gives hints and checks it. Explains in 17 languages, easy or deep |
+| `/sanitizer` | Ask anything about your code. Common mistakes appear at once, without AI. The full check shows what is inside the code, which exceptions it throws, handles or misses, and what to fix. Asks the learner to write the fix, gives hints and checks it. Explains in 23 languages, easy or deep |
 | `/ats` | Compares a resume with a job description: match score, missing keywords, basic checks |
 | `/cover-letter` | Cover letter, recruiter email, LinkedIn note, referral request, follow-up |
 | `/interview` | Eight questions for a role, with feedback on each answer |
@@ -87,7 +89,7 @@ On a server with a domain, set `DOMAIN` and `SITE_URL` in `.env`, open ports 80 
 docker compose --profile https up --build -d
 ```
 
-Caddy then gets a free HTTPS certificate and renews it. For [Render](https://render.com), choose New > Blueprint and this repository; it reads `render.yaml`. The app itself needs about 250 MB of memory. Every step is explained in parts 16 and 17 of [the guide](docs/LEARN-THIS-PROJECT.md).
+Caddy then gets a free HTTPS certificate and renews it. For [Render](https://render.com), choose New > Blueprint and this repository; it reads `render.yaml`. The app itself needs about 300 MB of memory. Every step is explained in parts 16 and 17 of [the guide](docs/LEARN-THIS-PROJECT.md).
 
 ## Settings
 
@@ -193,7 +195,7 @@ GitHub runs all three after every push and also builds and starts the Docker ima
 
 ## Known limits
 
-- The translations were written by an AI and need a look from native speakers. Interview answers, program explanations, language guides and letters are in English only. Mentor answers are in English, Hindi and Hinglish.
+- The translations were written by an AI and need a look from native speakers. Interview answers and the letters themselves are in English only. Banglish, Minglish, Tenglish, Tanglish and Gujlish are made by `web/Romanizer.java` from the Indian letters; spellings it gets wrong belong in `i18n/roman.json`.
 - The DSA course is complete in English, Hindi and Hinglish. In the other languages the topic list and the buttons are translated, and the lessons stay in English with a button that explains them in any language. Answers are shown in Python and Java. Very advanced topics, such as segment trees, are not included.
 - The in-hand salary is an estimate with the Indian new tax regime for April 2026 to March 2027. Update `incomeTax` in `static/js/calculator.js` every year.
 - Resumes and PDFs are in English only. The Word file can hold any script.

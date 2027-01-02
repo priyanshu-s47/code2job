@@ -1,11 +1,11 @@
 /* Small calculators. Everything happens in this browser. */
 (() => {
-    const {$, el, store, t} = C2J;
+    const {$, el, store, t, locale} = C2J;
     const form = $("#calc");
     const answer = $("#answer");
     const number = name => Math.max(0, Number(form.elements[name].value) || 0);
     const rupees = value => "₹" + Math.round(value).toLocaleString("en-IN");
-    const day = date => date.toLocaleDateString(document.documentElement.lang === "hi-Latn" ? "en-IN" : document.documentElement.lang, {weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC"});
+    const day = date => date.toLocaleDateString(locale, {weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC"});
     const local = () => { const now = new Date(); return new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 
     /** "1 years" is wrong in English and Spanish. The other languages use the same word for one and many. */

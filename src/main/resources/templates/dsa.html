@@ -4,9 +4,15 @@
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main">
-    <section class="wrap intro short">
+    <section class="scene yard">
+        <div class="wrap intro short">
         <h1>DSA, explained like to a friend</h1>
         <p class="lead">One small idea at a time. Watch it move, solve 15 problems, and ask whenever something is not clear.</p>
+        </div>
+        <!-- Hopscotch: one square for each topic. topic.js fills a square with chalk as you solve its problems. -->
+        <div class="wrap hop-ground"><ol class="hop" aria-label="Topics">
+            <li th:each="u,i : ${dsa}" th:class="${i.index % 3 == 0 ? 'one' : null}"><a th:href="${'/dsa/' + u.slug}" th:aria-label="${u.name}" th:attr="data-hop=${u.slug}"><span aria-hidden="true" th:text="${i.count}">1</span></a></li>
+        </ol></div>
     </section>
 
     <section class="wrap dsa-find" id="dsaFind">

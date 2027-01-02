@@ -4,9 +4,12 @@
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main">
-    <section class="wrap intro">
+    <section class="scene postcard">
+        <div class="wrap intro">
         <h1>Find the right words for a recruiter</h1>
         <p class="lead">Choose what you're sending, tell us about you and the job, and get a message you can edit and send.</p>
+            <th:block th:replace="~{art :: stamp}"></th:block>
+        </div>
     </section>
     <form class="wrap panel tool two" data-tool="letter" novalidate>
         <fieldset class="field full">
