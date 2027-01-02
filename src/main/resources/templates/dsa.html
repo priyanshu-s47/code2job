@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${ {'/js/coder.js','/js/explain.js','/js/helper.js','/js/topic.js'} })}"></head>
+<body>
+<th:block th:replace="~{layout :: header}"></th:block>
+<main id="main">
+    <section class="wrap intro short">
+        <h1>DSA, explained like to a friend</h1>
+        <p class="lead">One small idea at a time. Watch it move, solve 15 problems, and ask whenever something is not clear.</p>
+    </section>
+
+    <section class="wrap dsa-find" id="dsaFind">
+        <p id="topicNext" class="bubble mentor next-step" role="status">New here? Go from top to bottom. Each topic needs only the ones above it. <a class="button small" th:href="${'/dsa/' + dsa[0].slug}">Start with topic 1</a></p>
+        <div class="field">
+            <label for="dsaText">Find a topic or a problem</label>
+            <input type="search" id="dsaText" autocomplete="off" placeholder="Try: stack, palindrome, two sum">
+        </div>
+        <div class="choices" role="group" aria-label="Level">
+            <button type="button" data-level="" aria-pressed="true">All topics</button>
+            <button type="button" data-level="easy" aria-pressed="false">Easy problems</button>
+            <button type="button" data-level="medium" aria-pressed="false">Medium problems</button>
+            <button type="button" data-level="hard" aria-pressed="false">Hard problems</button>
+        </div>
+        <ul id="dsaFound" class="index-list" aria-live="polite" hidden></ul>
+    </section>
+
+    <div class="wrap dsa-topics" id="dsaTopics">
+        <section th:each="t,i : ${dsa}" th:if="${i.first or dsa[i.index - 1].group != t.group}">
+            <h2 th:text="${t.group}">First steps</h2>
+            <ol th:start="${i.count}">
+                <li th:each="u : ${dsa}" th:if="${u.group == t.group}"><a th:href="${'/dsa/' + u.slug}" th:attr="data-topic=${u.slug}">
+                    <strong th:text="${u.name}">Arrays</strong><span th:text="${u.line}">line</span>
+                    <i class="dots" aria-hidden="true"><b th:each="p : ${u.problems}" th:attr="data-problem=${u.slug + '/' + p.slug}" th:class="${p.level}"></b></i></a></li>
+            </ol>
+        </section>
+    </div>
+
+    <section class="wrap habits">
+        <h2>How to learn DSA without giving up</h2>
+        <ol>
+            <li><h3>Watch the picture</h3><p>Press Next step and guess what moves. The idea comes first, the code later.</p></li>
+            <li><h3>Solve the 5 easy ones</h3><p>Each one adds one small thing. Together they build the idea in your head.</p></li>
+            <li><h3>Stuck? Take one hint</h3><p>Think for 15 minutes, then open one hint. Needing it is normal.</p></li>
+            <li><h3>Do it again in 3 days</h3><p>Solve one old problem from memory before you start a new topic.</p></li>
+        </ol>
+    </section>
+
+    <th:block th:replace="~{layout :: faq}"></th:block>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

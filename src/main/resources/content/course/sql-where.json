@@ -1,0 +1,2555 @@
+{
+ "slug": "where",
+ "langs": [
+  "sql"
+ ],
+ "name": "Filter rows",
+ "group": "First steps",
+ "words": "where filter and or not between in like is null condition search rows kaise chune",
+ "line": "WHERE asks a question about every row and keeps only the rows where the answer is yes.",
+ "picture": "You hold a bag of rice over a sieve. Small stones fall through, and the good rice stays on top. `WHERE` is the sieve of a query. Every row of the table is tested, one after the other. If the answer is yes, the row stays. If not, it is left out. This test is called a condition.",
+ "idea": [
+  "Write `WHERE` after the table, and then a question such as `price > 300`.",
+  "The database asks this question for every row and keeps the rows with the answer yes.",
+  "`AND` needs both answers to be yes. For `OR` one yes is enough. `NOT` turns the answer around.",
+  "`BETWEEN 10 AND 50` tests a range, `IN ('Pune', 'Delhi')` tests a list, `LIKE 'A%'` tests how a text looks.",
+  "A missing value is found with `IS NULL`."
+ ],
+ "mistakes": [
+  [
+   "Writing `city = NULL`. This never finds a row.",
+   "Write `city IS NULL`, or `city IS NOT NULL` for the opposite."
+  ],
+  [
+   "Text without quotes, such as `WHERE city = Pune`.",
+   "Put text in single quotes: `'Pune'`. Without them the database looks for a column called Pune."
+  ],
+  [
+   "Mixing `AND` and `OR` without brackets.",
+   "Put the `OR` part in round brackets, then it is tested first."
+  ],
+  [
+   "Writing `WHERE category = 'Travel' OR 'Kitchen'`.",
+   "Write the column again after `OR`, or use `category IN ('Travel', 'Kitchen')`."
+  ]
+ ],
+ "doubts": [
+  [
+   "Can I filter by a column that I don't show?",
+   "Yes. `WHERE` can use every column of the table, also the ones that are not after `SELECT`."
+  ],
+  [
+   "Does BETWEEN include both ends?",
+   "Yes. `BETWEEN 45 AND 350` also keeps 45 and 350."
+  ],
+  [
+   "Where does WHERE stand in the query?",
+   "After `FROM` and the table. The order is always `SELECT`, `FROM`, `WHERE`."
+  ],
+  [
+   "Why does = NULL not work?",
+   "NULL means unknown. If you ask whether something is equal to an unknown value, the answer is also unknown, and that is not yes."
+  ],
+  [
+   "What does NOT do?",
+   "It turns yes into no. You can write `NOT IN`, `NOT LIKE`, `NOT BETWEEN` and `IS NOT NULL`."
+  ],
+  [
+   "I get no rows and no error. Why?",
+   "No row passed your test. Check the spelling, big and small letters, and whether the sign looks the right way."
+  ]
+ ],
+ "notes": {
+  "sql": [
+   "Equal is one sign: `=`. Not equal is `<>`. Many databases also understand `!=`.",
+   "`=` cares about big and small letters: `'sales'` is not `'Sales'`. `LIKE` in SQLite does not care about them.",
+   "In `LIKE`, `%` stands for any number of letters and `_` stands for exactly one letter.",
+   "Dates are stored like `2025-06-01`. Written this way, they can be compared like numbers: a later date is bigger.",
+   "`AND` is done before `OR`. Use round brackets when you mix them."
+  ]
+ },
+ "code": {
+  "sql": "SELECT name, price\nFROM products\nWHERE category = 'Kitchen'\n  AND price < 400;"
+ },
+ "prints": "",
+ "demo": [
+  {
+   "say": "All products. Nothing is filtered yet.",
+   "sql": "SELECT name, category, price, stock FROM products"
+  },
+  {
+   "say": "Only the rows where the price is bigger than 200.",
+   "sql": "SELECT name, category, price, stock FROM products WHERE price > 200"
+  },
+  {
+   "say": "Both must be true: more than 200 rupees, and something is in stock. The bottle is gone.",
+   "sql": "SELECT name, category, price, stock FROM products WHERE price > 200 AND stock > 0"
+  },
+  {
+   "say": "With `OR` one yes is enough: Travel products, and also everything under 50 rupees.",
+   "sql": "SELECT name, category, price, stock FROM products WHERE category = 'Travel' OR price < 50"
+  },
+  {
+   "say": "A range. 45 and 350 themselves belong to it.",
+   "sql": "SELECT name, category, price, stock FROM products WHERE price BETWEEN 45 AND 350"
+  },
+  {
+   "say": "Is the category in this list?",
+   "sql": "SELECT name, category, price, stock FROM products WHERE category IN ('Kitchen', 'Travel')"
+  },
+  {
+   "say": "Names that start with B. The sign `%` stands for any letters, also for none.",
+   "sql": "SELECT name, category, price, stock FROM products WHERE name LIKE 'B%'"
+  },
+  {
+   "say": "Another table: the customers whose city is missing.",
+   "sql": "SELECT name, city FROM customers WHERE city IS NULL"
+  }
+ ],
+ "view": {
+  "draw": [],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   {
+    "columns": [
+     "name",
+     "category",
+     "price",
+     "stock"
+    ],
+    "rows": [
+     [
+      "Pen",
+      "Stationery",
+      10,
+      200
+     ],
+     [
+      "Notebook",
+      "Stationery",
+      45,
+      80
+     ],
+     [
+      "Bag",
+      "Travel",
+      650,
+      12
+     ],
+     [
+      "Bottle",
+      "Kitchen",
+      220,
+      0
+     ],
+     [
+      "Lunch box",
+      "Kitchen",
+      350,
+      15
+     ],
+     [
+      "Umbrella",
+      "Travel",
+      350,
+      5
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "category",
+     "price",
+     "stock"
+    ],
+    "rows": [
+     [
+      "Bag",
+      "Travel",
+      650,
+      12
+     ],
+     [
+      "Bottle",
+      "Kitchen",
+      220,
+      0
+     ],
+     [
+      "Lunch box",
+      "Kitchen",
+      350,
+      15
+     ],
+     [
+      "Umbrella",
+      "Travel",
+      350,
+      5
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "category",
+     "price",
+     "stock"
+    ],
+    "rows": [
+     [
+      "Bag",
+      "Travel",
+      650,
+      12
+     ],
+     [
+      "Lunch box",
+      "Kitchen",
+      350,
+      15
+     ],
+     [
+      "Umbrella",
+      "Travel",
+      350,
+      5
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "category",
+     "price",
+     "stock"
+    ],
+    "rows": [
+     [
+      "Pen",
+      "Stationery",
+      10,
+      200
+     ],
+     [
+      "Notebook",
+      "Stationery",
+      45,
+      80
+     ],
+     [
+      "Bag",
+      "Travel",
+      650,
+      12
+     ],
+     [
+      "Umbrella",
+      "Travel",
+      350,
+      5
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "category",
+     "price",
+     "stock"
+    ],
+    "rows": [
+     [
+      "Notebook",
+      "Stationery",
+      45,
+      80
+     ],
+     [
+      "Bottle",
+      "Kitchen",
+      220,
+      0
+     ],
+     [
+      "Lunch box",
+      "Kitchen",
+      350,
+      15
+     ],
+     [
+      "Umbrella",
+      "Travel",
+      350,
+      5
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "category",
+     "price",
+     "stock"
+    ],
+    "rows": [
+     [
+      "Bag",
+      "Travel",
+      650,
+      12
+     ],
+     [
+      "Bottle",
+      "Kitchen",
+      220,
+      0
+     ],
+     [
+      "Lunch box",
+      "Kitchen",
+      350,
+      15
+     ],
+     [
+      "Umbrella",
+      "Travel",
+      350,
+      5
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "category",
+     "price",
+     "stock"
+    ],
+    "rows": [
+     [
+      "Bag",
+      "Travel",
+      650,
+      12
+     ],
+     [
+      "Bottle",
+      "Kitchen",
+      220,
+      0
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "city"
+    ],
+    "rows": [
+     [
+      "Zoya",
+      null
+     ]
+    ]
+   }
+  ],
+  "printed": ""
+ },
+ "problems": [
+  {
+   "slug": "above-300",
+   "level": "easy",
+   "name": "More than 300 rupees",
+   "teaches": "Keep rows with a number test.",
+   "story": "A customer wants to see the expensive products. Show the `name` and the `price` of every product that costs more than 300 rupees.",
+   "because": "The bag costs 650, the lunch box and the umbrella cost 350. The pen, the notebook and the bottle cost less.",
+   "think": "Which question do you ask about each product?",
+   "hints": [
+    "First write the query without a filter: two columns from `products`.",
+    "The question goes into a new line that starts with `WHERE`.",
+    "Write `WHERE price > 300`."
+   ],
+   "plan": [
+    "Choose `name` and `price` from `products`.",
+    "Keep the rows where the price is bigger than 300."
+   ],
+   "why": "`WHERE` tests every row. Only the three rows with a price above 300 get a yes.",
+   "tests": [
+    [
+     [
+      "Bag",
+      650
+     ],
+     [
+      "Lunch box",
+      350
+     ],
+     [
+      "Umbrella",
+      350
+     ]
+    ],
+    [
+     [
+      "Suitcase",
+      2400
+     ],
+     [
+      "Pan",
+      900
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, price\nFROM products\nWHERE price > 300;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You show the cheap products. The open side of the sign points to the bigger number.",
+     [
+      [
+       [
+        "Pen",
+        10
+       ],
+       [
+        "Notebook",
+        45
+       ],
+       [
+        "Bottle",
+        220
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        5
+       ],
+       [
+        "Marker",
+        30
+       ],
+       [
+        "Plate",
+        120
+       ],
+       [
+        "Map",
+        80
+       ],
+       [
+        "Eraser",
+        5
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show all products. Add a line with `WHERE` and your test.",
+     [
+      [
+       [
+        "Pen",
+        10
+       ],
+       [
+        "Notebook",
+        45
+       ],
+       [
+        "Bag",
+        650
+       ],
+       [
+        "Bottle",
+        220
+       ],
+       [
+        "Lunch box",
+        350
+       ],
+       [
+        "Umbrella",
+        350
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        5
+       ],
+       [
+        "Marker",
+        30
+       ],
+       [
+        "Suitcase",
+        2400
+       ],
+       [
+        "Plate",
+        120
+       ],
+       [
+        "Pan",
+        900
+       ],
+       [
+        "Map",
+        80
+       ],
+       [
+        "Eraser",
+        5
+       ]
+      ]
+     ]
+    ],
+    [
+     "Your limit is too high. 350 is more than 300, so these products belong to the result.",
+     [
+      [
+       [
+        "Bag",
+        650
+       ]
+      ],
+      [
+       [
+        "Suitcase",
+        2400
+       ],
+       [
+        "Pan",
+        900
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "sales-team",
+   "level": "easy",
+   "name": "Who works in Sales?",
+   "teaches": "Compare a column with a text.",
+   "story": "There is a meeting for the department `Sales`. Show the `name` of everybody in the table `staff` who works there.",
+   "because": "Arjun, Fatima and Imran have the word Sales in the column `department`.",
+   "think": "How do you write a text so that the database does not take it for a column?",
+   "hints": [
+    "The column to test is `department`.",
+    "Equal is one sign `=`, and the text stands in single quotes.",
+    "Write `WHERE department = 'Sales'`."
+   ],
+   "plan": [
+    "Choose `name` from `staff`.",
+    "Keep the rows where the department is Sales."
+   ],
+   "why": "The test compares the text in each row with `'Sales'`. You don't have to show the column you test.",
+   "tests": [
+    [
+     [
+      "Arjun"
+     ],
+     [
+      "Fatima"
+     ],
+     [
+      "Imran"
+     ]
+    ],
+    [
+     [
+      "Karan"
+     ],
+     [
+      "Mina"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name\nFROM staff\nWHERE department = 'Sales';"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You get no rows. Big and small letters matter here: the table says `Sales` with a big S.",
+     [
+      [],
+      []
+     ]
+    ],
+    [
+     "This is another department. The meeting is for Sales.",
+     [
+      [
+       [
+        "David"
+       ],
+       [
+        "Lata"
+       ]
+      ],
+      [
+       [
+        "Vijay"
+       ],
+       [
+        "Rosy"
+       ],
+       [
+        "Dev"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show everybody except Sales. `<>` means not equal.",
+     [
+      [
+       [
+        "Neha"
+       ],
+       [
+        "David"
+       ],
+       [
+        "Lata"
+       ]
+      ],
+      [
+       [
+        "Anil"
+       ],
+       [
+        "Sana"
+       ],
+       [
+        "Vijay"
+       ],
+       [
+        "Rosy"
+       ],
+       [
+        "Dev"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "sold-out",
+   "level": "easy",
+   "name": "Sold out",
+   "teaches": "Zero is a value you can test.",
+   "story": "The column `stock` in `products` says how many pieces are left. Show the `name` and the `category` of every product that is sold out, so nothing is left.",
+   "because": "Only the bottle has a stock of 0. All the others have at least 5 pieces.",
+   "think": "Which number is in `stock` when nothing is left?",
+   "hints": [
+    "Nothing left means that the stock is 0.",
+    "Numbers are written without quotes.",
+    "Write `WHERE stock = 0`."
+   ],
+   "plan": [
+    "Choose `name` and `category`.",
+    "Keep the rows where the stock is 0."
+   ],
+   "why": "0 is a normal number, so `=` works. It is different from NULL, which would mean that nobody knows the stock.",
+   "tests": [
+    [
+     [
+      "Bottle",
+      "Kitchen"
+     ]
+    ],
+    [
+     [
+      "Pencil",
+      "Stationery"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, category\nFROM products\nWHERE stock = 0;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "These products can still be bought. Sold out means that the stock is exactly 0.",
+     [
+      [
+       [
+        "Pen",
+        "Stationery"
+       ],
+       [
+        "Notebook",
+        "Stationery"
+       ],
+       [
+        "Bag",
+        "Travel"
+       ],
+       [
+        "Lunch box",
+        "Kitchen"
+       ],
+       [
+        "Umbrella",
+        "Travel"
+       ]
+      ],
+      [
+       [
+        "Marker",
+        "Stationery"
+       ],
+       [
+        "Suitcase",
+        "Travel"
+       ],
+       [
+        "Plate",
+        "Kitchen"
+       ],
+       [
+        "Pan",
+        "Kitchen"
+       ],
+       [
+        "Map",
+        "Travel"
+       ],
+       [
+        "Eraser",
+        "Stationery"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You get no rows. NULL means that the number is missing. Here the number is known: it is 0.",
+     [
+      [],
+      []
+     ]
+    ],
+    [
+     "You also show products with a few pieces left. Sold out means zero pieces.",
+     [
+      [
+       [
+        "Bottle",
+        "Kitchen"
+       ],
+       [
+        "Umbrella",
+        "Travel"
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        "Stationery"
+       ],
+       [
+        "Suitcase",
+        "Travel"
+       ],
+       [
+        "Pan",
+        "Kitchen"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "not-in-the-store",
+   "level": "easy",
+   "name": "Everybody except the Store",
+   "teaches": "Not equal is written <>.",
+   "story": "The people of the department `Store` already got their new shirts. Show the `name` and the `department` of everybody else in `staff`.",
+   "because": "David and Lata work in the Store, so they are left out. The other four stay.",
+   "think": "Do you have to name all the other departments?",
+   "hints": [
+    "Ask whether the department is different from Store.",
+    "The sign for \"not equal\" is made of `<` and `>`.",
+    "Write `WHERE department <> 'Store'`."
+   ],
+   "plan": [
+    "Choose `name` and `department`.",
+    "Keep the rows where the department is not Store."
+   ],
+   "why": "One test with `<>` is enough, and it still works when the shop opens a new department tomorrow.",
+   "tests": [
+    [
+     [
+      "Neha",
+      "Office"
+     ],
+     [
+      "Arjun",
+      "Sales"
+     ],
+     [
+      "Fatima",
+      "Sales"
+     ],
+     [
+      "Imran",
+      "Sales"
+     ]
+    ],
+    [
+     [
+      "Anil",
+      "Office"
+     ],
+     [
+      "Sana",
+      "Office"
+     ],
+     [
+      "Karan",
+      "Sales"
+     ],
+     [
+      "Mina",
+      "Sales"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, department\nFROM staff\nWHERE department <> 'Store';"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You show only the people of the Store. They are the ones who should be left out.",
+     [
+      [
+       [
+        "David",
+        "Store"
+       ],
+       [
+        "Lata",
+        "Store"
+       ]
+      ],
+      [
+       [
+        "Vijay",
+        "Store"
+       ],
+       [
+        "Rosy",
+        "Store"
+       ],
+       [
+        "Dev",
+        "Store"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show only one department. Everybody who is not in the Store belongs to the list, also the Office.",
+     [
+      [
+       [
+        "Arjun",
+        "Sales"
+       ],
+       [
+        "Fatima",
+        "Sales"
+       ],
+       [
+        "Imran",
+        "Sales"
+       ]
+      ],
+      [
+       [
+        "Karan",
+        "Sales"
+       ],
+       [
+        "Mina",
+        "Sales"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "gift-budget",
+   "level": "easy",
+   "name": "A gift in the middle",
+   "teaches": "BETWEEN tests a range with both ends.",
+   "story": "You look for a gift. It should cost at least 45 and at most 350 rupees. Exactly 45 and exactly 350 are fine too. Show the `name` and the `price` of these products.",
+   "because": "The notebook costs exactly 45 and the lunch box exactly 350, so both are in. The pen is too cheap and the bag too expensive.",
+   "think": "Do the two limits belong to the range?",
+   "hints": [
+    "There is one word for testing a range.",
+    "You write the smaller number first: `BETWEEN small AND big`.",
+    "Write `WHERE price BETWEEN 45 AND 350`."
+   ],
+   "plan": [
+    "Choose `name` and `price`.",
+    "Keep prices from 45 to 350."
+   ],
+   "why": "`BETWEEN` includes both ends. It is a short way to write `price >= 45 AND price <= 350`.",
+   "tests": [
+    [
+     [
+      "Notebook",
+      45
+     ],
+     [
+      "Bottle",
+      220
+     ],
+     [
+      "Lunch box",
+      350
+     ],
+     [
+      "Umbrella",
+      350
+     ]
+    ],
+    [
+     [
+      "Plate",
+      120
+     ],
+     [
+      "Map",
+      80
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, price\nFROM products\nWHERE price BETWEEN 45 AND 350;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The products that cost exactly 45 or exactly 350 are missing. Use `BETWEEN`, or `>=` and `<=`.",
+     [
+      [
+       [
+        "Bottle",
+        220
+       ]
+      ],
+      [
+       [
+        "Plate",
+        120
+       ],
+       [
+        "Map",
+        80
+       ]
+      ]
+     ]
+    ],
+    [
+     "You get no rows. The smaller number must come first.",
+     [
+      [],
+      []
+     ]
+    ],
+    [
+     "You tested only the upper limit. The gift should also cost at least 45.",
+     [
+      [
+       [
+        "Pen",
+        10
+       ],
+       [
+        "Notebook",
+        45
+       ],
+       [
+        "Bottle",
+        220
+       ],
+       [
+        "Lunch box",
+        350
+       ],
+       [
+        "Umbrella",
+        350
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        5
+       ],
+       [
+        "Marker",
+        30
+       ],
+       [
+        "Plate",
+        120
+       ],
+       [
+        "Map",
+        80
+       ],
+       [
+        "Eraser",
+        5
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "kitchen-now",
+   "level": "medium",
+   "name": "For the kitchen, today",
+   "teaches": "AND needs two times yes.",
+   "story": "Somebody needs a product for the kitchen and wants to take it home now. Show the `name` and the `stock` of the products in the category `Kitchen` that are not sold out.",
+   "because": "The bottle and the lunch box are for the kitchen. But the stock of the bottle is 0, so only the lunch box is left.",
+   "think": "How many questions do you ask about each product?",
+   "hints": [
+    "There are two questions: the right category, and something in stock.",
+    "Both answers must be yes, so connect them with `AND`.",
+    "Write `WHERE category = 'Kitchen' AND stock > 0`."
+   ],
+   "plan": [
+    "Choose `name` and `stock`.",
+    "Test the category.",
+    "Add the test for the stock with `AND`."
+   ],
+   "why": "With `AND` a row stays only if it passes both tests.",
+   "tests": [
+    [
+     [
+      "Lunch box",
+      15
+     ]
+    ],
+    [
+     [
+      "Plate",
+      40
+     ],
+     [
+      "Pan",
+      7
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, stock\nFROM products\nWHERE category = 'Kitchen' AND stock > 0;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "With `OR` one yes is enough, so nearly everything stays. Both things must be true here.",
+     [
+      [
+       [
+        "Pen",
+        200
+       ],
+       [
+        "Notebook",
+        80
+       ],
+       [
+        "Bag",
+        12
+       ],
+       [
+        "Bottle",
+        0
+       ],
+       [
+        "Lunch box",
+        15
+       ],
+       [
+        "Umbrella",
+        5
+       ]
+      ],
+      [
+       [
+        "Marker",
+        60
+       ],
+       [
+        "Suitcase",
+        4
+       ],
+       [
+        "Plate",
+        40
+       ],
+       [
+        "Pan",
+        7
+       ],
+       [
+        "Map",
+        25
+       ],
+       [
+        "Eraser",
+        300
+       ]
+      ]
+     ]
+    ],
+    [
+     "`>=` also lets 0 through, and 0 means sold out.",
+     [
+      [
+       [
+        "Bottle",
+        0
+       ],
+       [
+        "Lunch box",
+        15
+       ]
+      ],
+      [
+       [
+        "Plate",
+        40
+       ],
+       [
+        "Pan",
+        7
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show everything that is in stock. The products must also be for the kitchen.",
+     [
+      [
+       [
+        "Pen",
+        200
+       ],
+       [
+        "Notebook",
+        80
+       ],
+       [
+        "Bag",
+        12
+       ],
+       [
+        "Lunch box",
+        15
+       ],
+       [
+        "Umbrella",
+        5
+       ]
+      ],
+      [
+       [
+        "Marker",
+        60
+       ],
+       [
+        "Suitcase",
+        4
+       ],
+       [
+        "Plate",
+        40
+       ],
+       [
+        "Pan",
+        7
+       ],
+       [
+        "Map",
+        25
+       ],
+       [
+        "Eraser",
+        300
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "two-cities",
+   "level": "medium",
+   "name": "A letter to two cities",
+   "teaches": "IN tests a whole list of values.",
+   "story": "The shop delivers for free in `Pune` and in `Delhi`. Show the `name` and the `city` of all customers who live in one of these two cities.",
+   "because": "Asha and Meera live in Pune, Ravi and Kabir in Delhi. John lives in Chennai, and the city of Zoya is not known.",
+   "think": "Can one person live in Pune and in Delhi at the same time in this table?",
+   "hints": [
+    "The city may be one or the other.",
+    "You can use `OR`, or a list in round brackets after `IN`.",
+    "Write `WHERE city IN ('Pune', 'Delhi')`."
+   ],
+   "plan": [
+    "Choose `name` and `city` from `customers`.",
+    "Keep the rows whose city is in the list."
+   ],
+   "why": "`IN` asks whether the value is somewhere in the list. It is shorter than writing `city = ...` many times.",
+   "tests": [
+    [
+     [
+      "Asha",
+      "Pune"
+     ],
+     [
+      "Ravi",
+      "Delhi"
+     ],
+     [
+      "Meera",
+      "Pune"
+     ],
+     [
+      "Kabir",
+      "Delhi"
+     ]
+    ],
+    [
+     [
+      "Priya",
+      "Delhi"
+     ],
+     [
+      "Rahul",
+      "Pune"
+     ],
+     [
+      "Tara",
+      "Pune"
+     ],
+     [
+      "Bela",
+      "Delhi"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, city\nFROM customers\nWHERE city IN ('Pune', 'Delhi');"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You get no rows. No city can be Pune and Delhi at once. You need `OR` or `IN`.",
+     [
+      [],
+      []
+     ]
+    ],
+    [
+     "The customers from Delhi are missing. Add the second city to the list.",
+     [
+      [
+       [
+        "Asha",
+        "Pune"
+       ],
+       [
+        "Meera",
+        "Pune"
+       ]
+      ],
+      [
+       [
+        "Rahul",
+        "Pune"
+       ],
+       [
+        "Tara",
+        "Pune"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show the customers from other cities. Leave out `NOT`.",
+     [
+      [
+       [
+        "John",
+        "Chennai"
+       ]
+      ],
+      [
+       [
+        "Sunil",
+        "Mumbai"
+       ],
+       [
+        "Divya",
+        "Mumbai"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "ends-with-a",
+   "level": "medium",
+   "name": "Names that end with a",
+   "teaches": "LIKE tests how a text looks.",
+   "story": "For a game at the office party you need everybody in `staff` whose name ends with the letter `a`. Show the `name`.",
+   "because": "Neha, Fatima and Lata end with a. Arjun has an a too, but not at the end.",
+   "think": "What may stand before the last letter?",
+   "hints": [
+    "`LIKE` compares a text with a pattern.",
+    "`%` stands for any letters, as many as you want.",
+    "First come any letters, then the a: `'%a'`."
+   ],
+   "plan": [
+    "Choose `name` from `staff`.",
+    "Keep the names that fit the pattern: anything, then a."
+   ],
+   "why": "The `%` takes all letters before the end. After the `a` comes nothing more, so the a must be the last letter.",
+   "tests": [
+    [
+     [
+      "Neha"
+     ],
+     [
+      "Fatima"
+     ],
+     [
+      "Lata"
+     ]
+    ],
+    [
+     [
+      "Sana"
+     ],
+     [
+      "Mina"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name\nFROM staff\nWHERE name LIKE '%a';"
+   },
+   "start": {},
+   "slips": [
+    [
+     "These names start with a. Put the `%` before the letter, not after it.",
+     [
+      [
+       [
+        "Arjun"
+       ]
+      ],
+      [
+       [
+        "Anil"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show every name with an a somewhere. The second `%` allows more letters after it, so take it away.",
+     [
+      [
+       [
+        "Neha"
+       ],
+       [
+        "Arjun"
+       ],
+       [
+        "Fatima"
+       ],
+       [
+        "David"
+       ],
+       [
+        "Lata"
+       ],
+       [
+        "Imran"
+       ]
+      ],
+      [
+       [
+        "Anil"
+       ],
+       [
+        "Sana"
+       ],
+       [
+        "Vijay"
+       ],
+       [
+        "Karan"
+       ],
+       [
+        "Mina"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You get no rows. With `=` the sign `%` is a normal sign. A pattern needs `LIKE`.",
+     [
+      [],
+      []
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "city-is-missing",
+   "level": "medium",
+   "name": "Ask for the city",
+   "teaches": "Missing values are found with IS NULL.",
+   "story": "Some customers forgot to fill in their city. The shop wants to call them. Show the `name` and the day they `joined` for all customers without a city.",
+   "because": "Only Zoya has nothing in the column `city`. She joined on 2025-04-01.",
+   "think": "How do you ask for something that is not there?",
+   "hints": [
+    "The value of an empty field is NULL.",
+    "Nothing is ever equal to NULL, so `=` does not help.",
+    "Write `WHERE city IS NULL`."
+   ],
+   "plan": [
+    "Choose `name` and `joined`.",
+    "Keep the rows where the city is missing."
+   ],
+   "why": "`IS NULL` asks directly whether the value is missing, and gives a real yes or no.",
+   "tests": [
+    [
+     [
+      "Zoya",
+      "2025-04-01"
+     ]
+    ],
+    [
+     [
+      "Omar",
+      "2025-03-02"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, joined\nFROM customers\nWHERE city IS NULL;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You get no rows. NULL means unknown, and nothing is equal to unknown. Write `IS NULL`.",
+     [
+      [],
+      []
+     ]
+    ],
+    [
+     "You show the customers who have a city. Leave out `NOT`.",
+     [
+      [
+       [
+        "Asha",
+        "2025-01-10"
+       ],
+       [
+        "Ravi",
+        "2025-02-03"
+       ],
+       [
+        "Meera",
+        "2025-02-20"
+       ],
+       [
+        "John",
+        "2025-03-15"
+       ],
+       [
+        "Kabir",
+        "2025-05-09"
+       ]
+      ],
+      [
+       [
+        "Sunil",
+        "2025-01-05"
+       ],
+       [
+        "Priya",
+        "2025-01-25"
+       ],
+       [
+        "Divya",
+        "2025-03-30"
+       ],
+       [
+        "Rahul",
+        "2025-04-18"
+       ],
+       [
+        "Tara",
+        "2025-06-11"
+       ],
+       [
+        "Bela",
+        "2025-06-12"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "orders-in-june",
+   "level": "medium",
+   "name": "The orders of June",
+   "teaches": "Dates can be compared with < and >.",
+   "story": "Show the `id`, the `product_id` and the `order_date` of all orders from June 2025. The first and the last day of June belong to it. The table is called `orders`.",
+   "because": "The orders 1 to 4 are from May. Order 5 is from the first day of June, so it counts.",
+   "think": "Which is the first day that belongs to June, and which is the first day that does not?",
+   "hints": [
+    "A date is written as a text in quotes: `'2025-06-01'`.",
+    "You need two tests with `AND`: not before June, and before July.",
+    "Write `order_date >= '2025-06-01' AND order_date < '2025-07-01'`."
+   ],
+   "plan": [
+    "Choose the three columns from `orders`.",
+    "Keep dates from the first of June on.",
+    "Keep only dates before the first of July."
+   ],
+   "why": "The year stands first, then the month, then the day. So comparing the texts from left to right gives the same order as the calendar.",
+   "tests": [
+    [
+     [
+      5,
+      5,
+      "2025-06-01"
+     ],
+     [
+      6,
+      1,
+      "2025-06-03"
+     ],
+     [
+      7,
+      5,
+      "2025-06-15"
+     ],
+     [
+      8,
+      3,
+      "2025-06-20"
+     ]
+    ],
+    [
+     [
+      5,
+      2,
+      "2025-06-02"
+     ],
+     [
+      6,
+      6,
+      "2025-06-02"
+     ],
+     [
+      7,
+      4,
+      "2025-06-09"
+     ],
+     [
+      8,
+      3,
+      "2025-06-30"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT id, product_id, order_date\nFROM orders\nWHERE order_date >= '2025-06-01' AND order_date < '2025-07-01';"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The order from the first of June is missing. That day belongs to June, so use `>=`.",
+     [
+      [
+       [
+        6,
+        1,
+        "2025-06-03"
+       ],
+       [
+        7,
+        5,
+        "2025-06-15"
+       ],
+       [
+        8,
+        3,
+        "2025-06-20"
+       ]
+      ],
+      [
+       [
+        5,
+        2,
+        "2025-06-02"
+       ],
+       [
+        6,
+        6,
+        "2025-06-02"
+       ],
+       [
+        7,
+        4,
+        "2025-06-09"
+       ],
+       [
+        8,
+        3,
+        "2025-06-30"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You also show May. Month 05 is May, June is 06.",
+     [
+      [
+       [
+        1,
+        1,
+        "2025-05-01"
+       ],
+       [
+        2,
+        3,
+        "2025-05-02"
+       ],
+       [
+        3,
+        2,
+        "2025-05-02"
+       ],
+       [
+        4,
+        2,
+        "2025-05-10"
+       ],
+       [
+        5,
+        5,
+        "2025-06-01"
+       ],
+       [
+        6,
+        1,
+        "2025-06-03"
+       ],
+       [
+        7,
+        5,
+        "2025-06-15"
+       ],
+       [
+        8,
+        3,
+        "2025-06-20"
+       ]
+      ],
+      [
+       [
+        2,
+        2,
+        "2025-05-03"
+       ],
+       [
+        3,
+        5,
+        "2025-05-03"
+       ],
+       [
+        4,
+        4,
+        "2025-05-21"
+       ],
+       [
+        5,
+        2,
+        "2025-06-02"
+       ],
+       [
+        6,
+        6,
+        "2025-06-02"
+       ],
+       [
+        7,
+        4,
+        "2025-06-09"
+       ],
+       [
+        8,
+        3,
+        "2025-06-30"
+       ]
+      ]
+     ]
+    ],
+    [
+     "In another shop you would also show orders from July. Set an end: before the first of July.",
+     [
+      [
+       [
+        5,
+        5,
+        "2025-06-01"
+       ],
+       [
+        6,
+        1,
+        "2025-06-03"
+       ],
+       [
+        7,
+        5,
+        "2025-06-15"
+       ],
+       [
+        8,
+        3,
+        "2025-06-20"
+       ]
+      ],
+      [
+       [
+        5,
+        2,
+        "2025-06-02"
+       ],
+       [
+        6,
+        6,
+        "2025-06-02"
+       ],
+       [
+        7,
+        4,
+        "2025-06-09"
+       ],
+       [
+        8,
+        3,
+        "2025-06-30"
+       ],
+       [
+        9,
+        4,
+        "2025-07-01"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "brackets-matter",
+   "level": "hard",
+   "name": "Kitchen or Travel, above 300",
+   "teaches": "Brackets when AND and OR meet.",
+   "story": "Show the `name`, the `category` and the `price` of the products in the category `Kitchen` or `Travel`. In both categories, only products that cost more than 300 rupees are wanted.",
+   "because": "The bottle is for the kitchen too, but it costs only 220. So the price test throws it out.",
+   "think": "Does the price test belong to one category or to both?",
+   "hints": [
+    "You have a question about the category and a question about the price.",
+    "`AND` is stronger than `OR`, like `*` is stronger than `+`.",
+    "Put the two categories in round brackets, and then write `AND price > 300`."
+   ],
+   "plan": [
+    "Choose the three columns.",
+    "Test both categories with `OR`, inside brackets.",
+    "Add the price test with `AND`."
+   ],
+   "why": "The brackets are answered first. So the price test is used for both categories, not only for the last one.",
+   "tests": [
+    [
+     [
+      "Bag",
+      "Travel",
+      650
+     ],
+     [
+      "Lunch box",
+      "Kitchen",
+      350
+     ],
+     [
+      "Umbrella",
+      "Travel",
+      350
+     ]
+    ],
+    [
+     [
+      "Suitcase",
+      "Travel",
+      2400
+     ],
+     [
+      "Pan",
+      "Kitchen",
+      900
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, category, price\nFROM products\nWHERE (category = 'Kitchen' OR category = 'Travel')\n  AND price > 300;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "A cheap kitchen product came in. Without brackets, the price test belongs only to Travel. Put the `OR` part in brackets.",
+     [
+      [
+       [
+        "Bag",
+        "Travel",
+        650
+       ],
+       [
+        "Bottle",
+        "Kitchen",
+        220
+       ],
+       [
+        "Lunch box",
+        "Kitchen",
+        350
+       ],
+       [
+        "Umbrella",
+        "Travel",
+        350
+       ]
+      ],
+      [
+       [
+        "Suitcase",
+        "Travel",
+        2400
+       ],
+       [
+        "Plate",
+        "Kitchen",
+        120
+       ],
+       [
+        "Pan",
+        "Kitchen",
+        900
+       ]
+      ]
+     ]
+    ],
+    [
+     "You get no rows. A product has only one category, so it can't be both.",
+     [
+      [],
+      []
+     ]
+    ],
+    [
+     "The price test is missing. You show all products of the two categories.",
+     [
+      [
+       [
+        "Bag",
+        "Travel",
+        650
+       ],
+       [
+        "Bottle",
+        "Kitchen",
+        220
+       ],
+       [
+        "Lunch box",
+        "Kitchen",
+        350
+       ],
+       [
+        "Umbrella",
+        "Travel",
+        350
+       ]
+      ],
+      [
+       [
+        "Suitcase",
+        "Travel",
+        2400
+       ],
+       [
+        "Plate",
+        "Kitchen",
+        120
+       ],
+       [
+        "Pan",
+        "Kitchen",
+        900
+       ],
+       [
+        "Map",
+        "Travel",
+        80
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "worth-over-4000",
+   "level": "hard",
+   "name": "Much money on the shelf",
+   "teaches": "A calculation inside the test.",
+   "story": "The value of a product on the shelf is its `price` multiplied by its `stock`. Show the `name` and this value for all products where the value is more than 4000 rupees.",
+   "because": "12 bags for 650 are 7800, and 15 lunch boxes for 350 are 5250. The notebooks come to 3600, and that is not enough.",
+   "think": "Is there a column with this value, or must you calculate it?",
+   "hints": [
+    "Show the calculation first: `price * stock`.",
+    "The same calculation may stand after `WHERE`.",
+    "Write `WHERE price * stock > 4000`."
+   ],
+   "plan": [
+    "Show `name` and `price * stock`.",
+    "Test the same calculation against 4000."
+   ],
+   "why": "`WHERE` can test any calculation of the row. It does not have to be a stored column.",
+   "tests": [
+    [
+     [
+      "Bag",
+      7800
+     ],
+     [
+      "Lunch box",
+      5250
+     ]
+    ],
+    [
+     [
+      "Suitcase",
+      9600
+     ],
+     [
+      "Plate",
+      4800
+     ],
+     [
+      "Pan",
+      6300
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, price * stock AS value\nFROM products\nWHERE price * stock > 4000;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You get no rows. You tested the price of one piece. Test the price multiplied by the stock.",
+     [
+      [],
+      []
+     ]
+    ],
+    [
+     "You show the products with a small value. The sign looks the wrong way.",
+     [
+      [
+       [
+        "Pen",
+        2000
+       ],
+       [
+        "Notebook",
+        3600
+       ],
+       [
+        "Bottle",
+        0
+       ],
+       [
+        "Umbrella",
+        1750
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        0
+       ],
+       [
+        "Marker",
+        1800
+       ],
+       [
+        "Map",
+        2000
+       ],
+       [
+        "Eraser",
+        1500
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show all products. Only values of more than 4000 are wanted.",
+     [
+      [
+       [
+        "Pen",
+        2000
+       ],
+       [
+        "Notebook",
+        3600
+       ],
+       [
+        "Bag",
+        7800
+       ],
+       [
+        "Bottle",
+        0
+       ],
+       [
+        "Lunch box",
+        5250
+       ],
+       [
+        "Umbrella",
+        1750
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        0
+       ],
+       [
+        "Marker",
+        1800
+       ],
+       [
+        "Suitcase",
+        9600
+       ],
+       [
+        "Plate",
+        4800
+       ],
+       [
+        "Pan",
+        6300
+       ],
+       [
+        "Map",
+        2000
+       ],
+       [
+        "Eraser",
+        1500
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "unusual-pay",
+   "level": "hard",
+   "name": "Very low or very high pay",
+   "teaches": "NOT turns a test around.",
+   "story": "Normal pay in this shop goes from 30000 to 50000 rupees, with both ends. Show the `name`, the `department` and the `salary` of everybody in `staff` whose pay is outside this range. Leave out the top boss: the one who has no `manager_id`.",
+   "because": "David and Lata get 28000, and that is below 30000. Neha gets 60000, but she has no manager, so she is left out.",
+   "think": "Can you test the normal range first, and then turn the answer around?",
+   "hints": [
+    "`salary BETWEEN 30000 AND 50000` is the normal pay.",
+    "Put `NOT` before `BETWEEN` to get the others.",
+    "Add `AND manager_id IS NOT NULL` for the people who have a manager."
+   ],
+   "plan": [
+    "Choose the three columns.",
+    "Keep pay that is not in the normal range.",
+    "Keep only people who have a manager."
+   ],
+   "why": "`NOT BETWEEN` is yes below 30000 and above 50000. `IS NOT NULL` is yes when a manager is written down.",
+   "tests": [
+    [
+     [
+      "David",
+      "Store",
+      28000
+     ],
+     [
+      "Lata",
+      "Store",
+      28000
+     ]
+    ],
+    [
+     [
+      "Sana",
+      "Office",
+      52000
+     ],
+     [
+      "Karan",
+      "Sales",
+      52000
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, department, salary\nFROM staff\nWHERE salary NOT BETWEEN 30000 AND 50000\n  AND manager_id IS NOT NULL;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You show the people with normal pay. Turn the test around with `NOT`.",
+     [
+      [
+       [
+        "Arjun",
+        "Sales",
+        35000
+       ],
+       [
+        "Fatima",
+        "Sales",
+        42000
+       ],
+       [
+        "Imran",
+        "Sales",
+        35000
+       ]
+      ],
+      [
+       [
+        "Vijay",
+        "Store",
+        30000
+       ],
+       [
+        "Rosy",
+        "Store",
+        33000
+       ],
+       [
+        "Mina",
+        "Sales",
+        39000
+       ],
+       [
+        "Dev",
+        "Store",
+        33000
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show only the top boss. People with a manager have a value there, so write `IS NOT NULL`.",
+     [
+      [
+       [
+        "Neha",
+        "Office",
+        60000
+       ]
+      ],
+      [
+       [
+        "Anil",
+        "Office",
+        75000
+       ]
+      ]
+     ]
+    ],
+    [
+     "The top boss is in your list. She has no manager, so test `manager_id` too.",
+     [
+      [
+       [
+        "Neha",
+        "Office",
+        60000
+       ],
+       [
+        "David",
+        "Store",
+        28000
+       ],
+       [
+        "Lata",
+        "Store",
+        28000
+       ]
+      ],
+      [
+       [
+        "Anil",
+        "Office",
+        75000
+       ],
+       [
+        "Sana",
+        "Office",
+        52000
+       ],
+       [
+        "Karan",
+        "Sales",
+        52000
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "not-from-pune",
+   "level": "hard",
+   "name": "Everybody who is not from Pune",
+   "teaches": "NULL is not caught by <>.",
+   "story": "The shop opens a second house outside `Pune`. Show the `name` and the `city` of all customers who are not known to live in Pune. Customers without a city belong to the list too.",
+   "because": "Asha and Meera live in Pune, so they are out. We don't know the city of Zoya, and the story wants her in the list.",
+   "think": "What does the database answer when you ask: is an unknown city different from Pune?",
+   "hints": [
+    "`city <> 'Pune'` finds the customers with another city.",
+    "For a missing city the answer is unknown, and that is not yes.",
+    "Add a second test: `OR city IS NULL`."
+   ],
+   "plan": [
+    "Keep customers whose city is not Pune.",
+    "Also keep customers whose city is missing."
+   ],
+   "why": "A comparison with NULL is never yes, not even with `<>`. So the missing cities need their own question.",
+   "tests": [
+    [
+     [
+      "Ravi",
+      "Delhi"
+     ],
+     [
+      "John",
+      "Chennai"
+     ],
+     [
+      "Zoya",
+      null
+     ],
+     [
+      "Kabir",
+      "Delhi"
+     ]
+    ],
+    [
+     [
+      "Sunil",
+      "Mumbai"
+     ],
+     [
+      "Priya",
+      "Delhi"
+     ],
+     [
+      "Omar",
+      null
+     ],
+     [
+      "Divya",
+      "Mumbai"
+     ],
+     [
+      "Bela",
+      "Delhi"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, city\nFROM customers\nWHERE city <> 'Pune' OR city IS NULL;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The customer without a city is missing. `<>` gives no yes for NULL. Add `OR city IS NULL`.",
+     [
+      [
+       [
+        "Ravi",
+        "Delhi"
+       ],
+       [
+        "John",
+        "Chennai"
+       ],
+       [
+        "Kabir",
+        "Delhi"
+       ]
+      ],
+      [
+       [
+        "Sunil",
+        "Mumbai"
+       ],
+       [
+        "Priya",
+        "Delhi"
+       ],
+       [
+        "Divya",
+        "Mumbai"
+       ],
+       [
+        "Bela",
+        "Delhi"
+       ]
+      ]
+     ]
+    ],
+    [
+     "A missing city never passes the first test, so you get no rows. One of the two tests is enough: use `OR`.",
+     [
+      [],
+      []
+     ]
+    ],
+    [
+     "You show the people from Pune. They should be left out.",
+     [
+      [
+       [
+        "Asha",
+        "Pune"
+       ],
+       [
+        "Meera",
+        "Pune"
+       ],
+       [
+        "Zoya",
+        null
+       ]
+      ],
+      [
+       [
+        "Omar",
+        null
+       ],
+       [
+        "Rahul",
+        "Pune"
+       ],
+       [
+        "Tara",
+        "Pune"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "big-sales-in-may",
+   "level": "hard",
+   "name": "Sold in May, two or more",
+   "teaches": "Filter first, then remove repeats.",
+   "story": "Which products were bought in May 2025 with two or more pieces in one order? Show the `product_id` from the table `orders`. Each product number appears only once.",
+   "because": "In May, order 1 has 5 pieces of product 1. Orders 3 and 4 have 3 and 2 pieces of product 2. Order 2 has only one piece, so product 3 is out.",
+   "think": "Which rows of `orders` count, and what do you do if two of them have the same product?",
+   "hints": [
+    "All dates of May 2025 start with `2025-05`.",
+    "Use `order_date LIKE '2025-05%'` and `quantity >= 2` together.",
+    "Put `DISTINCT` before `product_id`, so that product 2 comes once."
+   ],
+   "plan": [
+    "Keep the orders of May.",
+    "Keep the orders with at least two pieces.",
+    "Show each product number once."
+   ],
+   "why": "`WHERE` filters the rows first. After that, `DISTINCT` removes repeated numbers from the rows that are left.",
+   "tests": [
+    [
+     [
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    [
+     [
+      2
+     ],
+     [
+      4
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT DISTINCT product_id\nFROM orders\nWHERE order_date LIKE '2025-05%' AND quantity >= 2;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "A product comes twice, because two orders fit. Add `DISTINCT`.",
+     [
+      [
+       [
+        1
+       ],
+       [
+        2
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        4
+       ]
+      ]
+     ]
+    ],
+    [
+     "You also show products that were sold as a single piece. Test the quantity too.",
+     [
+      [
+       [
+        1
+       ],
+       [
+        3
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        5
+       ],
+       [
+        4
+       ]
+      ]
+     ]
+    ],
+    [
+     "You look at all months. Only orders from May count.",
+     [
+      [
+       [
+        1
+       ],
+       [
+        2
+       ],
+       [
+        5
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        4
+       ],
+       [
+        3
+       ]
+      ]
+     ]
+    ]
+   ]
+  }
+ ]
+}

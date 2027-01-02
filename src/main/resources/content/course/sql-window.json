@@ -1,0 +1,4258 @@
+{
+ "slug": "window",
+ "langs": [
+  "sql"
+ ],
+ "name": "Window functions",
+ "group": "Going deeper",
+ "words": "window function over partition by row_number rank dense_rank lag running total ranking position har row ke saath",
+ "line": "A window function looks at other rows too, but keeps every row in the result.",
+ "picture": "After a cricket over, the scoreboard shows two things: the runs of this ball and the total so far. No ball disappears from the list, and each line also knows something about the lines before it. With `GROUP BY` the balls would be pressed into one sum. A window function keeps all lines and writes the extra number beside each one.",
+ "idea": [
+  "Choose what you want beside each row: a sum, a place, or the value of the row before.",
+  "Write the function and then `OVER (...)`. `OVER` makes it a window function.",
+  "`OVER ()` with empty brackets looks at all rows.",
+  "`ORDER BY` inside the brackets gives the rows an order, for places and totals so far.",
+  "`PARTITION BY` inside the brackets makes groups. Each group starts again from the beginning."
+ ],
+ "mistakes": [
+  [
+   "Writing `SUM(salary)` without `OVER`. Then you get only one row.",
+   "Add `OVER ()` and every row stays."
+  ],
+  [
+   "Forgetting `ORDER BY` in the brackets when you want a total so far.",
+   "Without an order there is no before and after. Add `ORDER BY id`."
+  ],
+  [
+   "Using `ROW_NUMBER()` when equal values must share a place.",
+   "Use `RANK()` or `DENSE_RANK()`."
+  ],
+  [
+   "Writing `WHERE place = 1` in the same query.",
+   "The place is worked out after `WHERE`. Use `WITH` and filter in the second step."
+  ]
+ ],
+ "doubts": [
+  [
+   "What is the difference between GROUP BY and PARTITION BY?",
+   "`GROUP BY` presses each group into one row. `PARTITION BY` also works with groups, but all rows stay."
+  ],
+  [
+   "Why is it called a window?",
+   "For each row the function looks through a window at some of the rows, for example at all rows of the same department."
+  ],
+  [
+   "Why do I get a strange total when two rows are equal in the ORDER BY?",
+   "Equal rows are added in one step and show the same total. Sort by something that is different in each row, such as the id."
+  ],
+  [
+   "Can I use two window functions in one query?",
+   "Yes, as many as you like. Each one has its own `OVER (...)`."
+  ],
+  [
+   "Can I get something else than NULL from LAG in the first row?",
+   "Yes. `LAG(quantity, 1, 0)` means: go 1 row back, and if there is none, take 0."
+  ],
+  [
+   "Do people really use this at work?",
+   "Yes, for rankings, totals so far and comparing one month with the month before. It is also often asked in job interviews."
+  ]
+ ],
+ "notes": {
+  "sql": [
+   "`ROW_NUMBER()` counts 1, 2, 3, 4. Nobody shares a place.",
+   "`RANK()` gives equal values the same place and then leaves a gap: 1, 2, 2, 4. `DENSE_RANK()` leaves no gap: 1, 2, 2, 3.",
+   "`LAG(x)` is the value of `x` in the row before, `LEAD(x)` the one in the row after.",
+   "You can't use a window function in `WHERE`. Put the query into `WITH` first and filter outside.",
+   "The `ORDER BY` inside `OVER` only works for the function. To sort the result, write another `ORDER BY` at the end."
+  ]
+ },
+ "code": {
+  "sql": "SELECT name, salary,\n    ROW_NUMBER() OVER (ORDER BY salary DESC, name) AS place,\n    SUM(salary) OVER () AS all_salaries\nFROM staff;"
+ },
+ "prints": "",
+ "demo": [
+  {
+   "say": "All people with their salary.",
+   "sql": "SELECT name, department, salary FROM staff"
+  },
+  {
+   "say": "OVER () looks at all rows. The sum stands beside everybody, and no row is lost.",
+   "sql": "SELECT name, department, salary,\n    SUM(salary) OVER () AS all_salaries\nFROM staff"
+  },
+  {
+   "say": "PARTITION BY makes groups. Now each row shows the sum of its own department.",
+   "sql": "SELECT name, department, salary,\n    SUM(salary) OVER (PARTITION BY department) AS department_sum\nFROM staff"
+  },
+  {
+   "say": "ROW_NUMBER gives the places 1, 2, 3. ORDER BY in the brackets says who comes first.",
+   "sql": "SELECT name, department, salary,\n    ROW_NUMBER() OVER (ORDER BY salary DESC, name) AS place\nFROM staff"
+  },
+  {
+   "say": "Both together: the places start again with 1 in each department.",
+   "sql": "SELECT name, department, salary,\n    ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC, name) AS place\nFROM staff"
+  },
+  {
+   "say": "SUM with ORDER BY adds row by row. This is the total so far.",
+   "sql": "SELECT id, quantity,\n    SUM(quantity) OVER (ORDER BY id) AS so_far\nFROM orders"
+  },
+  {
+   "say": "LAG brings the value of the row before. The first row has none, so it is NULL.",
+   "sql": "SELECT id, quantity,\n    LAG(quantity) OVER (ORDER BY id) AS before\nFROM orders"
+  }
+ ],
+ "view": {
+  "draw": [],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   {
+    "columns": [
+     "name",
+     "department",
+     "salary"
+    ],
+    "rows": [
+     [
+      "Neha",
+      "Office",
+      60000
+     ],
+     [
+      "Arjun",
+      "Sales",
+      35000
+     ],
+     [
+      "Fatima",
+      "Sales",
+      42000
+     ],
+     [
+      "David",
+      "Store",
+      28000
+     ],
+     [
+      "Lata",
+      "Store",
+      28000
+     ],
+     [
+      "Imran",
+      "Sales",
+      35000
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "department",
+     "salary",
+     "all_salaries"
+    ],
+    "rows": [
+     [
+      "Neha",
+      "Office",
+      60000,
+      228000
+     ],
+     [
+      "Arjun",
+      "Sales",
+      35000,
+      228000
+     ],
+     [
+      "Fatima",
+      "Sales",
+      42000,
+      228000
+     ],
+     [
+      "David",
+      "Store",
+      28000,
+      228000
+     ],
+     [
+      "Lata",
+      "Store",
+      28000,
+      228000
+     ],
+     [
+      "Imran",
+      "Sales",
+      35000,
+      228000
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "department",
+     "salary",
+     "department_sum"
+    ],
+    "rows": [
+     [
+      "Neha",
+      "Office",
+      60000,
+      60000
+     ],
+     [
+      "Arjun",
+      "Sales",
+      35000,
+      112000
+     ],
+     [
+      "Fatima",
+      "Sales",
+      42000,
+      112000
+     ],
+     [
+      "Imran",
+      "Sales",
+      35000,
+      112000
+     ],
+     [
+      "David",
+      "Store",
+      28000,
+      56000
+     ],
+     [
+      "Lata",
+      "Store",
+      28000,
+      56000
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "department",
+     "salary",
+     "place"
+    ],
+    "rows": [
+     [
+      "Neha",
+      "Office",
+      60000,
+      1
+     ],
+     [
+      "Fatima",
+      "Sales",
+      42000,
+      2
+     ],
+     [
+      "Arjun",
+      "Sales",
+      35000,
+      3
+     ],
+     [
+      "Imran",
+      "Sales",
+      35000,
+      4
+     ],
+     [
+      "David",
+      "Store",
+      28000,
+      5
+     ],
+     [
+      "Lata",
+      "Store",
+      28000,
+      6
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "department",
+     "salary",
+     "place"
+    ],
+    "rows": [
+     [
+      "Neha",
+      "Office",
+      60000,
+      1
+     ],
+     [
+      "Fatima",
+      "Sales",
+      42000,
+      1
+     ],
+     [
+      "Arjun",
+      "Sales",
+      35000,
+      2
+     ],
+     [
+      "Imran",
+      "Sales",
+      35000,
+      3
+     ],
+     [
+      "David",
+      "Store",
+      28000,
+      1
+     ],
+     [
+      "Lata",
+      "Store",
+      28000,
+      2
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "id",
+     "quantity",
+     "so_far"
+    ],
+    "rows": [
+     [
+      1,
+      5,
+      5
+     ],
+     [
+      2,
+      1,
+      6
+     ],
+     [
+      3,
+      3,
+      9
+     ],
+     [
+      4,
+      2,
+      11
+     ],
+     [
+      5,
+      1,
+      12
+     ],
+     [
+      6,
+      10,
+      22
+     ],
+     [
+      7,
+      2,
+      24
+     ],
+     [
+      8,
+      1,
+      25
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "id",
+     "quantity",
+     "before"
+    ],
+    "rows": [
+     [
+      1,
+      5,
+      null
+     ],
+     [
+      2,
+      1,
+      5
+     ],
+     [
+      3,
+      3,
+      1
+     ],
+     [
+      4,
+      2,
+      3
+     ],
+     [
+      5,
+      1,
+      2
+     ],
+     [
+      6,
+      10,
+      1
+     ],
+     [
+      7,
+      2,
+      10
+     ],
+     [
+      8,
+      1,
+      2
+     ]
+    ]
+   }
+  ],
+  "printed": ""
+ },
+ "problems": [
+  {
+   "slug": "number-the-products",
+   "level": "easy",
+   "name": "Places for the products",
+   "teaches": "Give each row a number with ROW_NUMBER.",
+   "story": "Give the products places from the dearest to the cheapest: the dearest gets 1, the next one 2 and so on. If two cost the same, the name that comes first in the alphabet gets the smaller number. The columns are: the name, the price, the place.",
+   "because": "The bag is the dearest. Lunch box and umbrella both cost 350, and L comes before U in the alphabet.",
+   "think": "In which order must the products stand before you can count them?",
+   "hints": [
+    "The function is `ROW_NUMBER()`.",
+    "After it comes `OVER ( ... )` with the order inside.",
+    "Inside the brackets write `ORDER BY price DESC, name`."
+   ],
+   "plan": [
+    "Choose name and price.",
+    "Put the products in order inside `OVER`.",
+    "Number them."
+   ],
+   "why": "`OVER (ORDER BY ...)` puts the rows in order, and `ROW_NUMBER()` counts them in this order.",
+   "tests": [
+    [
+     [
+      "Bag",
+      650,
+      1
+     ],
+     [
+      "Lunch box",
+      350,
+      2
+     ],
+     [
+      "Umbrella",
+      350,
+      3
+     ],
+     [
+      "Bottle",
+      220,
+      4
+     ],
+     [
+      "Notebook",
+      45,
+      5
+     ],
+     [
+      "Pen",
+      10,
+      6
+     ]
+    ],
+    [
+     [
+      "Suitcase",
+      2400,
+      1
+     ],
+     [
+      "Pan",
+      900,
+      2
+     ],
+     [
+      "Plate",
+      120,
+      3
+     ],
+     [
+      "Map",
+      80,
+      4
+     ],
+     [
+      "Marker",
+      30,
+      5
+     ],
+     [
+      "Eraser",
+      5,
+      6
+     ],
+     [
+      "Pencil",
+      5,
+      7
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, price,\n    ROW_NUMBER() OVER (ORDER BY price DESC, name)\nFROM products;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The cheapest product has place 1. Write `DESC` so that the dearest comes first.",
+     [
+      [
+       [
+        "Pen",
+        10,
+        1
+       ],
+       [
+        "Notebook",
+        45,
+        2
+       ],
+       [
+        "Bottle",
+        220,
+        3
+       ],
+       [
+        "Lunch box",
+        350,
+        4
+       ],
+       [
+        "Umbrella",
+        350,
+        5
+       ],
+       [
+        "Bag",
+        650,
+        6
+       ]
+      ],
+      [
+       [
+        "Eraser",
+        5,
+        1
+       ],
+       [
+        "Pencil",
+        5,
+        2
+       ],
+       [
+        "Marker",
+        30,
+        3
+       ],
+       [
+        "Map",
+        80,
+        4
+       ],
+       [
+        "Plate",
+        120,
+        5
+       ],
+       [
+        "Pan",
+        900,
+        6
+       ],
+       [
+        "Suitcase",
+        2400,
+        7
+       ]
+      ]
+     ]
+    ],
+    [
+     "You numbered the products by name. The price decides first.",
+     [
+      [
+       [
+        "Bag",
+        650,
+        1
+       ],
+       [
+        "Bottle",
+        220,
+        2
+       ],
+       [
+        "Lunch box",
+        350,
+        3
+       ],
+       [
+        "Notebook",
+        45,
+        4
+       ],
+       [
+        "Pen",
+        10,
+        5
+       ],
+       [
+        "Umbrella",
+        350,
+        6
+       ]
+      ],
+      [
+       [
+        "Eraser",
+        5,
+        1
+       ],
+       [
+        "Map",
+        80,
+        2
+       ],
+       [
+        "Marker",
+        30,
+        3
+       ],
+       [
+        "Pan",
+        900,
+        4
+       ],
+       [
+        "Pencil",
+        5,
+        5
+       ],
+       [
+        "Plate",
+        120,
+        6
+       ],
+       [
+        "Suitcase",
+        2400,
+        7
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "salary-and-total",
+   "level": "easy",
+   "name": "My salary and the whole sum",
+   "teaches": "A sum beside every row with OVER ().",
+   "story": "Show for each person in `staff`: the name, the salary, and the sum of all salaries. The sum is the same number in each row.",
+   "because": "All six salaries together make 228000. This number stands beside everybody.",
+   "think": "`SUM` alone gives one row. What keeps the single rows alive?",
+   "hints": [
+    "Start with `SELECT name, salary`.",
+    "The sum is `SUM(salary)`, but it needs one more word.",
+    "Write `SUM(salary) OVER ()` with empty brackets."
+   ],
+   "plan": [
+    "Choose name and salary.",
+    "Add the sum over all rows."
+   ],
+   "why": "`OVER ()` means: look at all rows, but don't press them together.",
+   "tests": [
+    [
+     [
+      "Neha",
+      60000,
+      228000
+     ],
+     [
+      "Arjun",
+      35000,
+      228000
+     ],
+     [
+      "Fatima",
+      42000,
+      228000
+     ],
+     [
+      "David",
+      28000,
+      228000
+     ],
+     [
+      "Lata",
+      28000,
+      228000
+     ],
+     [
+      "Imran",
+      35000,
+      228000
+     ]
+    ],
+    [
+     [
+      "Anil",
+      75000,
+      314000
+     ],
+     [
+      "Sana",
+      52000,
+      314000
+     ],
+     [
+      "Vijay",
+      30000,
+      314000
+     ],
+     [
+      "Rosy",
+      33000,
+      314000
+     ],
+     [
+      "Karan",
+      52000,
+      314000
+     ],
+     [
+      "Mina",
+      39000,
+      314000
+     ],
+     [
+      "Dev",
+      33000,
+      314000
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, salary,\n    SUM(salary) OVER ()\nFROM staff;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You see only one person. Without `OVER` the table is pressed into one row.",
+     [
+      [
+       [
+        "Neha",
+        60000,
+        228000
+       ]
+      ],
+      [
+       [
+        "Anil",
+        75000,
+        314000
+       ]
+      ]
+     ]
+    ],
+    [
+     "Your sum grows from row to row. With `ORDER BY` you get the total so far. Leave the brackets empty.",
+     [
+      [
+       [
+        "Neha",
+        60000,
+        60000
+       ],
+       [
+        "Arjun",
+        35000,
+        95000
+       ],
+       [
+        "Fatima",
+        42000,
+        137000
+       ],
+       [
+        "David",
+        28000,
+        165000
+       ],
+       [
+        "Lata",
+        28000,
+        193000
+       ],
+       [
+        "Imran",
+        35000,
+        228000
+       ]
+      ],
+      [
+       [
+        "Anil",
+        75000,
+        75000
+       ],
+       [
+        "Sana",
+        52000,
+        127000
+       ],
+       [
+        "Vijay",
+        30000,
+        157000
+       ],
+       [
+        "Rosy",
+        33000,
+        190000
+       ],
+       [
+        "Karan",
+        52000,
+        242000
+       ],
+       [
+        "Mina",
+        39000,
+        281000
+       ],
+       [
+        "Dev",
+        33000,
+        314000
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "salary-rank",
+   "level": "easy",
+   "name": "Shared places",
+   "teaches": "RANK gives equal values the same place.",
+   "story": "Rank the people in `staff` by salary, the highest first. People with the same salary share a place, and after them the places go on with a gap, as in sports: 1, 2, 3, 3, 5. The columns are: the name, the salary, the place.",
+   "because": "Arjun and Imran share place 3. Four people stand before David and Lata, so both get place 5.",
+   "think": "`ROW_NUMBER` would give two people with the same salary different places. Is that fair?",
+   "hints": [
+    "The function for shared places is `RANK()`.",
+    "It needs an order: the highest salary first.",
+    "Write `RANK() OVER (ORDER BY salary DESC)`."
+   ],
+   "plan": [
+    "Choose name and salary.",
+    "Order by salary inside `OVER`.",
+    "Give the places with `RANK`."
+   ],
+   "why": "`RANK` counts how many people earn more, and adds 1. Equal salaries give the same number.",
+   "tests": [
+    [
+     [
+      "Neha",
+      60000,
+      1
+     ],
+     [
+      "Fatima",
+      42000,
+      2
+     ],
+     [
+      "Arjun",
+      35000,
+      3
+     ],
+     [
+      "Imran",
+      35000,
+      3
+     ],
+     [
+      "David",
+      28000,
+      5
+     ],
+     [
+      "Lata",
+      28000,
+      5
+     ]
+    ],
+    [
+     [
+      "Anil",
+      75000,
+      1
+     ],
+     [
+      "Sana",
+      52000,
+      2
+     ],
+     [
+      "Karan",
+      52000,
+      2
+     ],
+     [
+      "Mina",
+      39000,
+      4
+     ],
+     [
+      "Rosy",
+      33000,
+      5
+     ],
+     [
+      "Dev",
+      33000,
+      5
+     ],
+     [
+      "Vijay",
+      30000,
+      7
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, salary,\n    RANK() OVER (ORDER BY salary DESC)\nFROM staff;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "People with the same salary have different places. `ROW_NUMBER` never shares a place. Use `RANK`.",
+     [
+      [
+       [
+        "Neha",
+        60000,
+        1
+       ],
+       [
+        "Fatima",
+        42000,
+        2
+       ],
+       [
+        "Arjun",
+        35000,
+        3
+       ],
+       [
+        "Imran",
+        35000,
+        4
+       ],
+       [
+        "David",
+        28000,
+        5
+       ],
+       [
+        "Lata",
+        28000,
+        6
+       ]
+      ],
+      [
+       [
+        "Anil",
+        75000,
+        1
+       ],
+       [
+        "Sana",
+        52000,
+        2
+       ],
+       [
+        "Karan",
+        52000,
+        3
+       ],
+       [
+        "Mina",
+        39000,
+        4
+       ],
+       [
+        "Rosy",
+        33000,
+        5
+       ],
+       [
+        "Dev",
+        33000,
+        6
+       ],
+       [
+        "Vijay",
+        30000,
+        7
+       ]
+      ]
+     ]
+    ],
+    [
+     "You have no gap after a shared place. This is `DENSE_RANK`. The story wants `RANK`.",
+     [
+      [
+       [
+        "Neha",
+        60000,
+        1
+       ],
+       [
+        "Fatima",
+        42000,
+        2
+       ],
+       [
+        "Arjun",
+        35000,
+        3
+       ],
+       [
+        "Imran",
+        35000,
+        3
+       ],
+       [
+        "David",
+        28000,
+        4
+       ],
+       [
+        "Lata",
+        28000,
+        4
+       ]
+      ],
+      [
+       [
+        "Anil",
+        75000,
+        1
+       ],
+       [
+        "Sana",
+        52000,
+        2
+       ],
+       [
+        "Karan",
+        52000,
+        2
+       ],
+       [
+        "Mina",
+        39000,
+        3
+       ],
+       [
+        "Rosy",
+        33000,
+        4
+       ],
+       [
+        "Dev",
+        33000,
+        4
+       ],
+       [
+        "Vijay",
+        30000,
+        5
+       ]
+      ]
+     ]
+    ],
+    [
+     "The lowest salary has place 1. Add `DESC`.",
+     [
+      [
+       [
+        "David",
+        28000,
+        1
+       ],
+       [
+        "Lata",
+        28000,
+        1
+       ],
+       [
+        "Arjun",
+        35000,
+        3
+       ],
+       [
+        "Imran",
+        35000,
+        3
+       ],
+       [
+        "Fatima",
+        42000,
+        5
+       ],
+       [
+        "Neha",
+        60000,
+        6
+       ]
+      ],
+      [
+       [
+        "Vijay",
+        30000,
+        1
+       ],
+       [
+        "Rosy",
+        33000,
+        2
+       ],
+       [
+        "Dev",
+        33000,
+        2
+       ],
+       [
+        "Mina",
+        39000,
+        4
+       ],
+       [
+        "Sana",
+        52000,
+        5
+       ],
+       [
+        "Karan",
+        52000,
+        5
+       ],
+       [
+        "Anil",
+        75000,
+        7
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "top-price-of-category",
+   "level": "easy",
+   "name": "The top price beside each product",
+   "teaches": "Make groups with PARTITION BY.",
+   "story": "Show for each product: the name, the category, the price, and the highest price in its category. All products must be in the result.",
+   "because": "The lunch box is the dearest in the kitchen category, so 350 stands beside the bottle and the lunch box.",
+   "think": "Each row should only look at products of the same kind. Which words make groups inside `OVER`?",
+   "hints": [
+    "The highest price is `MAX(price)`.",
+    "Use `OVER ( ... )`, so that no product is lost.",
+    "Inside the brackets write `PARTITION BY category`."
+   ],
+   "plan": [
+    "Choose name, category and price.",
+    "Make groups by category inside `OVER`.",
+    "Take the highest price of the group."
+   ],
+   "why": "`PARTITION BY` limits the view of each row to its own category.",
+   "tests": [
+    [
+     [
+      "Bottle",
+      "Kitchen",
+      220,
+      350
+     ],
+     [
+      "Lunch box",
+      "Kitchen",
+      350,
+      350
+     ],
+     [
+      "Pen",
+      "Stationery",
+      10,
+      45
+     ],
+     [
+      "Notebook",
+      "Stationery",
+      45,
+      45
+     ],
+     [
+      "Bag",
+      "Travel",
+      650,
+      650
+     ],
+     [
+      "Umbrella",
+      "Travel",
+      350,
+      650
+     ]
+    ],
+    [
+     [
+      "Plate",
+      "Kitchen",
+      120,
+      900
+     ],
+     [
+      "Pan",
+      "Kitchen",
+      900,
+      900
+     ],
+     [
+      "Pencil",
+      "Stationery",
+      5,
+      30
+     ],
+     [
+      "Marker",
+      "Stationery",
+      30,
+      30
+     ],
+     [
+      "Eraser",
+      "Stationery",
+      5,
+      30
+     ],
+     [
+      "Suitcase",
+      "Travel",
+      2400,
+      2400
+     ],
+     [
+      "Map",
+      "Travel",
+      80,
+      2400
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, category, price,\n    MAX(price) OVER (PARTITION BY category)\nFROM products;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You show the highest price of the whole shop. Make groups with `PARTITION BY category`.",
+     [
+      [
+       [
+        "Pen",
+        "Stationery",
+        10,
+        650
+       ],
+       [
+        "Notebook",
+        "Stationery",
+        45,
+        650
+       ],
+       [
+        "Bag",
+        "Travel",
+        650,
+        650
+       ],
+       [
+        "Bottle",
+        "Kitchen",
+        220,
+        650
+       ],
+       [
+        "Lunch box",
+        "Kitchen",
+        350,
+        650
+       ],
+       [
+        "Umbrella",
+        "Travel",
+        350,
+        650
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        "Stationery",
+        5,
+        2400
+       ],
+       [
+        "Marker",
+        "Stationery",
+        30,
+        2400
+       ],
+       [
+        "Suitcase",
+        "Travel",
+        2400,
+        2400
+       ],
+       [
+        "Plate",
+        "Kitchen",
+        120,
+        2400
+       ],
+       [
+        "Pan",
+        "Kitchen",
+        900,
+        2400
+       ],
+       [
+        "Map",
+        "Travel",
+        80,
+        2400
+       ],
+       [
+        "Eraser",
+        "Stationery",
+        5,
+        2400
+       ]
+      ]
+     ]
+    ],
+    [
+     "`ORDER BY` makes a highest price so far, not one for each category. Use `PARTITION BY`.",
+     [
+      [
+       [
+        "Bottle",
+        "Kitchen",
+        220,
+        350
+       ],
+       [
+        "Lunch box",
+        "Kitchen",
+        350,
+        350
+       ],
+       [
+        "Pen",
+        "Stationery",
+        10,
+        350
+       ],
+       [
+        "Notebook",
+        "Stationery",
+        45,
+        350
+       ],
+       [
+        "Bag",
+        "Travel",
+        650,
+        650
+       ],
+       [
+        "Umbrella",
+        "Travel",
+        350,
+        650
+       ]
+      ],
+      [
+       [
+        "Plate",
+        "Kitchen",
+        120,
+        900
+       ],
+       [
+        "Pan",
+        "Kitchen",
+        900,
+        900
+       ],
+       [
+        "Pencil",
+        "Stationery",
+        5,
+        900
+       ],
+       [
+        "Marker",
+        "Stationery",
+        30,
+        900
+       ],
+       [
+        "Eraser",
+        "Stationery",
+        5,
+        900
+       ],
+       [
+        "Suitcase",
+        "Travel",
+        2400,
+        2400
+       ],
+       [
+        "Map",
+        "Travel",
+        80,
+        2400
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "pieces-so-far",
+   "level": "easy",
+   "name": "Pieces sold so far",
+   "teaches": "A total that grows from row to row.",
+   "story": "Go through the orders by id. Show for each order: the id, the quantity, and the total of all pieces up to this order, with this order included.",
+   "because": "After order 1 there are 5 pieces, after order 2 there are 5 + 1 = 6, after order 3 there are 9.",
+   "think": "What does the database need to know before it can say \"so far\"?",
+   "hints": [
+    "Use `SUM(quantity)` with `OVER`.",
+    "The sum grows only if the rows have an order.",
+    "Write `SUM(quantity) OVER (ORDER BY id)`."
+   ],
+   "plan": [
+    "Choose id and quantity.",
+    "Order the rows by id inside `OVER`.",
+    "Add up the quantity so far."
+   ],
+   "why": "With `ORDER BY`, the sum goes from the first row to the current row and stops there.",
+   "tests": [
+    [
+     [
+      1,
+      5,
+      5
+     ],
+     [
+      2,
+      1,
+      6
+     ],
+     [
+      3,
+      3,
+      9
+     ],
+     [
+      4,
+      2,
+      11
+     ],
+     [
+      5,
+      1,
+      12
+     ],
+     [
+      6,
+      10,
+      22
+     ],
+     [
+      7,
+      2,
+      24
+     ],
+     [
+      8,
+      1,
+      25
+     ]
+    ],
+    [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      4,
+      5
+     ],
+     [
+      3,
+      1,
+      6
+     ],
+     [
+      4,
+      6,
+      12
+     ],
+     [
+      5,
+      10,
+      22
+     ],
+     [
+      6,
+      1,
+      23
+     ],
+     [
+      7,
+      2,
+      25
+     ],
+     [
+      8,
+      2,
+      27
+     ],
+     [
+      9,
+      1,
+      28
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT id, quantity,\n    SUM(quantity) OVER (ORDER BY id)\nFROM orders;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "Every row shows the full total. Without an order there is no \"so far\". Add `ORDER BY id`.",
+     [
+      [
+       [
+        1,
+        5,
+        25
+       ],
+       [
+        2,
+        1,
+        25
+       ],
+       [
+        3,
+        3,
+        25
+       ],
+       [
+        4,
+        2,
+        25
+       ],
+       [
+        5,
+        1,
+        25
+       ],
+       [
+        6,
+        10,
+        25
+       ],
+       [
+        7,
+        2,
+        25
+       ],
+       [
+        8,
+        1,
+        25
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        28
+       ],
+       [
+        2,
+        4,
+        28
+       ],
+       [
+        3,
+        1,
+        28
+       ],
+       [
+        4,
+        6,
+        28
+       ],
+       [
+        5,
+        10,
+        28
+       ],
+       [
+        6,
+        1,
+        28
+       ],
+       [
+        7,
+        2,
+        28
+       ],
+       [
+        8,
+        2,
+        28
+       ],
+       [
+        9,
+        1,
+        28
+       ]
+      ]
+     ]
+    ],
+    [
+     "Each row only counts itself. `PARTITION BY id` makes a group for every single order. Use `ORDER BY`.",
+     [
+      [
+       [
+        1,
+        5,
+        5
+       ],
+       [
+        2,
+        1,
+        1
+       ],
+       [
+        3,
+        3,
+        3
+       ],
+       [
+        4,
+        2,
+        2
+       ],
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        6,
+        10,
+        10
+       ],
+       [
+        7,
+        2,
+        2
+       ],
+       [
+        8,
+        1,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        1
+       ],
+       [
+        2,
+        4,
+        4
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        4,
+        6,
+        6
+       ],
+       [
+        5,
+        10,
+        10
+       ],
+       [
+        6,
+        1,
+        1
+       ],
+       [
+        7,
+        2,
+        2
+       ],
+       [
+        8,
+        2,
+        2
+       ],
+       [
+        9,
+        1,
+        1
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "the-order-before",
+   "level": "medium",
+   "name": "The order before",
+   "teaches": "Bring a value from the row before with LAG.",
+   "story": "Go through the orders by id. Show for each order: the id, the quantity, and the quantity of the order before. The first order has no order before, so NULL stands there.",
+   "because": "Order 2 comes after order 1, which had 5 pieces. So 5 stands beside order 2.",
+   "think": "In which direction do you look, up or down?",
+   "hints": [
+    "The function that looks one row back is `LAG`.",
+    "Put the column you want to bring into its brackets: `LAG(quantity)`.",
+    "Say what before means: `OVER (ORDER BY id)`."
+   ],
+   "plan": [
+    "Choose id and quantity.",
+    "Order the rows by id inside `OVER`.",
+    "Bring the quantity of the row before."
+   ],
+   "why": "In a normal query a row knows only itself. `LAG` lets it look at its neighbour.",
+   "tests": [
+    [
+     [
+      1,
+      5,
+      null
+     ],
+     [
+      2,
+      1,
+      5
+     ],
+     [
+      3,
+      3,
+      1
+     ],
+     [
+      4,
+      2,
+      3
+     ],
+     [
+      5,
+      1,
+      2
+     ],
+     [
+      6,
+      10,
+      1
+     ],
+     [
+      7,
+      2,
+      10
+     ],
+     [
+      8,
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      1,
+      null
+     ],
+     [
+      2,
+      4,
+      1
+     ],
+     [
+      3,
+      1,
+      4
+     ],
+     [
+      4,
+      6,
+      1
+     ],
+     [
+      5,
+      10,
+      6
+     ],
+     [
+      6,
+      1,
+      10
+     ],
+     [
+      7,
+      2,
+      1
+     ],
+     [
+      8,
+      2,
+      2
+     ],
+     [
+      9,
+      1,
+      2
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT id, quantity,\n    LAG(quantity) OVER (ORDER BY id)\nFROM orders;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You show the order after, not the one before. `LEAD` looks forward, `LAG` looks back.",
+     [
+      [
+       [
+        1,
+        5,
+        1
+       ],
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        3,
+        2
+       ],
+       [
+        4,
+        2,
+        1
+       ],
+       [
+        5,
+        1,
+        10
+       ],
+       [
+        6,
+        10,
+        2
+       ],
+       [
+        7,
+        2,
+        1
+       ],
+       [
+        8,
+        1,
+        null
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        4
+       ],
+       [
+        2,
+        4,
+        1
+       ],
+       [
+        3,
+        1,
+        6
+       ],
+       [
+        4,
+        6,
+        10
+       ],
+       [
+        5,
+        10,
+        1
+       ],
+       [
+        6,
+        1,
+        2
+       ],
+       [
+        7,
+        2,
+        2
+       ],
+       [
+        8,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        null
+       ]
+      ]
+     ]
+    ],
+    [
+     "You brought the id of the order before. The story asks for its quantity.",
+     [
+      [
+       [
+        1,
+        5,
+        null
+       ],
+       [
+        2,
+        1,
+        1
+       ],
+       [
+        3,
+        3,
+        2
+       ],
+       [
+        4,
+        2,
+        3
+       ],
+       [
+        5,
+        1,
+        4
+       ],
+       [
+        6,
+        10,
+        5
+       ],
+       [
+        7,
+        2,
+        6
+       ],
+       [
+        8,
+        1,
+        7
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        null
+       ],
+       [
+        2,
+        4,
+        1
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        4,
+        6,
+        3
+       ],
+       [
+        5,
+        10,
+        4
+       ],
+       [
+        6,
+        1,
+        5
+       ],
+       [
+        7,
+        2,
+        6
+       ],
+       [
+        8,
+        2,
+        7
+       ],
+       [
+        9,
+        1,
+        8
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "places-in-department",
+   "level": "medium",
+   "name": "Places inside each department",
+   "teaches": "PARTITION BY and ORDER BY together.",
+   "story": "Number the people in each department by salary, the highest first. Each department starts with 1. If two earn the same, the name that comes first in the alphabet gets the smaller number. The columns are: the department, the name, the number.",
+   "because": "In Sales, Fatima earns the most. Arjun and Imran earn the same, and A comes before I.",
+   "think": "What must happen to the counter when a new department begins?",
+   "hints": [
+    "Use `ROW_NUMBER()` as in the first problem.",
+    "First make the groups: `PARTITION BY department`.",
+    "Then, in the same brackets, `ORDER BY salary DESC, name`."
+   ],
+   "plan": [
+    "Make a group for each department.",
+    "Sort inside the group.",
+    "Count from 1 in each group."
+   ],
+   "why": "`PARTITION BY` starts a new count for each department, and `ORDER BY` sets the order inside it.",
+   "tests": [
+    [
+     [
+      "Office",
+      "Neha",
+      1
+     ],
+     [
+      "Sales",
+      "Fatima",
+      1
+     ],
+     [
+      "Sales",
+      "Arjun",
+      2
+     ],
+     [
+      "Sales",
+      "Imran",
+      3
+     ],
+     [
+      "Store",
+      "David",
+      1
+     ],
+     [
+      "Store",
+      "Lata",
+      2
+     ]
+    ],
+    [
+     [
+      "Office",
+      "Anil",
+      1
+     ],
+     [
+      "Office",
+      "Sana",
+      2
+     ],
+     [
+      "Sales",
+      "Karan",
+      1
+     ],
+     [
+      "Sales",
+      "Mina",
+      2
+     ],
+     [
+      "Store",
+      "Dev",
+      1
+     ],
+     [
+      "Store",
+      "Rosy",
+      2
+     ],
+     [
+      "Store",
+      "Vijay",
+      3
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT department, name,\n    ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC, name)\nFROM staff;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The numbers go through the whole staff. Each department must start with 1.",
+     [
+      [
+       [
+        "Office",
+        "Neha",
+        1
+       ],
+       [
+        "Sales",
+        "Fatima",
+        2
+       ],
+       [
+        "Sales",
+        "Arjun",
+        3
+       ],
+       [
+        "Sales",
+        "Imran",
+        4
+       ],
+       [
+        "Store",
+        "David",
+        5
+       ],
+       [
+        "Store",
+        "Lata",
+        6
+       ]
+      ],
+      [
+       [
+        "Office",
+        "Anil",
+        1
+       ],
+       [
+        "Sales",
+        "Karan",
+        2
+       ],
+       [
+        "Office",
+        "Sana",
+        3
+       ],
+       [
+        "Sales",
+        "Mina",
+        4
+       ],
+       [
+        "Store",
+        "Dev",
+        5
+       ],
+       [
+        "Store",
+        "Rosy",
+        6
+       ],
+       [
+        "Store",
+        "Vijay",
+        7
+       ]
+      ]
+     ]
+    ],
+    [
+     "The lowest salary has number 1. Add `DESC`.",
+     [
+      [
+       [
+        "Office",
+        "Neha",
+        1
+       ],
+       [
+        "Sales",
+        "Arjun",
+        1
+       ],
+       [
+        "Sales",
+        "Imran",
+        2
+       ],
+       [
+        "Sales",
+        "Fatima",
+        3
+       ],
+       [
+        "Store",
+        "David",
+        1
+       ],
+       [
+        "Store",
+        "Lata",
+        2
+       ]
+      ],
+      [
+       [
+        "Office",
+        "Sana",
+        1
+       ],
+       [
+        "Office",
+        "Anil",
+        2
+       ],
+       [
+        "Sales",
+        "Mina",
+        1
+       ],
+       [
+        "Sales",
+        "Karan",
+        2
+       ],
+       [
+        "Store",
+        "Vijay",
+        1
+       ],
+       [
+        "Store",
+        "Dev",
+        2
+       ],
+       [
+        "Store",
+        "Rosy",
+        3
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "price-steps",
+   "level": "medium",
+   "name": "Price steps without gaps",
+   "teaches": "DENSE_RANK shares places and leaves no gap.",
+   "story": "Think of the prices as steps of a stair. The highest price is step 1, the next lower price is step 2, and so on. Products with the same price stand on the same step, and no step is left out. The columns are: the name, the price, the step.",
+   "because": "Lunch box and umbrella share step 2. The next lower price is 220, so the bottle is on step 3.",
+   "think": "Do you count products or different prices?",
+   "hints": [
+    "`RANK` would give the bottle 4, because three products are dearer.",
+    "`DENSE_RANK()` counts different values.",
+    "Write `DENSE_RANK() OVER (ORDER BY price DESC)`."
+   ],
+   "plan": [
+    "Choose name and price.",
+    "Order by price inside `OVER`, the highest first.",
+    "Number the different prices."
+   ],
+   "why": "`DENSE_RANK` goes up by 1 only when the price changes. So no number is left out.",
+   "tests": [
+    [
+     [
+      "Bag",
+      650,
+      1
+     ],
+     [
+      "Lunch box",
+      350,
+      2
+     ],
+     [
+      "Umbrella",
+      350,
+      2
+     ],
+     [
+      "Bottle",
+      220,
+      3
+     ],
+     [
+      "Notebook",
+      45,
+      4
+     ],
+     [
+      "Pen",
+      10,
+      5
+     ]
+    ],
+    [
+     [
+      "Suitcase",
+      2400,
+      1
+     ],
+     [
+      "Pan",
+      900,
+      2
+     ],
+     [
+      "Plate",
+      120,
+      3
+     ],
+     [
+      "Map",
+      80,
+      4
+     ],
+     [
+      "Marker",
+      30,
+      5
+     ],
+     [
+      "Pencil",
+      5,
+      6
+     ],
+     [
+      "Eraser",
+      5,
+      6
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, price,\n    DENSE_RANK() OVER (ORDER BY price DESC)\nFROM products;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "A step is missing after the shared one. `RANK` leaves a gap, `DENSE_RANK` does not.",
+     [
+      [
+       [
+        "Bag",
+        650,
+        1
+       ],
+       [
+        "Lunch box",
+        350,
+        2
+       ],
+       [
+        "Umbrella",
+        350,
+        2
+       ],
+       [
+        "Bottle",
+        220,
+        4
+       ],
+       [
+        "Notebook",
+        45,
+        5
+       ],
+       [
+        "Pen",
+        10,
+        6
+       ]
+      ],
+      [
+       [
+        "Suitcase",
+        2400,
+        1
+       ],
+       [
+        "Pan",
+        900,
+        2
+       ],
+       [
+        "Plate",
+        120,
+        3
+       ],
+       [
+        "Map",
+        80,
+        4
+       ],
+       [
+        "Marker",
+        30,
+        5
+       ],
+       [
+        "Pencil",
+        5,
+        6
+       ],
+       [
+        "Eraser",
+        5,
+        6
+       ]
+      ]
+     ]
+    ],
+    [
+     "Two products with the same price stand on different steps. Use `DENSE_RANK`.",
+     [
+      [
+       [
+        "Bag",
+        650,
+        1
+       ],
+       [
+        "Lunch box",
+        350,
+        2
+       ],
+       [
+        "Umbrella",
+        350,
+        3
+       ],
+       [
+        "Bottle",
+        220,
+        4
+       ],
+       [
+        "Notebook",
+        45,
+        5
+       ],
+       [
+        "Pen",
+        10,
+        6
+       ]
+      ],
+      [
+       [
+        "Suitcase",
+        2400,
+        1
+       ],
+       [
+        "Pan",
+        900,
+        2
+       ],
+       [
+        "Plate",
+        120,
+        3
+       ],
+       [
+        "Map",
+        80,
+        4
+       ],
+       [
+        "Marker",
+        30,
+        5
+       ],
+       [
+        "Pencil",
+        5,
+        6
+       ],
+       [
+        "Eraser",
+        5,
+        7
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "share-of-stock",
+   "level": "medium",
+   "name": "Percent of the stock",
+   "teaches": "Calculate with a window function.",
+   "story": "How much of the whole stock is each product? Show the name, the stock, and the percent of all pieces in the shop. Use whole numbers only: stock times 100, divided by the sum of all stock. The rest is cut off.",
+   "because": "There are 312 pieces in the shop. For the pen, 200 times 100 is 20000, and divided by 312 that is 64 and a rest.",
+   "think": "Each row needs its own stock and one number that is the same for all. Which one?",
+   "hints": [
+    "The sum of all stock beside each row is `SUM(stock) OVER ()`.",
+    "You can use it in a calculation like any other number.",
+    "Write `stock * 100 / SUM(stock) OVER ()`."
+   ],
+   "plan": [
+    "Choose name and stock.",
+    "Get the sum of all stock for each row.",
+    "Multiply by 100 first, then divide."
+   ],
+   "why": "The own value and the total are in the same row, so a percent is one short calculation.",
+   "tests": [
+    [
+     [
+      "Pen",
+      200,
+      64
+     ],
+     [
+      "Notebook",
+      80,
+      25
+     ],
+     [
+      "Bag",
+      12,
+      3
+     ],
+     [
+      "Bottle",
+      0,
+      0
+     ],
+     [
+      "Lunch box",
+      15,
+      4
+     ],
+     [
+      "Umbrella",
+      5,
+      1
+     ]
+    ],
+    [
+     [
+      "Pencil",
+      0,
+      0
+     ],
+     [
+      "Marker",
+      60,
+      13
+     ],
+     [
+      "Suitcase",
+      4,
+      0
+     ],
+     [
+      "Plate",
+      40,
+      9
+     ],
+     [
+      "Pan",
+      7,
+      1
+     ],
+     [
+      "Map",
+      25,
+      5
+     ],
+     [
+      "Eraser",
+      300,
+      68
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, stock,\n    stock * 100 / SUM(stock) OVER ()\nFROM products;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You see only zeros. A small whole number divided by a bigger one gives 0. Multiply by 100 first.",
+     [
+      [
+       [
+        "Pen",
+        200,
+        0
+       ],
+       [
+        "Notebook",
+        80,
+        0
+       ],
+       [
+        "Bag",
+        12,
+        0
+       ],
+       [
+        "Bottle",
+        0,
+        0
+       ],
+       [
+        "Lunch box",
+        15,
+        0
+       ],
+       [
+        "Umbrella",
+        5,
+        0
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        0,
+        0
+       ],
+       [
+        "Marker",
+        60,
+        0
+       ],
+       [
+        "Suitcase",
+        4,
+        0
+       ],
+       [
+        "Plate",
+        40,
+        0
+       ],
+       [
+        "Pan",
+        7,
+        0
+       ],
+       [
+        "Map",
+        25,
+        0
+       ],
+       [
+        "Eraser",
+        300,
+        0
+       ]
+      ]
+     ]
+    ],
+    [
+     "You compare with the biggest stock. For a percent of everything you need the sum.",
+     [
+      [
+       [
+        "Pen",
+        200,
+        100
+       ],
+       [
+        "Notebook",
+        80,
+        40
+       ],
+       [
+        "Bag",
+        12,
+        6
+       ],
+       [
+        "Bottle",
+        0,
+        0
+       ],
+       [
+        "Lunch box",
+        15,
+        7
+       ],
+       [
+        "Umbrella",
+        5,
+        2
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        0,
+        0
+       ],
+       [
+        "Marker",
+        60,
+        20
+       ],
+       [
+        "Suitcase",
+        4,
+        1
+       ],
+       [
+        "Plate",
+        40,
+        13
+       ],
+       [
+        "Pan",
+        7,
+        2
+       ],
+       [
+        "Map",
+        25,
+        8
+       ],
+       [
+        "Eraser",
+        300,
+        100
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "so-far-per-customer",
+   "level": "medium",
+   "name": "A total for each customer",
+   "teaches": "A growing total that starts again for each group.",
+   "story": "Show for each order: the `customer_id`, the id of the order, the quantity, and how many pieces this customer has bought so far, with this order included. Go through the orders by id.",
+   "because": "Customer 1 bought 5 pieces and then 1 more, so the total goes from 5 to 6. Customer 2 starts again from the beginning.",
+   "think": "You need two things inside the brackets: whose total, and in which order?",
+   "hints": [
+    "Use `SUM(quantity)` with `OVER`.",
+    "Make a group for each customer with `PARTITION BY customer_id`.",
+    "Add `ORDER BY id` in the same brackets, so that the sum grows."
+   ],
+   "plan": [
+    "Make a group for each customer.",
+    "Order the orders by id inside the group.",
+    "Add up the quantity so far."
+   ],
+   "why": "`PARTITION BY` starts the sum again for each customer, and `ORDER BY` lets it grow order by order.",
+   "tests": [
+    [
+     [
+      1,
+      1,
+      5,
+      5
+     ],
+     [
+      1,
+      2,
+      1,
+      6
+     ],
+     [
+      2,
+      3,
+      3,
+      3
+     ],
+     [
+      2,
+      7,
+      2,
+      5
+     ],
+     [
+      3,
+      4,
+      2,
+      2
+     ],
+     [
+      3,
+      5,
+      1,
+      3
+     ],
+     [
+      4,
+      6,
+      10,
+      10
+     ],
+     [
+      6,
+      8,
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      3,
+      1,
+      1
+     ],
+     [
+      1,
+      7,
+      2,
+      3
+     ],
+     [
+      2,
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      4,
+      5
+     ],
+     [
+      2,
+      9,
+      1,
+      6
+     ],
+     [
+      4,
+      4,
+      6,
+      6
+     ],
+     [
+      5,
+      5,
+      10,
+      10
+     ],
+     [
+      5,
+      6,
+      1,
+      11
+     ],
+     [
+      7,
+      8,
+      2,
+      2
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT customer_id, id, quantity,\n    SUM(quantity) OVER (PARTITION BY customer_id ORDER BY id)\nFROM orders;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "Each row shows the full total of the customer. Add `ORDER BY id` so that it grows.",
+     [
+      [
+       [
+        1,
+        1,
+        5,
+        6
+       ],
+       [
+        1,
+        2,
+        1,
+        6
+       ],
+       [
+        2,
+        3,
+        3,
+        5
+       ],
+       [
+        2,
+        7,
+        2,
+        5
+       ],
+       [
+        3,
+        4,
+        2,
+        3
+       ],
+       [
+        3,
+        5,
+        1,
+        3
+       ],
+       [
+        4,
+        6,
+        10,
+        10
+       ],
+       [
+        6,
+        8,
+        1,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        3,
+        1,
+        3
+       ],
+       [
+        1,
+        7,
+        2,
+        3
+       ],
+       [
+        2,
+        1,
+        1,
+        6
+       ],
+       [
+        2,
+        2,
+        4,
+        6
+       ],
+       [
+        2,
+        9,
+        1,
+        6
+       ],
+       [
+        4,
+        4,
+        6,
+        6
+       ],
+       [
+        5,
+        5,
+        10,
+        11
+       ],
+       [
+        5,
+        6,
+        1,
+        11
+       ],
+       [
+        7,
+        8,
+        2,
+        2
+       ]
+      ]
+     ]
+    ],
+    [
+     "You added the pieces of all customers together. Each customer needs an own total.",
+     [
+      [
+       [
+        1,
+        1,
+        5,
+        5
+       ],
+       [
+        1,
+        2,
+        1,
+        6
+       ],
+       [
+        2,
+        3,
+        3,
+        9
+       ],
+       [
+        3,
+        4,
+        2,
+        11
+       ],
+       [
+        3,
+        5,
+        1,
+        12
+       ],
+       [
+        4,
+        6,
+        10,
+        22
+       ],
+       [
+        2,
+        7,
+        2,
+        24
+       ],
+       [
+        6,
+        8,
+        1,
+        25
+       ]
+      ],
+      [
+       [
+        2,
+        1,
+        1,
+        1
+       ],
+       [
+        2,
+        2,
+        4,
+        5
+       ],
+       [
+        1,
+        3,
+        1,
+        6
+       ],
+       [
+        4,
+        4,
+        6,
+        12
+       ],
+       [
+        5,
+        5,
+        10,
+        22
+       ],
+       [
+        5,
+        6,
+        1,
+        23
+       ],
+       [
+        1,
+        7,
+        2,
+        25
+       ],
+       [
+        7,
+        8,
+        2,
+        27
+       ],
+       [
+        2,
+        9,
+        1,
+        28
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "second-highest-salary",
+   "level": "hard",
+   "name": "The second highest salary",
+   "teaches": "Filter a place with WITH.",
+   "story": "Who earns the second highest salary? Show the name and the salary. If more than one person earns this salary, show all of them. People who share the highest salary count as one step.",
+   "because": "The highest salary is 60000. The next lower one is 42000, and that is Fatima.",
+   "think": "Can you write the place into `WHERE` of the same query?",
+   "hints": [
+    "Give each person a place with `DENSE_RANK() OVER (ORDER BY salary DESC) AS place`.",
+    "Put this query into `WITH ranked AS ( ... )`.",
+    "Outside, write `WHERE place = 2`."
+   ],
+   "plan": [
+    "Give places for the different salaries.",
+    "Call this result `ranked`.",
+    "Keep place 2."
+   ],
+   "why": "The place is worked out after `WHERE`, so you need a second step. `WITH` gives you this step.",
+   "tests": [
+    [
+     [
+      "Fatima",
+      42000
+     ]
+    ],
+    [
+     [
+      "Sana",
+      52000
+     ],
+     [
+      "Karan",
+      52000
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "WITH ranked AS (\n    SELECT name, salary,\n        DENSE_RANK() OVER (ORDER BY salary DESC) AS place\n    FROM staff\n)\nSELECT name, salary\nFROM ranked\nWHERE place = 2;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "It works for this shop, but if two people share the second salary, you show only one. Use `DENSE_RANK`.",
+     [
+      [
+       [
+        "Fatima",
+        42000
+       ]
+      ],
+      [
+       [
+        "Sana",
+        52000
+       ]
+      ]
+     ]
+    ],
+    [
+     "You also show the highest salary. Keep only place 2.",
+     [
+      [
+       [
+        "Neha",
+        60000
+       ],
+       [
+        "Fatima",
+        42000
+       ]
+      ],
+      [
+       [
+        "Anil",
+        75000
+       ],
+       [
+        "Sana",
+        52000
+       ],
+       [
+        "Karan",
+        52000
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "newest-order-each",
+   "level": "hard",
+   "name": "The newest order of everybody",
+   "teaches": "Keep the first row of each group.",
+   "story": "Show for each customer who has ordered: the name, the id of the newest order, and its date. If a customer has two orders on the newest day, take the one with the bigger id.",
+   "because": "Ravi has order 3 from May and order 7 from June. Order 7 is newer.",
+   "think": "If you number the orders of each customer from new to old, which number do you want?",
+   "hints": [
+    "Number the orders with `ROW_NUMBER()` and a group for each `customer_id`.",
+    "Inside the group sort with `ORDER BY order_date DESC, id DESC`.",
+    "Put this into `WITH`, join it with `customers` and keep `place = 1`."
+   ],
+   "plan": [
+    "Number the orders of each customer, the newest first.",
+    "Call this result `numbered`.",
+    "Add the names with a join.",
+    "Keep number 1."
+   ],
+   "why": "In each group the newest order has the number 1, so one simple condition finds it for everybody.",
+   "tests": [
+    [
+     [
+      "Asha",
+      2,
+      "2025-05-02"
+     ],
+     [
+      "Ravi",
+      7,
+      "2025-06-15"
+     ],
+     [
+      "Meera",
+      5,
+      "2025-06-01"
+     ],
+     [
+      "John",
+      6,
+      "2025-06-03"
+     ],
+     [
+      "Kabir",
+      8,
+      "2025-06-20"
+     ]
+    ],
+    [
+     [
+      "Sunil",
+      7,
+      "2025-06-09"
+     ],
+     [
+      "Priya",
+      9,
+      "2025-07-01"
+     ],
+     [
+      "Divya",
+      4,
+      "2025-05-21"
+     ],
+     [
+      "Rahul",
+      6,
+      "2025-06-02"
+     ],
+     [
+      "Bela",
+      8,
+      "2025-06-30"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "WITH numbered AS (\n    SELECT id, customer_id, order_date,\n        ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC, id DESC) AS place\n    FROM orders\n)\nSELECT customers.name, numbered.id, numbered.order_date\nFROM numbered\nJOIN customers ON customers.id = numbered.customer_id\nWHERE numbered.place = 1;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You show the oldest order. Both columns need `DESC`.",
+     [
+      [
+       [
+        "Asha",
+        1,
+        "2025-05-01"
+       ],
+       [
+        "Ravi",
+        3,
+        "2025-05-02"
+       ],
+       [
+        "Meera",
+        4,
+        "2025-05-10"
+       ],
+       [
+        "John",
+        6,
+        "2025-06-03"
+       ],
+       [
+        "Kabir",
+        8,
+        "2025-06-20"
+       ]
+      ],
+      [
+       [
+        "Sunil",
+        3,
+        "2025-05-03"
+       ],
+       [
+        "Priya",
+        1,
+        "2025-04-28"
+       ],
+       [
+        "Divya",
+        4,
+        "2025-05-21"
+       ],
+       [
+        "Rahul",
+        5,
+        "2025-06-02"
+       ],
+       [
+        "Bela",
+        8,
+        "2025-06-30"
+       ]
+      ]
+     ]
+    ],
+    [
+     "It works for this shop, but for two orders on the same day you take the smaller id. Write `id DESC`.",
+     [
+      [
+       [
+        "Asha",
+        2,
+        "2025-05-02"
+       ],
+       [
+        "Ravi",
+        7,
+        "2025-06-15"
+       ],
+       [
+        "Meera",
+        5,
+        "2025-06-01"
+       ],
+       [
+        "John",
+        6,
+        "2025-06-03"
+       ],
+       [
+        "Kabir",
+        8,
+        "2025-06-20"
+       ]
+      ],
+      [
+       [
+        "Sunil",
+        7,
+        "2025-06-09"
+       ],
+       [
+        "Priya",
+        9,
+        "2025-07-01"
+       ],
+       [
+        "Divya",
+        4,
+        "2025-05-21"
+       ],
+       [
+        "Rahul",
+        5,
+        "2025-06-02"
+       ],
+       [
+        "Bela",
+        8,
+        "2025-06-30"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show only one order of the whole shop. Each customer needs an own count.",
+     [
+      [
+       [
+        "Kabir",
+        8,
+        "2025-06-20"
+       ]
+      ],
+      [
+       [
+        "Priya",
+        9,
+        "2025-07-01"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "bigger-than-before",
+   "level": "hard",
+   "name": "Bigger than the one before",
+   "teaches": "Compare each row with its neighbour.",
+   "story": "Go through the orders by id. Show only the orders with more pieces than the order directly before. The columns are: the id, the quantity, the quantity of the order before.",
+   "because": "Order 3 has 3 pieces and order 2 had 1. Order 6 has 10 pieces and order 5 had 1. All others are smaller than the one before.",
+   "think": "Which extra column do you need before you can compare?",
+   "hints": [
+    "Bring the quantity of the order before with `LAG(quantity) OVER (ORDER BY id) AS before_it`.",
+    "Put this query into `WITH compared AS ( ... )`.",
+    "Outside, write `WHERE quantity > before_it`."
+   ],
+   "plan": [
+    "Put the quantity of the order before beside each order.",
+    "Call this result `compared`.",
+    "Keep the rows with a bigger quantity."
+   ],
+   "why": "After the first step both numbers stand in one row. The first order has NULL, and a comparison with NULL is never true, so it is left out.",
+   "tests": [
+    [
+     [
+      3,
+      3,
+      1
+     ],
+     [
+      6,
+      10,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      4,
+      1
+     ],
+     [
+      4,
+      6,
+      1
+     ],
+     [
+      5,
+      10,
+      6
+     ],
+     [
+      7,
+      2,
+      1
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "WITH compared AS (\n    SELECT id, quantity,\n        LAG(quantity) OVER (ORDER BY id) AS before_it\n    FROM orders\n)\nSELECT id, quantity, before_it\nFROM compared\nWHERE quantity > before_it;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You show the orders that are smaller than the one before. Turn the sign around.",
+     [
+      [
+       [
+        2,
+        1,
+        5
+       ],
+       [
+        4,
+        2,
+        3
+       ],
+       [
+        5,
+        1,
+        2
+       ],
+       [
+        7,
+        2,
+        10
+       ],
+       [
+        8,
+        1,
+        2
+       ]
+      ],
+      [
+       [
+        3,
+        1,
+        4
+       ],
+       [
+        6,
+        1,
+        10
+       ],
+       [
+        9,
+        1,
+        2
+       ]
+      ]
+     ]
+    ],
+    [
+     "You compare with the order after. `LAG` looks back.",
+     [
+      [
+       [
+        1,
+        5,
+        1
+       ],
+       [
+        3,
+        3,
+        2
+       ],
+       [
+        4,
+        2,
+        1
+       ],
+       [
+        6,
+        10,
+        2
+       ],
+       [
+        7,
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        4,
+        1
+       ],
+       [
+        5,
+        10,
+        1
+       ],
+       [
+        8,
+        2,
+        1
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "last-three-orders",
+   "level": "hard",
+   "name": "The last three together",
+   "teaches": "Choose how many rows the window holds.",
+   "story": "Go through the orders by id. Show for each order: the id, the quantity, and the sum of this order and the two orders before it. At the beginning there are fewer orders, then add those that are there.",
+   "because": "For order 4 you add the orders 2, 3 and 4: 1 + 3 + 2 = 6. Order 1 is too far back.",
+   "think": "A normal total so far begins at the first row. Where must this window begin?",
+   "hints": [
+    "Start with `SUM(quantity) OVER (ORDER BY id)`.",
+    "After the order you can say which rows belong to the window: `ROWS BETWEEN ... AND CURRENT ROW`.",
+    "Two rows back is written `2 PRECEDING`, so: `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW`."
+   ],
+   "plan": [
+    "Order the rows by id.",
+    "Let the window begin two rows back.",
+    "Let it end at the current row.",
+    "Add up the quantity."
+   ],
+   "why": "The window moves along with the rows. When a new order comes in, the oldest one drops out.",
+   "tests": [
+    [
+     [
+      1,
+      5,
+      5
+     ],
+     [
+      2,
+      1,
+      6
+     ],
+     [
+      3,
+      3,
+      9
+     ],
+     [
+      4,
+      2,
+      6
+     ],
+     [
+      5,
+      1,
+      6
+     ],
+     [
+      6,
+      10,
+      13
+     ],
+     [
+      7,
+      2,
+      13
+     ],
+     [
+      8,
+      1,
+      13
+     ]
+    ],
+    [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      4,
+      5
+     ],
+     [
+      3,
+      1,
+      6
+     ],
+     [
+      4,
+      6,
+      11
+     ],
+     [
+      5,
+      10,
+      17
+     ],
+     [
+      6,
+      1,
+      17
+     ],
+     [
+      7,
+      2,
+      13
+     ],
+     [
+      8,
+      2,
+      5
+     ],
+     [
+      9,
+      1,
+      5
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT id, quantity,\n    SUM(quantity) OVER (ORDER BY id ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)\nFROM orders;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "Your sum never forgets an old order. Limit the window to three rows.",
+     [
+      [
+       [
+        1,
+        5,
+        5
+       ],
+       [
+        2,
+        1,
+        6
+       ],
+       [
+        3,
+        3,
+        9
+       ],
+       [
+        4,
+        2,
+        11
+       ],
+       [
+        5,
+        1,
+        12
+       ],
+       [
+        6,
+        10,
+        22
+       ],
+       [
+        7,
+        2,
+        24
+       ],
+       [
+        8,
+        1,
+        25
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        1
+       ],
+       [
+        2,
+        4,
+        5
+       ],
+       [
+        3,
+        1,
+        6
+       ],
+       [
+        4,
+        6,
+        12
+       ],
+       [
+        5,
+        10,
+        22
+       ],
+       [
+        6,
+        1,
+        23
+       ],
+       [
+        7,
+        2,
+        25
+       ],
+       [
+        8,
+        2,
+        27
+       ],
+       [
+        9,
+        1,
+        28
+       ]
+      ]
+     ]
+    ],
+    [
+     "You add four orders. Three orders are the current one and only two before it.",
+     [
+      [
+       [
+        1,
+        5,
+        5
+       ],
+       [
+        2,
+        1,
+        6
+       ],
+       [
+        3,
+        3,
+        9
+       ],
+       [
+        4,
+        2,
+        11
+       ],
+       [
+        5,
+        1,
+        7
+       ],
+       [
+        6,
+        10,
+        16
+       ],
+       [
+        7,
+        2,
+        15
+       ],
+       [
+        8,
+        1,
+        14
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        1
+       ],
+       [
+        2,
+        4,
+        5
+       ],
+       [
+        3,
+        1,
+        6
+       ],
+       [
+        4,
+        6,
+        12
+       ],
+       [
+        5,
+        10,
+        21
+       ],
+       [
+        6,
+        1,
+        18
+       ],
+       [
+        7,
+        2,
+        19
+       ],
+       [
+        8,
+        2,
+        15
+       ],
+       [
+        9,
+        1,
+        6
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "product-champions",
+   "level": "hard",
+   "name": "The ranking of the products",
+   "teaches": "Group first, then rank the groups.",
+   "story": "Which product brings in the most money? One order is worth price times quantity. Show for each product that was ordered: the name, the money in total, the place (the most money is place 1), and the percent of all money. The percent is money times 100 divided by all money, as a whole number with the rest cut off.",
+   "because": "Two bags were sold for 650 each, that makes 1300. All orders together are worth 2725, and 130000 divided by 2725 is 47 and a rest.",
+   "think": "Which table would you like to have before you think about places and percent?",
+   "hints": [
+    "First build `WITH earned AS ( ... )` with the name and the money of each product, using `GROUP BY`.",
+    "Then the place is `RANK() OVER (ORDER BY money DESC)`.",
+    "And the percent is `money * 100 / SUM(money) OVER ()`."
+   ],
+   "plan": [
+    "Join orders and products.",
+    "Add up the money of each product.",
+    "Rank the products by money.",
+    "Divide by the sum of all money."
+   ],
+   "why": "The first step makes one row for each product. The second step looks at all these rows, for the place and for the total.",
+   "tests": [
+    [
+     [
+      "Bag",
+      1300,
+      1,
+      47
+     ],
+     [
+      "Lunch box",
+      1050,
+      2,
+      38
+     ],
+     [
+      "Notebook",
+      225,
+      3,
+      8
+     ],
+     [
+      "Pen",
+      150,
+      4,
+      5
+     ]
+    ],
+    [
+     [
+      "Suitcase",
+      7200,
+      1,
+      74
+     ],
+     [
+      "Plate",
+      1080,
+      2,
+      11
+     ],
+     [
+      "Pan",
+      900,
+      3,
+      9
+     ],
+     [
+      "Marker",
+      420,
+      4,
+      4
+     ],
+     [
+      "Map",
+      80,
+      5,
+      0
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "WITH earned AS (\n    SELECT products.name, SUM(products.price * orders.quantity) AS money\n    FROM orders\n    JOIN products ON products.id = orders.product_id\n    GROUP BY products.id, products.name\n)\nSELECT name, money,\n    RANK() OVER (ORDER BY money DESC),\n    money * 100 / SUM(money) OVER ()\nFROM earned;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The product with the least money has place 1. Add `DESC`.",
+     [
+      [
+       [
+        "Pen",
+        150,
+        1,
+        5
+       ],
+       [
+        "Notebook",
+        225,
+        2,
+        8
+       ],
+       [
+        "Lunch box",
+        1050,
+        3,
+        38
+       ],
+       [
+        "Bag",
+        1300,
+        4,
+        47
+       ]
+      ],
+      [
+       [
+        "Map",
+        80,
+        1,
+        0
+       ],
+       [
+        "Marker",
+        420,
+        2,
+        4
+       ],
+       [
+        "Pan",
+        900,
+        3,
+        9
+       ],
+       [
+        "Plate",
+        1080,
+        4,
+        11
+       ],
+       [
+        "Suitcase",
+        7200,
+        5,
+        74
+       ]
+      ]
+     ]
+    ],
+    [
+     "The first product has 100 percent. With `ORDER BY` you divide by the total so far. Leave the brackets empty.",
+     [
+      [
+       [
+        "Bag",
+        1300,
+        1,
+        100
+       ],
+       [
+        "Lunch box",
+        1050,
+        2,
+        44
+       ],
+       [
+        "Notebook",
+        225,
+        3,
+        8
+       ],
+       [
+        "Pen",
+        150,
+        4,
+        5
+       ]
+      ],
+      [
+       [
+        "Suitcase",
+        7200,
+        1,
+        100
+       ],
+       [
+        "Plate",
+        1080,
+        2,
+        13
+       ],
+       [
+        "Pan",
+        900,
+        3,
+        9
+       ],
+       [
+        "Marker",
+        420,
+        4,
+        4
+       ],
+       [
+        "Map",
+        80,
+        5,
+        0
+       ]
+      ]
+     ]
+    ],
+    [
+     "You added the prices, but not times the quantity.",
+     [
+      [
+       [
+        "Bag",
+        1300,
+        1,
+        61
+       ],
+       [
+        "Lunch box",
+        700,
+        2,
+        33
+       ],
+       [
+        "Notebook",
+        90,
+        3,
+        4
+       ],
+       [
+        "Pen",
+        20,
+        4,
+        0
+       ]
+      ],
+      [
+       [
+        "Suitcase",
+        4800,
+        1,
+        77
+       ],
+       [
+        "Pan",
+        900,
+        2,
+        14
+       ],
+       [
+        "Plate",
+        360,
+        3,
+        5
+       ],
+       [
+        "Map",
+        80,
+        4,
+        1
+       ],
+       [
+        "Marker",
+        60,
+        5,
+        0
+       ]
+      ]
+     ]
+    ]
+   ]
+  }
+ ]
+}

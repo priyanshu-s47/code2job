@@ -1,8 +1,10 @@
 package com.code2job.code2job.web;
 
+import com.code2job.code2job.learn.Content;
 import com.code2job.code2job.web.Words.Language;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.core.io.ClassPathResource;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
@@ -39,9 +41,60 @@ class WordsTest {
             assertTrue(words.containsKey(page.description()), language.code() + " needs the description of " + page.path());
             page.faqs().forEach(f -> assertTrue(words.containsKey(f.answer()), language.code() + " needs: " + f.answer()));
         }
+        var content = new Content(json);
+        content.counted().values().forEach(c -> {
+            c.how().forEach(text -> assertTrue(words.containsKey(text), language.code() + " needs: " + text));
+            assertTrue(c.note() == null || words.containsKey(c.note()), language.code() + " needs: " + c.note());
+        });
+    }
+
+    /** Code inside a sentence must stay the same in every language. */
+    @ParameterizedTest
+    @ValueSource(strings = {"hi", "hinglish"})
+    void dsaCourseIsTranslated(String code) throws IOException {
+        Map<String, String> course = json.readValue(new ClassPathResource("i18n/dsa/" + code + ".json").getContentAsByteArray(), new TypeReference<>() { });
+        course.forEach((english, said) -> assertEquals(codeIn(english), codeIn(said), english));
+        for (var topic : new Content(json).dsa()) {
+            assertTrue(course.containsKey(PageController.dsaTitle(topic)), topic.slug());
+            assertTrue(course.containsKey(topic.picture()), topic.slug());
+            for (var problem : topic.problems()) {
+                for (String text : List.of(PageController.dsaTitle(problem), problem.name(), problem.story(), problem.because(), problem.think(), problem.why())) {
+                    assertTrue(course.containsKey(text), code + " needs: " + text);
+                }
+            }
+        }
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"hi", "hinglish"})
+    void languageCoursesAreTranslated(String code) throws IOException {
+        Map<String, String> course = json.readValue(new ClassPathResource("i18n/course/" + code + ".json").getContentAsByteArray(), new TypeReference<>() { });
+        course.forEach((english, said) -> assertEquals(codeIn(english), codeIn(said), english));
+        var words = new Words(json);
+        var content = new Content(json);
+        for (var guide : content.guides()) {
+            for (String text : List.of(guide.title(), guide.intro(), "Learn " + guide.name() + " from zero", "Good to know in " + guide.name())) {
+                assertNotEquals(text, words.say(code, text), code + " needs: " + text);
+            }
+        }
+        for (var topic : content.course()) {
+            var texts = new java.util.ArrayList<>(List.of(topic.line(), topic.picture()));
+            topic.idea().forEach(texts::add);
+            topic.notes().values().forEach(texts::addAll);
+            topic.problems().forEach(p -> {
+                texts.addAll(List.of(p.story(), p.because(), p.think(), p.why()));
+                texts.addAll(p.hints());
+                p.slips().forEach(slip -> texts.add(slip.get(0).asString()));
+            });
+            texts.forEach(text -> assertTrue(words.has(code, text.replaceAll("\\s+", " ")), code + " needs: " + text));
+        }
+    }
+
+    private static List<String> codeIn(String text) {
+        return Pattern.compile("`[^`]*`").matcher(text).results().map(MatchResult::group).sorted().toList();
     }
 
     private static List<String> placeholders(String text) {
-        return Pattern.compile("\\{\\d}").matcher(text).results().map(MatchResult::group).sorted().toList();
+        return Pattern.compile("\\{\\w+}|\\[\\d]").matcher(text).results().map(MatchResult::group).distinct().sorted().toList();
     }
 }

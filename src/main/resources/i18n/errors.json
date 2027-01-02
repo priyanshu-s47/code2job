@@ -1,4 +1,5 @@
 [
+"The free compiler cannot start this language at the moment. Your code is fine and still here. Try again later.",
 "The AI is not connected yet. The site owner needs to add an AI key.",
 "This site has no AI credits left. The site owner needs to add credits or switch to a free AI service.",
 "The AI limit is used up for the moment. Wait a minute, then try again. Your text is still here.",
@@ -23,5 +24,8 @@
 "That file is over 5 MB. Upload a smaller one or paste the text.",
 "There was not enough to work with. Add a few lines about your studies, projects or work.",
 "The compiler service did not answer. Your code is still here. Try again in a minute, or practise Python, JavaScript or SQL, which run in your browser.",
-"Something broke on our side. Try again in a moment."
+"Something broke on our side. Try again in a moment.",
+"That topic does not exist.",
+"That problem does not exist.",
+"Choose a topic."
 ]

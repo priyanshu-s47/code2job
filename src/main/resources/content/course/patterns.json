@@ -1,0 +1,1604 @@
+{
+ "slug": "patterns",
+ "langs": [
+  "python",
+  "javascript",
+  "java",
+  "c",
+  "cpp"
+ ],
+ "name": "Loops inside loops",
+ "group": "Building blocks",
+ "words": "nested loops pattern star triangle pyramid table grid rows columns tare sitare loop ke andar loop",
+ "line": "A loop inside a loop prints things in rows: one loop for the rows, one for what is in a row.",
+ "picture": "You water the plants on a roof. They stand in rows. You go to row 1 and water every plant in it, one after the other. Then you go to row 2 and start again at its first plant. Going from row to row is the outer loop. Going from plant to plant is the inner loop.",
+ "idea": [
+  "A loop can have another loop in its body. This is called a nested loop.",
+  "The outer loop chooses the row. The inner loop walks through this one row from start to end.",
+  "For every single round of the outer loop, the inner loop runs completely and then begins again.",
+  "After the inner loop, end the line. Then the next row starts on a new line.",
+  "The inner loop can use `row` to decide how far it goes. That makes triangles."
+ ],
+ "mistakes": [
+  [
+   "Every star stands on its own line.",
+   "Your print ends the line each time. Stay on the line inside the inner loop and end it after the inner loop."
+  ],
+  [
+   "Everything is on one long line.",
+   "You never end the line. It must happen once per row, inside the outer loop and below the inner loop."
+  ],
+  [
+   "Using the same counter name in both loops.",
+   "The loops disturb each other. Call them `row` and `col`, so you always know which is which."
+  ],
+  [
+   "Mixing up `row` and `col`.",
+   "`row` stays the same while you walk along one line. `col` changes with every sign you print."
+  ]
+ ],
+ "doubts": [
+  [
+   "How often does the inner body run?",
+   "Multiply. 3 rows with 4 stars each are 3 * 4 = 12 rounds."
+  ],
+  [
+   "How do I start with a new pattern?",
+   "Write down for row 1, 2 and 3 how many signs they have. Find the rule that turns the row number into this count."
+  ],
+  [
+   "Is a space at the end of a line wrong?",
+   "No. Spaces at the end of a line don't matter here. Spaces at the start of a line do."
+  ],
+  [
+   "What does `col` mean?",
+   "It is short for column. Columns go from left to right, rows go from top to bottom."
+  ],
+  [
+   "Can there be two inner loops in one row?",
+   "Yes, one after the other. For example, the first prints the spaces and the second prints the stars."
+  ],
+  [
+   "Who needs star patterns?",
+   "The same two loops walk through a calendar, a seat plan, a picture or a table of marks. Stars are an easy way to see them work."
+  ]
+ ],
+ "notes": {
+  "python": [
+   "`print(\"*\", end=\"\")` prints a star and stays on the same line.",
+   "`print(number, end=\" \")` prints a number and a space and stays on the line.",
+   "`print()` with nothing inside ends the line.",
+   "The body of the inner loop has 8 spaces in front, the body of the outer loop has 4."
+  ],
+  "javascript": [
+   "`console.log` always ends the line. So build the whole row as a text first, then print it once.",
+   "Start every row with `let line = \"\";`, an empty text.",
+   "`line += \"*\";` puts one star at the end of the text. `line += number + \" \";` adds a number and a space.",
+   "Print with `console.log(line);` after the inner loop."
+  ],
+  "java": [
+   "`System.out.print(\"*\")` stays on the same line. `System.out.println()` ends the line. Look at the two letters `ln`.",
+   "`System.out.print(number + \" \")` prints a number and a space.",
+   "Each loop has its own curly brackets. Ending the line comes after the bracket of the inner loop."
+  ],
+  "c": [
+   "`printf(\"*\")` without `\\n` stays on the same line. `printf(\"\\n\")` ends the line.",
+   "`printf(\"%d \", number)` prints a number and a space.",
+   "Each loop has its own curly brackets. Ending the line comes after the bracket of the inner loop."
+  ],
+  "cpp": [
+   "`cout << \"*\";` stays on the same line. `cout << endl;` ends the line.",
+   "`cout << number << \" \";` prints a number and a space.",
+   "Each loop has its own curly brackets. Ending the line comes after the bracket of the inner loop."
+  ],
+  "csharp": [
+   "`Console.Write(\"*\");` prints and stays on the same line. `Console.WriteLine();` with empty brackets ends the line.",
+   "`Console.Write(number + \" \");` prints a number and a space after it.",
+   "The outer loop makes the rows, the inner loop fills one row. Put `Console.WriteLine();` after the closing bracket of the inner loop.",
+   "The inner loop can use the row number: `for (int col = 1; col <= row; col++)` makes each row one longer.",
+   "Read the sizes first, one per line: `int rows = int.Parse(Console.ReadLine());`."
+  ],
+  "go": [
+   "`fmt.Print(\"*\")` prints and stays on the same line. `fmt.Println()` with empty brackets ends the line.",
+   "`fmt.Print(number, \" \")` prints a number and a space after it.",
+   "The outer loop makes the rows, the inner loop fills one row. Put `fmt.Println()` after the closing bracket of the inner loop.",
+   "The inner loop can use the row number: `for col := 1; col <= row; col++ { ... }` makes each row one longer.",
+   "Read the sizes first, one per line: `rows := inputNumber()`."
+  ],
+  "php": [
+   "`echo \"*\";` prints a star and stays on the same line.",
+   "`echo $number . \" \";` prints a number and a space and stays on the line.",
+   "`echo \"\\n\";` ends the line. Put it after the inner loop, but still inside the outer loop.",
+   "The inner loop can use the row: `for ($col = 1; $col <= $row; $col++)` makes longer and longer rows."
+  ],
+  "ruby": [
+   "`print \"*\"` prints a star and stays on the same line. `puts` would end the line.",
+   "`print \"#{number} \"` prints a number and a space and stays on the line.",
+   "`puts` with nothing after it ends the line. Put it after the `end` of the inner loop.",
+   "The inner loop can use the row: `(1..row).each do |col|` makes longer and longer rows. `(1..0)` is empty, so that loop runs zero times."
+  ],
+  "rust": [
+   "`print!(\"*\");` prints and stays on the same line. `println!();` with empty brackets ends the line.",
+   "`print!(\"{} \", number);` prints a number and a space after it.",
+   "The outer loop makes the rows, the inner loop fills one row. Put `println!();` after the closing bracket of the inner loop.",
+   "The inner loop can use the row number: `for col in 1..=row { ... }` makes each row one longer. If you don't need the counter, call it `_`: `for _ in 0..n { ... }`.",
+   "To count down, write `for step in (1..row).rev() { ... }`. Read the sizes first, one per line: `let rows: i32 = input().parse().unwrap();`."
+  ],
+  "swift": [
+   "`print(\"*\", terminator: \"\")` prints a star and stays on the same line.",
+   "`print(number, terminator: \" \")` prints a number and a space and stays on the line.",
+   "`print()` with nothing inside ends the line. Put it after the inner loop, but still inside the outer loop.",
+   "The inner loop can use the row: `for col in 1...row` makes longer and longer rows.",
+   "When a part can have zero signs, use `0..<count`: `for _ in 0..<(n - row)`. `1...0` would stop the program."
+  ],
+  "typescript": [
+   "`console.log` always ends the line. So build the whole row as a text first and print it once.",
+   "Start every row with an empty text: `let line: string = \"\";`. This line stands inside the outer loop, before the inner loop.",
+   "`line += \"*\";` adds a star. `line += number + \" \";` adds a number and a space.",
+   "`console.log(line);` comes after the closing bracket of the inner loop.",
+   "The inner loop can use the row number: `for (let col = 1; col <= row; col++)` makes each row one longer."
+  ]
+ },
+ "code": {
+  "python": "for row in range(1, 3):\n    for col in range(1, 5):\n        print(row * col, end=\" \")\n    print()",
+  "javascript": "for (let row = 1; row <= 2; row++) {\n    let line = \"\";\n    for (let col = 1; col <= 4; col++) {\n        line += row * col + \" \";\n    }\n    console.log(line);\n}",
+  "java": "class Main {\n    public static void main(String[] args) {\n        for (int row = 1; row <= 2; row++) {\n            for (int col = 1; col <= 4; col++) {\n                System.out.print(row * col + \" \");\n            }\n            System.out.println();\n        }\n    }\n}",
+  "c": "#include <stdio.h>\n\nint main() {\n    for (int row = 1; row <= 2; row++) {\n        for (int col = 1; col <= 4; col++) {\n            printf(\"%d \", row * col);\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+  "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int row = 1; row <= 2; row++) {\n        for (int col = 1; col <= 4; col++) {\n            cout << row * col << \" \";\n        }\n        cout << endl;\n    }\n    return 0;\n}",
+  "csharp": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        for (int row = 1; row <= 2; row++)\n        {\n            for (int col = 1; col <= 4; col++)\n            {\n                Console.Write(row * col + \" \");\n            }\n            Console.WriteLine();\n        }\n    }\n}\n",
+  "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor row := 1; row <= 2; row++ {\n\t\tfor col := 1; col <= 4; col++ {\n\t\t\tfmt.Print(row*col, \" \")\n\t\t}\n\t\tfmt.Println()\n\t}\n}\n",
+  "php": "<?php\nfor ($row = 1; $row <= 2; $row++) {\n    for ($col = 1; $col <= 4; $col++) {\n        echo $row * $col . \" \";\n    }\n    echo \"\\n\";\n}\n",
+  "ruby": "(1..2).each do |row|\n  (1..4).each do |col|\n    print \"#{row * col} \"\n  end\n  puts\nend\n",
+  "rust": "fn main() {\n    for row in 1..=2 {\n        for col in 1..=4 {\n            print!(\"{} \", row * col);\n        }\n        println!();\n    }\n}\n",
+  "swift": "for row in 1...2 {\n    for col in 1...4 {\n        print(row * col, terminator: \" \")\n    }\n    print()\n}\n",
+  "typescript": "for (let row = 1; row <= 2; row++) {\n    let line: string = \"\";\n    for (let col = 1; col <= 4; col++) {\n        line += row * col + \" \";\n    }\n    console.log(line);\n}\n"
+ },
+ "prints": "1 2 3 4\n2 4 6 8",
+ "demo": [
+  {
+   "say": "We want a triangle with 3 rows.",
+   "python": "n = 3",
+   "javascript": "let n = 3;",
+   "java": "int n = 3;",
+   "c": "int n = 3;",
+   "cpp": "int n = 3;"
+  },
+  {
+   "say": "The outer loop goes to the next row.",
+   "python": "for row in range(1, n + 1):",
+   "javascript": "for (let row = 1; row <= n; row++) {\n    let line = \"\";",
+   "java": "for (int row = 1; row <= n; row++) {",
+   "c": "for (int row = 1; row <= n; row++) {",
+   "cpp": "for (int row = 1; row <= n; row++) {"
+  },
+  {
+   "say": "The inner loop walks along this row. Row 2 has 2 stars, so it stops at `row`.",
+   "python": "    for col in range(1, row + 1):",
+   "javascript": "    for (let col = 1; col <= row; col++) {",
+   "java": "    for (int col = 1; col <= row; col++) {",
+   "c": "    for (int col = 1; col <= row; col++) {",
+   "cpp": "    for (int col = 1; col <= row; col++) {"
+  },
+  {
+   "say": "Put one star on the line and stay on this line.",
+   "python": "        print(\"*\", end=\"\")",
+   "javascript": "        line += \"*\";\n    }",
+   "java": "        System.out.print(\"*\");\n    }",
+   "c": "        printf(\"*\");\n    }",
+   "cpp": "        cout << \"*\";\n    }"
+  },
+  {
+   "say": "The row is complete. End the line, then go up to the outer loop.",
+   "python": "    print()",
+   "javascript": "    console.log(line);\n}",
+   "java": "    System.out.println();\n}",
+   "c": "    printf(\"\\n\");\n}",
+   "cpp": "    cout << endl;\n}"
+  },
+  {
+   "say": "No row is left. Both loops are over.",
+   "python": "print(\"Done\")",
+   "javascript": "console.log(\"Done\");",
+   "java": "System.out.println(\"Done\");",
+   "c": "printf(\"Done\\n\");",
+   "cpp": "cout << \"Done\" << endl;"
+  }
+ ],
+ "view": {
+  "draw": [],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "n": 3
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "n": 3,
+     "row": 1
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "n": 3,
+     "row": 1,
+     "col": 1
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "n": 3,
+     "row": 1,
+     "col": 1
+    },
+    [],
+    1
+   ],
+   [
+    4,
+    {
+     "n": 3,
+     "row": 1,
+     "col": 1
+    },
+    [],
+    1
+   ],
+   [
+    1,
+    {
+     "n": 3,
+     "row": 1,
+     "col": 1
+    },
+    [],
+    2
+   ],
+   [
+    2,
+    {
+     "n": 3,
+     "row": 2,
+     "col": 1
+    },
+    [],
+    2
+   ],
+   [
+    3,
+    {
+     "n": 3,
+     "row": 2,
+     "col": 1
+    },
+    [],
+    2
+   ],
+   [
+    2,
+    {
+     "n": 3,
+     "row": 2,
+     "col": 1
+    },
+    [],
+    3
+   ],
+   [
+    3,
+    {
+     "n": 3,
+     "row": 2,
+     "col": 2
+    },
+    [],
+    3
+   ],
+   [
+    2,
+    {
+     "n": 3,
+     "row": 2,
+     "col": 2
+    },
+    [],
+    4
+   ],
+   [
+    4,
+    {
+     "n": 3,
+     "row": 2,
+     "col": 2
+    },
+    [],
+    4
+   ],
+   [
+    1,
+    {
+     "n": 3,
+     "row": 2,
+     "col": 2
+    },
+    [],
+    5
+   ],
+   [
+    2,
+    {
+     "n": 3,
+     "row": 3,
+     "col": 2
+    },
+    [],
+    5
+   ],
+   [
+    3,
+    {
+     "n": 3,
+     "row": 3,
+     "col": 1
+    },
+    [],
+    5
+   ],
+   [
+    2,
+    {
+     "n": 3,
+     "row": 3,
+     "col": 1
+    },
+    [],
+    6
+   ],
+   [
+    3,
+    {
+     "n": 3,
+     "row": 3,
+     "col": 2
+    },
+    [],
+    6
+   ],
+   [
+    2,
+    {
+     "n": 3,
+     "row": 3,
+     "col": 2
+    },
+    [],
+    7
+   ],
+   [
+    3,
+    {
+     "n": 3,
+     "row": 3,
+     "col": 3
+    },
+    [],
+    7
+   ],
+   [
+    2,
+    {
+     "n": 3,
+     "row": 3,
+     "col": 3
+    },
+    [],
+    8
+   ],
+   [
+    4,
+    {
+     "n": 3,
+     "row": 3,
+     "col": 3
+    },
+    [],
+    8
+   ],
+   [
+    1,
+    {
+     "n": 3,
+     "row": 3,
+     "col": 3
+    },
+    [],
+    9
+   ],
+   [
+    5,
+    {
+     "n": 3,
+     "row": 3,
+     "col": 3
+    },
+    [],
+    9
+   ],
+   [
+    -1,
+    {
+     "n": 3,
+     "row": 3,
+     "col": 3
+    },
+    [],
+    14
+   ]
+  ],
+  "printed": "*\n**\n***\nDone\n"
+ },
+ "problems": [
+  {
+   "slug": "row-of-lamps",
+   "level": "easy",
+   "name": "A row of lamps",
+   "teaches": "Print several signs on the same line.",
+   "story": "For a wedding you hang `n` lamps next to each other. Print one line with `n` stars `*` and nothing between them.",
+   "because": "5 lamps are 5 stars on one line.",
+   "think": "When should the line end: after each star, or after all of them?",
+   "hints": [
+    "One loop is enough here, because there is only one row.",
+    "Inside the loop put one star on the line without ending it.",
+    "After the loop, end the line once."
+   ],
+   "plan": [
+    "Repeat `n` rounds.",
+    "Put one star on the line in each round.",
+    "End the line after the loop."
+   ],
+   "why": "Each round adds one star right behind the last one. The line ends only once, after the loop, so all stars stay together.",
+   "tests": [
+    [
+     "5",
+     "*****"
+    ],
+    [
+     "1",
+     "*"
+    ],
+    [
+     "12",
+     "************"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nfor i in range(n):\n    print(\"*\", end=\"\")\nprint()",
+    "javascript": "let n = Number(prompt());\nlet line = \"\";\nfor (let i = 0; i < n; i++) {\n    line += \"*\";\n}\nconsole.log(line);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            System.out.print(\"*\");\n        }\n        System.out.println();\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        printf(\"*\");\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    for (int i = 0; i < n; i++) {\n        cout << \"*\";\n    }\n    cout << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\n# Write your code here\n",
+    "javascript": "let n = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Your stars stand under each other. The line must not end after each star. End it once, after the loop.",
+     [
+      "*\n*\n*\n*\n*",
+      "*",
+      "*\n*\n*\n*\n*\n*\n*\n*\n*\n*\n*\n*"
+     ]
+    ],
+    [
+     "One star is missing. Count the rounds of your loop: there must be exactly `n`.",
+     [
+      "****",
+      "",
+      "***********"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "floor-tiles",
+   "level": "easy",
+   "name": "Floor tiles",
+   "teaches": "An outer loop for rows, an inner loop for one row.",
+   "story": "A floor is covered with tiles. There are `rows` rows, and each row has `tiles` tiles. Print the floor with the sign `#` for every tile.",
+   "because": "There are 2 rows with 5 tiles each.",
+   "think": "You can already print one row. What do you put around it to get many rows?",
+   "hints": [
+    "One row is the same as the row of lamps.",
+    "Put this whole work into an outer loop that runs `rows` times.",
+    "The outer loop holds two things: the inner loop that prints `tiles` signs, and below it the end of the line."
+   ],
+   "plan": [
+    "Repeat for every row.",
+    "Inside, put `tiles` signs on the line.",
+    "End the line after each row."
+   ],
+   "why": "The inner loop makes one complete row. The outer loop says: do this again. So you get `rows` times `tiles` signs, neatly in lines.",
+   "tests": [
+    [
+     "2\n5",
+     "#####\n#####"
+    ],
+    [
+     "4\n1",
+     "#\n#\n#\n#"
+    ],
+    [
+     "3\n3",
+     "###\n###\n###"
+    ],
+    [
+     "1\n6",
+     "######"
+    ]
+   ],
+   "answer": {
+    "python": "rows = int(input())\ntiles = int(input())\nfor row in range(rows):\n    for col in range(tiles):\n        print(\"#\", end=\"\")\n    print()",
+    "javascript": "let rows = Number(prompt());\nlet tiles = Number(prompt());\nfor (let row = 0; row < rows; row++) {\n    let line = \"\";\n    for (let col = 0; col < tiles; col++) {\n        line += \"#\";\n    }\n    console.log(line);\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int rows = in.nextInt();\n        int tiles = in.nextInt();\n        for (int row = 0; row < rows; row++) {\n            for (int col = 0; col < tiles; col++) {\n                System.out.print(\"#\");\n            }\n            System.out.println();\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int rows, tiles;\n    scanf(\"%d\", &rows);\n    scanf(\"%d\", &tiles);\n    for (int row = 0; row < rows; row++) {\n        for (int col = 0; col < tiles; col++) {\n            printf(\"#\");\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int rows, tiles;\n    cin >> rows >> tiles;\n    for (int row = 0; row < rows; row++) {\n        for (int col = 0; col < tiles; col++) {\n            cout << \"#\";\n        }\n        cout << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "rows = int(input())\ntiles = int(input())\n# Write your code here\n",
+    "javascript": "let rows = Number(prompt());\nlet tiles = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int rows = in.nextInt();\n        int tiles = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int rows, tiles;\n    scanf(\"%d\", &rows);\n    scanf(\"%d\", &tiles);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int rows, tiles;\n    cin >> rows >> tiles;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Your floor is turned around. The outer loop counts the rows, the inner loop counts the tiles in one row.",
+     [
+      "##\n##\n##\n##\n##",
+      "####",
+      "###\n###\n###",
+      "#\n#\n#\n#\n#\n#"
+     ]
+    ],
+    [
+     "Every tile has its own line. You end the line inside the inner loop. Do it after that loop, once per row.",
+     [
+      "#\n#\n#\n#\n#\n#\n#\n#\n#\n#",
+      "#\n#\n#\n#",
+      "#\n#\n#\n#\n#\n#\n#\n#\n#",
+      "#\n#\n#\n#\n#\n#"
+     ]
+    ],
+    [
+     "All tiles are on one line. End the line inside the outer loop, so that it happens for every row.",
+     [
+      "##########",
+      "####",
+      "#########",
+      "######"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "cinema-seats",
+   "level": "easy",
+   "name": "Seat numbers in a cinema",
+   "teaches": "Print the counter of the inner loop.",
+   "story": "A cinema has `rows` rows with `seats` seats each. In every row the seats are numbered from 1. Print the numbers row by row, with one space between two numbers.",
+   "because": "Both rows have 4 seats with the numbers 1, 2, 3 and 4.",
+   "think": "Which of your two counters is the seat number?",
+   "hints": [
+    "Let the inner counter `seat` go from 1 to `seats`.",
+    "Print `seat` and a space, and stay on the line.",
+    "After the inner loop end the line. A space at the end of a line is fine."
+   ],
+   "plan": [
+    "Repeat for every row.",
+    "Count the seats from 1 to `seats` and put each number and a space on the line.",
+    "End the line."
+   ],
+   "why": "The inner loop starts again at 1 for every new row. That is why each row has the same numbers.",
+   "tests": [
+    [
+     "2\n4",
+     "1 2 3 4\n1 2 3 4"
+    ],
+    [
+     "3\n1",
+     "1\n1\n1"
+    ],
+    [
+     "1\n6",
+     "1 2 3 4 5 6"
+    ],
+    [
+     "3\n2",
+     "1 2\n1 2\n1 2"
+    ]
+   ],
+   "answer": {
+    "python": "rows = int(input())\nseats = int(input())\nfor row in range(1, rows + 1):\n    for seat in range(1, seats + 1):\n        print(seat, end=\" \")\n    print()",
+    "javascript": "let rows = Number(prompt());\nlet seats = Number(prompt());\nfor (let row = 1; row <= rows; row++) {\n    let line = \"\";\n    for (let seat = 1; seat <= seats; seat++) {\n        line += seat + \" \";\n    }\n    console.log(line);\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int rows = in.nextInt();\n        int seats = in.nextInt();\n        for (int row = 1; row <= rows; row++) {\n            for (int seat = 1; seat <= seats; seat++) {\n                System.out.print(seat + \" \");\n            }\n            System.out.println();\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int rows, seats;\n    scanf(\"%d\", &rows);\n    scanf(\"%d\", &seats);\n    for (int row = 1; row <= rows; row++) {\n        for (int seat = 1; seat <= seats; seat++) {\n            printf(\"%d \", seat);\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int rows, seats;\n    cin >> rows >> seats;\n    for (int row = 1; row <= rows; row++) {\n        for (int seat = 1; seat <= seats; seat++) {\n            cout << seat << \" \";\n        }\n        cout << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "rows = int(input())\nseats = int(input())\n# Write your code here\n",
+    "javascript": "let rows = Number(prompt());\nlet seats = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int rows = in.nextInt();\n        int seats = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int rows, seats;\n    scanf(\"%d\", &rows);\n    scanf(\"%d\", &seats);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int rows, seats;\n    cin >> rows >> seats;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You print the number of the row. Use the counter that changes while you walk along one row.",
+     [
+      "1 1 1 1\n2 2 2 2",
+      "1\n2\n3",
+      "1 1 1 1 1 1",
+      "1 1\n2 2\n3 3"
+     ]
+    ],
+    [
+     "Your numbers stick together. Print a space after every number.",
+     [
+      "1234\n1234",
+      "1\n1\n1",
+      "123456",
+      "12\n12\n12"
+     ]
+    ],
+    [
+     "Your seats start at 0 and the last number is missing. Count from 1 up to `seats`.",
+     [
+      "0 1 2 3\n0 1 2 3",
+      "0\n0\n0",
+      "0 1 2 3 4 5",
+      "0 1\n0 1\n0 1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "star-stairs",
+   "level": "easy",
+   "name": "Star stairs",
+   "teaches": "The inner loop can depend on the row.",
+   "story": "Print stairs made of stars with `n` rows. The first row has 1 star, the second row has 2 stars, and so on. The last row has `n` stars.",
+   "because": "Row 1 has 1 star, row 2 has 2, row 3 has 3 and row 4 has 4.",
+   "think": "If you stand in row 3, how many stars do you need?",
+   "hints": [
+    "Let `row` go from 1 to `n`.",
+    "The number of stars is the same as the number of the row.",
+    "The inner loop goes from 1 to `row`, not to `n`."
+   ],
+   "plan": [
+    "Let `row` go from 1 to `n`.",
+    "Put `row` stars on the line.",
+    "End the line."
+   ],
+   "why": "`row` grows by 1 in every outer round. Because the inner loop stops at `row`, each line gets one star more than the line above.",
+   "tests": [
+    [
+     "4",
+     "*\n**\n***\n****"
+    ],
+    [
+     "1",
+     "*"
+    ],
+    [
+     "6",
+     "*\n**\n***\n****\n*****\n******"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nfor row in range(1, n + 1):\n    for col in range(1, row + 1):\n        print(\"*\", end=\"\")\n    print()",
+    "javascript": "let n = Number(prompt());\nfor (let row = 1; row <= n; row++) {\n    let line = \"\";\n    for (let col = 1; col <= row; col++) {\n        line += \"*\";\n    }\n    console.log(line);\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        for (int row = 1; row <= n; row++) {\n            for (int col = 1; col <= row; col++) {\n                System.out.print(\"*\");\n            }\n            System.out.println();\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    for (int row = 1; row <= n; row++) {\n        for (int col = 1; col <= row; col++) {\n            printf(\"*\");\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    for (int row = 1; row <= n; row++) {\n        for (int col = 1; col <= row; col++) {\n            cout << \"*\";\n        }\n        cout << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\n# Write your code here\n",
+    "javascript": "let n = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You print a square. Every row has the same number of stars. Let the inner loop stop at `row`.",
+     [
+      "****\n****\n****\n****",
+      "*",
+      "******\n******\n******\n******\n******\n******"
+     ]
+    ],
+    [
+     "Every row has one star too few. Row 1 needs 1 star, so `row` itself must be included.",
+     [
+      "*\n**\n***",
+      "",
+      "*\n**\n***\n****\n*****"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "melting-candle",
+   "level": "easy",
+   "name": "The melting candle",
+   "teaches": "The outer loop can count down.",
+   "story": "A candle gets shorter every hour. Print `n` rows. The first row shows the full candle with `n` signs `=`. Each next row has one sign less. The last row has 1 sign.",
+   "because": "The candle has length 4, then 3, then 2, then 1.",
+   "think": "Which numbers does the length go through, and in which order?",
+   "hints": [
+    "Use an outer counter `length` for the signs in the row.",
+    "It starts at `n` and gets 1 smaller after each row, down to 1.",
+    "The inner loop puts `length` signs on the line."
+   ],
+   "plan": [
+    "Let `length` go from `n` down to 1.",
+    "Put `length` signs on the line.",
+    "End the line."
+   ],
+   "why": "The outer counter is the length of the candle itself. It shrinks by 1 in each round, and the inner loop draws exactly this length.",
+   "tests": [
+    [
+     "4",
+     "====\n===\n==\n="
+    ],
+    [
+     "1",
+     "="
+    ],
+    [
+     "6",
+     "======\n=====\n====\n===\n==\n="
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nfor length in range(n, 0, -1):\n    for i in range(length):\n        print(\"=\", end=\"\")\n    print()",
+    "javascript": "let n = Number(prompt());\nfor (let length = n; length >= 1; length--) {\n    let line = \"\";\n    for (let i = 0; i < length; i++) {\n        line += \"=\";\n    }\n    console.log(line);\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        for (int length = n; length >= 1; length--) {\n            for (int i = 0; i < length; i++) {\n                System.out.print(\"=\");\n            }\n            System.out.println();\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    for (int length = n; length >= 1; length--) {\n        for (int i = 0; i < length; i++) {\n            printf(\"=\");\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    for (int length = n; length >= 1; length--) {\n        for (int i = 0; i < length; i++) {\n            cout << \"=\";\n        }\n        cout << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\n# Write your code here\n",
+    "javascript": "let n = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Your candle grows. Start with the full length `n` and count down.",
+     [
+      "=\n==\n===\n====",
+      "=",
+      "=\n==\n===\n====\n=====\n======"
+     ]
+    ],
+    [
+     "The last row with one sign is missing. Count down until 1 is used too.",
+     [
+      "====\n===\n==",
+      "",
+      "======\n=====\n====\n===\n=="
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "times-table-chart",
+   "level": "medium",
+   "name": "The times table chart",
+   "teaches": "Use both counters in one calculation.",
+   "story": "On the wall of a classroom hangs a chart with times tables. It has `rows` rows and `cols` columns. Row 1 shows 1, 2, 3 and so on. Row 2 shows 2, 4, 6 and so on. Each number is its row number times its column number. Print the chart with one space between two numbers.",
+   "because": "In row 3 you see 3 * 1, 3 * 2, 3 * 3 and 3 * 4. That is 3 6 9 12.",
+   "think": "You stand in row 3 and column 4. How do you get the number there?",
+   "hints": [
+    "Build a grid as in the cinema, with `row` outside and `col` inside. Both start at 1.",
+    "The number at one place is `row * col`.",
+    "Put `row * col` and a space on the line. End the line after the inner loop."
+   ],
+   "plan": [
+    "Let `row` go from 1 to `rows`.",
+    "Let `col` go from 1 to `cols`.",
+    "Put `row * col` and a space on the line.",
+    "End the line after each row."
+   ],
+   "why": "The two loops visit every place of the chart once. At each place both counters are known, so the number can be calculated on the spot.",
+   "tests": [
+    [
+     "3\n4",
+     "1 2 3 4\n2 4 6 8\n3 6 9 12"
+    ],
+    [
+     "1\n3",
+     "1 2 3"
+    ],
+    [
+     "4\n1",
+     "1\n2\n3\n4"
+    ],
+    [
+     "5\n5",
+     "1 2 3 4 5\n2 4 6 8 10\n3 6 9 12 15\n4 8 12 16 20\n5 10 15 20 25"
+    ]
+   ],
+   "answer": {
+    "python": "rows = int(input())\ncols = int(input())\nfor row in range(1, rows + 1):\n    for col in range(1, cols + 1):\n        print(row * col, end=\" \")\n    print()",
+    "javascript": "let rows = Number(prompt());\nlet cols = Number(prompt());\nfor (let row = 1; row <= rows; row++) {\n    let line = \"\";\n    for (let col = 1; col <= cols; col++) {\n        line += row * col + \" \";\n    }\n    console.log(line);\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int rows = in.nextInt();\n        int cols = in.nextInt();\n        for (int row = 1; row <= rows; row++) {\n            for (int col = 1; col <= cols; col++) {\n                System.out.print(row * col + \" \");\n            }\n            System.out.println();\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int rows, cols;\n    scanf(\"%d\", &rows);\n    scanf(\"%d\", &cols);\n    for (int row = 1; row <= rows; row++) {\n        for (int col = 1; col <= cols; col++) {\n            printf(\"%d \", row * col);\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int rows, cols;\n    cin >> rows >> cols;\n    for (int row = 1; row <= rows; row++) {\n        for (int col = 1; col <= cols; col++) {\n            cout << row * col << \" \";\n        }\n        cout << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "rows = int(input())\ncols = int(input())\n# Write your code here\n",
+    "javascript": "let rows = Number(prompt());\nlet cols = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int rows = in.nextInt();\n        int cols = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int rows, cols;\n    scanf(\"%d\", &rows);\n    scanf(\"%d\", &cols);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int rows, cols;\n    cin >> rows >> cols;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You add the two numbers. A times table multiplies them.",
+     [
+      "2 3 4 5\n3 4 5 6\n4 5 6 7",
+      "2 3 4",
+      "2\n3\n4\n5",
+      "2 3 4 5 6\n3 4 5 6 7\n4 5 6 7 8\n5 6 7 8 9\n6 7 8 9 10"
+     ]
+    ],
+    [
+     "Your numbers stick together. Print a space after every number.",
+     [
+      "1234\n2468\n36912",
+      "123",
+      "1\n2\n3\n4",
+      "12345\n246810\n3691215\n48121620\n510152025"
+     ]
+    ],
+    [
+     "Every number has its own line. End the line after the inner loop, once per row.",
+     [
+      "1\n2\n3\n4\n2\n4\n6\n8\n3\n6\n9\n12",
+      "1\n2\n3",
+      "1\n2\n3\n4",
+      "1\n2\n3\n4\n5\n2\n4\n6\n8\n10\n3\n6\n9\n12\n15\n4\n8\n12\n16\n20\n5\n10\n15\n20\n25"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "number-stairs",
+   "level": "medium",
+   "name": "Number stairs",
+   "teaches": "One counter says how often, and also what to print.",
+   "story": "Print stairs made of numbers with `n` rows. Row 1 has the number 1 once. Row 2 has the number 2 two times. Row 3 has the number 3 three times, and so on. Put one space between two numbers.",
+   "because": "Row 3 is the number 3, written 3 times.",
+   "think": "While you print row 3, which counter stays at 3 the whole time?",
+   "hints": [
+    "The shape is the same as the star stairs.",
+    "The inner loop runs `row` times.",
+    "Inside, don't print the inner counter. Print `row` and a space."
+   ],
+   "plan": [
+    "Let `row` go from 1 to `n`.",
+    "Repeat `row` times: put `row` and a space on the line.",
+    "End the line."
+   ],
+   "why": "`row` does not change while the inner loop runs. So the same number comes again and again, and it comes exactly `row` times.",
+   "tests": [
+    [
+     "3",
+     "1\n2 2\n3 3 3"
+    ],
+    [
+     "1",
+     "1"
+    ],
+    [
+     "5",
+     "1\n2 2\n3 3 3\n4 4 4 4\n5 5 5 5 5"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nfor row in range(1, n + 1):\n    for col in range(1, row + 1):\n        print(row, end=\" \")\n    print()",
+    "javascript": "let n = Number(prompt());\nfor (let row = 1; row <= n; row++) {\n    let line = \"\";\n    for (let col = 1; col <= row; col++) {\n        line += row + \" \";\n    }\n    console.log(line);\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        for (int row = 1; row <= n; row++) {\n            for (int col = 1; col <= row; col++) {\n                System.out.print(row + \" \");\n            }\n            System.out.println();\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    for (int row = 1; row <= n; row++) {\n        for (int col = 1; col <= row; col++) {\n            printf(\"%d \", row);\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    for (int row = 1; row <= n; row++) {\n        for (int col = 1; col <= row; col++) {\n            cout << row << \" \";\n        }\n        cout << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\n# Write your code here\n",
+    "javascript": "let n = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Your rows count up: 1 2 3. In one row all numbers are the same, so print the counter of the outer loop.",
+     [
+      "1\n1 2\n1 2 3",
+      "1",
+      "1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5"
+     ]
+    ],
+    [
+     "Every row is equally long. Row 1 needs one number only. Let the inner loop stop at `row`.",
+     [
+      "1 1 1\n2 2 2\n3 3 3",
+      "1",
+      "1 1 1 1 1\n2 2 2 2 2\n3 3 3 3 3\n4 4 4 4 4\n5 5 5 5 5"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "road-up-the-hill",
+   "level": "medium",
+   "name": "The road up the hill",
+   "teaches": "Two inner loops, one after the other.",
+   "story": "Print a hill with `n` rows. Every row has exactly `n` signs: first dots `.` for the air, then stars `*` for the hill. Row 1 has 1 star, row 2 has 2 stars, and the last row has only stars.",
+   "because": "Row 1 has 3 dots and 1 star. Row 2 has 2 dots and 2 stars. Dots and stars together are always 4.",
+   "think": "If a row has 4 signs and 1 of them is a star, how many dots are left?",
+   "hints": [
+    "Row number `row` has `row` stars. The other signs of the row are dots.",
+    "So there are `n - row` dots, and they come first.",
+    "Use two loops inside the outer loop: one for the dots, then one for the stars. Then end the line."
+   ],
+   "plan": [
+    "Let `row` go from 1 to `n`.",
+    "Put `n - row` dots on the line.",
+    "Put `row` stars behind them.",
+    "End the line."
+   ],
+   "why": "The dots push the stars to the right. Each row has one dot less and one star more, so the width stays `n` and the right side is a straight wall.",
+   "tests": [
+    [
+     "4",
+     "...*\n..**\n.***\n****"
+    ],
+    [
+     "1",
+     "*"
+    ],
+    [
+     "2",
+     ".*\n**"
+    ],
+    [
+     "5",
+     "....*\n...**\n..***\n.****\n*****"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nfor row in range(1, n + 1):\n    for i in range(n - row):\n        print(\".\", end=\"\")\n    for i in range(1, row + 1):\n        print(\"*\", end=\"\")\n    print()",
+    "javascript": "let n = Number(prompt());\nfor (let row = 1; row <= n; row++) {\n    let line = \"\";\n    for (let i = 0; i < n - row; i++) {\n        line += \".\";\n    }\n    for (let i = 1; i <= row; i++) {\n        line += \"*\";\n    }\n    console.log(line);\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        for (int row = 1; row <= n; row++) {\n            for (int i = 0; i < n - row; i++) {\n                System.out.print(\".\");\n            }\n            for (int i = 1; i <= row; i++) {\n                System.out.print(\"*\");\n            }\n            System.out.println();\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    for (int row = 1; row <= n; row++) {\n        for (int i = 0; i < n - row; i++) {\n            printf(\".\");\n        }\n        for (int i = 1; i <= row; i++) {\n            printf(\"*\");\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    for (int row = 1; row <= n; row++) {\n        for (int i = 0; i < n - row; i++) {\n            cout << \".\";\n        }\n        for (int i = 1; i <= row; i++) {\n            cout << \"*\";\n        }\n        cout << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\n# Write your code here\n",
+    "javascript": "let n = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You have too many dots. Dots and stars together must be `n` signs, so there are `n - row` dots.",
+     [
+      "....*\n....**\n....***\n....****",
+      ".*",
+      "..*\n..**",
+      ".....*\n.....**\n.....***\n.....****\n.....*****"
+     ]
+    ],
+    [
+     "Your dots grow from row to row. They must get fewer, because the stars need their place.",
+     [
+      ".*\n..**\n...***\n....****",
+      ".*",
+      ".*\n..**",
+      ".*\n..**\n...***\n....****\n.....*****"
+     ]
+    ],
+    [
+     "The hill stands on the left side. The dots at the front of each row are missing.",
+     [
+      "*\n**\n***\n****",
+      "*",
+      "*\n**",
+      "*\n**\n***\n****\n*****"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "picture-frame",
+   "level": "medium",
+   "name": "The picture frame",
+   "teaches": "Ask at every place which sign belongs there.",
+   "story": "Print a picture frame with `height` rows and `width` signs in each row. The border is made of `#`: the first and last row, and the first and last sign of every row. Everything inside is a dot `.`.",
+   "because": "Rows 1 and 4 are the border. Rows 2 and 3 have a `#` on both sides and 4 dots between them.",
+   "think": "You stand at one place. Which questions tell you if it is on the border?",
+   "hints": [
+    "Walk through all places with two loops: `row` from 1 to `height`, `col` from 1 to `width`.",
+    "A place is on the border if it is in the first row, the last row, the first column or the last column.",
+    "Connect the four questions with or. If the answer is yes put `#` on the line, otherwise put `.`."
+   ],
+   "plan": [
+    "Visit every row and every column.",
+    "Ask if the place is in the first or last row, or in the first or last column.",
+    "Put `#` or `.` on the line.",
+    "End the line after each row."
+   ],
+   "why": "The loops only walk. The decision is made by the `if`, fresh for every place. One yes out of the four questions is enough to be on the border.",
+   "tests": [
+    [
+     "4\n6",
+     "######\n#....#\n#....#\n######"
+    ],
+    [
+     "3\n3",
+     "###\n#.#\n###"
+    ],
+    [
+     "2\n5",
+     "#####\n#####"
+    ],
+    [
+     "1\n4",
+     "####"
+    ],
+    [
+     "5\n1",
+     "#\n#\n#\n#\n#"
+    ]
+   ],
+   "answer": {
+    "python": "height = int(input())\nwidth = int(input())\nfor row in range(1, height + 1):\n    for col in range(1, width + 1):\n        if row == 1 or row == height or col == 1 or col == width:\n            print(\"#\", end=\"\")\n        else:\n            print(\".\", end=\"\")\n    print()",
+    "javascript": "let height = Number(prompt());\nlet width = Number(prompt());\nfor (let row = 1; row <= height; row++) {\n    let line = \"\";\n    for (let col = 1; col <= width; col++) {\n        if (row === 1 || row === height || col === 1 || col === width) {\n            line += \"#\";\n        } else {\n            line += \".\";\n        }\n    }\n    console.log(line);\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int height = in.nextInt();\n        int width = in.nextInt();\n        for (int row = 1; row <= height; row++) {\n            for (int col = 1; col <= width; col++) {\n                if (row == 1 || row == height || col == 1 || col == width) {\n                    System.out.print(\"#\");\n                } else {\n                    System.out.print(\".\");\n                }\n            }\n            System.out.println();\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int height, width;\n    scanf(\"%d\", &height);\n    scanf(\"%d\", &width);\n    for (int row = 1; row <= height; row++) {\n        for (int col = 1; col <= width; col++) {\n            if (row == 1 || row == height || col == 1 || col == width) {\n                printf(\"#\");\n            } else {\n                printf(\".\");\n            }\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int height, width;\n    cin >> height >> width;\n    for (int row = 1; row <= height; row++) {\n        for (int col = 1; col <= width; col++) {\n            if (row == 1 || row == height || col == 1 || col == width) {\n                cout << \"#\";\n            } else {\n                cout << \".\";\n            }\n        }\n        cout << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "height = int(input())\nwidth = int(input())\n# Write your code here\n",
+    "javascript": "let height = Number(prompt());\nlet width = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int height = in.nextInt();\n        int width = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int height, width;\n    scanf(\"%d\", &height);\n    scanf(\"%d\", &width);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int height, width;\n    cin >> height >> width;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The bottom of your frame is open. Ask also if the place is in the last row.",
+     [
+      "######\n#....#\n#....#\n#....#",
+      "###\n#.#\n#.#",
+      "#####\n#...#",
+      "####",
+      "#\n#\n#\n#\n#"
+     ]
+    ],
+    [
+     "The right side of your frame is missing. Ask also if the place is in the last column.",
+     [
+      "######\n#.....\n#.....\n######",
+      "###\n#..\n###",
+      "#####\n#####",
+      "####",
+      "#\n#\n#\n#\n#"
+     ]
+    ],
+    [
+     "You draw only the left and right side. The first and the last row belong to the border too.",
+     [
+      "#....#\n#....#\n#....#\n#....#",
+      "#.#\n#.#\n#.#",
+      "#...#\n#...#",
+      "#..#",
+      "#\n#\n#\n#\n#"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "marks-of-each-student",
+   "level": "medium",
+   "name": "The total of each student",
+   "teaches": "Start a fresh total for every round of the outer loop.",
+   "story": "There are `students` students, and each one wrote `tests` tests. First you get `students`, then `tests`. Then come the marks, one on each line: all marks of the first student, then all marks of the second, and so on. Print the total of each student on its own line.",
+   "because": "The first student has 10 + 20 + 5 = 35. The second has 7 + 8 + 9 = 24.",
+   "think": "When the next student comes, what must happen to the total?",
+   "hints": [
+    "The outer loop goes from student to student, the inner loop from test to test.",
+    "Put `total = 0` inside the outer loop, before the inner loop.",
+    "The inner loop reads one mark and adds it. Print `total` after the inner loop, but still inside the outer one."
+   ],
+   "plan": [
+    "Repeat for every student.",
+    "Start `total` at 0.",
+    "Read and add the marks of this student.",
+    "Print `total`, then go on with the next student."
+   ],
+   "why": "Every student gets an empty total, like a new page in a notebook. The inner loop fills it, and it is printed before the next page begins. Nested loops are not only for stars.",
+   "tests": [
+    [
+     "2\n3\n10\n20\n5\n7\n8\n9",
+     "35\n24"
+    ],
+    [
+     "3\n1\n4\n0\n6",
+     "4\n0\n6"
+    ],
+    [
+     "1\n4\n25\n25\n25\n25",
+     "100"
+    ]
+   ],
+   "answer": {
+    "python": "students = int(input())\ntests = int(input())\nfor student in range(students):\n    total = 0\n    for test in range(tests):\n        marks = int(input())\n        total += marks\n    print(total)",
+    "javascript": "let students = Number(prompt());\nlet tests = Number(prompt());\nfor (let student = 0; student < students; student++) {\n    let total = 0;\n    for (let test = 0; test < tests; test++) {\n        let marks = Number(prompt());\n        total += marks;\n    }\n    console.log(total);\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int students = in.nextInt();\n        int tests = in.nextInt();\n        for (int student = 0; student < students; student++) {\n            int total = 0;\n            for (int test = 0; test < tests; test++) {\n                int marks = in.nextInt();\n                total += marks;\n            }\n            System.out.println(total);\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int students, tests;\n    scanf(\"%d\", &students);\n    scanf(\"%d\", &tests);\n    for (int student = 0; student < students; student++) {\n        int total = 0;\n        for (int test = 0; test < tests; test++) {\n            int marks;\n            scanf(\"%d\", &marks);\n            total += marks;\n        }\n        printf(\"%d\\n\", total);\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int students, tests;\n    cin >> students >> tests;\n    for (int student = 0; student < students; student++) {\n        int total = 0;\n        for (int test = 0; test < tests; test++) {\n            int marks;\n            cin >> marks;\n            total += marks;\n        }\n        cout << total << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "students = int(input())\ntests = int(input())\n# Write your code here\n",
+    "javascript": "let students = Number(prompt());\nlet tests = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int students = in.nextInt();\n        int tests = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int students, tests;\n    scanf(\"%d\", &students);\n    scanf(\"%d\", &tests);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int students, tests;\n    cin >> students >> tests;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The second student also gets the marks of the first one. Set the total back to 0 for every student.",
+     [
+      "35\n59",
+      "4\n4\n10",
+      "100"
+     ]
+    ],
+    [
+     "You print after every test. Wait until all tests of this student are added.",
+     [
+      "10\n30\n35\n7\n15\n24",
+      "4\n0\n6",
+      "25\n50\n75\n100"
+     ]
+    ],
+    [
+     "You keep only the last test. Add each mark to the total.",
+     [
+      "5\n9",
+      "4\n0\n6",
+      "25"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "numbered-boxes",
+   "level": "hard",
+   "name": "Numbered boxes",
+   "teaches": "A variable outside both loops keeps counting.",
+   "story": "A shopkeeper puts boxes in `n` rows. The first row has 1 box, the second has 2, and so on. He numbers the boxes 1, 2, 3 and so on, and he never starts again at 1. Print the numbers row by row with one space between two numbers.",
+   "because": "Row 1 has box 1. Row 2 goes on with 2 and 3. Row 3 goes on with 4, 5 and 6.",
+   "think": "The next number does not depend only on `row` or `col`. Who remembers it?",
+   "hints": [
+    "The shape is the same as the star stairs.",
+    "You need a third variable `number`. It is not the counter of a loop.",
+    "Set `number` to 1 before both loops. In the inner loop print it and then add 1."
+   ],
+   "plan": [
+    "Start `number` at 1, before the loops.",
+    "Let `row` go from 1 to `n`, and repeat `row` times inside.",
+    "Print `number` and a space, then add 1 to it.",
+    "End the line after each row."
+   ],
+   "why": "`number` lives outside the loops, so a new row does not reset it. The loops decide the shape, and `number` decides what is written there.",
+   "tests": [
+    [
+     "3",
+     "1\n2 3\n4 5 6"
+    ],
+    [
+     "1",
+     "1"
+    ],
+    [
+     "5",
+     "1\n2 3\n4 5 6\n7 8 9 10\n11 12 13 14 15"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nnumber = 1\nfor row in range(1, n + 1):\n    for col in range(1, row + 1):\n        print(number, end=\" \")\n        number += 1\n    print()",
+    "javascript": "let n = Number(prompt());\nlet number = 1;\nfor (let row = 1; row <= n; row++) {\n    let line = \"\";\n    for (let col = 1; col <= row; col++) {\n        line += number + \" \";\n        number++;\n    }\n    console.log(line);\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int number = 1;\n        for (int row = 1; row <= n; row++) {\n            for (int col = 1; col <= row; col++) {\n                System.out.print(number + \" \");\n                number++;\n            }\n            System.out.println();\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int number = 1;\n    for (int row = 1; row <= n; row++) {\n        for (int col = 1; col <= row; col++) {\n            printf(\"%d \", number);\n            number++;\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int number = 1;\n    for (int row = 1; row <= n; row++) {\n        for (int col = 1; col <= row; col++) {\n            cout << number << \" \";\n            number++;\n        }\n        cout << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\n# Write your code here\n",
+    "javascript": "let n = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You begin again at 1 in every row. Set `number` only once, before the outer loop.",
+     [
+      "1\n1 2\n1 2 3",
+      "1",
+      "1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5"
+     ]
+    ],
+    [
+     "All boxes of a row have the same number. Add 1 after every single box, inside the inner loop.",
+     [
+      "1\n2 2\n3 3 3",
+      "1",
+      "1\n2 2\n3 3 3\n4 4 4 4\n5 5 5 5 5"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "temple-roof",
+   "level": "hard",
+   "name": "The temple roof",
+   "teaches": "Find a rule for the spaces and a rule for the stars.",
+   "story": "Print a roof with `n` rows. The top row has 1 star. Every next row has 2 stars more, one more on each side. Put spaces in front of the stars, so that the top is in the middle. The last row has no space in front.",
+   "because": "Row 1: 2 spaces, 1 star. Row 2: 1 space, 3 stars. Row 3: no space, 5 stars.",
+   "think": "Write a small table: for rows 1, 2 and 3, how many spaces and how many stars?",
+   "hints": [
+    "The spaces get fewer, as in the hill: `n - row` of them.",
+    "The stars are 1, 3, 5, 7. Compare them with the row numbers 1, 2, 3, 4. Double the row number and look.",
+    "Row `row` has `2 * row - 1` stars. Use one inner loop for the spaces and one for the stars."
+   ],
+   "plan": [
+    "Let `row` go from 1 to `n`.",
+    "Put `n - row` spaces on the line.",
+    "Put `2 * row - 1` stars behind them.",
+    "End the line."
+   ],
+   "why": "One space less on the left and two stars more: that is one more star on each side. So every row is centred below the one above.",
+   "tests": [
+    [
+     "3",
+     "  *\n ***\n*****"
+    ],
+    [
+     "1",
+     "*"
+    ],
+    [
+     "2",
+     " *\n***"
+    ],
+    [
+     "5",
+     "    *\n   ***\n  *****\n *******\n*********"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nfor row in range(1, n + 1):\n    for i in range(n - row):\n        print(\" \", end=\"\")\n    for i in range(2 * row - 1):\n        print(\"*\", end=\"\")\n    print()",
+    "javascript": "let n = Number(prompt());\nfor (let row = 1; row <= n; row++) {\n    let line = \"\";\n    for (let i = 0; i < n - row; i++) {\n        line += \" \";\n    }\n    for (let i = 0; i < 2 * row - 1; i++) {\n        line += \"*\";\n    }\n    console.log(line);\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        for (int row = 1; row <= n; row++) {\n            for (int i = 0; i < n - row; i++) {\n                System.out.print(\" \");\n            }\n            for (int i = 0; i < 2 * row - 1; i++) {\n                System.out.print(\"*\");\n            }\n            System.out.println();\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    for (int row = 1; row <= n; row++) {\n        for (int i = 0; i < n - row; i++) {\n            printf(\" \");\n        }\n        for (int i = 0; i < 2 * row - 1; i++) {\n            printf(\"*\");\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    for (int row = 1; row <= n; row++) {\n        for (int i = 0; i < n - row; i++) {\n            cout << \" \";\n        }\n        for (int i = 0; i < 2 * row - 1; i++) {\n            cout << \"*\";\n        }\n        cout << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\n# Write your code here\n",
+    "javascript": "let n = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Your roof grows by only one star per row. It must grow on both sides: 1, 3, 5, 7. That is `2 * row - 1`.",
+     [
+      "  *\n **\n***",
+      "*",
+      " *\n**",
+      "    *\n   **\n  ***\n ****\n*****"
+     ]
+    ],
+    [
+     "Every row has one star too many. The top row must have 1 star, not 2.",
+     [
+      "  **\n ****\n******",
+      "**",
+      " **\n****",
+      "    **\n   ****\n  ******\n ********\n**********"
+     ]
+    ],
+    [
+     "Your roof leans on the left wall. Print spaces before the stars, `n - row` in each row.",
+     [
+      "*\n***\n*****",
+      "*",
+      "*\n***",
+      "*\n***\n*****\n*******\n*********"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "crossing-roads",
+   "level": "hard",
+   "name": "Crossing roads",
+   "teaches": "Find a line that runs across a square.",
+   "story": "On a map two roads cross like a big X. The map is a square with `n` rows and `n` signs in each row. `n` is always odd. One road goes from the top left corner to the bottom right corner. The other goes from the top right corner to the bottom left corner. Print `X` for a road and a dot `.` for everything else.",
+   "because": "In row 1 the roads are at the two ends. In row 3 they meet in the middle, so there is only one `X`.",
+   "think": "Write the row and column numbers of the places on each road. What do you notice?",
+   "hints": [
+    "Walk through the square with `row` and `col`, both from 1 to `n`, and ask an `if` at every place.",
+    "On the first road, row and column are the same: 1 and 1, 2 and 2, 3 and 3.",
+    "On the second road of a map of 5, the places are 1 and 5, 2 and 4, 3 and 3. Together they always make 6, which is `n + 1`."
+   ],
+   "plan": [
+    "Visit every row and every column.",
+    "It is a road if `row` and `col` are equal, or if together they make `n + 1`.",
+    "Put `X` or `.` on the line.",
+    "End the line after each row."
+   ],
+   "why": "Going down the first road, both numbers grow together, so they stay equal. Going down the second road, `row` grows by 1 while `col` loses 1, so their sum never changes.",
+   "tests": [
+    [
+     "5",
+     "X...X\n.X.X.\n..X..\n.X.X.\nX...X"
+    ],
+    [
+     "1",
+     "X"
+    ],
+    [
+     "3",
+     "X.X\n.X.\nX.X"
+    ],
+    [
+     "7",
+     "X.....X\n.X...X.\n..X.X..\n...X...\n..X.X..\n.X...X.\nX.....X"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nfor row in range(1, n + 1):\n    for col in range(1, n + 1):\n        if row == col or row + col == n + 1:\n            print(\"X\", end=\"\")\n        else:\n            print(\".\", end=\"\")\n    print()",
+    "javascript": "let n = Number(prompt());\nfor (let row = 1; row <= n; row++) {\n    let line = \"\";\n    for (let col = 1; col <= n; col++) {\n        if (row === col || row + col === n + 1) {\n            line += \"X\";\n        } else {\n            line += \".\";\n        }\n    }\n    console.log(line);\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        for (int row = 1; row <= n; row++) {\n            for (int col = 1; col <= n; col++) {\n                if (row == col || row + col == n + 1) {\n                    System.out.print(\"X\");\n                } else {\n                    System.out.print(\".\");\n                }\n            }\n            System.out.println();\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    for (int row = 1; row <= n; row++) {\n        for (int col = 1; col <= n; col++) {\n            if (row == col || row + col == n + 1) {\n                printf(\"X\");\n            } else {\n                printf(\".\");\n            }\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    for (int row = 1; row <= n; row++) {\n        for (int col = 1; col <= n; col++) {\n            if (row == col || row + col == n + 1) {\n                cout << \"X\";\n            } else {\n                cout << \".\";\n            }\n        }\n        cout << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\n# Write your code here\n",
+    "javascript": "let n = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Only one road is there. The road from the top right needs its own question.",
+     [
+      "X....\n.X...\n..X..\n...X.\n....X",
+      "X",
+      "X..\n.X.\n..X",
+      "X......\n.X.....\n..X....\n...X...\n....X..\n.....X.\n......X"
+     ]
+    ],
+    [
+     "Your second road is one place too far left. In the first row it must be at column `n`: 1 and `n` together make `n + 1`.",
+     [
+      "X..X.\n.XX..\n.XX..\nX..X.\n....X",
+      "X",
+      "XX.\nXX.\n..X",
+      "X....X.\n.X..X..\n..XX...\n..XX...\n.X..X..\nX....X.\n......X"
+     ]
+    ],
+    [
+     "You only see the middle. A place is a road if one of the two questions has a yes. Both are not needed.",
+     [
+      ".....\n.....\n..X..\n.....\n.....",
+      "X",
+      "...\n.X.\n...",
+      ".......\n.......\n.......\n...X...\n.......\n.......\n......."
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "up-and-down-again",
+   "level": "hard",
+   "name": "Up and down again",
+   "teaches": "One loop goes up, the next one comes back down.",
+   "story": "A child walks up the stairs and down again and says the number of every step. In row 1 she goes only to step 1. In row 2 she goes to step 2 and back, in row 3 to step 3 and back, and so on. Print `n` rows without spaces. `n` is from 1 to 9.",
+   "because": "In row 3 she goes up 1 2 3 and then down 2 1. The top step 3 is said only once.",
+   "think": "On the way down, which is the first number you say?",
+   "hints": [
+    "Each row has two parts: the way up and the way down. Use one inner loop for each.",
+    "The way up goes from 1 to `row`.",
+    "The way down starts at `row - 1`, because the top was already said. It ends at 1."
+   ],
+   "plan": [
+    "Let `row` go from 1 to `n`.",
+    "Count up from 1 to `row` and put each number on the line.",
+    "Count down from `row - 1` to 1 and put each number on the line.",
+    "End the line."
+   ],
+   "why": "The top number belongs to the way up only. In row 1 the way down would start at 0, so this loop makes no round and the row is only 1.",
+   "tests": [
+    [
+     "3",
+     "1\n121\n12321"
+    ],
+    [
+     "1",
+     "1"
+    ],
+    [
+     "5",
+     "1\n121\n12321\n1234321\n123454321"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nfor row in range(1, n + 1):\n    for step in range(1, row + 1):\n        print(step, end=\"\")\n    for step in range(row - 1, 0, -1):\n        print(step, end=\"\")\n    print()",
+    "javascript": "let n = Number(prompt());\nfor (let row = 1; row <= n; row++) {\n    let line = \"\";\n    for (let step = 1; step <= row; step++) {\n        line += step;\n    }\n    for (let step = row - 1; step >= 1; step--) {\n        line += step;\n    }\n    console.log(line);\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        for (int row = 1; row <= n; row++) {\n            for (int step = 1; step <= row; step++) {\n                System.out.print(step);\n            }\n            for (int step = row - 1; step >= 1; step--) {\n                System.out.print(step);\n            }\n            System.out.println();\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    for (int row = 1; row <= n; row++) {\n        for (int step = 1; step <= row; step++) {\n            printf(\"%d\", step);\n        }\n        for (int step = row - 1; step >= 1; step--) {\n            printf(\"%d\", step);\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    for (int row = 1; row <= n; row++) {\n        for (int step = 1; step <= row; step++) {\n            cout << step;\n        }\n        for (int step = row - 1; step >= 1; step--) {\n            cout << step;\n        }\n        cout << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\n# Write your code here\n",
+    "javascript": "let n = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The top step is there two times. The way down starts one step below the top.",
+     [
+      "11\n1221\n123321",
+      "11",
+      "11\n1221\n123321\n12344321\n1234554321"
+     ]
+    ],
+    [
+     "You count up two times. On the second part the numbers must get smaller.",
+     [
+      "1\n121\n12312",
+      "1",
+      "1\n121\n12312\n1234123\n123451234"
+     ]
+    ],
+    [
+     "The last 1 is missing. Walk all the way down to step 1.",
+     [
+      "1\n12\n1232",
+      "1",
+      "1\n12\n1232\n123432\n12345432"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "paper-kite",
+   "level": "hard",
+   "name": "The paper kite",
+   "teaches": "Put a shape together from two parts.",
+   "story": "Print a kite made of stars. It grows like the temple roof for `n` rows: 1 star, 3 stars, 5 stars and so on. Then it gets smaller again in the same way, down to 1 star. The widest row comes only once. Put spaces in front of the stars, so that the kite is even on both sides.",
+   "because": "3 rows grow: 1, 3 and 5 stars. Then 2 rows shrink: 3 stars and 1 star.",
+   "think": "The lower part looks like the roof turned upside down. Which row does it start with?",
+   "hints": [
+    "The upper part is the temple roof. Write it first and test it.",
+    "The lower part has the same two inner loops. Only the order of the rows is different.",
+    "For the lower part let `row` go from `n - 1` down to 1."
+   ],
+   "plan": [
+    "Print the rows 1 to `n` as in the temple roof.",
+    "Then let `row` go from `n - 1` down to 1.",
+    "Each time put `n - row` spaces and `2 * row - 1` stars on the line.",
+    "End the line after each row."
+   ],
+   "why": "A row with the number `row` always looks the same, no matter if you go up or down. So the two rules stay, and only the outer loop turns around. Starting at `n - 1` keeps the widest row single.",
+   "tests": [
+    [
+     "3",
+     "  *\n ***\n*****\n ***\n  *"
+    ],
+    [
+     "1",
+     "*"
+    ],
+    [
+     "2",
+     " *\n***\n *"
+    ],
+    [
+     "4",
+     "   *\n  ***\n *****\n*******\n *****\n  ***\n   *"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nfor row in range(1, n + 1):\n    for i in range(n - row):\n        print(\" \", end=\"\")\n    for i in range(2 * row - 1):\n        print(\"*\", end=\"\")\n    print()\nfor row in range(n - 1, 0, -1):\n    for i in range(n - row):\n        print(\" \", end=\"\")\n    for i in range(2 * row - 1):\n        print(\"*\", end=\"\")\n    print()",
+    "javascript": "let n = Number(prompt());\nfor (let row = 1; row <= n; row++) {\n    let line = \"\";\n    for (let i = 0; i < n - row; i++) {\n        line += \" \";\n    }\n    for (let i = 0; i < 2 * row - 1; i++) {\n        line += \"*\";\n    }\n    console.log(line);\n}\nfor (let row = n - 1; row >= 1; row--) {\n    let line = \"\";\n    for (let i = 0; i < n - row; i++) {\n        line += \" \";\n    }\n    for (let i = 0; i < 2 * row - 1; i++) {\n        line += \"*\";\n    }\n    console.log(line);\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        for (int row = 1; row <= n; row++) {\n            for (int i = 0; i < n - row; i++) {\n                System.out.print(\" \");\n            }\n            for (int i = 0; i < 2 * row - 1; i++) {\n                System.out.print(\"*\");\n            }\n            System.out.println();\n        }\n        for (int row = n - 1; row >= 1; row--) {\n            for (int i = 0; i < n - row; i++) {\n                System.out.print(\" \");\n            }\n            for (int i = 0; i < 2 * row - 1; i++) {\n                System.out.print(\"*\");\n            }\n            System.out.println();\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    for (int row = 1; row <= n; row++) {\n        for (int i = 0; i < n - row; i++) {\n            printf(\" \");\n        }\n        for (int i = 0; i < 2 * row - 1; i++) {\n            printf(\"*\");\n        }\n        printf(\"\\n\");\n    }\n    for (int row = n - 1; row >= 1; row--) {\n        for (int i = 0; i < n - row; i++) {\n            printf(\" \");\n        }\n        for (int i = 0; i < 2 * row - 1; i++) {\n            printf(\"*\");\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    for (int row = 1; row <= n; row++) {\n        for (int i = 0; i < n - row; i++) {\n            cout << \" \";\n        }\n        for (int i = 0; i < 2 * row - 1; i++) {\n            cout << \"*\";\n        }\n        cout << endl;\n    }\n    for (int row = n - 1; row >= 1; row--) {\n        for (int i = 0; i < n - row; i++) {\n            cout << \" \";\n        }\n        for (int i = 0; i < 2 * row - 1; i++) {\n            cout << \"*\";\n        }\n        cout << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\n# Write your code here\n",
+    "javascript": "let n = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The widest row is there two times. The lower part starts one row smaller, at `n - 1`.",
+     [
+      "  *\n ***\n*****\n*****\n ***\n  *",
+      "*\n*",
+      " *\n***\n***\n *",
+      "   *\n  ***\n *****\n*******\n*******\n *****\n  ***\n   *"
+     ]
+    ],
+    [
+     "The lower part grows again. Its rows must get smaller, so count down.",
+     [
+      "  *\n ***\n*****\n  *\n ***",
+      "*",
+      " *\n***\n *",
+      "   *\n  ***\n *****\n*******\n   *\n  ***\n *****"
+     ]
+    ],
+    [
+     "Only the upper half is there. Add a second outer loop that goes from `n - 1` down to 1.",
+     [
+      "  *\n ***\n*****",
+      "*",
+      " *\n***",
+      "   *\n  ***\n *****\n*******"
+     ]
+    ]
+   ]
+  }
+ ]
+}

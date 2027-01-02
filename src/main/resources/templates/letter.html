@@ -6,7 +6,7 @@
 <main id="main">
     <section class="wrap intro short">
         <nav class="crumbs" aria-label="You are here"><a href="/letters">Ready letters</a></nav>
-        <h1 th:text="${letter.name}">Letter</h1>
+        <h1 th:text="${heading}">Letter</h1>
         <p class="lead">Fill in the blanks. The letter changes while you type.</p>
     </section>
     <form class="wrap letter" id="letter" th:attr="data-slug=${letter.slug}" novalidate>
@@ -29,6 +29,11 @@
             <div class="bubble mentor"><strong>Before you send it</strong><ul><li th:each="t : ${letter.tips}" th:text="${t}">tip</li></ul></div>
         </div>
     </form>
+    <section class="wrap counted">
+        <h2>A filled-in example</h2>
+        <p>Change the names, dates and reasons. Don't send it as it is.</p>
+        <div class="letter-example" lang="en" translate="no"><strong th:text="${exampleSubject}">Subject</strong><p th:each="part : ${example}" th:text="${part}">Dear</p></div>
+    </section>
     <section class="wrap also">
         <h2>Other letters</h2>
         <ul><li th:each="l : ${letters}" th:if="${l.slug != letter.slug and (l.group == letter.group or l.slug == 'resignation-letter')}"><a th:href="${'/letters/' + l.slug}" th:text="${l.name}">Letter</a></li></ul>

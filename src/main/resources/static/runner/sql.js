@@ -1,4 +1,4 @@
-/* A small database (SQLite) in the browser. Every run starts with the same tables, so nothing can be broken. */
+/* A small database (SQLite) in the browser. Every run starts with the same tables, so nothing can be broken. A course problem brings its own tables as input. */
 const HOME = "https://cdn.jsdelivr.net/npm/sql.js@1.17.0/dist/";
 importScripts(HOME + "sql-wasm.js");
 const ready = initSqlJs({locateFile: file => HOME + file});
@@ -13,7 +13,7 @@ onmessage = async ({data}) => {
     try {
         const SQL = await ready;
         db = new SQL.Database();
-        db.run(TABLES);
+        db.run(data.input || TABLES);
         const tables = db.exec(data.code).map(t => ({columns: t.columns, rows: t.values.slice(0, 200)}));
         postMessage({text: tables.flatMap(t => t.rows.map(row => row.map(v => v ?? "NULL").join(" | "))).join("\n")});
         postMessage({done: true, ok: true, tables});

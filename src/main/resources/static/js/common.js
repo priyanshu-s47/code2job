@@ -27,7 +27,8 @@ const C2J = (() => {
     const OWN = "pre, code, textarea, output, .sheet-page, .bubble.me, [translate=no]";
     function translateNode(node) {
         if (node.nodeType === Node.TEXT_NODE) {
-            if (node.parentElement?.closest(OWN)) return;
+            const own = node.parentElement?.closest(OWN + ", [translate=yes]");
+            if (own && own.getAttribute("translate") !== "yes") return;
             const said = t(node.data);
             if (said !== node.data) node.data = said;
         } else if (node.nodeType === Node.ELEMENT_NODE) {
@@ -59,6 +60,9 @@ const C2J = (() => {
         node.append(...children.flat(Infinity).filter(child => child != null && child !== false && child !== ""));
         return node;
     }
+
+    /** Our own text, with `this` shown as code. */
+    const rich = text => t(text || "").split(/`([^`]+)`/).map((part, i) => i % 2 ? el("code", {}, part) : part);
 
     const list = (items, className) => el("ul", {class: className}, (items || []).map(item => el("li", {}, item)));
 
@@ -125,14 +129,25 @@ const C2J = (() => {
     /** An answer we already wrote, or null. Costs no AI. */
     async function known(question, topic = "") {
         try {
-            const response = await fetch("/api/known?" + new URLSearchParams({q: question.slice(0, 200), topic}));
+            const response = await fetch("/api/known?" + new URLSearchParams({q: question.slice(0, 200), topic, lang: PREFIX.slice(1) || "en"}));
             return response.status === 200 ? await response.json() : null;
         } catch { return null; }
     }
 
+    /** Up to three of our answers that are close to the question. */
+    async function near(question, topic = "") {
+        try {
+            const response = await fetch("/api/known/near?" + new URLSearchParams({q: question.slice(0, 200), topic, lang: PREFIX.slice(1) || "en"}));
+            return response.ok ? await response.json() : [];
+        } catch { return []; }
+    }
+
+    /** False when this site runs without any AI key. Then nothing offers to ask it. */
+    const ai = document.querySelector("meta[name=ai]")?.content === "true";
+
     /** Hands a program to the tutor's free practice. It stays in this browser tab. */
-    function openInTutor(lang, code) {
-        try { sessionStorage.setItem("c2j-code", JSON.stringify({lang, code})); } catch { /* the tutor just opens empty */ }
+    function openInTutor(lang, code, input = "") {
+        try { sessionStorage.setItem("c2j-code", JSON.stringify({lang, code, input})); } catch { /* the tutor just opens empty */ }
         location.href = link("/tutor#" + lang);
     }
 
@@ -227,8 +242,8 @@ const C2J = (() => {
         const hits = asked.length ? list.map(e => [score(e), e]).filter(([n]) => n > 0).sort((a, b) => b[0] - a[0]).slice(0, 12).map(([, e]) => e)
             : list.filter(e => ["/resume", "/calculators/in-hand-salary", "/questions/hr", "/letters/resignation-letter", "/programs/prime-number", "/learn/python"].includes(e.path));
         found.replaceChildren(...hits.map(e => el("li", {}, el("a", {href: link(e.path), onclick: () => search.close()}, el("strong", {}, e.title), el("span", {}, e.kind)))),
-            asked.length ? el("li", {}, el("a", {href: "/mentor", onclick: () => { try { sessionStorage.setItem("c2j-question", box.value); } catch { /* opens empty */ } }},
-                el("strong", {}, "Ask the mentor this question"), el("span", {}, "AI"))) : "");
+            asked.length ? el("li", {}, el("a", {href: "/mentor", onclick: event => { event.preventDefault(); search.close(); ask(box.value.trim()); }},
+                el("strong", {}, "Ask the mentor this question"))) : "");
     }
 
     if (search) {
@@ -239,6 +254,38 @@ const C2J = (() => {
         document.addEventListener("keydown", event => {
             if (event.key === "/" && !event.target.closest("input, textarea, select, [contenteditable]")) { event.preventDefault(); openSearch(); }
         });
+    }
+
+    /* ---------- ask anything, from every page ---------- */
+
+    const askBox = $("#ask");
+    let conversation = null;
+    const load = src => new Promise((done, failed) => document.head.append(el("script", {src, onload: done, onerror: () => failed(new Error("No connection. Check your internet and try again."))})));
+
+    /** Opens the small window. With a question it is sent at once. The scripts for it come with the first click. */
+    async function ask(question = "") {
+        if (!askBox) { // the home page and the mentor page have their own, bigger one
+            const big = $("#question");
+            big.value = question;
+            if (question) big.form.requestSubmit(); else big.focus();
+            return;
+        }
+        if (!askBox.open) askBox.showModal();
+        $("textarea", askBox).focus();
+        const error = $(".error", askBox);
+        try {
+            conversation ||= (async () => {
+                if (typeof C2JHelper === "undefined") await load(askBox.dataset.helper);
+                if (typeof C2JAsk === "undefined") await load(askBox.dataset.ask);
+                return C2JAsk({board: askBox, page: document.title});
+            })();
+            (await conversation)(question);
+        } catch (problem) { conversation = null; error.textContent = problem.message; }
+    }
+    if (askBox) {
+        $("#askAny").addEventListener("click", () => ask());
+        $("[data-close]", askBox).addEventListener("click", () => askBox.close());
+        askBox.addEventListener("click", event => { if (event.target === askBox) askBox.close(); });
     }
 
     /* ---------- language of the site ---------- */
@@ -285,5 +332,5 @@ const C2J = (() => {
         button.addEventListener("click", () => fill(document.getElementById(button.dataset.useResume), resumeText()));
     });
 
-    return {$, $$, el, list, t, link, request, post, postOnce, known, openInTutor, busy, copyButton, store, remember, resumeText};
+    return {$, $$, el, list, rich, t, link, ask, request, post, postOnce, known, near, ai, openInTutor, busy, copyButton, store, remember, resumeText};
 })();

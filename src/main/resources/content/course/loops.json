@@ -1,0 +1,1657 @@
+{
+ "slug": "loops",
+ "langs": [
+  "python",
+  "javascript",
+  "java",
+  "c",
+  "cpp"
+ ],
+ "name": "Loops",
+ "group": "First steps",
+ "words": "loop for while repeat again break sum count largest smallest baar baar dohrana jab tak ginti",
+ "line": "A loop runs the same lines again and again, so you write them only once.",
+ "picture": "You climb stairs to your flat. For every step you do the same thing: lift a foot, put it down. You don't need a new plan for each step. If you know there are 20 steps, you count them: that is a `for` loop. If you don't know the number, you go on as long as there is one more step: that is a `while` loop.",
+ "idea": [
+  "A loop has a first line and a body. The body is the lines inside that are repeated. One run through the body is called a round.",
+  "A `for` loop counts the rounds for you. Its counter, such as `day`, has a new value in every round: 1, 2, 3 and so on.",
+  "A `while` loop asks a question before every round. Yes means one more round, no means go on below the loop.",
+  "To add things up, start with `total` at 0 before the loop and add something to it in every round.",
+  "`break` leaves the loop at once, even if there are rounds left."
+ ],
+ "mistakes": [
+  [
+   "The loop makes one round too few or one too many.",
+   "Say the first and the last value of the counter aloud. Is the last one really used?"
+  ],
+  [
+   "Setting `total` to 0 inside the loop.",
+   "Then everything is forgotten in every round. Set it once, before the loop."
+  ],
+  [
+   "Printing inside the loop when you want one answer.",
+   "A line inside runs in every round. Move the print below the loop."
+  ],
+  [
+   "A `while` loop that never ends.",
+   "Something inside must change the answer to its question."
+  ]
+ ],
+ "doubts": [
+  [
+   "for or while, which one do I use?",
+   "Use `for` when you know the number of rounds before you start. Use `while` when you only know when to stop."
+  ],
+  [
+   "Can a loop run zero times?",
+   "Yes. If the answer is no at the very first check, the body is skipped."
+  ],
+  [
+   "How do I find the largest number?",
+   "Remember the first number as the best so far. Look at each next number. If it is larger, it becomes the new best."
+  ],
+  [
+   "What does `break` do?",
+   "It stops the loop at once. The program goes on with the first line below the loop."
+  ],
+  [
+   "Can I read input inside a loop?",
+   "Yes. Every round reads the next value. You need only one variable, because you use the value before the next one comes."
+  ],
+  [
+   "My program doesn't stop. What now?",
+   "Look at the question of your `while` loop. Which line inside changes it? If there is none, add it."
+  ]
+ ],
+ "notes": {
+  "python": [
+   "`range(1, 5)` gives 1, 2, 3, 4. The last number is not included, so 1 to `n` is `range(1, n + 1)`.",
+   "`range(5)` starts at 0 and gives 0, 1, 2, 3, 4. That makes 5 rounds.",
+   "`range(5, 0, -1)` counts down: 5, 4, 3, 2, 1.",
+   "The first line of a loop ends with a colon. The lines inside have 4 spaces in front."
+  ],
+  "javascript": [
+   "`for (let i = 1; i <= 5; i++)` has three parts: where to start, how long to go on, what to change after each round.",
+   "`i++` adds 1 to `i`, `i--` takes 1 away.",
+   "`Number(prompt())` inside a loop reads the next number in every round.",
+   "Use `Math.floor(n / 10)` to divide without a rest, because `/` gives decimals."
+  ],
+  "java": [
+   "`for (int i = 1; i <= 5; i++)` has three parts: where to start, how long to go on, what to change after each round.",
+   "`i++` adds 1 to `i`, `i--` takes 1 away.",
+   "`in.nextInt()` inside a loop reads the next number in every round.",
+   "Don't put a semicolon after the round brackets. It ends the loop before your lines."
+  ],
+  "c": [
+   "`for (int i = 1; i <= 5; i++)` has three parts: where to start, how long to go on, what to change after each round.",
+   "`i++` adds 1 to `i`, `i--` takes 1 away.",
+   "`scanf(\"%d\", &price);` inside a loop reads the next number in every round.",
+   "Give `total` a start value such as 0. Without it, C may use any old number from the memory."
+  ],
+  "cpp": [
+   "`for (int i = 1; i <= 5; i++)` has three parts: where to start, how long to go on, what to change after each round.",
+   "`i++` adds 1 to `i`, `i--` takes 1 away.",
+   "`cin >> price;` inside a loop reads the next number in every round.",
+   "Give `total` a start value such as 0. Without it, the result can be any number."
+  ],
+  "csharp": [
+   "`for (int i = 1; i <= n; i++)` has three parts: where to start, how long to go on, what to change after each round. To count down, write `for (int i = n; i > 0; i--)`.",
+   "`while (money < price) { ... }` repeats as long as the answer is yes. Something inside must change, or it never stops.",
+   "To read many numbers, one per line, put `int value = int.Parse(Console.ReadLine());` inside the loop. Make the total before the loop: `int total = 0;`.",
+   "`total += value;` adds to the total, `count++;` adds 1, and `break;` leaves the loop at once.",
+   "`n % 10` is the last digit of a number. `n = n / 10;` takes this digit away."
+  ],
+  "go": [
+   "`for i := 1; i <= n; i++ { ... }` has three parts: where to start, how long to go on, what to change after each round. To count down, write `for i := n; i > 0; i-- { ... }`.",
+   "Go has no word `while`. Write `for` with only a question: `for money < price { ... }`. Something inside must change, or it never stops.",
+   "To read many numbers, one per line, put `value := inputNumber()` inside the loop. Make the total before the loop: `total := 0`.",
+   "`total += value` adds to the total, `count++` adds 1, and `break` leaves the loop at once.",
+   "`n % 10` is the last digit of a number. `n = n / 10` takes this digit away."
+  ],
+  "php": [
+   "`for ($i = 1; $i <= 5; $i++)` has three parts: where to start, how long to go on, what to change after each round.",
+   "To count down: `for ($i = 5; $i >= 1; $i--)`. `$i++` adds 1, `$i--` takes 1 away.",
+   "Put `$value = (int) trim(fgets(STDIN));` inside the loop to read a new number in every round.",
+   "`while ($money < $price) { ... }` goes on as long as the answer is yes. `break;` leaves a loop at once.",
+   "`$n % 10` is the last digit of a number. `$n = intdiv($n, 10);` cuts this digit off."
+  ],
+  "ruby": [
+   "`(1..5).each do |i|` gives `i` the values 1, 2, 3, 4, 5. Both ends are included. The loop stops at its `end`.",
+   "`5.downto(1) do |i|` counts down. `n.times do` repeats something `n` times.",
+   "Put `value = gets.to_i` inside the loop to read a new number in every round.",
+   "`while money < price` goes on as long as the answer is yes. `break` leaves a loop at once.",
+   "Make a variable like `total = 0` before the loop. A variable that is born inside `do ... end` is gone after it. Digits: `n % 10` is the last digit, `n = n / 10` cuts it off."
+  ],
+  "rust": [
+   "`for i in 1..=n { ... }` counts from 1 to `n`. Without the `=`, `0..n` stops one before `n`. To count down, write `for i in (1..=n).rev() { ... }`.",
+   "`while money < price { ... }` repeats as long as the answer is yes. Something inside must change, or it never stops.",
+   "To read many numbers, one per line, put `let value: i32 = input().parse().unwrap();` inside the loop. Make the total before the loop, with `mut`: `let mut total = 0;`.",
+   "`total += value;` adds to the total, `count += 1;` adds 1. Rust has no `++`. `break;` leaves the loop at once.",
+   "`n % 10` is the last digit of a number. `n = n / 10;` takes this digit away, so make `n` with `let mut n: i32`."
+  ],
+  "swift": [
+   "`for i in 1...5` gives 1, 2, 3, 4, 5. `for i in 0..<5` gives 0, 1, 2, 3, 4, so the last number is not included.",
+   "`1...n` stops the program with an error when `n` is 0. `0..<n` is safe then and runs zero times.",
+   "To count down: `for i in stride(from: 5, through: 1, by: -1)`. If you don't need the counter, write `for _ in 0..<n`.",
+   "Put `let value = Int(readLine()!)!` inside the loop to read a new number in every round. `break` leaves a loop at once.",
+   "There is no `i++` in Swift, write `i += 1`. Digits: `n % 10` is the last digit, `n = n / 10` cuts it off."
+  ],
+  "typescript": [
+   "`for (let i = 1; i <= n; i++)` has three parts: where to start, how long to go on, what to change after each round. To count down, write `for (let i = n; i > 0; i--)`.",
+   "`while (money < price) { ... }` repeats as long as the answer is yes. Something inside must change, or it never stops.",
+   "To read many numbers, one per line, put `const value: number = Number(input());` inside the loop. Make the total before the loop: `let total: number = 0;`.",
+   "`total += value;` adds to the total, `count++;` adds 1, and `break;` leaves the loop at once.",
+   "`n % 10` is the last digit of a number. `n = Math.floor(n / 10);` takes this digit away. Without `Math.floor` you get a decimal number."
+  ]
+ },
+ "code": {
+  "python": "for lap in range(1, 4):\n    print(lap)\n\nwater = 10\nwhile water > 0:\n    water -= 4\nprint(water)",
+  "javascript": "for (let lap = 1; lap <= 3; lap++) {\n    console.log(lap);\n}\n\nlet water = 10;\nwhile (water > 0) {\n    water -= 4;\n}\nconsole.log(water);",
+  "java": "class Main {\n    public static void main(String[] args) {\n        for (int lap = 1; lap <= 3; lap++) {\n            System.out.println(lap);\n        }\n\n        int water = 10;\n        while (water > 0) {\n            water -= 4;\n        }\n        System.out.println(water);\n    }\n}",
+  "c": "#include <stdio.h>\n\nint main() {\n    for (int lap = 1; lap <= 3; lap++) {\n        printf(\"%d\\n\", lap);\n    }\n\n    int water = 10;\n    while (water > 0) {\n        water -= 4;\n    }\n    printf(\"%d\\n\", water);\n    return 0;\n}",
+  "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int lap = 1; lap <= 3; lap++) {\n        cout << lap << endl;\n    }\n\n    int water = 10;\n    while (water > 0) {\n        water -= 4;\n    }\n    cout << water << endl;\n    return 0;\n}",
+  "csharp": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        for (int lap = 1; lap <= 3; lap++)\n        {\n            Console.WriteLine(lap);\n        }\n\n        int water = 10;\n        while (water > 0)\n        {\n            water -= 4;\n        }\n        Console.WriteLine(water);\n    }\n}\n",
+  "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor lap := 1; lap <= 3; lap++ {\n\t\tfmt.Println(lap)\n\t}\n\n\twater := 10\n\tfor water > 0 {\n\t\twater -= 4\n\t}\n\tfmt.Println(water)\n}\n",
+  "php": "<?php\nfor ($lap = 1; $lap <= 3; $lap++) {\n    echo $lap . \"\\n\";\n}\n\n$water = 10;\nwhile ($water > 0) {\n    $water -= 4;\n}\necho $water . \"\\n\";\n",
+  "ruby": "(1..3).each do |lap|\n  puts lap\nend\n\nwater = 10\nwhile water > 0\n  water -= 4\nend\nputs water\n",
+  "rust": "fn main() {\n    for lap in 1..=3 {\n        println!(\"{}\", lap);\n    }\n\n    let mut water = 10;\n    while water > 0 {\n        water -= 4;\n    }\n    println!(\"{}\", water);\n}\n",
+  "swift": "for lap in 1...3 {\n    print(lap)\n}\n\nvar water = 10\nwhile water > 0 {\n    water -= 4\n}\nprint(water)\n",
+  "typescript": "for (let lap = 1; lap <= 3; lap++) {\n    console.log(lap);\n}\n\nlet water: number = 10;\nwhile (water > 0) {\n    water -= 4;\n}\nconsole.log(water);\n"
+ },
+ "prints": "1\n2\n3\n-2",
+ "demo": [
+  {
+   "say": "The money box is empty at the start.",
+   "python": "total = 0",
+   "javascript": "let total = 0;",
+   "java": "int total = 0;",
+   "c": "int total = 0;",
+   "cpp": "int total = 0;"
+  },
+  {
+   "say": "Go through the days 1, 2, 3 and 4. The loop changes `day` for you.",
+   "python": "for day in range(1, 5):",
+   "javascript": "for (let day = 1; day <= 4; day++) {",
+   "java": "for (int day = 1; day <= 4; day++) {",
+   "c": "for (int day = 1; day <= 4; day++) {",
+   "cpp": "for (int day = 1; day <= 4; day++) {"
+  },
+  {
+   "say": "On day 1 put in 1 rupee, on day 2 put in 2 rupees. Then go back up for the next day.",
+   "python": "    total += day",
+   "javascript": "    total += day;\n}",
+   "java": "    total += day;\n}",
+   "c": "    total += day;\n}",
+   "cpp": "    total += day;\n}"
+  },
+  {
+   "say": "No day is left, so we come here. Print the money.",
+   "python": "print(total)",
+   "javascript": "console.log(total);",
+   "java": "System.out.println(total);",
+   "c": "printf(\"%d\\n\", total);",
+   "cpp": "cout << total << endl;"
+  },
+  {
+   "say": "Now save 8 rupees a week. How many weeks until there are 30 rupees? No week is counted yet.",
+   "python": "weeks = 0",
+   "javascript": "let weeks = 0;",
+   "java": "int weeks = 0;",
+   "c": "int weeks = 0;",
+   "cpp": "int weeks = 0;"
+  },
+  {
+   "say": "Is there still too little money? If yes, go inside once more.",
+   "python": "while total < 30:",
+   "javascript": "while (total < 30) {",
+   "java": "while (total < 30) {",
+   "c": "while (total < 30) {",
+   "cpp": "while (total < 30) {"
+  },
+  {
+   "say": "Put 8 rupees in the box.",
+   "python": "    total += 8",
+   "javascript": "    total += 8;",
+   "java": "    total += 8;",
+   "c": "    total += 8;",
+   "cpp": "    total += 8;"
+  },
+  {
+   "say": "Count this week, then ask the question again.",
+   "python": "    weeks += 1",
+   "javascript": "    weeks++;\n}",
+   "java": "    weeks++;\n}",
+   "c": "    weeks++;\n}",
+   "cpp": "    weeks++;\n}"
+  },
+  {
+   "say": "The answer was no, so the loop is over. Print the weeks.",
+   "python": "print(weeks)",
+   "javascript": "console.log(weeks);",
+   "java": "System.out.println(weeks);",
+   "c": "printf(\"%d\\n\", weeks);",
+   "cpp": "cout << weeks << endl;"
+  }
+ ],
+ "view": {
+  "draw": [],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "total": 0
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "total": 0,
+     "day": 1
+    },
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "total": 1,
+     "day": 1
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "total": 1,
+     "day": 2
+    },
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "total": 3,
+     "day": 2
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "total": 3,
+     "day": 3
+    },
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "total": 6,
+     "day": 3
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "total": 6,
+     "day": 4
+    },
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "total": 10,
+     "day": 4
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "total": 10,
+     "day": 4
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "total": 10,
+     "day": 4
+    },
+    [],
+    3
+   ],
+   [
+    5,
+    {
+     "total": 10,
+     "day": 4,
+     "weeks": 0
+    },
+    [],
+    3
+   ],
+   [
+    6,
+    {
+     "total": 10,
+     "day": 4,
+     "weeks": 0
+    },
+    [],
+    3
+   ],
+   [
+    7,
+    {
+     "total": 18,
+     "day": 4,
+     "weeks": 0
+    },
+    [],
+    3
+   ],
+   [
+    5,
+    {
+     "total": 18,
+     "day": 4,
+     "weeks": 1
+    },
+    [],
+    3
+   ],
+   [
+    6,
+    {
+     "total": 18,
+     "day": 4,
+     "weeks": 1
+    },
+    [],
+    3
+   ],
+   [
+    7,
+    {
+     "total": 26,
+     "day": 4,
+     "weeks": 1
+    },
+    [],
+    3
+   ],
+   [
+    5,
+    {
+     "total": 26,
+     "day": 4,
+     "weeks": 2
+    },
+    [],
+    3
+   ],
+   [
+    6,
+    {
+     "total": 26,
+     "day": 4,
+     "weeks": 2
+    },
+    [],
+    3
+   ],
+   [
+    7,
+    {
+     "total": 34,
+     "day": 4,
+     "weeks": 2
+    },
+    [],
+    3
+   ],
+   [
+    5,
+    {
+     "total": 34,
+     "day": 4,
+     "weeks": 3
+    },
+    [],
+    3
+   ],
+   [
+    8,
+    {
+     "total": 34,
+     "day": 4,
+     "weeks": 3
+    },
+    [],
+    3
+   ],
+   [
+    -1,
+    {
+     "total": 34,
+     "day": 4,
+     "weeks": 3
+    },
+    [],
+    5
+   ]
+  ],
+  "printed": "10\n3\n"
+ },
+ "problems": [
+  {
+   "slug": "climb-the-stairs",
+   "level": "easy",
+   "name": "Climb the stairs",
+   "teaches": "A for loop counts for you.",
+   "story": "A staircase has `n` steps. Print the number of every step from 1 to `n`, each on its own line.",
+   "because": "There are 4 steps, so you print 1, 2, 3 and 4.",
+   "think": "What is the first number you print, and what is the last one?",
+   "hints": [
+    "Use a `for` loop with a counter called `step`.",
+    "The counter starts at 1 and `n` is the last value.",
+    "Inside the loop there is only one line: print `step`."
+   ],
+   "plan": [
+    "Let `step` go from 1 to `n`.",
+    "Print `step` in every round."
+   ],
+   "why": "The loop gives `step` every value from 1 to `n`, one after the other. So one print line is enough for any staircase.",
+   "tests": [
+    [
+     "4",
+     "1\n2\n3\n4"
+    ],
+    [
+     "1",
+     "1"
+    ],
+    [
+     "7",
+     "1\n2\n3\n4\n5\n6\n7"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nfor step in range(1, n + 1):\n    print(step)",
+    "javascript": "let n = Number(prompt());\nfor (let step = 1; step <= n; step++) {\n    console.log(step);\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        for (int step = 1; step <= n; step++) {\n            System.out.println(step);\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    for (int step = 1; step <= n; step++) {\n        printf(\"%d\\n\", step);\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    for (int step = 1; step <= n; step++) {\n        cout << step << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\n# Write your code here\n",
+    "javascript": "let n = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The last step is missing. Your loop stops one round too early. Check that `n` itself is still used.",
+     [
+      "1\n2\n3",
+      "",
+      "1\n2\n3\n4\n5\n6"
+     ]
+    ],
+    [
+     "You start at 0 and miss the last step. Computers like to start at 0, but here the first step is 1.",
+     [
+      "0\n1\n2\n3",
+      "0",
+      "0\n1\n2\n3\n4\n5\n6"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "spelling-practice",
+   "level": "easy",
+   "name": "Spelling practice",
+   "teaches": "Lines inside the loop repeat, lines below it run once.",
+   "story": "Meena wrote a word wrong in her test. Now she must write it `times` times. You get the word and the number `times`. Print the word that many times, each on its own line. At the end print `Done` once.",
+   "because": "`school` is written 3 times. Then the work is over and `Done` comes once.",
+   "think": "Which line belongs inside the loop, and which one below it?",
+   "hints": [
+    "The loop needs `times` rounds.",
+    "You don't need the value of the counter here. It only counts the rounds.",
+    "Print the word inside the loop. Print `Done` below it, where the loop has ended."
+   ],
+   "plan": [
+    "Repeat `times` rounds.",
+    "Print the word in every round.",
+    "After the loop print `Done`."
+   ],
+   "why": "The loop body runs once per round, so the word comes `times` times. The last print is not part of the loop, so it runs one time, even if there were zero rounds.",
+   "tests": [
+    [
+     "school\n3",
+     "school\nschool\nschool\nDone"
+    ],
+    [
+     "river\n1",
+     "river\nDone"
+    ],
+    [
+     "mango\n0",
+     "Done"
+    ]
+   ],
+   "answer": {
+    "python": "word = input()\ntimes = int(input())\nfor i in range(times):\n    print(word)\nprint(\"Done\")",
+    "javascript": "let word = prompt();\nlet times = Number(prompt());\nfor (let i = 0; i < times; i++) {\n    console.log(word);\n}\nconsole.log(\"Done\");",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String word = in.next();\n        int times = in.nextInt();\n        for (int i = 0; i < times; i++) {\n            System.out.println(word);\n        }\n        System.out.println(\"Done\");\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    char word[100];\n    int times;\n    scanf(\"%99s\", word);\n    scanf(\"%d\", &times);\n    for (int i = 0; i < times; i++) {\n        printf(\"%s\\n\", word);\n    }\n    printf(\"Done\\n\");\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string word;\n    int times;\n    cin >> word >> times;\n    for (int i = 0; i < times; i++) {\n        cout << word << endl;\n    }\n    cout << \"Done\" << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "word = input()\ntimes = int(input())\n# Write your code here\n",
+    "javascript": "let word = prompt();\nlet times = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String word = in.next();\n        int times = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    char word[100];\n    int times;\n    scanf(\"%99s\", word);\n    scanf(\"%d\", &times);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string word;\n    int times;\n    cin >> word >> times;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "One word is missing. Count your rounds: from 1 up to but without `times` is one round less than you need.",
+     [
+      "school\nschool\nDone",
+      "Done",
+      "Done"
+     ]
+    ],
+    [
+     "`Done` comes after every word. That line is inside the loop. Move it below the loop.",
+     [
+      "school\nDone\nschool\nDone\nschool\nDone",
+      "river\nDone",
+      ""
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "rocket-countdown",
+   "level": "easy",
+   "name": "Rocket countdown",
+   "teaches": "A loop can count down too.",
+   "story": "A rocket starts after a countdown. You get a whole number `n`. Print `n`, then the number below it, and so on down to 1. Each number has its own line. After that print `Start`.",
+   "because": "The countdown goes 3, 2, 1. Then the rocket starts.",
+   "think": "How does the counter change from one round to the next?",
+   "hints": [
+    "This time the counter starts at `n`, not at 1.",
+    "After every round the counter gets 1 smaller.",
+    "Go on as long as the counter is 1 or bigger. Print `Start` below the loop."
+   ],
+   "plan": [
+    "Start the counter at `n`.",
+    "Print it and take 1 away, until 1 is printed.",
+    "Print `Start`."
+   ],
+   "why": "A counter does not have to go up. It starts big and loses 1 in every round, so the numbers come out backwards.",
+   "tests": [
+    [
+     "3",
+     "3\n2\n1\nStart"
+    ],
+    [
+     "1",
+     "1\nStart"
+    ],
+    [
+     "5",
+     "5\n4\n3\n2\n1\nStart"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nfor number in range(n, 0, -1):\n    print(number)\nprint(\"Start\")",
+    "javascript": "let n = Number(prompt());\nfor (let number = n; number >= 1; number--) {\n    console.log(number);\n}\nconsole.log(\"Start\");",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        for (int number = n; number >= 1; number--) {\n            System.out.println(number);\n        }\n        System.out.println(\"Start\");\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    for (int number = n; number >= 1; number--) {\n        printf(\"%d\\n\", number);\n    }\n    printf(\"Start\\n\");\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    for (int number = n; number >= 1; number--) {\n        cout << number << endl;\n    }\n    cout << \"Start\" << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\n# Write your code here\n",
+    "javascript": "let n = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The 1 is missing. Your loop stops too early. The last number you print must be 1.",
+     [
+      "3\n2\nStart",
+      "Start",
+      "5\n4\n3\n2\nStart"
+     ]
+    ],
+    [
+     "You also print 0. The countdown ends at 1, so stop one round earlier.",
+     [
+      "3\n2\n1\n0\nStart",
+      "1\n0\nStart",
+      "5\n4\n3\n2\n1\n0\nStart"
+     ]
+    ],
+    [
+     "You count up. Start at `n` and make the counter smaller in every round.",
+     [
+      "1\n2\n3\nStart",
+      "1\nStart",
+      "1\n2\n3\n4\n5\nStart"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "growing-savings",
+   "level": "easy",
+   "name": "Growing savings",
+   "teaches": "Collect a sum in a variable, round by round.",
+   "story": "Ravi saves 1 rupee on day 1, 2 rupees on day 2, 3 rupees on day 3 and so on. Print how many rupees he has after `n` days.",
+   "because": "After 4 days he has 1 + 2 + 3 + 4 = 10 rupees.",
+   "think": "What must the computer remember from one day to the next?",
+   "hints": [
+    "Make a variable `total` before the loop. It starts at 0.",
+    "Let `day` go from 1 to `n`.",
+    "In every round add `day` to `total`. Print `total` after the loop."
+   ],
+   "plan": [
+    "Start `total` at 0.",
+    "For every day from 1 to `n` add `day` to `total`.",
+    "Print `total` once."
+   ],
+   "why": "`total` is like the money box. It keeps what is already inside, and every round puts something more in. After the last round it holds the whole sum.",
+   "tests": [
+    [
+     "4",
+     "10"
+    ],
+    [
+     "1",
+     "1"
+    ],
+    [
+     "10",
+     "55"
+    ],
+    [
+     "100",
+     "5050"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\ntotal = 0\nfor day in range(1, n + 1):\n    total += day\nprint(total)",
+    "javascript": "let n = Number(prompt());\nlet total = 0;\nfor (let day = 1; day <= n; day++) {\n    total += day;\n}\nconsole.log(total);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int total = 0;\n        for (int day = 1; day <= n; day++) {\n            total += day;\n        }\n        System.out.println(total);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int total = 0;\n    for (int day = 1; day <= n; day++) {\n        total += day;\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int total = 0;\n    for (int day = 1; day <= n; day++) {\n        total += day;\n    }\n    cout << total << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\n# Write your code here\n",
+    "javascript": "let n = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You print `n` itself, only the money of the last day. In every round add the number of the day to the old total, don't replace it.",
+     [
+      "4",
+      "1",
+      "10",
+      "100"
+     ]
+    ],
+    [
+     "The last day is missing in your sum. Check that the loop still uses `n`.",
+     [
+      "6",
+      "0",
+      "45",
+      "4950"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "vegetable-bag",
+   "level": "easy",
+   "name": "The vegetable bag",
+   "teaches": "Read a new value in every round.",
+   "story": "You buy `n` vegetables at the market. First you get `n`. Then come `n` prices in rupees, one on each line. Print how much you pay for everything.",
+   "because": "20 + 35 + 10 = 65 rupees.",
+   "think": "Do you need a new variable for every price, or is one enough?",
+   "hints": [
+    "The loop needs `n` rounds. Reading a price is the first line inside.",
+    "One variable `price` is enough. It gets a new value in every round.",
+    "Inside: read `price`, then add it to `total`. Print `total` below the loop."
+   ],
+   "plan": [
+    "Start `total` at 0.",
+    "Repeat `n` rounds: read one price and add it.",
+    "Print `total`."
+   ],
+   "why": "Each price is needed only for a moment. As soon as it is added to `total`, the next one can take its place. So two small variables can handle a very long bill.",
+   "tests": [
+    [
+     "3\n20\n35\n10",
+     "65"
+    ],
+    [
+     "1\n48",
+     "48"
+    ],
+    [
+     "4\n15\n15\n15\n15",
+     "60"
+    ],
+    [
+     "0",
+     "0"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\ntotal = 0\nfor i in range(n):\n    price = int(input())\n    total += price\nprint(total)",
+    "javascript": "let n = Number(prompt());\nlet total = 0;\nfor (let i = 0; i < n; i++) {\n    let price = Number(prompt());\n    total += price;\n}\nconsole.log(total);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int total = 0;\n        for (int i = 0; i < n; i++) {\n            int price = in.nextInt();\n            total += price;\n        }\n        System.out.println(total);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int total = 0;\n    for (int i = 0; i < n; i++) {\n        int price;\n        scanf(\"%d\", &price);\n        total += price;\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int total = 0;\n    for (int i = 0; i < n; i++) {\n        int price;\n        cin >> price;\n        total += price;\n    }\n    cout << total << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\n# Write your code here\n",
+    "javascript": "let n = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You print only the last price. Your line replaces the old total. Add the price to it.",
+     [
+      "10",
+      "48",
+      "15",
+      "0"
+     ]
+    ],
+    [
+     "The last price is missing. Your loop makes one round less than `n`.",
+     [
+      "55",
+      "0",
+      "45",
+      "0"
+     ]
+    ],
+    [
+     "You print the sum after every price. The print must stand below the loop, so that it runs once.",
+     [
+      "20\n55\n65",
+      "48",
+      "15\n30\n45\n60",
+      ""
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "how-many-passed",
+   "level": "medium",
+   "name": "How many passed?",
+   "teaches": "An if inside a loop counts only some rounds.",
+   "story": "A teacher has the marks of `n` students. First you get `n`, then `n` marks, one on each line. A student passes with 33 marks or more. Print how many students passed.",
+   "because": "50, 33 and 71 are 33 or more. 20 is too low. So 3 students passed.",
+   "think": "What must be true before you add 1 to your counter?",
+   "hints": [
+    "You need a counter `passed` that starts at 0.",
+    "Inside the loop read one mark, then ask a question about it.",
+    "If the mark is 33 or more, add 1 to `passed`. If not, do nothing."
+   ],
+   "plan": [
+    "Start the counter at 0.",
+    "Read each mark.",
+    "If it is 33 or more, add 1.",
+    "Print the counter after the loop."
+   ],
+   "why": "The loop shows you every student once. The `if` decides who counts. Students who failed still use up a round, but they don't change the counter.",
+   "tests": [
+    [
+     "4\n50\n20\n33\n71",
+     "3"
+    ],
+    [
+     "2\n32\n10",
+     "0"
+    ],
+    [
+     "3\n33\n34\n32",
+     "2"
+    ],
+    [
+     "1\n100",
+     "1"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\npassed = 0\nfor i in range(n):\n    marks = int(input())\n    if marks >= 33:\n        passed += 1\nprint(passed)",
+    "javascript": "let n = Number(prompt());\nlet passed = 0;\nfor (let i = 0; i < n; i++) {\n    let marks = Number(prompt());\n    if (marks >= 33) {\n        passed++;\n    }\n}\nconsole.log(passed);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int passed = 0;\n        for (int i = 0; i < n; i++) {\n            int marks = in.nextInt();\n            if (marks >= 33) {\n                passed++;\n            }\n        }\n        System.out.println(passed);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int passed = 0;\n    for (int i = 0; i < n; i++) {\n        int marks;\n        scanf(\"%d\", &marks);\n        if (marks >= 33) {\n            passed++;\n        }\n    }\n    printf(\"%d\\n\", passed);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int passed = 0;\n    for (int i = 0; i < n; i++) {\n        int marks;\n        cin >> marks;\n        if (marks >= 33) {\n            passed++;\n        }\n    }\n    cout << passed << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\n# Write your code here\n",
+    "javascript": "let n = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You forget the students with exactly 33 marks. They passed too, so the question must include 33.",
+     [
+      "2",
+      "0",
+      "1",
+      "1"
+     ]
+    ],
+    [
+     "You add up marks. Here every student who passed counts as 1.",
+     [
+      "154",
+      "0",
+      "67",
+      "100"
+     ]
+    ],
+    [
+     "You count the students who failed. Turn your question around.",
+     [
+      "1",
+      "2",
+      "1",
+      "0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "warmest-day",
+   "level": "medium",
+   "name": "The warmest day",
+   "teaches": "Remember the largest value seen so far.",
+   "story": "In the mountains of Ladakh it can be colder than 0 degrees, so a temperature can be a number like -5. First you get `n`, which is 1 or more. Then come the temperatures of `n` days, one on each line. Print the highest temperature.",
+   "because": "The days had 3, 8, -2 and 5 degrees. 8 is the highest.",
+   "think": "If you have seen only one day, which day is the warmest so far?",
+   "hints": [
+    "Read the first temperature before the loop. It is the best so far.",
+    "The loop reads the other `n - 1` temperatures.",
+    "If a new temperature is higher than `best`, put it into `best`."
+   ],
+   "plan": [
+    "Read the first day into `best`.",
+    "Read each other day.",
+    "If it is warmer than `best`, remember it.",
+    "Print `best`."
+   ],
+   "why": "At every moment `best` is the warmest day among those you have read. When nothing is left to read, it is the warmest of all. Because it starts with a real day, it also works below zero.",
+   "tests": [
+    [
+     "4\n3\n8\n-2\n5",
+     "8"
+    ],
+    [
+     "3\n-9\n-4\n-12",
+     "-4"
+    ],
+    [
+     "1\n0",
+     "0"
+    ],
+    [
+     "3\n10\n7\n6",
+     "10"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nbest = int(input())\nfor i in range(n - 1):\n    degrees = int(input())\n    if degrees > best:\n        best = degrees\nprint(best)",
+    "javascript": "let n = Number(prompt());\nlet best = Number(prompt());\nfor (let i = 0; i < n - 1; i++) {\n    let degrees = Number(prompt());\n    if (degrees > best) {\n        best = degrees;\n    }\n}\nconsole.log(best);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int best = in.nextInt();\n        for (int i = 0; i < n - 1; i++) {\n            int degrees = in.nextInt();\n            if (degrees > best) {\n                best = degrees;\n            }\n        }\n        System.out.println(best);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int best;\n    scanf(\"%d\", &best);\n    for (int i = 0; i < n - 1; i++) {\n        int degrees;\n        scanf(\"%d\", &degrees);\n        if (degrees > best) {\n            best = degrees;\n        }\n    }\n    printf(\"%d\\n\", best);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int best;\n    cin >> best;\n    for (int i = 0; i < n - 1; i++) {\n        int degrees;\n        cin >> degrees;\n        if (degrees > best) {\n            best = degrees;\n        }\n    }\n    cout << best << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\n# Write your code here\n",
+    "javascript": "let n = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You print 0 when all days are below zero. Start with the first real temperature, not with 0.",
+     [
+      "8",
+      "0",
+      "0",
+      "7"
+     ]
+    ],
+    [
+     "You found the coldest day. The sign in your question looks the wrong way.",
+     [
+      "-2",
+      "-12",
+      "0",
+      "6"
+     ]
+    ],
+    [
+     "You remember every new day, so you print the last one. Replace `best` only if the new day is warmer.",
+     [
+      "5",
+      "-12",
+      "0",
+      "6"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "save-for-a-bat",
+   "level": "medium",
+   "name": "Save for a cricket bat",
+   "teaches": "Use while when you don't know the number of rounds.",
+   "story": "Arjun wants a cricket bat. You get its `price` and the money `saving` that he puts away every week, both 1 or more. He starts with 0 rupees. Print after how many weeks he can buy the bat.",
+   "because": "After 1 week he has 200, after 2 weeks 400, after 3 weeks 600 rupees. 600 is enough for a bat of 500.",
+   "think": "Which question does Arjun ask at the start of every week?",
+   "hints": [
+    "You need two variables: `money` and `weeks`. Both start at 0.",
+    "Go on as long as `money` is smaller than `price`.",
+    "In every round add `saving` to `money` and 1 to `weeks`."
+   ],
+   "plan": [
+    "Start `money` and `weeks` at 0.",
+    "While the money is not enough, save one more week.",
+    "Print `weeks`."
+   ],
+   "why": "The loop stops in the first week in which the money is enough. Every round is one week, so the counter tells how long it took.",
+   "tests": [
+    [
+     "500\n200",
+     "3"
+    ],
+    [
+     "600\n200",
+     "3"
+    ],
+    [
+     "50\n80",
+     "1"
+    ],
+    [
+     "7\n1",
+     "7"
+    ]
+   ],
+   "answer": {
+    "python": "price = int(input())\nsaving = int(input())\nmoney = 0\nweeks = 0\nwhile money < price:\n    money += saving\n    weeks += 1\nprint(weeks)",
+    "javascript": "let price = Number(prompt());\nlet saving = Number(prompt());\nlet money = 0;\nlet weeks = 0;\nwhile (money < price) {\n    money += saving;\n    weeks++;\n}\nconsole.log(weeks);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int price = in.nextInt();\n        int saving = in.nextInt();\n        int money = 0;\n        int weeks = 0;\n        while (money < price) {\n            money += saving;\n            weeks++;\n        }\n        System.out.println(weeks);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int price, saving;\n    scanf(\"%d\", &price);\n    scanf(\"%d\", &saving);\n    int money = 0;\n    int weeks = 0;\n    while (money < price) {\n        money += saving;\n        weeks++;\n    }\n    printf(\"%d\\n\", weeks);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int price, saving;\n    cin >> price >> saving;\n    int money = 0;\n    int weeks = 0;\n    while (money < price) {\n        money += saving;\n        weeks++;\n    }\n    cout << weeks << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "price = int(input())\nsaving = int(input())\n# Write your code here\n",
+    "javascript": "let price = Number(prompt());\nlet saving = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int price = in.nextInt();\n        int saving = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int price, saving;\n    scanf(\"%d\", &price);\n    scanf(\"%d\", &saving);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int price, saving;\n    cin >> price >> saving;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "He waits one week too long when he has exactly the right money. Exactly enough is enough.",
+     [
+      "3",
+      "4",
+      "1",
+      "8"
+     ]
+    ],
+    [
+     "You are always one week too high. Before he starts, no week is over, so begin at 0.",
+     [
+      "4",
+      "4",
+      "2",
+      "8"
+     ]
+    ],
+    [
+     "You print his money. The question is how many weeks he needs.",
+     [
+      "600",
+      "600",
+      "80",
+      "7"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "auto-driver",
+   "level": "medium",
+   "name": "The auto driver's evening",
+   "teaches": "Read until a stop value comes.",
+   "story": "An auto driver types the fare after every ride. In the evening he types 0, which means the day is over. Nobody tells you the number of rides before. Print two lines: first the number of rides, then the money of the whole day. The 0 is not a ride.",
+   "because": "There were 3 rides: 60 + 45 + 100 = 205 rupees. Then came the 0.",
+   "think": "You must know the first fare before you can ask if it is 0. Where do you read it?",
+   "hints": [
+    "Read the first fare before the loop.",
+    "Go on as long as `fare` is not 0.",
+    "Inside: count the ride, add the fare, and read the next fare as the last line."
+   ],
+   "plan": [
+    "Start `rides` and `total` at 0 and read the first fare.",
+    "While the fare is not 0, count and add it.",
+    "Read the next fare at the end of every round.",
+    "Print `rides`, then `total`."
+   ],
+   "why": "Every value is checked before it is used. So the 0 stops the loop and never reaches the lines that count and add.",
+   "tests": [
+    [
+     "60\n45\n100\n0",
+     "3\n205"
+    ],
+    [
+     "0",
+     "0\n0"
+    ],
+    [
+     "80\n0",
+     "1\n80"
+    ],
+    [
+     "30\n30\n30\n30\n0",
+     "4\n120"
+    ]
+   ],
+   "answer": {
+    "python": "rides = 0\ntotal = 0\nfare = int(input())\nwhile fare != 0:\n    rides += 1\n    total += fare\n    fare = int(input())\nprint(rides)\nprint(total)",
+    "javascript": "let rides = 0;\nlet total = 0;\nlet fare = Number(prompt());\nwhile (fare !== 0) {\n    rides++;\n    total += fare;\n    fare = Number(prompt());\n}\nconsole.log(rides);\nconsole.log(total);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int rides = 0;\n        int total = 0;\n        int fare = in.nextInt();\n        while (fare != 0) {\n            rides++;\n            total += fare;\n            fare = in.nextInt();\n        }\n        System.out.println(rides);\n        System.out.println(total);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int rides = 0;\n    int total = 0;\n    int fare;\n    scanf(\"%d\", &fare);\n    while (fare != 0) {\n        rides++;\n        total += fare;\n        scanf(\"%d\", &fare);\n    }\n    printf(\"%d\\n\", rides);\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int rides = 0;\n    int total = 0;\n    int fare;\n    cin >> fare;\n    while (fare != 0) {\n        rides++;\n        total += fare;\n        cin >> fare;\n    }\n    cout << rides << endl;\n    cout << total << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n",
+    "javascript": "// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You have one ride too many. The 0 at the end is not a ride. Start counting at 0.",
+     [
+      "4\n205",
+      "1\n0",
+      "2\n80",
+      "5\n120"
+     ]
+    ],
+    [
+     "Your money is only the last fare. Add every fare to the total.",
+     [
+      "3\n100",
+      "0\n0",
+      "1\n80",
+      "4\n30"
+     ]
+    ],
+    [
+     "Your two numbers are in the wrong order. First the rides, then the money.",
+     [
+      "205\n3",
+      "0\n0",
+      "80\n1",
+      "120\n4"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "ticket-digit-sum",
+   "level": "medium",
+   "name": "Add the digits of a ticket",
+   "teaches": "Take a number apart, digit by digit.",
+   "story": "Children play a game with bus tickets: they add all digits of the ticket number. You get the number `n`, which is 1 or more. Print the sum of its digits.",
+   "because": "3 + 5 + 2 = 10.",
+   "think": "What is left over when you divide 352 by 10?",
+   "hints": [
+    "The remainder of `n` divided by 10 is the last digit: 352 gives 2.",
+    "Dividing `n` by 10 without the rest takes this digit away: 352 becomes 35.",
+    "While `n` is bigger than 0: add the last digit to `total`, then take it away from `n`."
+   ],
+   "plan": [
+    "Start `total` at 0.",
+    "While digits are left, add the last digit.",
+    "Take the last digit away.",
+    "Print `total`."
+   ],
+   "why": "Each round handles the last digit and then cuts it off. The number gets shorter, so the loop ends when all digits are used.",
+   "tests": [
+    [
+     "352",
+     "10"
+    ],
+    [
+     "7",
+     "7"
+    ],
+    [
+     "1000",
+     "1"
+    ],
+    [
+     "99999",
+     "45"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\ntotal = 0\nwhile n > 0:\n    total += n % 10\n    n = n // 10\nprint(total)",
+    "javascript": "let n = Number(prompt());\nlet total = 0;\nwhile (n > 0) {\n    total += n % 10;\n    n = Math.floor(n / 10);\n}\nconsole.log(total);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int total = 0;\n        while (n > 0) {\n            total += n % 10;\n            n = n / 10;\n        }\n        System.out.println(total);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int total = 0;\n    while (n > 0) {\n        total += n % 10;\n        n = n / 10;\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int total = 0;\n    while (n > 0) {\n        total += n % 10;\n        n = n / 10;\n    }\n    cout << total << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\n# Write your code here\n",
+    "javascript": "let n = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The first digit is missing in your sum. A single digit must be added too, so go on until `n` is 0.",
+     [
+      "7",
+      "0",
+      "0",
+      "36"
+     ]
+    ],
+    [
+     "You count the digits. Add the value of the last digit, which is the remainder after dividing by 10.",
+     [
+      "3",
+      "1",
+      "4",
+      "5"
+     ]
+    ],
+    [
+     "You add the whole number in every round. Only the last digit belongs in the sum.",
+     [
+      "390",
+      "7",
+      "1111",
+      "111105"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "first-bus-with-seats",
+   "level": "hard",
+   "name": "The first bus with seats",
+   "teaches": "Stop a loop with break as soon as you have the answer.",
+   "story": "Your family needs `people` seats in one bus. First you get `people`, then the number of buses `n`. Then come `n` lines: the free seats of bus 1, bus 2 and so on. You take the first bus that has enough seats. Print the number of this bus. If no bus has enough seats, print 0.",
+   "because": "Bus 1 has 2 seats, bus 2 has 3. Bus 3 has 6 seats, enough for 4 people. You don't wait for bus 5.",
+   "think": "What should happen with the loop when the right bus is there?",
+   "hints": [
+    "Make a variable `found` that starts at 0. It means: no bus yet.",
+    "Let `bus` count from 1 to `n`, so you know which bus you are looking at.",
+    "If the seats are enough, put `bus` into `found` and leave the loop with `break`."
+   ],
+   "plan": [
+    "Start `found` at 0.",
+    "Look at the buses one by one.",
+    "If there are enough seats, remember the bus and stop the loop.",
+    "Print `found`."
+   ],
+   "why": "`break` ends the loop at the first good bus, so a later one can't replace it. If the loop runs to the end without a good bus, `found` is still 0.",
+   "tests": [
+    [
+     "4\n5\n2\n3\n6\n1\n9",
+     "3"
+    ],
+    [
+     "2\n3\n0\n1\n1",
+     "0"
+    ],
+    [
+     "3\n2\n3\n8",
+     "1"
+    ],
+    [
+     "5\n4\n1\n5\n4\n5",
+     "2"
+    ]
+   ],
+   "answer": {
+    "python": "people = int(input())\nn = int(input())\nfound = 0\nfor bus in range(1, n + 1):\n    seats = int(input())\n    if seats >= people:\n        found = bus\n        break\nprint(found)",
+    "javascript": "let people = Number(prompt());\nlet n = Number(prompt());\nlet found = 0;\nfor (let bus = 1; bus <= n; bus++) {\n    let seats = Number(prompt());\n    if (seats >= people) {\n        found = bus;\n        break;\n    }\n}\nconsole.log(found);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int people = in.nextInt();\n        int n = in.nextInt();\n        int found = 0;\n        for (int bus = 1; bus <= n; bus++) {\n            int seats = in.nextInt();\n            if (seats >= people) {\n                found = bus;\n                break;\n            }\n        }\n        System.out.println(found);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int people, n;\n    scanf(\"%d\", &people);\n    scanf(\"%d\", &n);\n    int found = 0;\n    for (int bus = 1; bus <= n; bus++) {\n        int seats;\n        scanf(\"%d\", &seats);\n        if (seats >= people) {\n            found = bus;\n            break;\n        }\n    }\n    printf(\"%d\\n\", found);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int people, n;\n    cin >> people >> n;\n    int found = 0;\n    for (int bus = 1; bus <= n; bus++) {\n        int seats;\n        cin >> seats;\n        if (seats >= people) {\n            found = bus;\n            break;\n        }\n    }\n    cout << found << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "people = int(input())\nn = int(input())\n# Write your code here\n",
+    "javascript": "let people = Number(prompt());\nlet n = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int people = in.nextInt();\n        int n = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int people, n;\n    scanf(\"%d\", &people);\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int people, n;\n    cin >> people >> n;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You take the last good bus. Stop the loop as soon as the first good bus is there. `break` does that.",
+     [
+      "5",
+      "0",
+      "2",
+      "4"
+     ]
+    ],
+    [
+     "You let a bus go that has exactly enough seats. Exactly enough is fine.",
+     [
+      "3",
+      "0",
+      "2",
+      "0"
+     ]
+    ],
+    [
+     "You print the seats. The story wants the number of the bus, which is your loop counter.",
+     [
+      "6",
+      "0",
+      "3",
+      "5"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "prime-sweets",
+   "level": "hard",
+   "name": "Sweets that can't be shared",
+   "teaches": "Test many possibilities and remember if one worked.",
+   "story": "You have `n` sweets, 2 or more. Can you put them into equal groups? Groups of 1 sweet and one big group with all sweets don't count. If no equal groups are possible, `n` is called a prime number. Print `prime` if `n` is prime, otherwise print `not prime`.",
+   "because": "7 sweets in groups of 2, 3, 4, 5 or 6 always leave some over. So 7 is prime.",
+   "think": "Which group sizes do you have to try, and what does a remainder of 0 tell you?",
+   "hints": [
+    "Try every group size from 2 to `n - 1`.",
+    "A size fits if `n` divided by it leaves the remainder 0.",
+    "Before the loop say `groups = 0`. Add 1 whenever a size fits. At the end, 0 means prime."
+   ],
+   "plan": [
+    "Start a counter of fitting sizes at 0.",
+    "Try each size from 2 to `n - 1`.",
+    "If the remainder is 0, count it.",
+    "Print the answer after the loop."
+   ],
+   "why": "You can say `prime` only after you tried all sizes. That is why the decision stands below the loop. For 2 there is nothing to try, the loop makes no round, and 2 is prime.",
+   "tests": [
+    [
+     "7",
+     "prime"
+    ],
+    [
+     "12",
+     "not prime"
+    ],
+    [
+     "2",
+     "prime"
+    ],
+    [
+     "9",
+     "not prime"
+    ],
+    [
+     "97",
+     "prime"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\ngroups = 0\nfor size in range(2, n):\n    if n % size == 0:\n        groups += 1\nif groups == 0:\n    print(\"prime\")\nelse:\n    print(\"not prime\")",
+    "javascript": "let n = Number(prompt());\nlet groups = 0;\nfor (let size = 2; size < n; size++) {\n    if (n % size === 0) {\n        groups++;\n    }\n}\nif (groups === 0) {\n    console.log(\"prime\");\n} else {\n    console.log(\"not prime\");\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int groups = 0;\n        for (int size = 2; size < n; size++) {\n            if (n % size == 0) {\n                groups++;\n            }\n        }\n        if (groups == 0) {\n            System.out.println(\"prime\");\n        } else {\n            System.out.println(\"not prime\");\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int groups = 0;\n    for (int size = 2; size < n; size++) {\n        if (n % size == 0) {\n            groups++;\n        }\n    }\n    if (groups == 0) {\n        printf(\"prime\\n\");\n    } else {\n        printf(\"not prime\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int groups = 0;\n    for (int size = 2; size < n; size++) {\n        if (n % size == 0) {\n            groups++;\n        }\n    }\n    if (groups == 0) {\n        cout << \"prime\" << endl;\n    } else {\n        cout << \"not prime\" << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\n# Write your code here\n",
+    "javascript": "let n = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Everything is not prime in your program. Groups of 1 always fit, so start with groups of 2.",
+     [
+      "not prime",
+      "not prime",
+      "not prime",
+      "not prime",
+      "not prime"
+     ]
+    ],
+    [
+     "You only try groups of 2. 9 is odd, but groups of 3 fit. Try every size up to `n - 1`.",
+     [
+      "prime",
+      "not prime",
+      "not prime",
+      "prime",
+      "prime"
+     ]
+    ],
+    [
+     "Your two answers are swapped. If no size fits, the number is prime.",
+     [
+      "not prime",
+      "prime",
+      "not prime",
+      "prime",
+      "not prime"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "silver-medal",
+   "level": "hard",
+   "name": "The silver medal",
+   "teaches": "Keep two best values at the same time.",
+   "story": "On sports day every runner gets points. First you get `n`, which is 2 or more. Then come `n` different numbers of points, each 1 or more, one on each line. Gold goes to the most points, silver to the second most. Print the points of the silver medal.",
+   "because": "70 points is the best, so it gets gold. 60 is the best of the others.",
+   "think": "A new runner beats the gold runner. What happens to the old gold points?",
+   "hints": [
+    "Use two variables, `gold` and `silver`. All points are 1 or more, so both can start at 0.",
+    "There are two cases: better than gold, or only better than silver.",
+    "Better than gold: first move gold to silver, then put the new points into gold. Otherwise, if better than silver: put them into silver."
+   ],
+   "plan": [
+    "Start `gold` and `silver` at 0.",
+    "Read the points of each runner.",
+    "If they beat gold, gold moves down to silver and the new points are gold.",
+    "Otherwise, if they beat silver, they are the new silver.",
+    "Print `silver`."
+   ],
+   "why": "After every runner the two variables hold the two best results so far. The old winner is not thrown away. It moves one place down, as on a real podium.",
+   "tests": [
+    [
+     "4\n40\n70\n55\n60",
+     "60"
+    ],
+    [
+     "2\n5\n9",
+     "5"
+    ],
+    [
+     "3\n90\n80\n70",
+     "80"
+    ],
+    [
+     "5\n1\n2\n3\n4\n5",
+     "4"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\ngold = 0\nsilver = 0\nfor i in range(n):\n    points = int(input())\n    if points > gold:\n        silver = gold\n        gold = points\n    elif points > silver:\n        silver = points\nprint(silver)",
+    "javascript": "let n = Number(prompt());\nlet gold = 0;\nlet silver = 0;\nfor (let i = 0; i < n; i++) {\n    let points = Number(prompt());\n    if (points > gold) {\n        silver = gold;\n        gold = points;\n    } else if (points > silver) {\n        silver = points;\n    }\n}\nconsole.log(silver);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int gold = 0;\n        int silver = 0;\n        for (int i = 0; i < n; i++) {\n            int points = in.nextInt();\n            if (points > gold) {\n                silver = gold;\n                gold = points;\n            } else if (points > silver) {\n                silver = points;\n            }\n        }\n        System.out.println(silver);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int gold = 0;\n    int silver = 0;\n    for (int i = 0; i < n; i++) {\n        int points;\n        scanf(\"%d\", &points);\n        if (points > gold) {\n            silver = gold;\n            gold = points;\n        } else if (points > silver) {\n            silver = points;\n        }\n    }\n    printf(\"%d\\n\", silver);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int gold = 0;\n    int silver = 0;\n    for (int i = 0; i < n; i++) {\n        int points;\n        cin >> points;\n        if (points > gold) {\n            silver = gold;\n            gold = points;\n        } else if (points > silver) {\n            silver = points;\n        }\n    }\n    cout << silver << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\n# Write your code here\n",
+    "javascript": "let n = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The old gold runner gets lost. When somebody new wins gold, the old gold points must move to `silver` first.",
+     [
+      "60",
+      "0",
+      "80",
+      "0"
+     ]
+    ],
+    [
+     "You forget runners who are between gold and silver. They don't win, but they can still take silver.",
+     [
+      "40",
+      "5",
+      "0",
+      "4"
+     ]
+    ],
+    [
+     "You print the winner. The story asks for second place.",
+     [
+      "70",
+      "9",
+      "90",
+      "5"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "winning-streak",
+   "level": "hard",
+   "name": "The longest winning streak",
+   "teaches": "Set a counter back to zero inside the loop.",
+   "story": "A cricket team played `n` matches. First you get `n`, then one line for each match: 1 means won, 0 means lost. A winning streak is a row of wins without a loss in between. Print the length of the longest streak.",
+   "because": "First there are 2 wins, then a loss, then 3 wins. The longest streak is 3.",
+   "think": "What happens to the streak of today when the team loses?",
+   "hints": [
+    "Keep two numbers: `streak` is the streak right now, `longest` is the best one so far.",
+    "A win adds 1 to `streak`. A loss sets `streak` back to 0.",
+    "After every match compare: if `streak` is bigger than `longest`, remember it."
+   ],
+   "plan": [
+    "Start `streak` and `longest` at 0.",
+    "On a win add 1 to `streak`, on a loss set it to 0.",
+    "If `streak` is bigger than `longest`, update `longest`.",
+    "Print `longest`."
+   ],
+   "why": "`streak` forgets, `longest` remembers. A loss ends the streak of now, but the best one is already stored safely in the other variable.",
+   "tests": [
+    [
+     "7\n1\n1\n0\n1\n1\n1\n0",
+     "3"
+    ],
+    [
+     "4\n1\n1\n1\n1",
+     "4"
+    ],
+    [
+     "3\n0\n0\n0",
+     "0"
+    ],
+    [
+     "6\n1\n1\n1\n0\n1\n1",
+     "3"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nstreak = 0\nlongest = 0\nfor i in range(n):\n    won = int(input())\n    if won == 1:\n        streak += 1\n    else:\n        streak = 0\n    if streak > longest:\n        longest = streak\nprint(longest)",
+    "javascript": "let n = Number(prompt());\nlet streak = 0;\nlet longest = 0;\nfor (let i = 0; i < n; i++) {\n    let won = Number(prompt());\n    if (won === 1) {\n        streak++;\n    } else {\n        streak = 0;\n    }\n    if (streak > longest) {\n        longest = streak;\n    }\n}\nconsole.log(longest);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int streak = 0;\n        int longest = 0;\n        for (int i = 0; i < n; i++) {\n            int won = in.nextInt();\n            if (won == 1) {\n                streak++;\n            } else {\n                streak = 0;\n            }\n            if (streak > longest) {\n                longest = streak;\n            }\n        }\n        System.out.println(longest);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int streak = 0;\n    int longest = 0;\n    for (int i = 0; i < n; i++) {\n        int won;\n        scanf(\"%d\", &won);\n        if (won == 1) {\n            streak++;\n        } else {\n            streak = 0;\n        }\n        if (streak > longest) {\n            longest = streak;\n        }\n    }\n    printf(\"%d\\n\", longest);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int streak = 0;\n    int longest = 0;\n    for (int i = 0; i < n; i++) {\n        int won;\n        cin >> won;\n        if (won == 1) {\n            streak++;\n        } else {\n            streak = 0;\n        }\n        if (streak > longest) {\n            longest = streak;\n        }\n    }\n    cout << longest << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\n# Write your code here\n",
+    "javascript": "let n = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You count all wins. A loss must end the streak, so set `streak` back to 0.",
+     [
+      "5",
+      "4",
+      "0",
+      "5"
+     ]
+    ],
+    [
+     "You print the streak at the end of the season. The best one may be long over. Keep it in a second variable.",
+     [
+      "0",
+      "4",
+      "0",
+      "2"
+     ]
+    ],
+    [
+     "Your streak never gets longer than 1. A win adds 1 to the streak that is already there.",
+     [
+      "1",
+      "1",
+      "0",
+      "1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "mirror-number",
+   "level": "hard",
+   "name": "The mirror number",
+   "teaches": "Build a new number digit by digit.",
+   "story": "Some numbers are the same when you read them from right to left, like 2442. You get a whole number `n` from 1 to 999999. Print two lines: first the number read backwards, then `yes` if both are the same, or `no` if not. Zeros at the front of the backwards number are not printed: 120 becomes 21.",
+   "because": "352 backwards is 253. They are different, so the second line is `no`.",
+   "think": "You have 25 and want to put a 3 behind it. How do you calculate 253?",
+   "hints": [
+    "Take the digits from the end of the number, as in the ticket problem.",
+    "To put a digit behind a number, multiply the number by 10 and add the digit: 25 * 10 + 3 = 253.",
+    "Work on a copy of `n`, called `rest`. You need the real `n` at the end to compare it with `mirror`."
+   ],
+   "plan": [
+    "Copy `n` into `rest` and start `mirror` at 0.",
+    "While `rest` is bigger than 0, take its last digit.",
+    "Put this digit behind `mirror`.",
+    "Print `mirror`, compare it with `n` and print `yes` or `no`."
+   ],
+   "why": "The last digit of `n` is used first, so it becomes the first digit of `mirror`. Every multiplication by 10 moves the older digits one place to the left and makes room for the next one.",
+   "tests": [
+    [
+     "352",
+     "253\nno"
+    ],
+    [
+     "2442",
+     "2442\nyes"
+    ],
+    [
+     "7",
+     "7\nyes"
+    ],
+    [
+     "120",
+     "21\nno"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nrest = n\nmirror = 0\nwhile rest > 0:\n    mirror = mirror * 10 + rest % 10\n    rest = rest // 10\nprint(mirror)\nif mirror == n:\n    print(\"yes\")\nelse:\n    print(\"no\")",
+    "javascript": "let n = Number(prompt());\nlet rest = n;\nlet mirror = 0;\nwhile (rest > 0) {\n    mirror = mirror * 10 + rest % 10;\n    rest = Math.floor(rest / 10);\n}\nconsole.log(mirror);\nif (mirror === n) {\n    console.log(\"yes\");\n} else {\n    console.log(\"no\");\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int rest = n;\n        int mirror = 0;\n        while (rest > 0) {\n            mirror = mirror * 10 + rest % 10;\n            rest = rest / 10;\n        }\n        System.out.println(mirror);\n        if (mirror == n) {\n            System.out.println(\"yes\");\n        } else {\n            System.out.println(\"no\");\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int rest = n;\n    int mirror = 0;\n    while (rest > 0) {\n        mirror = mirror * 10 + rest % 10;\n        rest = rest / 10;\n    }\n    printf(\"%d\\n\", mirror);\n    if (mirror == n) {\n        printf(\"yes\\n\");\n    } else {\n        printf(\"no\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int rest = n;\n    int mirror = 0;\n    while (rest > 0) {\n        mirror = mirror * 10 + rest % 10;\n        rest = rest / 10;\n    }\n    cout << mirror << endl;\n    if (mirror == n) {\n        cout << \"yes\" << endl;\n    } else {\n        cout << \"no\" << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\n# Write your code here\n",
+    "javascript": "let n = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You add the digits up. Make room first: multiply `mirror` by 10, then add the digit.",
+     [
+      "10\nno",
+      "12\nno",
+      "7\nyes",
+      "3\nno"
+     ]
+    ],
+    [
+     "One digit is missing in your backwards number. Go on until `rest` is 0.",
+     [
+      "25\nno",
+      "244\nno",
+      "0\nno",
+      "2\nno"
+     ]
+    ],
+    [
+     "You compare with a number that is used up and is 0 now. Compare with the real `n`.",
+     [
+      "253\nno",
+      "2442\nno",
+      "7\nno",
+      "21\nno"
+     ]
+    ]
+   ]
+  }
+ ]
+}

@@ -8,9 +8,11 @@ services:
     restart: unless-stopped
     environment:
       SITE_URL: ${SITE_URL:-http://localhost:8080}
-      AI_PROVIDER: ${AI_PROVIDER:-gemini}
-      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-not-set}
-      HF_TOKEN: ${HF_TOKEN:-not-set}
+      GOOGLE_SITE_VERIFICATION: ${GOOGLE_SITE_VERIFICATION:-}
+      AI_PROVIDER: ${AI_PROVIDER:-}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      HF_TOKEN: ${HF_TOKEN:-}
     # Only this computer can open the port. Visitors come in through caddy.
     ports:
       - "127.0.0.1:8080:8080"

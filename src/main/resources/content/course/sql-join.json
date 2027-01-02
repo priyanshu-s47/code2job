@@ -1,0 +1,3339 @@
+{
+ "slug": "join",
+ "langs": [
+  "sql"
+ ],
+ "name": "Connect tables with JOIN",
+ "group": "Building blocks",
+ "words": "join inner join left join self join connect tables foreign key on table jodna do table ek saath",
+ "line": "JOIN puts rows of two tables side by side when they belong together.",
+ "picture": "Your phone shows a missed call from a number. Your contact list knows which name belongs to that number. You look for the same number in both lists, and now you can say: Asha called at 5. Tables work the same way. `orders` only holds the number of a customer. `customers` holds the name. `JOIN` finds the same number in both tables and puts the two rows side by side.",
+ "idea": [
+  "Start with one table: `FROM orders`.",
+  "Add the second table: `JOIN customers`.",
+  "After `ON`, say which two columns must be equal: `customers.id = orders.customer_id`.",
+  "Now you can use the columns of both tables. Write the table name in front, such as `customers.name`.",
+  "`LEFT JOIN` also keeps the rows of the first table that have no partner."
+ ],
+ "mistakes": [
+  [
+   "Joining the wrong columns, such as `orders.id = customers.id`.",
+   "Ask which column holds the number of the other table. In `orders` it is `customer_id`."
+  ],
+  [
+   "Forgetting `ON`. Then every row is put beside every other row.",
+   "Write an `ON` line directly after each `JOIN`."
+  ],
+  [
+   "Using `JOIN` when people or products without an order must stay in the list.",
+   "Use `LEFT JOIN` and start with the table that must stay complete."
+  ],
+  [
+   "Putting a condition on the second table into `WHERE` after a `LEFT JOIN`.",
+   "Put it into the `ON` part with `AND`. `WHERE` throws the rows with NULL away."
+  ]
+ ],
+ "doubts": [
+  [
+   "Why don't we keep everything in one big table?",
+   "Then the name and the city of Asha would stand in every order. If she moves, you must change many rows. With two tables you change one row."
+  ],
+  [
+   "What is a primary key and a foreign key?",
+   "The primary key is the number that belongs to one row only, such as `customers.id`. A foreign key is the same number written in another table, such as `orders.customer_id`."
+  ],
+  [
+   "Why does one customer appear many times?",
+   "You get one row for every pair that belongs together. Two orders of Asha make two rows with her name."
+  ],
+  [
+   "Does it matter which table comes first?",
+   "Not for `JOIN`. For `LEFT JOIN` it does: the first table is the one that stays complete."
+  ],
+  [
+   "How many tables can I join?",
+   "As many as you need. Write one `JOIN` with its own `ON` for each new table."
+  ],
+  [
+   "What is a RIGHT JOIN?",
+   "It keeps the second table complete. Most people change the order of the tables and use `LEFT JOIN`, because it is easier to read."
+  ]
+ ],
+ "notes": {
+  "sql": [
+   "`JOIN` and `INNER JOIN` mean the same thing.",
+   "Both tables have a column `id`. Write `orders.id` or `customers.id`, or the database says that the name is ambiguous. That means it does not know which one you want.",
+   "You can give a table a short name with `AS`: `FROM staff AS worker`. You need this when you join a table with itself.",
+   "`COUNT(orders.id)` counts only rows where `orders.id` is not NULL. `COUNT(*)` counts every row.",
+   "`COUNT(DISTINCT customers.id)` counts every customer once, even if the customer stands in many rows."
+  ]
+ },
+ "code": {
+  "sql": "SELECT customers.name, products.name, orders.quantity\nFROM orders\nJOIN customers ON customers.id = orders.customer_id\nJOIN products ON products.id = orders.product_id\nORDER BY orders.id;"
+ },
+ "prints": "",
+ "demo": [
+  {
+   "say": "An order only holds numbers. Who is customer 1?",
+   "sql": "SELECT id, customer_id, quantity FROM orders"
+  },
+  {
+   "say": "JOIN finds the customer with the same number and puts the row beside the order.",
+   "sql": "SELECT orders.id, orders.customer_id, customers.id, customers.name\nFROM orders\nJOIN customers ON customers.id = orders.customer_id"
+  },
+  {
+   "say": "Now choose only the columns that people want to read.",
+   "sql": "SELECT orders.id, customers.name, orders.quantity\nFROM orders\nJOIN customers ON customers.id = orders.customer_id"
+  },
+  {
+   "say": "One more JOIN brings the name of the product.",
+   "sql": "SELECT orders.id, customers.name, products.name, orders.quantity\nFROM orders\nJOIN customers ON customers.id = orders.customer_id\nJOIN products ON products.id = orders.product_id"
+  },
+  {
+   "say": "Now start with the customers. Zoya is missing, because she has no order.",
+   "sql": "SELECT customers.name, orders.id\nFROM customers\nJOIN orders ON orders.customer_id = customers.id"
+  },
+  {
+   "say": "LEFT JOIN keeps every customer. Zoya is back, with NULL (nothing) in the place of the order.",
+   "sql": "SELECT customers.name, orders.id\nFROM customers\nLEFT JOIN orders ON orders.customer_id = customers.id"
+  }
+ ],
+ "view": {
+  "draw": [],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   {
+    "columns": [
+     "id",
+     "customer_id",
+     "quantity"
+    ],
+    "rows": [
+     [
+      1,
+      1,
+      5
+     ],
+     [
+      2,
+      1,
+      1
+     ],
+     [
+      3,
+      2,
+      3
+     ],
+     [
+      4,
+      3,
+      2
+     ],
+     [
+      5,
+      3,
+      1
+     ],
+     [
+      6,
+      4,
+      10
+     ],
+     [
+      7,
+      2,
+      2
+     ],
+     [
+      8,
+      6,
+      1
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "id",
+     "customer_id",
+     "id",
+     "name"
+    ],
+    "rows": [
+     [
+      1,
+      1,
+      1,
+      "Asha"
+     ],
+     [
+      2,
+      1,
+      1,
+      "Asha"
+     ],
+     [
+      3,
+      2,
+      2,
+      "Ravi"
+     ],
+     [
+      4,
+      3,
+      3,
+      "Meera"
+     ],
+     [
+      5,
+      3,
+      3,
+      "Meera"
+     ],
+     [
+      6,
+      4,
+      4,
+      "John"
+     ],
+     [
+      7,
+      2,
+      2,
+      "Ravi"
+     ],
+     [
+      8,
+      6,
+      6,
+      "Kabir"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "id",
+     "name",
+     "quantity"
+    ],
+    "rows": [
+     [
+      1,
+      "Asha",
+      5
+     ],
+     [
+      2,
+      "Asha",
+      1
+     ],
+     [
+      3,
+      "Ravi",
+      3
+     ],
+     [
+      4,
+      "Meera",
+      2
+     ],
+     [
+      5,
+      "Meera",
+      1
+     ],
+     [
+      6,
+      "John",
+      10
+     ],
+     [
+      7,
+      "Ravi",
+      2
+     ],
+     [
+      8,
+      "Kabir",
+      1
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "id",
+     "name",
+     "name",
+     "quantity"
+    ],
+    "rows": [
+     [
+      1,
+      "Asha",
+      "Pen",
+      5
+     ],
+     [
+      2,
+      "Asha",
+      "Bag",
+      1
+     ],
+     [
+      3,
+      "Ravi",
+      "Notebook",
+      3
+     ],
+     [
+      4,
+      "Meera",
+      "Notebook",
+      2
+     ],
+     [
+      5,
+      "Meera",
+      "Lunch box",
+      1
+     ],
+     [
+      6,
+      "John",
+      "Pen",
+      10
+     ],
+     [
+      7,
+      "Ravi",
+      "Lunch box",
+      2
+     ],
+     [
+      8,
+      "Kabir",
+      "Bag",
+      1
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "id"
+    ],
+    "rows": [
+     [
+      "Asha",
+      1
+     ],
+     [
+      "Asha",
+      2
+     ],
+     [
+      "Ravi",
+      3
+     ],
+     [
+      "Meera",
+      4
+     ],
+     [
+      "Meera",
+      5
+     ],
+     [
+      "John",
+      6
+     ],
+     [
+      "Ravi",
+      7
+     ],
+     [
+      "Kabir",
+      8
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "id"
+    ],
+    "rows": [
+     [
+      "Asha",
+      1
+     ],
+     [
+      "Asha",
+      2
+     ],
+     [
+      "Ravi",
+      3
+     ],
+     [
+      "Ravi",
+      7
+     ],
+     [
+      "Meera",
+      4
+     ],
+     [
+      "Meera",
+      5
+     ],
+     [
+      "John",
+      6
+     ],
+     [
+      "Zoya",
+      null
+     ],
+     [
+      "Kabir",
+      8
+     ]
+    ]
+   }
+  ],
+  "printed": ""
+ },
+ "problems": [
+  {
+   "slug": "who-ordered",
+   "level": "easy",
+   "name": "Who placed the order?",
+   "teaches": "Connect two tables with JOIN and ON.",
+   "story": "Show every order with the name of its customer. The columns are: the id of the order, the name of the customer.",
+   "because": "Order 1 has `customer_id` 1, and customer 1 is Asha. Order 3 has `customer_id` 2, and that is Ravi.",
+   "think": "Which column in `orders` tells you the number of the customer?",
+   "hints": [
+    "Start with `FROM orders` and add `JOIN customers`.",
+    "The number of the customer is `customer_id` in `orders` and `id` in `customers`.",
+    "The last line is `ON customers.id = orders.customer_id`."
+   ],
+   "plan": [
+    "Take the orders.",
+    "Put the matching customer beside each order.",
+    "Show the order id and the name."
+   ],
+   "why": "`ON` compares the two numbers. Only the customer with the same number is put beside the order.",
+   "tests": [
+    [
+     [
+      1,
+      "Asha"
+     ],
+     [
+      2,
+      "Asha"
+     ],
+     [
+      3,
+      "Ravi"
+     ],
+     [
+      4,
+      "Meera"
+     ],
+     [
+      5,
+      "Meera"
+     ],
+     [
+      6,
+      "John"
+     ],
+     [
+      7,
+      "Ravi"
+     ],
+     [
+      8,
+      "Kabir"
+     ]
+    ],
+    [
+     [
+      1,
+      "Priya"
+     ],
+     [
+      2,
+      "Priya"
+     ],
+     [
+      3,
+      "Sunil"
+     ],
+     [
+      4,
+      "Divya"
+     ],
+     [
+      5,
+      "Rahul"
+     ],
+     [
+      6,
+      "Rahul"
+     ],
+     [
+      7,
+      "Sunil"
+     ],
+     [
+      8,
+      "Bela"
+     ],
+     [
+      9,
+      "Priya"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT orders.id, customers.name\nFROM orders\nJOIN customers ON customers.id = orders.customer_id;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You compared the number of the order with the number of the customer. They have nothing to do with each other. Use `orders.customer_id`.",
+     [
+      [
+       [
+        1,
+        "Asha"
+       ],
+       [
+        2,
+        "Ravi"
+       ],
+       [
+        3,
+        "Meera"
+       ],
+       [
+        4,
+        "John"
+       ],
+       [
+        5,
+        "Zoya"
+       ],
+       [
+        6,
+        "Kabir"
+       ]
+      ],
+      [
+       [
+        1,
+        "Sunil"
+       ],
+       [
+        2,
+        "Priya"
+       ],
+       [
+        3,
+        "Omar"
+       ],
+       [
+        4,
+        "Divya"
+       ],
+       [
+        5,
+        "Rahul"
+       ],
+       [
+        6,
+        "Tara"
+       ],
+       [
+        7,
+        "Bela"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You compared with the number of the product. The customer is stored in `orders.customer_id`.",
+     [
+      [
+       [
+        1,
+        "Asha"
+       ],
+       [
+        2,
+        "Meera"
+       ],
+       [
+        3,
+        "Ravi"
+       ],
+       [
+        4,
+        "Ravi"
+       ],
+       [
+        5,
+        "Zoya"
+       ],
+       [
+        6,
+        "Asha"
+       ],
+       [
+        7,
+        "Zoya"
+       ],
+       [
+        8,
+        "Meera"
+       ]
+      ],
+      [
+       [
+        1,
+        "Omar"
+       ],
+       [
+        2,
+        "Priya"
+       ],
+       [
+        3,
+        "Rahul"
+       ],
+       [
+        4,
+        "Divya"
+       ],
+       [
+        5,
+        "Priya"
+       ],
+       [
+        6,
+        "Tara"
+       ],
+       [
+        7,
+        "Divya"
+       ],
+       [
+        8,
+        "Omar"
+       ],
+       [
+        9,
+        "Divya"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "bill-lines",
+   "level": "easy",
+   "name": "The price of each order",
+   "teaches": "Calculate with columns from two tables.",
+   "story": "How much money is each order worth? The price is in `products` and the quantity is in `orders`. Show three columns for every order: the order date, the name of the product, and price times quantity.",
+   "because": "The first order has 5 pens. One pen costs 10, so the order is worth 50.",
+   "think": "After the JOIN, in which table do you find the price, and in which the quantity?",
+   "hints": [
+    "Join `orders` with `products`.",
+    "The columns that must be equal are `products.id` and `orders.product_id`.",
+    "The third column is `products.price * orders.quantity`."
+   ],
+   "plan": [
+    "Take the orders.",
+    "Put the matching product beside each order.",
+    "Multiply the price by the quantity."
+   ],
+   "why": "After the JOIN both values stand in the same row, so you can calculate with them.",
+   "tests": [
+    [
+     [
+      "2025-05-01",
+      "Pen",
+      50
+     ],
+     [
+      "2025-05-02",
+      "Bag",
+      650
+     ],
+     [
+      "2025-05-02",
+      "Notebook",
+      135
+     ],
+     [
+      "2025-05-10",
+      "Notebook",
+      90
+     ],
+     [
+      "2025-06-01",
+      "Lunch box",
+      350
+     ],
+     [
+      "2025-06-03",
+      "Pen",
+      100
+     ],
+     [
+      "2025-06-15",
+      "Lunch box",
+      700
+     ],
+     [
+      "2025-06-20",
+      "Bag",
+      650
+     ]
+    ],
+    [
+     [
+      "2025-04-28",
+      "Suitcase",
+      2400
+     ],
+     [
+      "2025-05-03",
+      "Marker",
+      120
+     ],
+     [
+      "2025-05-03",
+      "Pan",
+      900
+     ],
+     [
+      "2025-05-21",
+      "Plate",
+      720
+     ],
+     [
+      "2025-06-02",
+      "Marker",
+      300
+     ],
+     [
+      "2025-06-02",
+      "Map",
+      80
+     ],
+     [
+      "2025-06-09",
+      "Plate",
+      240
+     ],
+     [
+      "2025-06-30",
+      "Suitcase",
+      4800
+     ],
+     [
+      "2025-07-01",
+      "Plate",
+      120
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT orders.order_date, products.name, products.price * orders.quantity\nFROM orders\nJOIN products ON products.id = orders.product_id;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You show the price of one piece. Multiply it by the quantity of the order.",
+     [
+      [
+       [
+        "2025-05-01",
+        "Pen",
+        10
+       ],
+       [
+        "2025-05-02",
+        "Bag",
+        650
+       ],
+       [
+        "2025-05-02",
+        "Notebook",
+        45
+       ],
+       [
+        "2025-05-10",
+        "Notebook",
+        45
+       ],
+       [
+        "2025-06-01",
+        "Lunch box",
+        350
+       ],
+       [
+        "2025-06-03",
+        "Pen",
+        10
+       ],
+       [
+        "2025-06-15",
+        "Lunch box",
+        350
+       ],
+       [
+        "2025-06-20",
+        "Bag",
+        650
+       ]
+      ],
+      [
+       [
+        "2025-04-28",
+        "Suitcase",
+        2400
+       ],
+       [
+        "2025-05-03",
+        "Marker",
+        30
+       ],
+       [
+        "2025-05-03",
+        "Pan",
+        900
+       ],
+       [
+        "2025-05-21",
+        "Plate",
+        120
+       ],
+       [
+        "2025-06-02",
+        "Marker",
+        30
+       ],
+       [
+        "2025-06-02",
+        "Map",
+        80
+       ],
+       [
+        "2025-06-09",
+        "Plate",
+        120
+       ],
+       [
+        "2025-06-30",
+        "Suitcase",
+        2400
+       ],
+       [
+        "2025-07-01",
+        "Plate",
+        120
+       ]
+      ]
+     ]
+    ],
+    [
+     "You added the quantity to the price. 5 pens cost 5 times the price, so use `*`.",
+     [
+      [
+       [
+        "2025-05-01",
+        "Pen",
+        15
+       ],
+       [
+        "2025-05-02",
+        "Bag",
+        651
+       ],
+       [
+        "2025-05-02",
+        "Notebook",
+        48
+       ],
+       [
+        "2025-05-10",
+        "Notebook",
+        47
+       ],
+       [
+        "2025-06-01",
+        "Lunch box",
+        351
+       ],
+       [
+        "2025-06-03",
+        "Pen",
+        20
+       ],
+       [
+        "2025-06-15",
+        "Lunch box",
+        352
+       ],
+       [
+        "2025-06-20",
+        "Bag",
+        651
+       ]
+      ],
+      [
+       [
+        "2025-04-28",
+        "Suitcase",
+        2401
+       ],
+       [
+        "2025-05-03",
+        "Marker",
+        34
+       ],
+       [
+        "2025-05-03",
+        "Pan",
+        901
+       ],
+       [
+        "2025-05-21",
+        "Plate",
+        126
+       ],
+       [
+        "2025-06-02",
+        "Marker",
+        40
+       ],
+       [
+        "2025-06-02",
+        "Map",
+        81
+       ],
+       [
+        "2025-06-09",
+        "Plate",
+        122
+       ],
+       [
+        "2025-06-30",
+        "Suitcase",
+        2402
+       ],
+       [
+        "2025-07-01",
+        "Plate",
+        121
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "orders-from-delhi",
+   "level": "easy",
+   "name": "Orders from Delhi",
+   "teaches": "Filter the rows after a JOIN.",
+   "story": "The truck to Delhi leaves today. Show all orders of customers who live in Delhi. The columns are: the id of the order, the name of the customer.",
+   "because": "Ravi and Kabir live in Delhi. Ravi has the orders 3 and 7, Kabir has order 8.",
+   "think": "The city is not in `orders`. Where is it?",
+   "hints": [
+    "First join `orders` and `customers`, as in the first problem.",
+    "Then you may use `customers.city` in a condition.",
+    "End with `WHERE customers.city = 'Delhi'`."
+   ],
+   "plan": [
+    "Connect orders and customers.",
+    "Keep the rows with the city Delhi.",
+    "Show the order id and the name."
+   ],
+   "why": "The JOIN brings the city into each row. After that `WHERE` works as always.",
+   "tests": [
+    [
+     [
+      3,
+      "Ravi"
+     ],
+     [
+      7,
+      "Ravi"
+     ],
+     [
+      8,
+      "Kabir"
+     ]
+    ],
+    [
+     [
+      1,
+      "Priya"
+     ],
+     [
+      2,
+      "Priya"
+     ],
+     [
+      8,
+      "Bela"
+     ],
+     [
+      9,
+      "Priya"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT orders.id, customers.name\nFROM orders\nJOIN customers ON customers.id = orders.customer_id\nWHERE customers.city = 'Delhi';"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You show the orders of all cities. Add a `WHERE` line with the city.",
+     [
+      [
+       [
+        1,
+        "Asha"
+       ],
+       [
+        2,
+        "Asha"
+       ],
+       [
+        3,
+        "Ravi"
+       ],
+       [
+        4,
+        "Meera"
+       ],
+       [
+        5,
+        "Meera"
+       ],
+       [
+        6,
+        "John"
+       ],
+       [
+        7,
+        "Ravi"
+       ],
+       [
+        8,
+        "Kabir"
+       ]
+      ],
+      [
+       [
+        1,
+        "Priya"
+       ],
+       [
+        2,
+        "Priya"
+       ],
+       [
+        3,
+        "Sunil"
+       ],
+       [
+        4,
+        "Divya"
+       ],
+       [
+        5,
+        "Rahul"
+       ],
+       [
+        6,
+        "Rahul"
+       ],
+       [
+        7,
+        "Sunil"
+       ],
+       [
+        8,
+        "Bela"
+       ],
+       [
+        9,
+        "Priya"
+       ]
+      ]
+     ]
+    ],
+    [
+     "The names do not belong to these orders. Compare `customers.id` with `orders.customer_id`.",
+     [
+      [
+       [
+        2,
+        "Ravi"
+       ],
+       [
+        6,
+        "Kabir"
+       ]
+      ],
+      [
+       [
+        2,
+        "Priya"
+       ],
+       [
+        7,
+        "Bela"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "three-newest-orders",
+   "level": "easy",
+   "name": "The three newest orders",
+   "teaches": "Sort and cut a joined table.",
+   "story": "The owner wants to see what was sold last. Show the three newest orders, the newest first. The columns are: the order date, the name of the product.",
+   "because": "The last order was a bag on 20 June. Before that came a lunch box on 15 June and pens on 3 June.",
+   "think": "Where do `ORDER BY` and `LIMIT` stand when there is a JOIN?",
+   "hints": [
+    "Join `orders` with `products` first.",
+    "A date such as `2025-06-20` can be sorted like text. Newest first needs `DESC`.",
+    "End with `ORDER BY orders.order_date DESC` and `LIMIT 3`."
+   ],
+   "plan": [
+    "Connect orders and products.",
+    "Sort by date, newest first.",
+    "Keep three rows."
+   ],
+   "why": "The JOIN makes one table out of two. Sorting and cutting come after it, as in a normal query.",
+   "tests": [
+    [
+     [
+      "2025-06-20",
+      "Bag"
+     ],
+     [
+      "2025-06-15",
+      "Lunch box"
+     ],
+     [
+      "2025-06-03",
+      "Pen"
+     ]
+    ],
+    [
+     [
+      "2025-07-01",
+      "Plate"
+     ],
+     [
+      "2025-06-30",
+      "Suitcase"
+     ],
+     [
+      "2025-06-09",
+      "Plate"
+     ]
+    ]
+   ],
+   "ordered": true,
+   "after": "",
+   "answer": {
+    "sql": "SELECT orders.order_date, products.name\nFROM orders\nJOIN products ON products.id = orders.product_id\nORDER BY orders.order_date DESC\nLIMIT 3;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You show the oldest orders. Write `DESC` after the date to turn the order around.",
+     [
+      [
+       [
+        "2025-05-01",
+        "Pen"
+       ],
+       [
+        "2025-05-02",
+        "Bag"
+       ],
+       [
+        "2025-05-02",
+        "Notebook"
+       ]
+      ],
+      [
+       [
+        "2025-04-28",
+        "Suitcase"
+       ],
+       [
+        "2025-05-03",
+        "Marker"
+       ],
+       [
+        "2025-05-03",
+        "Pan"
+       ]
+      ]
+     ]
+    ],
+    [
+     "The order is right, but you show all orders. Cut the list with `LIMIT 3`.",
+     [
+      [
+       [
+        "2025-06-20",
+        "Bag"
+       ],
+       [
+        "2025-06-15",
+        "Lunch box"
+       ],
+       [
+        "2025-06-03",
+        "Pen"
+       ],
+       [
+        "2025-06-01",
+        "Lunch box"
+       ],
+       [
+        "2025-05-10",
+        "Notebook"
+       ],
+       [
+        "2025-05-02",
+        "Bag"
+       ],
+       [
+        "2025-05-02",
+        "Notebook"
+       ],
+       [
+        "2025-05-01",
+        "Pen"
+       ]
+      ],
+      [
+       [
+        "2025-07-01",
+        "Plate"
+       ],
+       [
+        "2025-06-30",
+        "Suitcase"
+       ],
+       [
+        "2025-06-09",
+        "Plate"
+       ],
+       [
+        "2025-06-02",
+        "Marker"
+       ],
+       [
+        "2025-06-02",
+        "Map"
+       ],
+       [
+        "2025-05-21",
+        "Plate"
+       ],
+       [
+        "2025-05-03",
+        "Marker"
+       ],
+       [
+        "2025-05-03",
+        "Pan"
+       ],
+       [
+        "2025-04-28",
+        "Suitcase"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "every-customer",
+   "level": "easy",
+   "name": "Nobody is left out",
+   "teaches": "LEFT JOIN keeps rows without a partner.",
+   "story": "Make a list of all customers with the ids of their orders. A customer with two orders has two rows. A customer without an order must be in the list too, with NULL as order id. The columns are: the name of the customer, the id of the order.",
+   "because": "Zoya has never ordered. She stays in the list, and her order id is NULL.",
+   "think": "Which table must stay complete? That one comes first.",
+   "hints": [
+    "A normal `JOIN` drops customers without an order.",
+    "Start with `FROM customers`.",
+    "Go on with `LEFT JOIN orders ON orders.customer_id = customers.id`."
+   ],
+   "plan": [
+    "Take all customers.",
+    "Put their orders beside them.",
+    "Keep customers without an order."
+   ],
+   "why": "`LEFT JOIN` never drops a row of the first table. If there is no partner, the other columns are filled with NULL.",
+   "tests": [
+    [
+     [
+      "Asha",
+      1
+     ],
+     [
+      "Asha",
+      2
+     ],
+     [
+      "Ravi",
+      3
+     ],
+     [
+      "Ravi",
+      7
+     ],
+     [
+      "Meera",
+      4
+     ],
+     [
+      "Meera",
+      5
+     ],
+     [
+      "John",
+      6
+     ],
+     [
+      "Zoya",
+      null
+     ],
+     [
+      "Kabir",
+      8
+     ]
+    ],
+    [
+     [
+      "Sunil",
+      3
+     ],
+     [
+      "Sunil",
+      7
+     ],
+     [
+      "Priya",
+      1
+     ],
+     [
+      "Priya",
+      2
+     ],
+     [
+      "Priya",
+      9
+     ],
+     [
+      "Omar",
+      null
+     ],
+     [
+      "Divya",
+      4
+     ],
+     [
+      "Rahul",
+      5
+     ],
+     [
+      "Rahul",
+      6
+     ],
+     [
+      "Tara",
+      null
+     ],
+     [
+      "Bela",
+      8
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT customers.name, orders.id\nFROM customers\nLEFT JOIN orders ON orders.customer_id = customers.id;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "A customer is missing. `JOIN` drops everybody without an order. Use `LEFT JOIN`.",
+     [
+      [
+       [
+        "Asha",
+        1
+       ],
+       [
+        "Asha",
+        2
+       ],
+       [
+        "Ravi",
+        3
+       ],
+       [
+        "Meera",
+        4
+       ],
+       [
+        "Meera",
+        5
+       ],
+       [
+        "John",
+        6
+       ],
+       [
+        "Ravi",
+        7
+       ],
+       [
+        "Kabir",
+        8
+       ]
+      ],
+      [
+       [
+        "Priya",
+        1
+       ],
+       [
+        "Priya",
+        2
+       ],
+       [
+        "Sunil",
+        3
+       ],
+       [
+        "Divya",
+        4
+       ],
+       [
+        "Rahul",
+        5
+       ],
+       [
+        "Rahul",
+        6
+       ],
+       [
+        "Sunil",
+        7
+       ],
+       [
+        "Bela",
+        8
+       ],
+       [
+        "Priya",
+        9
+       ]
+      ]
+     ]
+    ],
+    [
+     "You compared the order number with the customer number. Use `orders.customer_id`.",
+     [
+      [
+       [
+        "Asha",
+        1
+       ],
+       [
+        "Ravi",
+        2
+       ],
+       [
+        "Meera",
+        3
+       ],
+       [
+        "John",
+        4
+       ],
+       [
+        "Zoya",
+        5
+       ],
+       [
+        "Kabir",
+        6
+       ]
+      ],
+      [
+       [
+        "Sunil",
+        1
+       ],
+       [
+        "Priya",
+        2
+       ],
+       [
+        "Omar",
+        3
+       ],
+       [
+        "Divya",
+        4
+       ],
+       [
+        "Rahul",
+        5
+       ],
+       [
+        "Tara",
+        6
+       ],
+       [
+        "Bela",
+        7
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "never-ordered",
+   "level": "medium",
+   "name": "Who never ordered?",
+   "teaches": "Find rows that have no partner.",
+   "story": "The shop wants to send a coupon to customers who have no order yet. Show their names.",
+   "because": "All customers have at least one order, only Zoya has none.",
+   "think": "What stands in `orders.id` when a customer has no order?",
+   "hints": [
+    "Start with the list of the last problem: all customers with a `LEFT JOIN`.",
+    "A customer without an order has NULL in all columns of `orders`.",
+    "Add `WHERE orders.id IS NULL`."
+   ],
+   "plan": [
+    "Take all customers and put their orders beside them.",
+    "Keep only rows where the order is missing.",
+    "Show the name."
+   ],
+   "why": "`LEFT JOIN` fills missing orders with NULL. So NULL in `orders.id` means: this customer has no order.",
+   "tests": [
+    [
+     [
+      "Zoya"
+     ]
+    ],
+    [
+     [
+      "Omar"
+     ],
+     [
+      "Tara"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT customers.name\nFROM customers\nLEFT JOIN orders ON orders.customer_id = customers.id\nWHERE orders.id IS NULL;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You show the customers who do have orders. Turn the condition around: `IS NULL`.",
+     [
+      [
+       [
+        "Asha"
+       ],
+       [
+        "Asha"
+       ],
+       [
+        "Ravi"
+       ],
+       [
+        "Meera"
+       ],
+       [
+        "Meera"
+       ],
+       [
+        "John"
+       ],
+       [
+        "Ravi"
+       ],
+       [
+        "Kabir"
+       ]
+      ],
+      [
+       [
+        "Priya"
+       ],
+       [
+        "Priya"
+       ],
+       [
+        "Sunil"
+       ],
+       [
+        "Divya"
+       ],
+       [
+        "Rahul"
+       ],
+       [
+        "Rahul"
+       ],
+       [
+        "Sunil"
+       ],
+       [
+        "Bela"
+       ],
+       [
+        "Priya"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Your result is empty. `JOIN` has already dropped the customers without an order. Use `LEFT JOIN`.",
+     [
+      [],
+      []
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "orders-per-customer",
+   "level": "medium",
+   "name": "Count the orders of everybody",
+   "teaches": "Count after a LEFT JOIN, and get a real 0.",
+   "story": "Show every customer and how many orders they have. Somebody without an order gets a 0. The columns are: the name, the number of orders.",
+   "because": "Asha has the orders 1 and 2, so she gets 2. Zoya has no order and gets 0.",
+   "think": "Zoya still has one row after the LEFT JOIN. How do you avoid counting it?",
+   "hints": [
+    "Use `LEFT JOIN` so that nobody is dropped.",
+    "Make one group for each customer with `GROUP BY`.",
+    "Count with `COUNT(orders.id)`. It does not count NULL."
+   ],
+   "plan": [
+    "Take all customers with their orders.",
+    "Make one group for each customer.",
+    "Count the order ids in each group."
+   ],
+   "why": "`COUNT(orders.id)` skips NULL, so a customer without an order gets 0.",
+   "tests": [
+    [
+     [
+      "Asha",
+      2
+     ],
+     [
+      "Ravi",
+      2
+     ],
+     [
+      "Meera",
+      2
+     ],
+     [
+      "John",
+      1
+     ],
+     [
+      "Zoya",
+      0
+     ],
+     [
+      "Kabir",
+      1
+     ]
+    ],
+    [
+     [
+      "Sunil",
+      2
+     ],
+     [
+      "Priya",
+      3
+     ],
+     [
+      "Omar",
+      0
+     ],
+     [
+      "Divya",
+      1
+     ],
+     [
+      "Rahul",
+      2
+     ],
+     [
+      "Tara",
+      0
+     ],
+     [
+      "Bela",
+      1
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT customers.name, COUNT(orders.id)\nFROM customers\nLEFT JOIN orders ON orders.customer_id = customers.id\nGROUP BY customers.id, customers.name;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "A customer without an order gets 1 from you. `COUNT(*)` also counts the row that is filled with NULL. Count `orders.id`.",
+     [
+      [
+       [
+        "Asha",
+        2
+       ],
+       [
+        "Ravi",
+        2
+       ],
+       [
+        "Meera",
+        2
+       ],
+       [
+        "John",
+        1
+       ],
+       [
+        "Zoya",
+        1
+       ],
+       [
+        "Kabir",
+        1
+       ]
+      ],
+      [
+       [
+        "Sunil",
+        2
+       ],
+       [
+        "Priya",
+        3
+       ],
+       [
+        "Omar",
+        1
+       ],
+       [
+        "Divya",
+        1
+       ],
+       [
+        "Rahul",
+        2
+       ],
+       [
+        "Tara",
+        1
+       ],
+       [
+        "Bela",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "Customers without an order are missing. They should be there with a 0. Use `LEFT JOIN`.",
+     [
+      [
+       [
+        "Asha",
+        2
+       ],
+       [
+        "Ravi",
+        2
+       ],
+       [
+        "Meera",
+        2
+       ],
+       [
+        "John",
+        1
+       ],
+       [
+        "Kabir",
+        1
+       ]
+      ],
+      [
+       [
+        "Sunil",
+        2
+       ],
+       [
+        "Priya",
+        3
+       ],
+       [
+        "Divya",
+        1
+       ],
+       [
+        "Rahul",
+        2
+       ],
+       [
+        "Bela",
+        1
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "who-bought-what",
+   "level": "medium",
+   "name": "Who bought what?",
+   "teaches": "Join three tables.",
+   "story": "Turn the numbers in `orders` into words. Show for every order: the name of the customer, the name of the product, the quantity.",
+   "because": "Order 1 belongs to customer 1 and product 1. That is Asha and the pen, 5 pieces.",
+   "think": "`orders` stands in the middle. Which two numbers does it hold?",
+   "hints": [
+    "Start with `orders`, because it knows both the customer and the product.",
+    "Write two `JOIN` lines, each with its own `ON`.",
+    "The second one is `JOIN products ON products.id = orders.product_id`."
+   ],
+   "plan": [
+    "Take the orders.",
+    "Put the customer beside each order.",
+    "Put the product beside it too.",
+    "Show both names and the quantity."
+   ],
+   "why": "Each `JOIN` adds the columns of one more table to the same row.",
+   "tests": [
+    [
+     [
+      "Asha",
+      "Pen",
+      5
+     ],
+     [
+      "Asha",
+      "Bag",
+      1
+     ],
+     [
+      "Ravi",
+      "Notebook",
+      3
+     ],
+     [
+      "Meera",
+      "Notebook",
+      2
+     ],
+     [
+      "Meera",
+      "Lunch box",
+      1
+     ],
+     [
+      "John",
+      "Pen",
+      10
+     ],
+     [
+      "Ravi",
+      "Lunch box",
+      2
+     ],
+     [
+      "Kabir",
+      "Bag",
+      1
+     ]
+    ],
+    [
+     [
+      "Priya",
+      "Suitcase",
+      1
+     ],
+     [
+      "Priya",
+      "Marker",
+      4
+     ],
+     [
+      "Sunil",
+      "Pan",
+      1
+     ],
+     [
+      "Divya",
+      "Plate",
+      6
+     ],
+     [
+      "Rahul",
+      "Marker",
+      10
+     ],
+     [
+      "Rahul",
+      "Map",
+      1
+     ],
+     [
+      "Sunil",
+      "Plate",
+      2
+     ],
+     [
+      "Bela",
+      "Suitcase",
+      2
+     ],
+     [
+      "Priya",
+      "Plate",
+      1
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT customers.name, products.name, orders.quantity\nFROM orders\nJOIN customers ON customers.id = orders.customer_id\nJOIN products ON products.id = orders.product_id;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The products are wrong. You used the customer number to look for a product. Use `orders.product_id`.",
+     [
+      [
+       [
+        "Asha",
+        "Pen",
+        5
+       ],
+       [
+        "Asha",
+        "Pen",
+        1
+       ],
+       [
+        "Ravi",
+        "Notebook",
+        3
+       ],
+       [
+        "Meera",
+        "Bag",
+        2
+       ],
+       [
+        "Meera",
+        "Bag",
+        1
+       ],
+       [
+        "John",
+        "Bottle",
+        10
+       ],
+       [
+        "Ravi",
+        "Notebook",
+        2
+       ],
+       [
+        "Kabir",
+        "Umbrella",
+        1
+       ]
+      ],
+      [
+       [
+        "Priya",
+        "Marker",
+        1
+       ],
+       [
+        "Priya",
+        "Marker",
+        4
+       ],
+       [
+        "Sunil",
+        "Pencil",
+        1
+       ],
+       [
+        "Divya",
+        "Plate",
+        6
+       ],
+       [
+        "Rahul",
+        "Pan",
+        10
+       ],
+       [
+        "Rahul",
+        "Pan",
+        1
+       ],
+       [
+        "Sunil",
+        "Pencil",
+        2
+       ],
+       [
+        "Bela",
+        "Eraser",
+        2
+       ],
+       [
+        "Priya",
+        "Marker",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "The rows are right, but the columns are in the wrong order. The customer comes first.",
+     [
+      [
+       [
+        "Pen",
+        "Asha",
+        5
+       ],
+       [
+        "Bag",
+        "Asha",
+        1
+       ],
+       [
+        "Notebook",
+        "Ravi",
+        3
+       ],
+       [
+        "Notebook",
+        "Meera",
+        2
+       ],
+       [
+        "Lunch box",
+        "Meera",
+        1
+       ],
+       [
+        "Pen",
+        "John",
+        10
+       ],
+       [
+        "Lunch box",
+        "Ravi",
+        2
+       ],
+       [
+        "Bag",
+        "Kabir",
+        1
+       ]
+      ],
+      [
+       [
+        "Suitcase",
+        "Priya",
+        1
+       ],
+       [
+        "Marker",
+        "Priya",
+        4
+       ],
+       [
+        "Pan",
+        "Sunil",
+        1
+       ],
+       [
+        "Plate",
+        "Divya",
+        6
+       ],
+       [
+        "Marker",
+        "Rahul",
+        10
+       ],
+       [
+        "Map",
+        "Rahul",
+        1
+       ],
+       [
+        "Plate",
+        "Sunil",
+        2
+       ],
+       [
+        "Suitcase",
+        "Bela",
+        2
+       ],
+       [
+        "Plate",
+        "Priya",
+        1
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "my-manager",
+   "level": "medium",
+   "name": "Who is my manager?",
+   "teaches": "Join a table with itself.",
+   "story": "In `staff`, the column `manager_id` holds the `id` of another person in the same table: the manager. Show the name of each person and the name of their manager. Leave out the person who has no manager.",
+   "because": "Lata has `manager_id` 4. The person with the id 4 is David, so he is her manager.",
+   "think": "Imagine two copies of the staff list on your table. What do you look up in the second copy?",
+   "hints": [
+    "Use the table twice and give it two names: `staff AS worker` and `staff AS boss`.",
+    "The boss is the person whose `id` stands in the `manager_id` of the worker.",
+    "Write `JOIN staff AS boss ON boss.id = worker.manager_id`."
+   ],
+   "plan": [
+    "Take the staff list as workers.",
+    "Take the same list again as bosses.",
+    "Connect them with the manager number.",
+    "Show both names."
+   ],
+   "why": "With two names, the database treats the table like two separate lists.",
+   "tests": [
+    [
+     [
+      "Arjun",
+      "Neha"
+     ],
+     [
+      "Fatima",
+      "Neha"
+     ],
+     [
+      "David",
+      "Neha"
+     ],
+     [
+      "Lata",
+      "David"
+     ],
+     [
+      "Imran",
+      "Fatima"
+     ]
+    ],
+    [
+     [
+      "Sana",
+      "Anil"
+     ],
+     [
+      "Vijay",
+      "Anil"
+     ],
+     [
+      "Rosy",
+      "Vijay"
+     ],
+     [
+      "Karan",
+      "Anil"
+     ],
+     [
+      "Mina",
+      "Karan"
+     ],
+     [
+      "Dev",
+      "Vijay"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT worker.name, boss.name\nFROM staff AS worker\nJOIN staff AS boss ON boss.id = worker.manager_id;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You turned it around: the manager stands on the left. Look for the boss whose `id` is in `worker.manager_id`.",
+     [
+      [
+       [
+        "Neha",
+        "Arjun"
+       ],
+       [
+        "Neha",
+        "Fatima"
+       ],
+       [
+        "Neha",
+        "David"
+       ],
+       [
+        "David",
+        "Lata"
+       ],
+       [
+        "Fatima",
+        "Imran"
+       ]
+      ],
+      [
+       [
+        "Anil",
+        "Sana"
+       ],
+       [
+        "Anil",
+        "Vijay"
+       ],
+       [
+        "Vijay",
+        "Rosy"
+       ],
+       [
+        "Anil",
+        "Karan"
+       ],
+       [
+        "Karan",
+        "Mina"
+       ],
+       [
+        "Vijay",
+        "Dev"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You also show the person without a manager. The story leaves this person out, so use a normal `JOIN`.",
+     [
+      [
+       [
+        "Neha",
+        null
+       ],
+       [
+        "Arjun",
+        "Neha"
+       ],
+       [
+        "Fatima",
+        "Neha"
+       ],
+       [
+        "David",
+        "Neha"
+       ],
+       [
+        "Lata",
+        "David"
+       ],
+       [
+        "Imran",
+        "Fatima"
+       ]
+      ],
+      [
+       [
+        "Anil",
+        null
+       ],
+       [
+        "Sana",
+        "Anil"
+       ],
+       [
+        "Vijay",
+        "Anil"
+       ],
+       [
+        "Rosy",
+        "Vijay"
+       ],
+       [
+        "Karan",
+        "Anil"
+       ],
+       [
+        "Mina",
+        "Karan"
+       ],
+       [
+        "Dev",
+        "Vijay"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "kitchen-buyers",
+   "level": "medium",
+   "name": "Kitchen buyers",
+   "teaches": "Three tables, a filter, and every name once.",
+   "story": "Which customers have bought something from the category `Kitchen`? Show their names. A customer who bought two kitchen things must be there only once.",
+   "because": "Meera and Ravi bought a lunch box. Nobody bought a bottle.",
+   "think": "The names are in `customers` and the category is in `products`. Which table connects them?",
+   "hints": [
+    "Join all three tables, with `orders` in the middle.",
+    "Keep the rows with `products.category = 'Kitchen'`.",
+    "Write `SELECT DISTINCT customers.name` so that each name comes once."
+   ],
+   "plan": [
+    "Connect customers, orders and products.",
+    "Keep the kitchen products.",
+    "Show each name once."
+   ],
+   "why": "The JOIN gives one row for each order, so a name can come twice. `DISTINCT` keeps one of them.",
+   "tests": [
+    [
+     [
+      "Meera"
+     ],
+     [
+      "Ravi"
+     ]
+    ],
+    [
+     [
+      "Sunil"
+     ],
+     [
+      "Divya"
+     ],
+     [
+      "Priya"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT DISTINCT customers.name\nFROM customers\nJOIN orders ON orders.customer_id = customers.id\nJOIN products ON products.id = orders.product_id\nWHERE products.category = 'Kitchen';"
+   },
+   "start": {},
+   "slips": [
+    [
+     "It works for this shop, but a customer with two kitchen orders comes twice. Add `DISTINCT`.",
+     [
+      [
+       [
+        "Meera"
+       ],
+       [
+        "Ravi"
+       ]
+      ],
+      [
+       [
+        "Sunil"
+       ],
+       [
+        "Divya"
+       ],
+       [
+        "Sunil"
+       ],
+       [
+        "Priya"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Your result is empty. Inside quotes, big and small letters are different. The category is written `Kitchen`.",
+     [
+      [],
+      []
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "same-city-pairs",
+   "level": "hard",
+   "name": "Share a taxi",
+   "teaches": "Build pairs, and show each pair once.",
+   "story": "Two customers from the same city could share a taxi. Show all pairs of customers who live in the same city. Each pair comes only once, and the customer with the smaller id stands first. The columns are: the first name, the second name.",
+   "because": "Asha and Meera live in Pune, Ravi and Kabir in Delhi. John is alone in Chennai, and the city of Zoya is not known.",
+   "think": "If you only compare the cities, Asha is also a pair with herself. Which extra condition stops that?",
+   "hints": [
+    "Join `customers` with itself and use two names, such as `a` and `b`.",
+    "The cities must be equal: `a.city = b.city`.",
+    "Add `AND a.id < b.id`. Then nobody meets themselves, and no pair comes twice."
+   ],
+   "plan": [
+    "Take the customers twice.",
+    "Connect people with the same city.",
+    "Keep a pair only if the first id is smaller."
+   ],
+   "why": "From Asha and Meera you could build two pairs. Only one of them has the smaller id in front.",
+   "tests": [
+    [
+     [
+      "Asha",
+      "Meera"
+     ],
+     [
+      "Ravi",
+      "Kabir"
+     ]
+    ],
+    [
+     [
+      "Sunil",
+      "Divya"
+     ],
+     [
+      "Priya",
+      "Bela"
+     ],
+     [
+      "Rahul",
+      "Tara"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT a.name, b.name\nFROM customers AS a\nJOIN customers AS b ON a.city = b.city AND a.id < b.id;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "Every pair comes twice, once in each direction. Use `<` in place of `<>`.",
+     [
+      [
+       [
+        "Asha",
+        "Meera"
+       ],
+       [
+        "Ravi",
+        "Kabir"
+       ],
+       [
+        "Meera",
+        "Asha"
+       ],
+       [
+        "Kabir",
+        "Ravi"
+       ]
+      ],
+      [
+       [
+        "Sunil",
+        "Divya"
+       ],
+       [
+        "Priya",
+        "Bela"
+       ],
+       [
+        "Divya",
+        "Sunil"
+       ],
+       [
+        "Rahul",
+        "Tara"
+       ],
+       [
+        "Tara",
+        "Rahul"
+       ],
+       [
+        "Bela",
+        "Priya"
+       ]
+      ]
+     ]
+    ],
+    [
+     "People are in a pair with themselves. The ids must not be equal, so use `<`.",
+     [
+      [
+       [
+        "Asha",
+        "Asha"
+       ],
+       [
+        "Asha",
+        "Meera"
+       ],
+       [
+        "Ravi",
+        "Kabir"
+       ],
+       [
+        "Ravi",
+        "Ravi"
+       ],
+       [
+        "Meera",
+        "Meera"
+       ],
+       [
+        "John",
+        "John"
+       ],
+       [
+        "Kabir",
+        "Kabir"
+       ]
+      ],
+      [
+       [
+        "Sunil",
+        "Divya"
+       ],
+       [
+        "Sunil",
+        "Sunil"
+       ],
+       [
+        "Priya",
+        "Bela"
+       ],
+       [
+        "Priya",
+        "Priya"
+       ],
+       [
+        "Divya",
+        "Divya"
+       ],
+       [
+        "Rahul",
+        "Rahul"
+       ],
+       [
+        "Rahul",
+        "Tara"
+       ],
+       [
+        "Tara",
+        "Tara"
+       ],
+       [
+        "Bela",
+        "Bela"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "paid-like-the-boss",
+   "level": "hard",
+   "name": "Paid like the manager",
+   "teaches": "Compare a row with its partner row.",
+   "story": "Who earns as much as their own manager, or even more? Show the name of the person and the name of the manager.",
+   "because": "Lata earns 28000 and her manager David earns 28000 too. Everybody else earns less than their manager.",
+   "think": "After you put the manager beside each person, which two salaries do you compare?",
+   "hints": [
+    "Join `staff` with itself, as in the problem about managers.",
+    "Now each row holds two salaries: `worker.salary` and `boss.salary`.",
+    "Add `WHERE worker.salary >= boss.salary`."
+   ],
+   "plan": [
+    "Put the manager beside each person.",
+    "Compare the two salaries.",
+    "Show both names."
+   ],
+   "why": "The self join brings two people into one row, and values in one row are easy to compare.",
+   "tests": [
+    [
+     [
+      "Lata",
+      "David"
+     ]
+    ],
+    [
+     [
+      "Rosy",
+      "Vijay"
+     ],
+     [
+      "Dev",
+      "Vijay"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT worker.name, boss.name\nFROM staff AS worker\nJOIN staff AS boss ON boss.id = worker.manager_id\nWHERE worker.salary >= boss.salary;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "People who earn exactly the same are missing. As much as the manager counts too, so use `>=`.",
+     [
+      [],
+      [
+       [
+        "Rosy",
+        "Vijay"
+       ],
+       [
+        "Dev",
+        "Vijay"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You compared in the wrong direction. The salary of the worker must be the bigger one or equal.",
+     [
+      [
+       [
+        "Arjun",
+        "Neha"
+       ],
+       [
+        "Fatima",
+        "Neha"
+       ],
+       [
+        "David",
+        "Neha"
+       ],
+       [
+        "Lata",
+        "David"
+       ],
+       [
+        "Imran",
+        "Fatima"
+       ]
+      ],
+      [
+       [
+        "Sana",
+        "Anil"
+       ],
+       [
+        "Vijay",
+        "Anil"
+       ],
+       [
+        "Karan",
+        "Anil"
+       ],
+       [
+        "Mina",
+        "Karan"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "june-orders-per-product",
+   "level": "hard",
+   "name": "How did June go?",
+   "teaches": "A condition in ON is not the same as in WHERE.",
+   "story": "Show every product and how many orders it had in June 2025 (from `2025-06-01` to `2025-06-30`). Products without an order in June must be in the list with 0. The columns are: the name of the product, the number of orders.",
+   "because": "In June the lunch box was ordered on the 1st and on the 15th, so it gets 2. The notebook was ordered only in May, so it gets 0.",
+   "think": "The notebook has orders, but none in June. What happens to it if you ask for June in `WHERE`?",
+   "hints": [
+    "Start with `products` and use `LEFT JOIN orders`.",
+    "Put the dates into the `ON` part with `AND`, not into `WHERE`.",
+    "The rest is `GROUP BY` for each product and `COUNT(orders.id)`."
+   ],
+   "plan": [
+    "Take all products.",
+    "Put only the orders of June beside them.",
+    "Make one group for each product.",
+    "Count the order ids."
+   ],
+   "why": "A condition in `ON` decides who is a partner. A product without a partner still stays. A condition in `WHERE` would throw the whole row away.",
+   "tests": [
+    [
+     [
+      "Pen",
+      1
+     ],
+     [
+      "Notebook",
+      0
+     ],
+     [
+      "Bag",
+      1
+     ],
+     [
+      "Bottle",
+      0
+     ],
+     [
+      "Lunch box",
+      2
+     ],
+     [
+      "Umbrella",
+      0
+     ]
+    ],
+    [
+     [
+      "Pencil",
+      0
+     ],
+     [
+      "Marker",
+      1
+     ],
+     [
+      "Suitcase",
+      1
+     ],
+     [
+      "Plate",
+      1
+     ],
+     [
+      "Pan",
+      0
+     ],
+     [
+      "Map",
+      1
+     ],
+     [
+      "Eraser",
+      0
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT products.name, COUNT(orders.id)\nFROM products\nLEFT JOIN orders ON orders.product_id = products.id\n    AND orders.order_date BETWEEN '2025-06-01' AND '2025-06-30'\nGROUP BY products.id, products.name;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "Products without an order in June are missing. `WHERE` throws them away after the join. Put the dates into `ON`.",
+     [
+      [
+       [
+        "Pen",
+        1
+       ],
+       [
+        "Bag",
+        1
+       ],
+       [
+        "Lunch box",
+        2
+       ]
+      ],
+      [
+       [
+        "Marker",
+        1
+       ],
+       [
+        "Suitcase",
+        1
+       ],
+       [
+        "Plate",
+        1
+       ],
+       [
+        "Map",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "You never get a 0. `COUNT(*)` also counts the row with NULL. Count `orders.id`.",
+     [
+      [
+       [
+        "Pen",
+        1
+       ],
+       [
+        "Notebook",
+        1
+       ],
+       [
+        "Bag",
+        1
+       ],
+       [
+        "Bottle",
+        1
+       ],
+       [
+        "Lunch box",
+        2
+       ],
+       [
+        "Umbrella",
+        1
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        1
+       ],
+       [
+        "Marker",
+        1
+       ],
+       [
+        "Suitcase",
+        1
+       ],
+       [
+        "Plate",
+        1
+       ],
+       [
+        "Pan",
+        1
+       ],
+       [
+        "Map",
+        1
+       ],
+       [
+        "Eraser",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "You count the orders of all months. Only June is asked.",
+     [
+      [
+       [
+        "Pen",
+        2
+       ],
+       [
+        "Notebook",
+        2
+       ],
+       [
+        "Bag",
+        2
+       ],
+       [
+        "Bottle",
+        0
+       ],
+       [
+        "Lunch box",
+        2
+       ],
+       [
+        "Umbrella",
+        0
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        0
+       ],
+       [
+        "Marker",
+        2
+       ],
+       [
+        "Suitcase",
+        2
+       ],
+       [
+        "Plate",
+        3
+       ],
+       [
+        "Pan",
+        1
+       ],
+       [
+        "Map",
+        1
+       ],
+       [
+        "Eraser",
+        0
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "big-spenders",
+   "level": "hard",
+   "name": "The big spenders",
+   "teaches": "Three tables, groups, and a filter on the groups.",
+   "story": "Which customers have spent more than 500 rupees in total? One order is worth price times quantity. Show the name and the total, the biggest total first.",
+   "because": "Ravi bought 3 notebooks for 135 and 2 lunch boxes for 700. That makes 835. Meera has 440 and John 100, which is not enough.",
+   "think": "You know the total only after you have made the groups. Which word filters groups?",
+   "hints": [
+    "Join the three tables and make one group for each customer.",
+    "The total is `SUM(products.price * orders.quantity)`.",
+    "Filter the groups with `HAVING` and the same sum, then sort with `DESC`."
+   ],
+   "plan": [
+    "Connect all three tables.",
+    "Make one group for each customer.",
+    "Add up price times quantity.",
+    "Keep totals over 500 and sort them."
+   ],
+   "why": "`WHERE` looks at single rows. `HAVING` comes after the groups are made, so it can look at the total.",
+   "tests": [
+    [
+     [
+      "Ravi",
+      835
+     ],
+     [
+      "Asha",
+      700
+     ],
+     [
+      "Kabir",
+      650
+     ]
+    ],
+    [
+     [
+      "Bela",
+      4800
+     ],
+     [
+      "Priya",
+      2640
+     ],
+     [
+      "Sunil",
+      1140
+     ],
+     [
+      "Divya",
+      720
+     ]
+    ]
+   ],
+   "ordered": true,
+   "after": "",
+   "answer": {
+    "sql": "SELECT customers.name, SUM(products.price * orders.quantity) AS total\nFROM orders\nJOIN customers ON customers.id = orders.customer_id\nJOIN products ON products.id = orders.product_id\nGROUP BY customers.id, customers.name\nHAVING SUM(products.price * orders.quantity) > 500\nORDER BY total DESC;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "Your totals are wrong. You added the prices, but not times the quantity.",
+     [
+      [
+       [
+        "Asha",
+        660
+       ],
+       [
+        "Kabir",
+        650
+       ],
+       [
+        "Ravi",
+        395
+       ]
+      ],
+      [
+       [
+        "Priya",
+        2550
+       ],
+       [
+        "Bela",
+        2400
+       ],
+       [
+        "Sunil",
+        1020
+       ],
+       [
+        "Divya",
+        120
+       ]
+      ]
+     ]
+    ],
+    [
+     "You also show customers with 500 or less. Filter the groups with `HAVING`.",
+     [
+      [
+       [
+        "Ravi",
+        835
+       ],
+       [
+        "Asha",
+        700
+       ],
+       [
+        "Kabir",
+        650
+       ],
+       [
+        "Meera",
+        440
+       ],
+       [
+        "John",
+        100
+       ]
+      ],
+      [
+       [
+        "Bela",
+        4800
+       ],
+       [
+        "Priya",
+        2640
+       ],
+       [
+        "Sunil",
+        1140
+       ],
+       [
+        "Divya",
+        720
+       ],
+       [
+        "Rahul",
+        380
+       ]
+      ]
+     ]
+    ],
+    [
+     "The smallest total is on top. Add `DESC`.",
+     [
+      [
+       [
+        "Kabir",
+        650
+       ],
+       [
+        "Asha",
+        700
+       ],
+       [
+        "Ravi",
+        835
+       ]
+      ],
+      [
+       [
+        "Divya",
+        720
+       ],
+       [
+        "Sunil",
+        1140
+       ],
+       [
+        "Priya",
+        2640
+       ],
+       [
+        "Bela",
+        4800
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "city-report",
+   "level": "hard",
+   "name": "A report for each city",
+   "teaches": "Count two different things after one JOIN.",
+   "story": "Show for every city: the city, how many customers live there, and how many orders they placed. Customers without an order count as customers too. Leave out customers whose city is not known.",
+   "because": "Asha and Meera live in Pune. They are 2 customers and they have 2 orders each, which makes 4.",
+   "think": "Asha stands in two rows after the join. How do you count her only once?",
+   "hints": [
+    "Use `LEFT JOIN`, so that customers without an order are counted.",
+    "`COUNT(DISTINCT customers.id)` counts every customer once.",
+    "Put `WHERE customers.city IS NOT NULL` before `GROUP BY customers.city`."
+   ],
+   "plan": [
+    "Take all customers with a known city.",
+    "Put their orders beside them.",
+    "Make one group for each city.",
+    "Count different customers, then count orders."
+   ],
+   "why": "The join repeats a customer for each order. `DISTINCT` inside `COUNT` removes the repeats, and the orders are counted as they are.",
+   "tests": [
+    [
+     [
+      "Chennai",
+      1,
+      1
+     ],
+     [
+      "Delhi",
+      2,
+      3
+     ],
+     [
+      "Pune",
+      2,
+      4
+     ]
+    ],
+    [
+     [
+      "Delhi",
+      2,
+      4
+     ],
+     [
+      "Mumbai",
+      2,
+      3
+     ],
+     [
+      "Pune",
+      2,
+      2
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT customers.city, COUNT(DISTINCT customers.id), COUNT(orders.id)\nFROM customers\nLEFT JOIN orders ON orders.customer_id = customers.id\nWHERE customers.city IS NOT NULL\nGROUP BY customers.city;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You count a customer once for each order. Use `COUNT(DISTINCT customers.id)`.",
+     [
+      [
+       [
+        "Chennai",
+        1,
+        1
+       ],
+       [
+        "Delhi",
+        3,
+        3
+       ],
+       [
+        "Pune",
+        4,
+        4
+       ]
+      ],
+      [
+       [
+        "Delhi",
+        4,
+        4
+       ],
+       [
+        "Mumbai",
+        3,
+        3
+       ],
+       [
+        "Pune",
+        3,
+        2
+       ]
+      ]
+     ]
+    ],
+    [
+     "It works for this shop, but in another shop a customer without an order is not counted. Use `LEFT JOIN`.",
+     [
+      [
+       [
+        "Chennai",
+        1,
+        1
+       ],
+       [
+        "Delhi",
+        2,
+        3
+       ],
+       [
+        "Pune",
+        2,
+        4
+       ]
+      ],
+      [
+       [
+        "Delhi",
+        2,
+        4
+       ],
+       [
+        "Mumbai",
+        2,
+        3
+       ],
+       [
+        "Pune",
+        1,
+        2
+       ]
+      ]
+     ]
+    ],
+    [
+     "There is a row without a city. Leave it out with `IS NOT NULL`.",
+     [
+      [
+       [
+        null,
+        1,
+        0
+       ],
+       [
+        "Chennai",
+        1,
+        1
+       ],
+       [
+        "Delhi",
+        2,
+        3
+       ],
+       [
+        "Pune",
+        2,
+        4
+       ]
+      ],
+      [
+       [
+        null,
+        1,
+        0
+       ],
+       [
+        "Delhi",
+        2,
+        4
+       ],
+       [
+        "Mumbai",
+        2,
+        3
+       ],
+       [
+        "Pune",
+        2,
+        2
+       ]
+      ]
+     ]
+    ]
+   ]
+  }
+ ]
+}

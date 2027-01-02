@@ -1,0 +1,3470 @@
+{
+ "slug": "order",
+ "langs": [
+  "sql"
+ ],
+ "name": "Sort and limit",
+ "group": "First steps",
+ "words": "order by sort desc asc limit offset top first last page ranking kram",
+ "line": "ORDER BY sorts the rows of a result, and LIMIT keeps only the first ones.",
+ "picture": "After the exam the teacher sorts the papers: the highest marks on top. Two students have the same marks, so she puts these two in order of their names. Then she takes the first three papers from the pile for the prizes. Sorting is `ORDER BY`. Taking the first three is `LIMIT 3`.",
+ "idea": [
+  "Write `ORDER BY` and a column at the end of the query. Small values come first.",
+  "Add `DESC` after the column to get the big values first.",
+  "A second column after a comma decides when the first values are equal.",
+  "`LIMIT 3` keeps the first three rows. `OFFSET 2` jumps over two rows before that."
+ ],
+ "mistakes": [
+  [
+   "Using `LIMIT` without `ORDER BY`.",
+   "Sort first. Without an order, the first three rows can be any three rows."
+  ],
+  [
+   "Writing `ORDER BY` before `WHERE`.",
+   "First filter, then sort: `WHERE` comes before `ORDER BY`."
+  ],
+  [
+   "Thinking that `DESC` at the end works for all columns.",
+   "Write `DESC` after every column that should go from big to small."
+  ],
+  [
+   "Forgetting that two rows can have the same value.",
+   "Add a second column, such as the name, so that the order is always clear."
+  ]
+ ],
+ "doubts": [
+  [
+   "Can I sort by a column that I don't show?",
+   "Yes. `ORDER BY` can use any column of the table."
+  ],
+  [
+   "What is ASC?",
+   "It means from small to big. This is the normal way, so you don't have to write it."
+  ],
+  [
+   "How are texts sorted?",
+   "From A to Z, like in a phone contact list. Big letters come before small letters in SQLite."
+  ],
+  [
+   "How are dates sorted?",
+   "Dates like `2025-06-01` go from old to new. With `DESC` the newest comes first."
+  ],
+  [
+   "What happens if LIMIT is bigger than the table?",
+   "Nothing bad. You get all rows that exist."
+  ],
+  [
+   "What is OFFSET good for?",
+   "For pages. A shop shows 10 products per page. Page three jumps over the first 20 rows."
+  ]
+ ],
+ "notes": {
+  "sql": [
+   "The order of the parts is fixed: `SELECT`, `FROM`, `WHERE`, `ORDER BY`, `LIMIT`, `OFFSET`.",
+   "`DESC` belongs only to the column right before it. `ORDER BY price DESC, name` sorts the names from A to Z.",
+   "In SQLite missing values (NULL) count as the smallest, so they come first.",
+   "`abs(number)` gives the number without its minus sign: `abs(-50)` is 50. You can sort by it.",
+   "SQL Server writes `SELECT TOP 3` instead of `LIMIT 3`."
+  ]
+ },
+ "code": {
+  "sql": "SELECT name, price\nFROM products\nWHERE stock > 0\nORDER BY price DESC, name\nLIMIT 3;"
+ },
+ "prints": "",
+ "demo": [
+  {
+   "say": "No order is asked for, so you can't rely on any order.",
+   "sql": "SELECT name, price FROM products"
+  },
+  {
+   "say": "Sorted by price. The cheapest comes first.",
+   "sql": "SELECT name, price FROM products ORDER BY price"
+  },
+  {
+   "say": "`DESC` turns the order around: the most expensive first.",
+   "sql": "SELECT name, price FROM products ORDER BY price DESC"
+  },
+  {
+   "say": "Two products cost 350. Now the name decides between them.",
+   "sql": "SELECT name, price FROM products ORDER BY price DESC, name"
+  },
+  {
+   "say": "Keep only the first three rows.",
+   "sql": "SELECT name, price FROM products ORDER BY price DESC, name LIMIT 3"
+  },
+  {
+   "say": "Jump over the first three, then take three. This is page two.",
+   "sql": "SELECT name, price FROM products ORDER BY price DESC, name LIMIT 3 OFFSET 3"
+  },
+  {
+   "say": "Filter first, then sort: only products that are in stock.",
+   "sql": "SELECT name, price FROM products WHERE stock > 0 ORDER BY price DESC, name LIMIT 3"
+  }
+ ],
+ "view": {
+  "draw": [],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   {
+    "columns": [
+     "name",
+     "price"
+    ],
+    "rows": [
+     [
+      "Pen",
+      10
+     ],
+     [
+      "Notebook",
+      45
+     ],
+     [
+      "Bag",
+      650
+     ],
+     [
+      "Bottle",
+      220
+     ],
+     [
+      "Lunch box",
+      350
+     ],
+     [
+      "Umbrella",
+      350
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "price"
+    ],
+    "rows": [
+     [
+      "Pen",
+      10
+     ],
+     [
+      "Notebook",
+      45
+     ],
+     [
+      "Bottle",
+      220
+     ],
+     [
+      "Lunch box",
+      350
+     ],
+     [
+      "Umbrella",
+      350
+     ],
+     [
+      "Bag",
+      650
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "price"
+    ],
+    "rows": [
+     [
+      "Bag",
+      650
+     ],
+     [
+      "Lunch box",
+      350
+     ],
+     [
+      "Umbrella",
+      350
+     ],
+     [
+      "Bottle",
+      220
+     ],
+     [
+      "Notebook",
+      45
+     ],
+     [
+      "Pen",
+      10
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "price"
+    ],
+    "rows": [
+     [
+      "Bag",
+      650
+     ],
+     [
+      "Lunch box",
+      350
+     ],
+     [
+      "Umbrella",
+      350
+     ],
+     [
+      "Bottle",
+      220
+     ],
+     [
+      "Notebook",
+      45
+     ],
+     [
+      "Pen",
+      10
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "price"
+    ],
+    "rows": [
+     [
+      "Bag",
+      650
+     ],
+     [
+      "Lunch box",
+      350
+     ],
+     [
+      "Umbrella",
+      350
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "price"
+    ],
+    "rows": [
+     [
+      "Bottle",
+      220
+     ],
+     [
+      "Notebook",
+      45
+     ],
+     [
+      "Pen",
+      10
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "price"
+    ],
+    "rows": [
+     [
+      "Bag",
+      650
+     ],
+     [
+      "Lunch box",
+      350
+     ],
+     [
+      "Umbrella",
+      350
+     ]
+    ]
+   }
+  ],
+  "printed": ""
+ },
+ "problems": [
+  {
+   "slug": "names-a-to-z",
+   "level": "easy",
+   "name": "Customers from A to Z",
+   "teaches": "Sort by one column.",
+   "story": "Show the `name` of every customer, sorted like in a phone contact list, from A to Z.",
+   "because": "A comes before J, and J before K. Zoya with Z is the last one.",
+   "think": "Which column decides the order?",
+   "hints": [
+    "First write the query that shows the names.",
+    "Sorting is the last line of the query.",
+    "Write `ORDER BY name`."
+   ],
+   "plan": [
+    "Choose `name` from `customers`.",
+    "Sort by `name`."
+   ],
+   "why": "`ORDER BY` puts the finished rows in order. A to Z is the normal direction, so no extra word is needed.",
+   "tests": [
+    [
+     [
+      "Asha"
+     ],
+     [
+      "John"
+     ],
+     [
+      "Kabir"
+     ],
+     [
+      "Meera"
+     ],
+     [
+      "Ravi"
+     ],
+     [
+      "Zoya"
+     ]
+    ],
+    [
+     [
+      "Bela"
+     ],
+     [
+      "Divya"
+     ],
+     [
+      "Omar"
+     ],
+     [
+      "Priya"
+     ],
+     [
+      "Rahul"
+     ],
+     [
+      "Sunil"
+     ],
+     [
+      "Tara"
+     ]
+    ]
+   ],
+   "ordered": true,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name\nFROM customers\nORDER BY name;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The names are not sorted. They stand in the order of the table. Add `ORDER BY`.",
+     [
+      [
+       [
+        "Asha"
+       ],
+       [
+        "Ravi"
+       ],
+       [
+        "Meera"
+       ],
+       [
+        "John"
+       ],
+       [
+        "Zoya"
+       ],
+       [
+        "Kabir"
+       ]
+      ],
+      [
+       [
+        "Sunil"
+       ],
+       [
+        "Priya"
+       ],
+       [
+        "Omar"
+       ],
+       [
+        "Divya"
+       ],
+       [
+        "Rahul"
+       ],
+       [
+        "Tara"
+       ],
+       [
+        "Bela"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You go from Z to A. Leave out `DESC`.",
+     [
+      [
+       [
+        "Zoya"
+       ],
+       [
+        "Ravi"
+       ],
+       [
+        "Meera"
+       ],
+       [
+        "Kabir"
+       ],
+       [
+        "John"
+       ],
+       [
+        "Asha"
+       ]
+      ],
+      [
+       [
+        "Tara"
+       ],
+       [
+        "Sunil"
+       ],
+       [
+        "Rahul"
+       ],
+       [
+        "Priya"
+       ],
+       [
+        "Omar"
+       ],
+       [
+        "Divya"
+       ],
+       [
+        "Bela"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You sorted by the city first. Only the name should decide.",
+     [
+      [
+       [
+        "Zoya"
+       ],
+       [
+        "John"
+       ],
+       [
+        "Kabir"
+       ],
+       [
+        "Ravi"
+       ],
+       [
+        "Asha"
+       ],
+       [
+        "Meera"
+       ]
+      ],
+      [
+       [
+        "Omar"
+       ],
+       [
+        "Bela"
+       ],
+       [
+        "Priya"
+       ],
+       [
+        "Divya"
+       ],
+       [
+        "Sunil"
+       ],
+       [
+        "Rahul"
+       ],
+       [
+        "Tara"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "most-pieces-first",
+   "level": "easy",
+   "name": "The fullest shelf first",
+   "teaches": "DESC puts big values first.",
+   "story": "Show the `name` and the `stock` of every product. The product with the most pieces comes first, the one with the fewest pieces comes last.",
+   "because": "There are 200 pens, more than anything else. No bottle is left, so it is at the end.",
+   "think": "Without an extra word, which number would come first?",
+   "hints": [
+    "Sort by the column `stock`.",
+    "Normal sorting starts with the smallest number.",
+    "Write `ORDER BY stock DESC`."
+   ],
+   "plan": [
+    "Choose `name` and `stock`.",
+    "Sort by `stock`, from big to small."
+   ],
+   "why": "`DESC` is short for descending. That means going down, like steps from the top to the bottom.",
+   "tests": [
+    [
+     [
+      "Pen",
+      200
+     ],
+     [
+      "Notebook",
+      80
+     ],
+     [
+      "Lunch box",
+      15
+     ],
+     [
+      "Bag",
+      12
+     ],
+     [
+      "Umbrella",
+      5
+     ],
+     [
+      "Bottle",
+      0
+     ]
+    ],
+    [
+     [
+      "Eraser",
+      300
+     ],
+     [
+      "Marker",
+      60
+     ],
+     [
+      "Plate",
+      40
+     ],
+     [
+      "Map",
+      25
+     ],
+     [
+      "Pan",
+      7
+     ],
+     [
+      "Suitcase",
+      4
+     ],
+     [
+      "Pencil",
+      0
+     ]
+    ]
+   ],
+   "ordered": true,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, stock\nFROM products\nORDER BY stock DESC;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You start with the fewest pieces. Add `DESC` after the column.",
+     [
+      [
+       [
+        "Bottle",
+        0
+       ],
+       [
+        "Umbrella",
+        5
+       ],
+       [
+        "Bag",
+        12
+       ],
+       [
+        "Lunch box",
+        15
+       ],
+       [
+        "Notebook",
+        80
+       ],
+       [
+        "Pen",
+        200
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        0
+       ],
+       [
+        "Suitcase",
+        4
+       ],
+       [
+        "Pan",
+        7
+       ],
+       [
+        "Map",
+        25
+       ],
+       [
+        "Plate",
+        40
+       ],
+       [
+        "Marker",
+        60
+       ],
+       [
+        "Eraser",
+        300
+       ]
+      ]
+     ]
+    ],
+    [
+     "You sorted by the price. The number of pieces is in `stock`.",
+     [
+      [
+       [
+        "Bag",
+        12
+       ],
+       [
+        "Lunch box",
+        15
+       ],
+       [
+        "Umbrella",
+        5
+       ],
+       [
+        "Bottle",
+        0
+       ],
+       [
+        "Notebook",
+        80
+       ],
+       [
+        "Pen",
+        200
+       ]
+      ],
+      [
+       [
+        "Suitcase",
+        4
+       ],
+       [
+        "Pan",
+        7
+       ],
+       [
+        "Plate",
+        40
+       ],
+       [
+        "Map",
+        25
+       ],
+       [
+        "Marker",
+        60
+       ],
+       [
+        "Eraser",
+        300
+       ],
+       [
+        "Pencil",
+        0
+       ]
+      ]
+     ]
+    ],
+    [
+     "You sorted by the name. The number of pieces should decide.",
+     [
+      [
+       [
+        "Bag",
+        12
+       ],
+       [
+        "Bottle",
+        0
+       ],
+       [
+        "Lunch box",
+        15
+       ],
+       [
+        "Notebook",
+        80
+       ],
+       [
+        "Pen",
+        200
+       ],
+       [
+        "Umbrella",
+        5
+       ]
+      ],
+      [
+       [
+        "Eraser",
+        300
+       ],
+       [
+        "Map",
+        25
+       ],
+       [
+        "Marker",
+        60
+       ],
+       [
+        "Pan",
+        7
+       ],
+       [
+        "Pencil",
+        0
+       ],
+       [
+        "Plate",
+        40
+       ],
+       [
+        "Suitcase",
+        4
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "first-three-customers",
+   "level": "easy",
+   "name": "The first three customers",
+   "teaches": "Sort, then cut with LIMIT.",
+   "story": "The shop wants to thank its oldest customers. Show the `name` and the day they `joined` for the three customers who joined first. The earliest day comes first.",
+   "because": "Asha joined in January, Ravi and Meera in February. All the others came later.",
+   "think": "What must be done before you take the first three rows?",
+   "hints": [
+    "Dates go from old to new when you sort them in the normal way.",
+    "`LIMIT` and a number keeps only the first rows.",
+    "Write `ORDER BY joined`, and then `LIMIT 3`."
+   ],
+   "plan": [
+    "Choose `name` and `joined`.",
+    "Sort by the day.",
+    "Keep three rows."
+   ],
+   "why": "After sorting, the earliest days stand on top. `LIMIT 3` cuts off everything below the third row.",
+   "tests": [
+    [
+     [
+      "Asha",
+      "2025-01-10"
+     ],
+     [
+      "Ravi",
+      "2025-02-03"
+     ],
+     [
+      "Meera",
+      "2025-02-20"
+     ]
+    ],
+    [
+     [
+      "Sunil",
+      "2025-01-05"
+     ],
+     [
+      "Priya",
+      "2025-01-25"
+     ],
+     [
+      "Omar",
+      "2025-03-02"
+     ]
+    ]
+   ],
+   "ordered": true,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, joined\nFROM customers\nORDER BY joined\nLIMIT 3;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "These are the newest customers. Leave out `DESC` to start with the earliest day.",
+     [
+      [
+       [
+        "Kabir",
+        "2025-05-09"
+       ],
+       [
+        "Zoya",
+        "2025-04-01"
+       ],
+       [
+        "John",
+        "2025-03-15"
+       ]
+      ],
+      [
+       [
+        "Bela",
+        "2025-06-12"
+       ],
+       [
+        "Tara",
+        "2025-06-11"
+       ],
+       [
+        "Rahul",
+        "2025-04-18"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show all customers. Add `LIMIT 3` at the end.",
+     [
+      [
+       [
+        "Asha",
+        "2025-01-10"
+       ],
+       [
+        "Ravi",
+        "2025-02-03"
+       ],
+       [
+        "Meera",
+        "2025-02-20"
+       ],
+       [
+        "John",
+        "2025-03-15"
+       ],
+       [
+        "Zoya",
+        "2025-04-01"
+       ],
+       [
+        "Kabir",
+        "2025-05-09"
+       ]
+      ],
+      [
+       [
+        "Sunil",
+        "2025-01-05"
+       ],
+       [
+        "Priya",
+        "2025-01-25"
+       ],
+       [
+        "Omar",
+        "2025-03-02"
+       ],
+       [
+        "Divya",
+        "2025-03-30"
+       ],
+       [
+        "Rahul",
+        "2025-04-18"
+       ],
+       [
+        "Tara",
+        "2025-06-11"
+       ],
+       [
+        "Bela",
+        "2025-06-12"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You sorted by the name. The day in `joined` should decide.",
+     [
+      [
+       [
+        "Asha",
+        "2025-01-10"
+       ],
+       [
+        "John",
+        "2025-03-15"
+       ],
+       [
+        "Kabir",
+        "2025-05-09"
+       ]
+      ],
+      [
+       [
+        "Bela",
+        "2025-06-12"
+       ],
+       [
+        "Divya",
+        "2025-03-30"
+       ],
+       [
+        "Omar",
+        "2025-03-02"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "newest-order",
+   "level": "easy",
+   "name": "The newest order",
+   "teaches": "Find the one row at the top.",
+   "story": "The phone rings: \"Where is the order that came in last?\" Show the `id`, the `product_id` and the `order_date` of the newest order. No two orders came on that last day.",
+   "because": "Order 8 came on 2025-06-20. No other order has a later date.",
+   "think": "How must the orders be sorted so that the newest one is on top?",
+   "hints": [
+    "A later date is a bigger value.",
+    "Big values come first with `DESC`.",
+    "Write `ORDER BY order_date DESC` and then `LIMIT 1`."
+   ],
+   "plan": [
+    "Choose the three columns from `orders`.",
+    "Sort by the date, the newest first.",
+    "Keep one row."
+   ],
+   "why": "You ask for the top row of a sorted list. This way you find the biggest, the newest or the cheapest row.",
+   "tests": [
+    [
+     [
+      8,
+      3,
+      "2025-06-20"
+     ]
+    ],
+    [
+     [
+      9,
+      4,
+      "2025-07-01"
+     ]
+    ]
+   ],
+   "ordered": true,
+   "after": "",
+   "answer": {
+    "sql": "SELECT id, product_id, order_date\nFROM orders\nORDER BY order_date DESC\nLIMIT 1;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "This is the oldest order. Turn the order around with `DESC`.",
+     [
+      [
+       [
+        1,
+        1,
+        "2025-05-01"
+       ]
+      ],
+      [
+       [
+        1,
+        3,
+        "2025-04-28"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show two orders. Only the newest one is asked for.",
+     [
+      [
+       [
+        8,
+        3,
+        "2025-06-20"
+       ],
+       [
+        7,
+        5,
+        "2025-06-15"
+       ]
+      ],
+      [
+       [
+        9,
+        4,
+        "2025-07-01"
+       ],
+       [
+        8,
+        3,
+        "2025-06-30"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You sorted by the product number. The date decides which order is the newest.",
+     [
+      [
+       [
+        5,
+        5,
+        "2025-06-01"
+       ]
+      ],
+      [
+       [
+        6,
+        6,
+        "2025-06-02"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "team-list",
+   "level": "easy",
+   "name": "The list at the door",
+   "teaches": "A second column decides inside a group.",
+   "story": "A list of the people in `staff` hangs at the door. Show the `department` and the `name`. Sort by department from A to Z. Inside one department, sort by name from A to Z.",
+   "because": "Office comes before Sales, and Sales before Store. In Sales, Arjun comes before Fatima and Imran.",
+   "think": "When does the name matter at all?",
+   "hints": [
+    "You can write two columns after `ORDER BY`.",
+    "The more important one comes first.",
+    "Write `ORDER BY department, name`."
+   ],
+   "plan": [
+    "Choose `department` and `name`.",
+    "Sort by department, then by name."
+   ],
+   "why": "The second column is only used when two rows have the same value in the first one.",
+   "tests": [
+    [
+     [
+      "Office",
+      "Neha"
+     ],
+     [
+      "Sales",
+      "Arjun"
+     ],
+     [
+      "Sales",
+      "Fatima"
+     ],
+     [
+      "Sales",
+      "Imran"
+     ],
+     [
+      "Store",
+      "David"
+     ],
+     [
+      "Store",
+      "Lata"
+     ]
+    ],
+    [
+     [
+      "Office",
+      "Anil"
+     ],
+     [
+      "Office",
+      "Sana"
+     ],
+     [
+      "Sales",
+      "Karan"
+     ],
+     [
+      "Sales",
+      "Mina"
+     ],
+     [
+      "Store",
+      "Dev"
+     ],
+     [
+      "Store",
+      "Rosy"
+     ],
+     [
+      "Store",
+      "Vijay"
+     ]
+    ]
+   ],
+   "ordered": true,
+   "after": "",
+   "answer": {
+    "sql": "SELECT department, name\nFROM staff\nORDER BY department, name;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The name decides first here. The more important column must stand first.",
+     [
+      [
+       [
+        "Sales",
+        "Arjun"
+       ],
+       [
+        "Store",
+        "David"
+       ],
+       [
+        "Sales",
+        "Fatima"
+       ],
+       [
+        "Sales",
+        "Imran"
+       ],
+       [
+        "Store",
+        "Lata"
+       ],
+       [
+        "Office",
+        "Neha"
+       ]
+      ],
+      [
+       [
+        "Office",
+        "Anil"
+       ],
+       [
+        "Store",
+        "Dev"
+       ],
+       [
+        "Sales",
+        "Karan"
+       ],
+       [
+        "Sales",
+        "Mina"
+       ],
+       [
+        "Store",
+        "Rosy"
+       ],
+       [
+        "Office",
+        "Sana"
+       ],
+       [
+        "Store",
+        "Vijay"
+       ]
+      ]
+     ]
+    ],
+    [
+     "The departments go from Z to A. Leave out `DESC`.",
+     [
+      [
+       [
+        "Store",
+        "David"
+       ],
+       [
+        "Store",
+        "Lata"
+       ],
+       [
+        "Sales",
+        "Arjun"
+       ],
+       [
+        "Sales",
+        "Fatima"
+       ],
+       [
+        "Sales",
+        "Imran"
+       ],
+       [
+        "Office",
+        "Neha"
+       ]
+      ],
+      [
+       [
+        "Store",
+        "Dev"
+       ],
+       [
+        "Store",
+        "Rosy"
+       ],
+       [
+        "Store",
+        "Vijay"
+       ],
+       [
+        "Sales",
+        "Karan"
+       ],
+       [
+        "Sales",
+        "Mina"
+       ],
+       [
+        "Office",
+        "Anil"
+       ],
+       [
+        "Office",
+        "Sana"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "highest-pay",
+   "level": "medium",
+   "name": "Who earns the most?",
+   "teaches": "Each column has its own direction.",
+   "story": "Show the `name` and the `salary` of everybody in `staff`. The highest salary comes first. People with the same salary are sorted by name from A to Z.",
+   "because": "Neha has the highest salary. Arjun and Imran both get 35000, so the name decides, and A comes before I.",
+   "think": "Should both columns go in the same direction?",
+   "hints": [
+    "First sort by the salary, from big to small.",
+    "Add the name after a comma.",
+    "`DESC` stands only after the salary: `ORDER BY salary DESC, name`."
+   ],
+   "plan": [
+    "Choose `name` and `salary`.",
+    "Sort by salary, big first.",
+    "For equal salaries, sort by name."
+   ],
+   "why": "`DESC` belongs only to the column before it. The name keeps the normal direction from A to Z.",
+   "tests": [
+    [
+     [
+      "Neha",
+      60000
+     ],
+     [
+      "Fatima",
+      42000
+     ],
+     [
+      "Arjun",
+      35000
+     ],
+     [
+      "Imran",
+      35000
+     ],
+     [
+      "David",
+      28000
+     ],
+     [
+      "Lata",
+      28000
+     ]
+    ],
+    [
+     [
+      "Anil",
+      75000
+     ],
+     [
+      "Karan",
+      52000
+     ],
+     [
+      "Sana",
+      52000
+     ],
+     [
+      "Mina",
+      39000
+     ],
+     [
+      "Dev",
+      33000
+     ],
+     [
+      "Rosy",
+      33000
+     ],
+     [
+      "Vijay",
+      30000
+     ]
+    ]
+   ],
+   "ordered": true,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, salary\nFROM staff\nORDER BY salary DESC, name;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "People with the same salary are in the wrong order. The name goes from A to Z, so it needs no `DESC`.",
+     [
+      [
+       [
+        "Neha",
+        60000
+       ],
+       [
+        "Fatima",
+        42000
+       ],
+       [
+        "Imran",
+        35000
+       ],
+       [
+        "Arjun",
+        35000
+       ],
+       [
+        "Lata",
+        28000
+       ],
+       [
+        "David",
+        28000
+       ]
+      ],
+      [
+       [
+        "Anil",
+        75000
+       ],
+       [
+        "Sana",
+        52000
+       ],
+       [
+        "Karan",
+        52000
+       ],
+       [
+        "Mina",
+        39000
+       ],
+       [
+        "Rosy",
+        33000
+       ],
+       [
+        "Dev",
+        33000
+       ],
+       [
+        "Vijay",
+        30000
+       ]
+      ]
+     ]
+    ],
+    [
+     "`DESC` stands after the wrong column. The salary should go from big to small.",
+     [
+      [
+       [
+        "Lata",
+        28000
+       ],
+       [
+        "David",
+        28000
+       ],
+       [
+        "Imran",
+        35000
+       ],
+       [
+        "Arjun",
+        35000
+       ],
+       [
+        "Fatima",
+        42000
+       ],
+       [
+        "Neha",
+        60000
+       ]
+      ],
+      [
+       [
+        "Vijay",
+        30000
+       ],
+       [
+        "Rosy",
+        33000
+       ],
+       [
+        "Dev",
+        33000
+       ],
+       [
+        "Mina",
+        39000
+       ],
+       [
+        "Sana",
+        52000
+       ],
+       [
+        "Karan",
+        52000
+       ],
+       [
+        "Anil",
+        75000
+       ]
+      ]
+     ]
+    ],
+    [
+     "You start with the lowest salary. Add `DESC` after `salary`.",
+     [
+      [
+       [
+        "David",
+        28000
+       ],
+       [
+        "Lata",
+        28000
+       ],
+       [
+        "Arjun",
+        35000
+       ],
+       [
+        "Imran",
+        35000
+       ],
+       [
+        "Fatima",
+        42000
+       ],
+       [
+        "Neha",
+        60000
+       ]
+      ],
+      [
+       [
+        "Vijay",
+        30000
+       ],
+       [
+        "Dev",
+        33000
+       ],
+       [
+        "Rosy",
+        33000
+       ],
+       [
+        "Mina",
+        39000
+       ],
+       [
+        "Karan",
+        52000
+       ],
+       [
+        "Sana",
+        52000
+       ],
+       [
+        "Anil",
+        75000
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "almost-gone",
+   "level": "medium",
+   "name": "Almost gone",
+   "teaches": "WHERE comes before ORDER BY.",
+   "story": "On the website the shop shows what will be sold out soon. Show the `name` and the `stock` of the products that are still there. The product with the fewest pieces comes first. Products with a stock of 0 are not shown.",
+   "because": "The bottle has a stock of 0, so it is not shown. After that, the umbrella has the fewest pieces.",
+   "think": "Do you throw out the empty ones before or after you sort?",
+   "hints": [
+    "Two things are needed: a filter and an order.",
+    "`WHERE` always stands before `ORDER BY`.",
+    "Write `WHERE stock > 0` and then `ORDER BY stock`."
+   ],
+   "plan": [
+    "Choose `name` and `stock`.",
+    "Keep products with a stock above 0.",
+    "Sort by stock, small first."
+   ],
+   "why": "The database first filters the rows and then sorts what is left. That is also the order in which you write it.",
+   "tests": [
+    [
+     [
+      "Umbrella",
+      5
+     ],
+     [
+      "Bag",
+      12
+     ],
+     [
+      "Lunch box",
+      15
+     ],
+     [
+      "Notebook",
+      80
+     ],
+     [
+      "Pen",
+      200
+     ]
+    ],
+    [
+     [
+      "Suitcase",
+      4
+     ],
+     [
+      "Pan",
+      7
+     ],
+     [
+      "Map",
+      25
+     ],
+     [
+      "Plate",
+      40
+     ],
+     [
+      "Marker",
+      60
+     ],
+     [
+      "Eraser",
+      300
+     ]
+    ]
+   ],
+   "ordered": true,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, stock\nFROM products\nWHERE stock > 0\nORDER BY stock;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The product with 0 pieces is still in the list. Use `>` and not `>=`.",
+     [
+      [
+       [
+        "Bottle",
+        0
+       ],
+       [
+        "Umbrella",
+        5
+       ],
+       [
+        "Bag",
+        12
+       ],
+       [
+        "Lunch box",
+        15
+       ],
+       [
+        "Notebook",
+        80
+       ],
+       [
+        "Pen",
+        200
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        0
+       ],
+       [
+        "Suitcase",
+        4
+       ],
+       [
+        "Pan",
+        7
+       ],
+       [
+        "Map",
+        25
+       ],
+       [
+        "Plate",
+        40
+       ],
+       [
+        "Marker",
+        60
+       ],
+       [
+        "Eraser",
+        300
+       ]
+      ]
+     ]
+    ],
+    [
+     "You start with the fullest shelf. The fewest pieces should come first.",
+     [
+      [
+       [
+        "Pen",
+        200
+       ],
+       [
+        "Notebook",
+        80
+       ],
+       [
+        "Lunch box",
+        15
+       ],
+       [
+        "Bag",
+        12
+       ],
+       [
+        "Umbrella",
+        5
+       ]
+      ],
+      [
+       [
+        "Eraser",
+        300
+       ],
+       [
+        "Marker",
+        60
+       ],
+       [
+        "Plate",
+        40
+       ],
+       [
+        "Map",
+        25
+       ],
+       [
+        "Pan",
+        7
+       ],
+       [
+        "Suitcase",
+        4
+       ]
+      ]
+     ]
+    ],
+    [
+     "The filter is right, but the rows are not sorted. Add `ORDER BY stock`.",
+     [
+      [
+       [
+        "Pen",
+        200
+       ],
+       [
+        "Notebook",
+        80
+       ],
+       [
+        "Bag",
+        12
+       ],
+       [
+        "Lunch box",
+        15
+       ],
+       [
+        "Umbrella",
+        5
+       ]
+      ],
+      [
+       [
+        "Marker",
+        60
+       ],
+       [
+        "Suitcase",
+        4
+       ],
+       [
+        "Plate",
+        40
+       ],
+       [
+        "Pan",
+        7
+       ],
+       [
+        "Map",
+        25
+       ],
+       [
+        "Eraser",
+        300
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "page-two",
+   "level": "medium",
+   "name": "Turn to page two",
+   "teaches": "OFFSET jumps over rows.",
+   "story": "The app shows the customers sorted by name from A to Z, with two names on each page. Show the `name` of the customers on page two.",
+   "because": "Sorted, the names are Asha, John, Kabir, Meera, Ravi, Zoya. Page one has Asha and John, page two has Kabir and Meera.",
+   "think": "How many names stand on the pages before page two?",
+   "hints": [
+    "Sort by name first.",
+    "`LIMIT 2` gives the size of one page.",
+    "Jump over page one with `OFFSET 2`."
+   ],
+   "plan": [
+    "Sort the names from A to Z.",
+    "Jump over the two names of page one.",
+    "Take two names."
+   ],
+   "why": "`OFFSET` says how many rows are skipped, not the number of the page. For page three it would be 4.",
+   "tests": [
+    [
+     [
+      "Kabir"
+     ],
+     [
+      "Meera"
+     ]
+    ],
+    [
+     [
+      "Omar"
+     ],
+     [
+      "Priya"
+     ]
+    ]
+   ],
+   "ordered": true,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name\nFROM customers\nORDER BY name\nLIMIT 2 OFFSET 2;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "This is page one. Jump over it with `OFFSET`.",
+     [
+      [
+       [
+        "Asha"
+       ],
+       [
+        "John"
+       ]
+      ],
+      [
+       [
+        "Bela"
+       ],
+       [
+        "Divya"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You jumped over one name only. Page one has two names.",
+     [
+      [
+       [
+        "John"
+       ],
+       [
+        "Kabir"
+       ]
+      ],
+      [
+       [
+        "Divya"
+       ],
+       [
+        "Omar"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You jumped too far, this is page three. Only the two names of page one are skipped.",
+     [
+      [
+       [
+        "Ravi"
+       ],
+       [
+        "Zoya"
+       ]
+      ],
+      [
+       [
+        "Rahul"
+       ],
+       [
+        "Sunil"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "most-valuable-shelf",
+   "level": "medium",
+   "name": "The most valuable shelf",
+   "teaches": "Sort by something you calculated.",
+   "story": "The value of a product on the shelf is `price` multiplied by `stock`. Show the `name` and this value for every product. The biggest value comes first.",
+   "because": "12 bags for 650 rupees are 7800, the biggest value. The bottles are sold out, so their value is 0.",
+   "think": "You gave the calculation a name. Can you use this name again?",
+   "hints": [
+    "Calculate `price * stock AS value`.",
+    "The name after `AS` may be used in `ORDER BY`.",
+    "Write `ORDER BY value DESC`."
+   ],
+   "plan": [
+    "Show `name` and the calculated value.",
+    "Sort by this value, big first."
+   ],
+   "why": "Sorting is done at the end, when the value is already calculated. So its new name is known there.",
+   "tests": [
+    [
+     [
+      "Bag",
+      7800
+     ],
+     [
+      "Lunch box",
+      5250
+     ],
+     [
+      "Notebook",
+      3600
+     ],
+     [
+      "Pen",
+      2000
+     ],
+     [
+      "Umbrella",
+      1750
+     ],
+     [
+      "Bottle",
+      0
+     ]
+    ],
+    [
+     [
+      "Suitcase",
+      9600
+     ],
+     [
+      "Pan",
+      6300
+     ],
+     [
+      "Plate",
+      4800
+     ],
+     [
+      "Map",
+      2000
+     ],
+     [
+      "Marker",
+      1800
+     ],
+     [
+      "Eraser",
+      1500
+     ],
+     [
+      "Pencil",
+      0
+     ]
+    ]
+   ],
+   "ordered": true,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, price * stock AS value\nFROM products\nORDER BY value DESC;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You start with the smallest value. Add `DESC`.",
+     [
+      [
+       [
+        "Bottle",
+        0
+       ],
+       [
+        "Umbrella",
+        1750
+       ],
+       [
+        "Pen",
+        2000
+       ],
+       [
+        "Notebook",
+        3600
+       ],
+       [
+        "Lunch box",
+        5250
+       ],
+       [
+        "Bag",
+        7800
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        0
+       ],
+       [
+        "Eraser",
+        1500
+       ],
+       [
+        "Marker",
+        1800
+       ],
+       [
+        "Map",
+        2000
+       ],
+       [
+        "Plate",
+        4800
+       ],
+       [
+        "Pan",
+        6300
+       ],
+       [
+        "Suitcase",
+        9600
+       ]
+      ]
+     ]
+    ],
+    [
+     "You sorted by the price of one piece. The value of the whole shelf should decide.",
+     [
+      [
+       [
+        "Bag",
+        7800
+       ],
+       [
+        "Lunch box",
+        5250
+       ],
+       [
+        "Umbrella",
+        1750
+       ],
+       [
+        "Bottle",
+        0
+       ],
+       [
+        "Notebook",
+        3600
+       ],
+       [
+        "Pen",
+        2000
+       ]
+      ],
+      [
+       [
+        "Suitcase",
+        9600
+       ],
+       [
+        "Pan",
+        6300
+       ],
+       [
+        "Plate",
+        4800
+       ],
+       [
+        "Map",
+        2000
+       ],
+       [
+        "Marker",
+        1800
+       ],
+       [
+        "Eraser",
+        1500
+       ],
+       [
+        "Pencil",
+        0
+       ]
+      ]
+     ]
+    ],
+    [
+     "You sorted by the number of pieces. 200 cheap pens are worth less than 12 bags.",
+     [
+      [
+       [
+        "Pen",
+        2000
+       ],
+       [
+        "Notebook",
+        3600
+       ],
+       [
+        "Lunch box",
+        5250
+       ],
+       [
+        "Bag",
+        7800
+       ],
+       [
+        "Umbrella",
+        1750
+       ],
+       [
+        "Bottle",
+        0
+       ]
+      ],
+      [
+       [
+        "Eraser",
+        1500
+       ],
+       [
+        "Marker",
+        1800
+       ],
+       [
+        "Plate",
+        4800
+       ],
+       [
+        "Map",
+        2000
+       ],
+       [
+        "Pan",
+        6300
+       ],
+       [
+        "Suitcase",
+        9600
+       ],
+       [
+        "Pencil",
+        0
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "short-names-first",
+   "level": "medium",
+   "name": "Short names first",
+   "teaches": "Sort by the result of a function.",
+   "story": "For a small sticker, short product names are best. Show the `name` of every product and the number of its letters (a space counts too). The shortest name comes first. Names with the same length go from A to Z.",
+   "because": "Bag and Pen both have 3 letters, and B comes before P. Lunch box has 9 with the space, so it is last.",
+   "think": "What decides first: the letters or how many there are?",
+   "hints": [
+    "`length(name)` counts the letters.",
+    "You can write a function after `ORDER BY`.",
+    "Write `ORDER BY length(name), name`."
+   ],
+   "plan": [
+    "Show the name and its length.",
+    "Sort by the length, small first.",
+    "For the same length, sort by name."
+   ],
+   "why": "`ORDER BY` can use any value that can be calculated for a row, not only stored columns.",
+   "tests": [
+    [
+     [
+      "Bag",
+      3
+     ],
+     [
+      "Pen",
+      3
+     ],
+     [
+      "Bottle",
+      6
+     ],
+     [
+      "Notebook",
+      8
+     ],
+     [
+      "Umbrella",
+      8
+     ],
+     [
+      "Lunch box",
+      9
+     ]
+    ],
+    [
+     [
+      "Map",
+      3
+     ],
+     [
+      "Pan",
+      3
+     ],
+     [
+      "Plate",
+      5
+     ],
+     [
+      "Eraser",
+      6
+     ],
+     [
+      "Marker",
+      6
+     ],
+     [
+      "Pencil",
+      6
+     ],
+     [
+      "Suitcase",
+      8
+     ]
+    ]
+   ],
+   "ordered": true,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, length(name) AS letters\nFROM products\nORDER BY length(name), name;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You sorted from A to Z only. The length should decide first.",
+     [
+      [
+       [
+        "Bag",
+        3
+       ],
+       [
+        "Bottle",
+        6
+       ],
+       [
+        "Lunch box",
+        9
+       ],
+       [
+        "Notebook",
+        8
+       ],
+       [
+        "Pen",
+        3
+       ],
+       [
+        "Umbrella",
+        8
+       ]
+      ],
+      [
+       [
+        "Eraser",
+        6
+       ],
+       [
+        "Map",
+        3
+       ],
+       [
+        "Marker",
+        6
+       ],
+       [
+        "Pan",
+        3
+       ],
+       [
+        "Pencil",
+        6
+       ],
+       [
+        "Plate",
+        5
+       ],
+       [
+        "Suitcase",
+        8
+       ]
+      ]
+     ]
+    ],
+    [
+     "You start with the longest name. Leave out `DESC`.",
+     [
+      [
+       [
+        "Lunch box",
+        9
+       ],
+       [
+        "Notebook",
+        8
+       ],
+       [
+        "Umbrella",
+        8
+       ],
+       [
+        "Bottle",
+        6
+       ],
+       [
+        "Bag",
+        3
+       ],
+       [
+        "Pen",
+        3
+       ]
+      ],
+      [
+       [
+        "Suitcase",
+        8
+       ],
+       [
+        "Eraser",
+        6
+       ],
+       [
+        "Marker",
+        6
+       ],
+       [
+        "Pencil",
+        6
+       ],
+       [
+        "Plate",
+        5
+       ],
+       [
+        "Map",
+        3
+       ],
+       [
+        "Pan",
+        3
+       ]
+      ]
+     ]
+    ],
+    [
+     "Names with the same length are in the wrong order. They go from A to Z.",
+     [
+      [
+       [
+        "Pen",
+        3
+       ],
+       [
+        "Bag",
+        3
+       ],
+       [
+        "Bottle",
+        6
+       ],
+       [
+        "Umbrella",
+        8
+       ],
+       [
+        "Notebook",
+        8
+       ],
+       [
+        "Lunch box",
+        9
+       ]
+      ],
+      [
+       [
+        "Pan",
+        3
+       ],
+       [
+        "Map",
+        3
+       ],
+       [
+        "Plate",
+        5
+       ],
+       [
+        "Pencil",
+        6
+       ],
+       [
+        "Marker",
+        6
+       ],
+       [
+        "Eraser",
+        6
+       ],
+       [
+        "Suitcase",
+        8
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "shop-catalogue",
+   "level": "hard",
+   "name": "The printed catalogue",
+   "teaches": "Three columns with different directions.",
+   "story": "In the catalogue the categories go from A to Z. Inside a category the most expensive product comes first. If the price is the same too, the names go from A to Z. Show `category`, `name` and `price`.",
+   "because": "Kitchen is the first category. In it the lunch box costs more than the bottle, so it stands above it.",
+   "think": "Which three questions decide the place of a product, and in which order?",
+   "hints": [
+    "Three columns stand after `ORDER BY`, the most important one first.",
+    "Only one of them goes from big to small.",
+    "Write `ORDER BY category, price DESC, name`."
+   ],
+   "plan": [
+    "Choose the three columns.",
+    "Sort by category.",
+    "Then by price, big first.",
+    "Then by name."
+   ],
+   "why": "The database goes from left to right: it looks at the next column only when everything before it is equal.",
+   "tests": [
+    [
+     [
+      "Kitchen",
+      "Lunch box",
+      350
+     ],
+     [
+      "Kitchen",
+      "Bottle",
+      220
+     ],
+     [
+      "Stationery",
+      "Notebook",
+      45
+     ],
+     [
+      "Stationery",
+      "Pen",
+      10
+     ],
+     [
+      "Travel",
+      "Bag",
+      650
+     ],
+     [
+      "Travel",
+      "Umbrella",
+      350
+     ]
+    ],
+    [
+     [
+      "Kitchen",
+      "Pan",
+      900
+     ],
+     [
+      "Kitchen",
+      "Plate",
+      120
+     ],
+     [
+      "Stationery",
+      "Marker",
+      30
+     ],
+     [
+      "Stationery",
+      "Eraser",
+      5
+     ],
+     [
+      "Stationery",
+      "Pencil",
+      5
+     ],
+     [
+      "Travel",
+      "Suitcase",
+      2400
+     ],
+     [
+      "Travel",
+      "Map",
+      80
+     ]
+    ]
+   ],
+   "ordered": true,
+   "after": "",
+   "answer": {
+    "sql": "SELECT category, name, price\nFROM products\nORDER BY category, price DESC, name;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "Inside a category the cheapest product comes first. Add `DESC` after `price`.",
+     [
+      [
+       [
+        "Kitchen",
+        "Bottle",
+        220
+       ],
+       [
+        "Kitchen",
+        "Lunch box",
+        350
+       ],
+       [
+        "Stationery",
+        "Pen",
+        10
+       ],
+       [
+        "Stationery",
+        "Notebook",
+        45
+       ],
+       [
+        "Travel",
+        "Umbrella",
+        350
+       ],
+       [
+        "Travel",
+        "Bag",
+        650
+       ]
+      ],
+      [
+       [
+        "Kitchen",
+        "Plate",
+        120
+       ],
+       [
+        "Kitchen",
+        "Pan",
+        900
+       ],
+       [
+        "Stationery",
+        "Eraser",
+        5
+       ],
+       [
+        "Stationery",
+        "Pencil",
+        5
+       ],
+       [
+        "Stationery",
+        "Marker",
+        30
+       ],
+       [
+        "Travel",
+        "Map",
+        80
+       ],
+       [
+        "Travel",
+        "Suitcase",
+        2400
+       ]
+      ]
+     ]
+    ],
+    [
+     "The price decided first, so the categories are mixed. Write the category first.",
+     [
+      [
+       [
+        "Travel",
+        "Bag",
+        650
+       ],
+       [
+        "Kitchen",
+        "Lunch box",
+        350
+       ],
+       [
+        "Travel",
+        "Umbrella",
+        350
+       ],
+       [
+        "Kitchen",
+        "Bottle",
+        220
+       ],
+       [
+        "Stationery",
+        "Notebook",
+        45
+       ],
+       [
+        "Stationery",
+        "Pen",
+        10
+       ]
+      ],
+      [
+       [
+        "Travel",
+        "Suitcase",
+        2400
+       ],
+       [
+        "Kitchen",
+        "Pan",
+        900
+       ],
+       [
+        "Kitchen",
+        "Plate",
+        120
+       ],
+       [
+        "Travel",
+        "Map",
+        80
+       ],
+       [
+        "Stationery",
+        "Marker",
+        30
+       ],
+       [
+        "Stationery",
+        "Eraser",
+        5
+       ],
+       [
+        "Stationery",
+        "Pencil",
+        5
+       ]
+      ]
+     ]
+    ],
+    [
+     "The categories go from Z to A. Only the price needs `DESC`.",
+     [
+      [
+       [
+        "Travel",
+        "Bag",
+        650
+       ],
+       [
+        "Travel",
+        "Umbrella",
+        350
+       ],
+       [
+        "Stationery",
+        "Notebook",
+        45
+       ],
+       [
+        "Stationery",
+        "Pen",
+        10
+       ],
+       [
+        "Kitchen",
+        "Lunch box",
+        350
+       ],
+       [
+        "Kitchen",
+        "Bottle",
+        220
+       ]
+      ],
+      [
+       [
+        "Travel",
+        "Suitcase",
+        2400
+       ],
+       [
+        "Travel",
+        "Map",
+        80
+       ],
+       [
+        "Stationery",
+        "Marker",
+        30
+       ],
+       [
+        "Stationery",
+        "Eraser",
+        5
+       ],
+       [
+        "Stationery",
+        "Pencil",
+        5
+       ],
+       [
+        "Kitchen",
+        "Pan",
+        900
+       ],
+       [
+        "Kitchen",
+        "Plate",
+        120
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "second-lowest-pay",
+   "level": "hard",
+   "name": "The second lowest salary",
+   "teaches": "Remove repeats before you count places.",
+   "story": "The boss wants to know the second lowest salary in `staff`. If several people have the lowest salary, it still counts as one amount. Show only this `salary`.",
+   "because": "David and Lata both have 28000, the lowest amount. The next different amount is 35000.",
+   "think": "What would you get if you take the second row of all salaries?",
+   "hints": [
+    "Show each salary only once with `DISTINCT`.",
+    "Sort them, the lowest first.",
+    "Jump over the lowest and take one: `LIMIT 1 OFFSET 1`."
+   ],
+   "plan": [
+    "Show the different salaries.",
+    "Sort from small to big.",
+    "Jump over one row and take one row."
+   ],
+   "why": "`DISTINCT` works before `LIMIT`. So equal salaries are already one row when the places are counted.",
+   "tests": [
+    [
+     [
+      35000
+     ]
+    ],
+    [
+     [
+      33000
+     ]
+    ]
+   ],
+   "ordered": true,
+   "after": "",
+   "answer": {
+    "sql": "SELECT DISTINCT salary\nFROM staff\nORDER BY salary\nLIMIT 1 OFFSET 1;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "Two people have the lowest salary, so your second row has the same amount again. Use `DISTINCT`.",
+     [
+      [
+       [
+        28000
+       ]
+      ],
+      [
+       [
+        33000
+       ]
+      ]
+     ]
+    ],
+    [
+     "This is the lowest salary. Jump over it with `OFFSET 1`.",
+     [
+      [
+       [
+        28000
+       ]
+      ],
+      [
+       [
+        30000
+       ]
+      ]
+     ]
+    ],
+    [
+     "You jumped over two amounts. To reach the second one, skip only one.",
+     [
+      [
+       [
+        42000
+       ]
+      ],
+      [
+       [
+        39000
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "no-city-at-the-end",
+   "level": "hard",
+   "name": "Missing cities at the end",
+   "teaches": "Sort by a yes or no question.",
+   "story": "Show the `name` and the `city` of all customers, sorted by city from A to Z. In one city, sort by name from A to Z. Customers without a city come at the very end.",
+   "because": "Chennai comes before Delhi and Pune. The city of Zoya is missing, so she stands at the end.",
+   "think": "Where does a missing city land if you sort by city in the normal way?",
+   "hints": [
+    "SQLite puts missing values first. You have to push them down.",
+    "`city IS NULL` is a question. The answer no counts as 0, and yes counts as 1.",
+    "Sort by this answer first: `ORDER BY city IS NULL, city, name`."
+   ],
+   "plan": [
+    "Sort by the question whether the city is missing: no before yes.",
+    "Then sort by city.",
+    "Then sort by name."
+   ],
+   "why": "0 is smaller than 1. So all customers with a city come before the ones without a city, and inside this the cities are sorted.",
+   "tests": [
+    [
+     [
+      "John",
+      "Chennai"
+     ],
+     [
+      "Kabir",
+      "Delhi"
+     ],
+     [
+      "Ravi",
+      "Delhi"
+     ],
+     [
+      "Asha",
+      "Pune"
+     ],
+     [
+      "Meera",
+      "Pune"
+     ],
+     [
+      "Zoya",
+      null
+     ]
+    ],
+    [
+     [
+      "Bela",
+      "Delhi"
+     ],
+     [
+      "Priya",
+      "Delhi"
+     ],
+     [
+      "Divya",
+      "Mumbai"
+     ],
+     [
+      "Sunil",
+      "Mumbai"
+     ],
+     [
+      "Rahul",
+      "Pune"
+     ],
+     [
+      "Tara",
+      "Pune"
+     ],
+     [
+      "Omar",
+      null
+     ]
+    ]
+   ],
+   "ordered": true,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, city\nFROM customers\nORDER BY city IS NULL, city, name;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The customer without a city is at the top. Sort by `city IS NULL` before the city.",
+     [
+      [
+       [
+        "Zoya",
+        null
+       ],
+       [
+        "John",
+        "Chennai"
+       ],
+       [
+        "Kabir",
+        "Delhi"
+       ],
+       [
+        "Ravi",
+        "Delhi"
+       ],
+       [
+        "Asha",
+        "Pune"
+       ],
+       [
+        "Meera",
+        "Pune"
+       ]
+      ],
+      [
+       [
+        "Omar",
+        null
+       ],
+       [
+        "Bela",
+        "Delhi"
+       ],
+       [
+        "Priya",
+        "Delhi"
+       ],
+       [
+        "Divya",
+        "Mumbai"
+       ],
+       [
+        "Sunil",
+        "Mumbai"
+       ],
+       [
+        "Rahul",
+        "Pune"
+       ],
+       [
+        "Tara",
+        "Pune"
+       ]
+      ]
+     ]
+    ],
+    [
+     "The missing city is at the end now, but the cities go from Z to A.",
+     [
+      [
+       [
+        "Asha",
+        "Pune"
+       ],
+       [
+        "Meera",
+        "Pune"
+       ],
+       [
+        "Kabir",
+        "Delhi"
+       ],
+       [
+        "Ravi",
+        "Delhi"
+       ],
+       [
+        "John",
+        "Chennai"
+       ],
+       [
+        "Zoya",
+        null
+       ]
+      ],
+      [
+       [
+        "Rahul",
+        "Pune"
+       ],
+       [
+        "Tara",
+        "Pune"
+       ],
+       [
+        "Divya",
+        "Mumbai"
+       ],
+       [
+        "Sunil",
+        "Mumbai"
+       ],
+       [
+        "Bela",
+        "Delhi"
+       ],
+       [
+        "Priya",
+        "Delhi"
+       ],
+       [
+        "Omar",
+        null
+       ]
+      ]
+     ]
+    ],
+    [
+     "You sorted only by name. The city should decide first.",
+     [
+      [
+       [
+        "Asha",
+        "Pune"
+       ],
+       [
+        "John",
+        "Chennai"
+       ],
+       [
+        "Kabir",
+        "Delhi"
+       ],
+       [
+        "Meera",
+        "Pune"
+       ],
+       [
+        "Ravi",
+        "Delhi"
+       ],
+       [
+        "Zoya",
+        null
+       ]
+      ],
+      [
+       [
+        "Bela",
+        "Delhi"
+       ],
+       [
+        "Divya",
+        "Mumbai"
+       ],
+       [
+        "Omar",
+        null
+       ],
+       [
+        "Priya",
+        "Delhi"
+       ],
+       [
+        "Rahul",
+        "Pune"
+       ],
+       [
+        "Sunil",
+        "Mumbai"
+       ],
+       [
+        "Tara",
+        "Pune"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "close-to-300",
+   "level": "hard",
+   "name": "Closest to my budget",
+   "teaches": "Sort by a distance with abs.",
+   "story": "You have 300 rupees in mind for a gift. A little more or a little less is fine. Show the `name` and the `price` of the three products whose price is closest to 300. The closest comes first. With the same distance, sort by name from A to Z.",
+   "because": "350 is 50 away from 300, and 220 is 80 away. The notebook is 255 away, so it is not in the first three.",
+   "think": "How do you work out how far a price is away from 300, no matter on which side?",
+   "hints": [
+    "The distance is `price - 300`, but for cheap products this is below 0.",
+    "`abs( )` takes away the minus sign.",
+    "Write `ORDER BY abs(price - 300), name`, and keep three rows."
+   ],
+   "plan": [
+    "Work out the distance to 300 without a minus sign.",
+    "Sort by the distance, then by name.",
+    "Keep three rows."
+   ],
+   "why": "80 too little and 80 too much are equally far away. `abs` makes both of them 80, so the smallest distance comes first.",
+   "tests": [
+    [
+     [
+      "Lunch box",
+      350
+     ],
+     [
+      "Umbrella",
+      350
+     ],
+     [
+      "Bottle",
+      220
+     ]
+    ],
+    [
+     [
+      "Plate",
+      120
+     ],
+     [
+      "Map",
+      80
+     ],
+     [
+      "Marker",
+      30
+     ]
+    ]
+   ],
+   "ordered": true,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, price\nFROM products\nORDER BY abs(price - 300), name\nLIMIT 3;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You show the cheapest products. A price far below 300 gives a minus number, and that is very small. Use `abs( )`.",
+     [
+      [
+       [
+        "Pen",
+        10
+       ],
+       [
+        "Notebook",
+        45
+       ],
+       [
+        "Bottle",
+        220
+       ]
+      ],
+      [
+       [
+        "Eraser",
+        5
+       ],
+       [
+        "Pencil",
+        5
+       ],
+       [
+        "Marker",
+        30
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show the products that are farthest away. Leave out `DESC`.",
+     [
+      [
+       [
+        "Bag",
+        650
+       ],
+       [
+        "Pen",
+        10
+       ],
+       [
+        "Notebook",
+        45
+       ]
+      ],
+      [
+       [
+        "Suitcase",
+        2400
+       ],
+       [
+        "Pan",
+        900
+       ],
+       [
+        "Eraser",
+        5
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show all products. Only the three closest are asked for.",
+     [
+      [
+       [
+        "Lunch box",
+        350
+       ],
+       [
+        "Umbrella",
+        350
+       ],
+       [
+        "Bottle",
+        220
+       ],
+       [
+        "Notebook",
+        45
+       ],
+       [
+        "Pen",
+        10
+       ],
+       [
+        "Bag",
+        650
+       ]
+      ],
+      [
+       [
+        "Plate",
+        120
+       ],
+       [
+        "Map",
+        80
+       ],
+       [
+        "Marker",
+        30
+       ],
+       [
+        "Eraser",
+        5
+       ],
+       [
+        "Pencil",
+        5
+       ],
+       [
+        "Pan",
+        900
+       ],
+       [
+        "Suitcase",
+        2400
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "places-two-to-four",
+   "level": "hard",
+   "name": "Places two, three and four",
+   "teaches": "Filter, sort, jump and cut in one query.",
+   "story": "Look only at the people in `staff` who have a manager. Rank them by `salary`, the highest first, and people with the same salary by name from A to Z. Show the `name` and the `salary` of places two, three and four.",
+   "because": "Neha has no manager, so she does not count. Then Fatima is first, and Arjun, Imran and David follow.",
+   "think": "Who is on place one after the filter?",
+   "hints": [
+    "People with a manager have a value in `manager_id`: `IS NOT NULL`.",
+    "Sort with `ORDER BY salary DESC, name`.",
+    "Place two to four means: jump over one row and take three rows."
+   ],
+   "plan": [
+    "Keep the people who have a manager.",
+    "Sort by salary, big first, then by name.",
+    "Jump over one row.",
+    "Take three rows."
+   ],
+   "why": "The places are counted after filtering and sorting. So `OFFSET 1` jumps over the best paid person who has a manager.",
+   "tests": [
+    [
+     [
+      "Arjun",
+      35000
+     ],
+     [
+      "Imran",
+      35000
+     ],
+     [
+      "David",
+      28000
+     ]
+    ],
+    [
+     [
+      "Sana",
+      52000
+     ],
+     [
+      "Mina",
+      39000
+     ],
+     [
+      "Dev",
+      33000
+     ]
+    ]
+   ],
+   "ordered": true,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, salary\nFROM staff\nWHERE manager_id IS NOT NULL\nORDER BY salary DESC, name\nLIMIT 3 OFFSET 1;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You are one place too high. Either the person without a manager is still in your ranking, or you did not jump over place one.",
+     [
+      [
+       [
+        "Fatima",
+        42000
+       ],
+       [
+        "Arjun",
+        35000
+       ],
+       [
+        "Imran",
+        35000
+       ]
+      ],
+      [
+       [
+        "Karan",
+        52000
+       ],
+       [
+        "Sana",
+        52000
+       ],
+       [
+        "Mina",
+        39000
+       ]
+      ]
+     ]
+    ],
+    [
+     "You jumped over two people. Place two comes right after one person.",
+     [
+      [
+       [
+        "Imran",
+        35000
+       ],
+       [
+        "David",
+        28000
+       ],
+       [
+        "Lata",
+        28000
+       ]
+      ],
+      [
+       [
+        "Mina",
+        39000
+       ],
+       [
+        "Dev",
+        33000
+       ],
+       [
+        "Rosy",
+        33000
+       ]
+      ]
+     ]
+    ],
+    [
+     "People with the same salary are in the wrong order. Their names go from A to Z.",
+     [
+      [
+       [
+        "Imran",
+        35000
+       ],
+       [
+        "Arjun",
+        35000
+       ],
+       [
+        "Lata",
+        28000
+       ]
+      ],
+      [
+       [
+        "Karan",
+        52000
+       ],
+       [
+        "Mina",
+        39000
+       ],
+       [
+        "Rosy",
+        33000
+       ]
+      ]
+     ]
+    ]
+   ]
+  }
+ ]
+}

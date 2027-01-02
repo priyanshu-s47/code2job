@@ -19,6 +19,10 @@ jobs:
           java-version: 25
           cache: maven
       - run: mvn -B test
+      - name: Run the answers of all DSA problems
+        run: node src/test/dsa/check.js
+      - name: Run the answers of the language courses
+        run: node src/test/course/check.js
 
   docker:
     runs-on: ubuntu-latest
@@ -29,7 +33,7 @@ jobs:
         run: |
           docker run -d --name code2job --memory 640m -p 8080:8080 code2job
           curl --retry 30 --retry-delay 2 --retry-all-errors -fsS -o /dev/null http://localhost:8080/robots.txt
-          for page in / /hi /tutor /questions/java /letters /calculators/in-hand-salary; do
+          for page in / /hi /tutor /dsa /dsa/stack/valid-brackets /learn/java/loops /learn/sql/group/best-sellers /questions/java /letters /calculators/in-hand-salary; do
             curl -fsS -o /dev/null "http://localhost:8080$page"
           done
       - name: Show the log if something failed

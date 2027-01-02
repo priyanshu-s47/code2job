@@ -1,0 +1,1498 @@
+{
+ "slug": "errors",
+ "langs": [
+  "python"
+ ],
+ "name": "Errors and messy data",
+ "group": "Going deeper",
+ "words": "error exception try except else finally raise ValueError crash galti messy data",
+ "line": "Catch an error, tell the user what went wrong, and let the program go on.",
+ "picture": "A cook makes tiffins for many houses. In one kitchen the gas is empty. She does not close the whole business. She uses the plan for this case, sends fruit to that house, and goes on with the next one. A Python program stops completely at the first error. With `try` and `except` you give it a plan for the bad case, so it can go on.",
+ "idea": [
+  "An error that stops a program is called an exception. It has a name: `int(\"abc\")` gives a `ValueError`.",
+  "Put the risky lines under `try`. If one of them fails, Python jumps at once to the fitting `except` block.",
+  "`else` runs only when nothing failed. `finally` always runs at the end, after good and bad cases.",
+  "`raise ValueError(\"Too old\")` starts an error yourself, when a value makes no sense.",
+  "`except ValueError as problem:` stores the error, and `print(problem)` shows its message."
+ ],
+ "mistakes": [
+  [
+   "Writing `except:` without a name. It hides every error, also your own typing mistakes.",
+   "Name the error you expect: `except ValueError:`."
+  ],
+  [
+   "Putting the whole program under one `try`. The first error then skips everything that comes after it.",
+   "Put only the risky lines there. In a loop, put the `try` inside the loop."
+  ],
+  [
+   "Writing only `pass` in the `except` block. Nobody learns that something went wrong.",
+   "Print a message or count the bad case."
+  ],
+  [
+   "Returning a text such as `\"error\"` from a function. The caller thinks it is a normal result.",
+   "Use `raise` with a clear message."
+  ]
+ ],
+ "doubts": [
+  [
+   "Why not check with if before?",
+   "Often you can, and for simple questions that is good. But it is hard to describe with `if` what every text looks like that `int` accepts. There `try` is shorter and safer."
+  ],
+  [
+   "How do I know the name of the error?",
+   "Run the program with a bad value once. The last line of the red text starts with the name, such as `ValueError`."
+  ],
+  [
+   "What is the difference between else and the end of try?",
+   "An error in the `else` part is not caught by the `except` blocks above it. So `try` holds only the risky line and `else` holds what you do with the result."
+  ],
+  [
+   "When do I need finally?",
+   "When something must happen in every case, such as closing a file. It even runs when the function returns or when the error is not caught."
+  ],
+  [
+   "What happens if nobody catches the error?",
+   "The program stops and prints the red text. It tells you the line and the name of the error, so read it from the bottom."
+  ],
+  [
+   "When should I use raise?",
+   "When your function gets a value it can't work with, such as an age of 300. It is better to stop early with a clear message than to go on with nonsense."
+  ]
+ ],
+ "notes": {
+  "python": [
+   "`ValueError`: the value has the wrong form, such as `int(\"abc\")`, `int(\"4.5\")` or opening a list of 3 values into 2 variables.",
+   "`ZeroDivisionError`: you divide by 0. `KeyError`: the key is not in the dictionary. `IndexError`: this position is not in the list.",
+   "You can write several `except` blocks below one `try`. Python uses the first one that fits.",
+   "The order is always `try`, `except`, `else`, `finally`. The last two may be left out.",
+   "`raise` leaves the function at once, like `return`. The error goes up to the place that called the function, until an `except` catches it."
+  ]
+ },
+ "code": {
+  "python": "def share(rupees, people):\n    if people < 0:\n        raise ValueError(\"People can't be negative\")\n    return rupees // people\n\n\nfor people in [4, 0, -2]:\n    try:\n        print(share(100, people))\n    except ZeroDivisionError:\n        print(\"Nobody is here\")\n    except ValueError as problem:\n        print(problem)\n    finally:\n        print(\"Next\")"
+ },
+ "prints": "25\nNext\nNobody is here\nNext\nPeople can't be negative\nNext",
+ "demo": [
+  {
+   "say": "Three texts from a form. One of them is no number.",
+   "python": "texts = [\"12\", \"abc\", \"7\"]"
+  },
+  {
+   "say": "The sum starts at 0.",
+   "python": "total = 0"
+  },
+  {
+   "say": "No bad text is counted yet.",
+   "python": "bad = 0"
+  },
+  {
+   "say": "Take the next text.",
+   "python": "for text in texts:"
+  },
+  {
+   "say": "Be careful now: the next line can fail.",
+   "python": "    try:"
+  },
+  {
+   "say": "Try to turn the text into a number.",
+   "python": "        number = int(text)"
+  },
+  {
+   "say": "It failed. Python jumps here and the program does not stop.",
+   "python": "    except ValueError:"
+  },
+  {
+   "say": "Count the bad text.",
+   "python": "        bad += 1"
+  },
+  {
+   "say": "Nothing failed, so the number is good and we add it.",
+   "python": "    else:\n        total += number"
+  },
+  {
+   "say": "The program reaches its end, even with a bad text in the middle.",
+   "python": "print(total, bad)"
+  }
+ ],
+ "view": {
+  "draw": [
+   "texts"
+  ],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "texts": [
+      "12",
+      "abc",
+      "7"
+     ]
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "texts": [
+      "12",
+      "abc",
+      "7"
+     ],
+     "total": 0
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "texts": [
+      "12",
+      "abc",
+      "7"
+     ],
+     "total": 0,
+     "bad": 0
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "texts": [
+      "12",
+      "abc",
+      "7"
+     ],
+     "total": 0,
+     "bad": 0,
+     "text": "12"
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "texts": [
+      "12",
+      "abc",
+      "7"
+     ],
+     "total": 0,
+     "bad": 0,
+     "text": "12"
+    },
+    [],
+    0
+   ],
+   [
+    8,
+    {
+     "texts": [
+      "12",
+      "abc",
+      "7"
+     ],
+     "total": 0,
+     "bad": 0,
+     "text": "12",
+     "number": 12
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "texts": [
+      "12",
+      "abc",
+      "7"
+     ],
+     "total": 12,
+     "bad": 0,
+     "text": "12",
+     "number": 12
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "texts": [
+      "12",
+      "abc",
+      "7"
+     ],
+     "total": 12,
+     "bad": 0,
+     "text": "abc",
+     "number": 12
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "texts": [
+      "12",
+      "abc",
+      "7"
+     ],
+     "total": 12,
+     "bad": 0,
+     "text": "abc",
+     "number": 12
+    },
+    [],
+    0
+   ],
+   [
+    6,
+    {
+     "texts": [
+      "12",
+      "abc",
+      "7"
+     ],
+     "total": 12,
+     "bad": 0,
+     "text": "abc",
+     "number": 12
+    },
+    [],
+    0
+   ],
+   [
+    7,
+    {
+     "texts": [
+      "12",
+      "abc",
+      "7"
+     ],
+     "total": 12,
+     "bad": 0,
+     "text": "abc",
+     "number": 12
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "texts": [
+      "12",
+      "abc",
+      "7"
+     ],
+     "total": 12,
+     "bad": 1,
+     "text": "abc",
+     "number": 12
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "texts": [
+      "12",
+      "abc",
+      "7"
+     ],
+     "total": 12,
+     "bad": 1,
+     "text": "7",
+     "number": 12
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "texts": [
+      "12",
+      "abc",
+      "7"
+     ],
+     "total": 12,
+     "bad": 1,
+     "text": "7",
+     "number": 12
+    },
+    [],
+    0
+   ],
+   [
+    8,
+    {
+     "texts": [
+      "12",
+      "abc",
+      "7"
+     ],
+     "total": 12,
+     "bad": 1,
+     "text": "7",
+     "number": 7
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "texts": [
+      "12",
+      "abc",
+      "7"
+     ],
+     "total": 19,
+     "bad": 1,
+     "text": "7",
+     "number": 7
+    },
+    [],
+    0
+   ],
+   [
+    9,
+    {
+     "texts": [
+      "12",
+      "abc",
+      "7"
+     ],
+     "total": 19,
+     "bad": 1,
+     "text": "7",
+     "number": 7
+    },
+    [],
+    0
+   ],
+   [
+    -1,
+    {
+     "texts": [
+      "12",
+      "abc",
+      "7"
+     ],
+     "total": 19,
+     "bad": 1,
+     "text": "7",
+     "number": 7
+    },
+    [],
+    5
+   ]
+  ],
+  "printed": "19 1\n"
+ },
+ "problems": [
+  {
+   "slug": "twice-or-sorry",
+   "level": "easy",
+   "name": "Twice the number or a message",
+   "teaches": "Catch a text that is not a number.",
+   "story": "A person types something, and you get it as the text `text`. If it is a whole number, print twice this number. If not, print `Not a number`.",
+   "because": "21 is a whole number, and two times 21 is 42.",
+   "think": "Which single line can fail here?",
+   "hints": [
+    "`int(text)` fails with a `ValueError` when the text is no whole number.",
+    "Put this line and the `print` under `try:`.",
+    "Below it write `except ValueError:` and print the message there."
+   ],
+   "plan": [
+    "Under `try`, turn the text into a number.",
+    "Print twice the number.",
+    "Under `except ValueError`, print the message."
+   ],
+   "why": "If `int` fails, Python skips the rest of the `try` block and jumps to `except`. So exactly one of the two lines is printed.",
+   "tests": [
+    [
+     "21",
+     "42"
+    ],
+    [
+     "ten",
+     "Not a number"
+    ],
+    [
+     "-4",
+     "-8"
+    ],
+    [
+     "0",
+     "0"
+    ],
+    [
+     "4.5",
+     "Not a number"
+    ]
+   ],
+   "answer": {
+    "python": "text = input()\ntry:\n    number = int(text)\n    print(number * 2)\nexcept ValueError:\n    print(\"Not a number\")"
+   },
+   "start": {
+    "python": "text = input()\n# Write your code here\n"
+   },
+   "slips": [
+    [
+     "You doubled the text, so the digits appear twice. Multiply the number that `int` gave you.",
+     [
+      "2121",
+      "Not a number",
+      "-4-4",
+      "00",
+      "Not a number"
+     ]
+    ],
+    [
+     "Nothing appears for a bad text. Print the message in the `except` block, so the person knows what went wrong.",
+     [
+      "42",
+      "",
+      "-8",
+      "0",
+      ""
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "share-the-sweets",
+   "level": "easy",
+   "name": "Share the sweets",
+   "teaches": "Catch a division by zero.",
+   "story": "You share sweets between children. You get the number of `sweets` and the number of `children`. Print how many sweets each child gets, only whole sweets. If there are 0 children, print `Nobody is here`.",
+   "because": "20 sweets for 4 children are 5 for each.",
+   "think": "What does Python do when you divide by 0?",
+   "hints": [
+    "Use `//` for whole sweets.",
+    "Dividing by 0 gives a `ZeroDivisionError`.",
+    "Put `print(sweets // children)` under `try` and the message under `except ZeroDivisionError:`."
+   ],
+   "plan": [
+    "Under `try`, divide and print.",
+    "Under `except ZeroDivisionError`, print the message."
+   ],
+   "why": "Each kind of error has its own name. Here you catch only the division by zero, and another mistake would still be seen.",
+   "tests": [
+    [
+     "20\n4",
+     "5"
+    ],
+    [
+     "7\n0",
+     "Nobody is here"
+    ],
+    [
+     "7\n2",
+     "3"
+    ],
+    [
+     "0\n3",
+     "0"
+    ]
+   ],
+   "answer": {
+    "python": "sweets = int(input())\nchildren = int(input())\ntry:\n    print(sweets // children)\nexcept ZeroDivisionError:\n    print(\"Nobody is here\")"
+   },
+   "start": {
+    "python": "sweets = int(input())\nchildren = int(input())\n# Write your code here\n"
+   },
+   "slips": [
+    [
+     "The division is the wrong way round. The sweets are shared, so they stand first.",
+     [
+      "0",
+      "0",
+      "0",
+      "Nobody is here"
+     ]
+    ],
+    [
+     "This is what is left over. Use `//` to see how many each child gets.",
+     [
+      "0",
+      "Nobody is here",
+      "1",
+      "0"
+     ]
+    ],
+    [
+     "0 would mean that children are there and get nothing. Print the message for this case.",
+     [
+      "5",
+      "0",
+      "3",
+      "0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "not-in-the-shop",
+   "level": "easy",
+   "name": "Not in the shop",
+   "teaches": "Catch a key that is not in the dictionary.",
+   "story": "The program knows the prices of a small shop in the dictionary `prices`. You get the name of one `item`. Print its price. If the shop does not have it, print `Not in the shop`. Use `try` and `except`.",
+   "because": "The price of rice in the dictionary is 60.",
+   "think": "What happens when you ask a dictionary for a key it does not have?",
+   "hints": [
+    "`prices[item]` looks up the price.",
+    "A missing key gives a `KeyError`.",
+    "Print the price under `try`, and the message under `except KeyError:`."
+   ],
+   "plan": [
+    "Under `try`, look up the price and print it.",
+    "Under `except KeyError`, print the message."
+   ],
+   "why": "The look up either works or gives a `KeyError`. `Soap` with a capital letter is another key than `soap`, so it is not found.",
+   "tests": [
+    [
+     "rice",
+     "60"
+    ],
+    [
+     "gold",
+     "Not in the shop"
+    ],
+    [
+     "milk",
+     "28"
+    ],
+    [
+     "Soap",
+     "Not in the shop"
+    ]
+   ],
+   "answer": {
+    "python": "prices = {\"soap\": 30, \"rice\": 60, \"milk\": 28}\nitem = input()\ntry:\n    print(prices[item])\nexcept KeyError:\n    print(\"Not in the shop\")"
+   },
+   "start": {
+    "python": "prices = {\"soap\": 30, \"rice\": 60, \"milk\": 28}\nitem = input()\n# Write your code here\n"
+   },
+   "slips": [
+    [
+     "You printed the name again. Use the name as the key: `prices[item]` gives the price.",
+     [
+      "rice",
+      "gold",
+      "milk",
+      "Soap"
+     ]
+    ],
+    [
+     "0 looks as if the thing is free. Tell the person that the shop does not have it.",
+     [
+      "60",
+      "0",
+      "28",
+      "0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "place-in-the-queue",
+   "level": "easy",
+   "name": "A place in the queue",
+   "teaches": "Catch a position that is not in the list.",
+   "story": "People stand in a queue at the bus stop. You get `n`, a line with the `n` names from front to back, and a `place`. The first person has place 1. Print the name of the person at this place. If the queue is not that long, print `Nobody stands there`. The place is never smaller than 1.",
+   "because": "Asha has place 1 and Ravi has place 2.",
+   "think": "Place 1 is which position in a Python list?",
+   "hints": [
+    "A list starts at position 0, so place 1 is `names[0]`.",
+    "A position outside the list gives an `IndexError`.",
+    "Try to print `names[place - 1]`."
+   ],
+   "plan": [
+    "Under `try`, print the name at position `place - 1`.",
+    "Under `except IndexError`, print the message."
+   ],
+   "why": "The list itself knows how long it is. If the position does not exist, it raises the error and your plan for this case runs.",
+   "tests": [
+    [
+     "3\nAsha Ravi Om\n2",
+     "Ravi"
+    ],
+    [
+     "3\nAsha Ravi Om\n5",
+     "Nobody stands there"
+    ],
+    [
+     "3\nAsha Ravi Om\n3",
+     "Om"
+    ],
+    [
+     "1\nTara\n2",
+     "Nobody stands there"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nnames = input().split()\nplace = int(input())\ntry:\n    print(names[place - 1])\nexcept IndexError:\n    print(\"Nobody stands there\")"
+   },
+   "start": {
+    "python": "n = int(input())\nnames = input().split()\nplace = int(input())\n# Write your code here\n"
+   },
+   "slips": [
+    [
+     "You got the next person in the queue. People count from 1 but lists count from 0, so take 1 away.",
+     [
+      "Om",
+      "Nobody stands there",
+      "Nobody stands there",
+      "Nobody stands there"
+     ]
+    ],
+    [
+     "You printed the last person. This place is empty, so print the message.",
+     [
+      "Ravi",
+      "Om",
+      "Om",
+      "Tara"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "next-please",
+   "level": "easy",
+   "name": "Next please",
+   "teaches": "`finally` runs in good and in bad cases.",
+   "story": "A snack costs 40 rupees. The seller types how much money the person gives, and you get it as the text `text`. If it is a number, it is 40 or more: print `Change` and the money that goes back, such as `Change 10`. If it is not a number, print `Type a number`. In both cases print `Next please` at the end. Use `finally` for it.",
+   "because": "50 minus 40 is 10. After that the next person comes.",
+   "think": "Which line must be printed in every case?",
+   "hints": [
+    "Write `try` and `except ValueError` as before.",
+    "Below them comes `finally:` with the line that always runs.",
+    "`print(\"Change\", money - 40)` prints the text and the number."
+   ],
+   "plan": [
+    "Under `try`, turn the text into a number and print the change.",
+    "Under `except ValueError`, print `Type a number`.",
+    "Under `finally`, print `Next please`."
+   ],
+   "why": "`finally` runs after the `try` block and also after the `except` block. You write the line once and it can't be forgotten in one of the cases.",
+   "tests": [
+    [
+     "50",
+     "Change 10\nNext please"
+    ],
+    [
+     "fifty",
+     "Type a number\nNext please"
+    ],
+    [
+     "40",
+     "Change 0\nNext please"
+    ],
+    [
+     "100",
+     "Change 60\nNext please"
+    ]
+   ],
+   "answer": {
+    "python": "text = input()\ntry:\n    money = int(text)\n    print(\"Change\", money - 40)\nexcept ValueError:\n    print(\"Type a number\")\nfinally:\n    print(\"Next please\")"
+   },
+   "start": {
+    "python": "text = input()\n# Write your code here\n"
+   },
+   "slips": [
+    [
+     "After a bad text the line `Next please` is missing. `else` runs only when nothing failed, `finally` runs always.",
+     [
+      "Change 10\nNext please",
+      "Type a number",
+      "Change 0\nNext please",
+      "Change 60\nNext please"
+     ]
+    ],
+    [
+     "The change is negative. Take the price away from the money, not the other way round.",
+     [
+      "Change -10\nNext please",
+      "Type a number\nNext please",
+      "Change 0\nNext please",
+      "Change -60\nNext please"
+     ]
+    ],
+    [
+     "You printed the money the person gave. The change is the money minus 40.",
+     [
+      "Change 50\nNext please",
+      "Type a number\nNext please",
+      "Change 40\nNext please",
+      "Change 100\nNext please"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "messy-notebook",
+   "level": "medium",
+   "name": "The messy notebook",
+   "teaches": "Put `try` inside the loop, so one bad line does not stop the rest.",
+   "story": "You wrote down what you spent, one entry per line. But some lines are only words. You get the number of lines `n` and then the lines. Print the sum of all lines that are whole numbers. On the next line print how many lines were not.",
+   "because": "10, 5 and 20 make 35. `bus ticket` is no number, so there is 1 bad line.",
+   "think": "After a bad line, should the loop go on?",
+   "hints": [
+    "Set two variables to 0 before the loop: the sum and the number of bad lines.",
+    "Inside the loop, try to add `int(line)` to the sum.",
+    "In `except ValueError` only count the bad line. The loop then goes on by itself."
+   ],
+   "plan": [
+    "Start the sum and the counter at 0.",
+    "Read each line in a loop.",
+    "Try to add it as a number, otherwise count it as bad.",
+    "Print the sum and the counter."
+   ],
+   "why": "The `try` stands inside the loop, so each line gets its own chance. An error ends only this one round.",
+   "tests": [
+    [
+     "4\n10\nbus ticket\n5\n20",
+     "35\n1"
+    ],
+    [
+     "2\ntea\nsoap",
+     "0\n2"
+    ],
+    [
+     "3\n7\n7\n7",
+     "21\n0"
+    ],
+    [
+     "3\nlost\n100\n50",
+     "150\n1"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\ntotal = 0\nbad_lines = 0\nfor i in range(n):\n    line = input()\n    try:\n        total += int(line)\n    except ValueError:\n        bad_lines += 1\nprint(total)\nprint(bad_lines)"
+   },
+   "start": {
+    "python": "n = int(input())\n# Write your code here\n"
+   },
+   "slips": [
+    [
+     "Your program stops at the first bad line. Put the `try` inside the loop and don't leave the loop, so the next lines are read too.",
+     [
+      "10\n1",
+      "0\n1",
+      "21\n0",
+      "0\n1"
+     ]
+    ],
+    [
+     "Only the last number is left. Add to the sum with `+=`.",
+     [
+      "20\n1",
+      "0\n2",
+      "7\n0",
+      "50\n1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "split-the-dinner",
+   "level": "medium",
+   "name": "Split the dinner",
+   "teaches": "Two kinds of errors need two plans.",
+   "story": "Friends pay a dinner together. You get two lines as texts: the whole bill in rupees and the number of friends. Print what each one pays, only whole rupees. If one of the lines is not a whole number, print `Type numbers only`. If the number of friends is 0, print `No friends today`.",
+   "because": "900 rupees for 3 friends are 300 for each.",
+   "think": "Which errors can come from `int`, and which one from the division?",
+   "hints": [
+    "All three steps can stand under one `try`: two times `int`, then the division.",
+    "You may write two `except` blocks below it.",
+    "One is for `ValueError`, the other one for `ZeroDivisionError`."
+   ],
+   "plan": [
+    "Under `try`, turn both texts into numbers, divide and print.",
+    "Plan for `ValueError`: ask for numbers.",
+    "Plan for `ZeroDivisionError`: say that there are no friends."
+   ],
+   "why": "Python stops at the first step that fails and looks for the `except` with the right name. So each problem gets its own message.",
+   "tests": [
+    [
+     "900\n3",
+     "300"
+    ],
+    [
+     "900\nthree",
+     "Type numbers only"
+    ],
+    [
+     "900\n0",
+     "No friends today"
+    ],
+    [
+     "a lot\n0",
+     "Type numbers only"
+    ],
+    [
+     "0\n5",
+     "0"
+    ]
+   ],
+   "answer": {
+    "python": "bill_text = input()\nfriends_text = input()\ntry:\n    bill = int(bill_text)\n    friends = int(friends_text)\n    print(bill // friends)\nexcept ValueError:\n    print(\"Type numbers only\")\nexcept ZeroDivisionError:\n    print(\"No friends today\")"
+   },
+   "start": {
+    "python": "bill_text = input()\nfriends_text = input()\n# Write your code here\n"
+   },
+   "slips": [
+    [
+     "0 is a number, so this message is wrong for it. Write one more `except` block for `ZeroDivisionError` with its own message.",
+     [
+      "300",
+      "Type numbers only",
+      "Type numbers only",
+      "Type numbers only",
+      "0"
+     ]
+    ],
+    [
+     "The division is the wrong way round. The bill is shared, so it stands first.",
+     [
+      "0",
+      "Type numbers only",
+      "0",
+      "Type numbers only",
+      "No friends today"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "impossible-age",
+   "level": "medium",
+   "name": "An age that can't be",
+   "teaches": "Start an error yourself with `raise`.",
+   "story": "For Python -5 is a fine number, but nobody is -5 years old. Write the function `check_age(age)`. If the age is smaller than 0 or bigger than 120, it raises a `ValueError` with the message `Age is not possible`. Otherwise it returns the age. The given lines call your function and catch the error.",
+   "because": "25 is between 0 and 120, so the function returns it and the program prints `Saved 25`.",
+   "think": "How can a function tell its caller: I can't work with this value?",
+   "hints": [
+    "Ask with `if` and `or` about the two bad cases.",
+    "`raise ValueError(\"your message\")` starts the error.",
+    "After `raise` the function is left, so `return age` can follow without an `else`."
+   ],
+   "plan": [
+    "If the age is too small or too big, raise the error with the message.",
+    "Return the age."
+   ],
+   "why": "`raise` leaves the function at once and goes to the `except` of the caller. A wrong age can never be saved by mistake.",
+   "tests": [
+    [
+     "25",
+     "Saved 25"
+    ],
+    [
+     "-5",
+     "Error: Age is not possible"
+    ],
+    [
+     "130",
+     "Error: Age is not possible"
+    ],
+    [
+     "120",
+     "Saved 120"
+    ],
+    [
+     "0",
+     "Saved 0"
+    ]
+   ],
+   "answer": {
+    "python": "def check_age(age):\n    if age < 0 or age > 120:\n        raise ValueError(\"Age is not possible\")\n    return age\n\n\nage = int(input())\ntry:\n    print(\"Saved\", check_age(age))\nexcept ValueError as problem:\n    print(\"Error:\", problem)"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\n\nage = int(input())\ntry:\n    print(\"Saved\", check_age(age))\nexcept ValueError as problem:\n    print(\"Error:\", problem)\n"
+   },
+   "slips": [
+    [
+     "The program saved your message as if it was an age. Use `raise`, then the caller knows that something is wrong.",
+     [
+      "Saved 25",
+      "Saved Age is not possible",
+      "Saved Age is not possible",
+      "Saved 120",
+      "Saved 0"
+     ]
+    ],
+    [
+     "An age of 130 was saved. Check the upper limit too.",
+     [
+      "Saved 25",
+      "Error: Age is not possible",
+      "Saved 130",
+      "Saved 120",
+      "Saved 0"
+     ]
+    ],
+    [
+     "120 is still allowed. Only bigger numbers are wrong.",
+     [
+      "Saved 25",
+      "Error: Age is not possible",
+      "Error: Age is not possible",
+      "Error: Age is not possible",
+      "Saved 0"
+     ]
+    ],
+    [
+     "`None` appears, because the function gives nothing back. Return the age and let the caller print it.",
+     [
+      "25\nSaved None",
+      "Error: Age is not possible",
+      "Error: Age is not possible",
+      "120\nSaved None",
+      "0\nSaved None"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "tiffin-orders",
+   "level": "medium",
+   "name": "Tiffin orders you can't read",
+   "teaches": "A function that gives back a safe value when something fails.",
+   "story": "Each house writes how many tiffins it wants. Some notes can't be read. For these the cook uses her `usual` number. Write the function `to_number(text, usual)`: it returns the text as a number, or `usual` if that fails. Use it to add up all orders. You get the usual number, then the number of notes `n`, then a line with the `n` notes. Print the sum.",
+   "because": "3 and 1 are numbers. The two notes `?` and `x` count as 2 each. 3 + 2 + 1 + 2 is 8.",
+   "think": "What should the function return in the good case, and what in the bad case?",
+   "hints": [
+    "A `return` may stand inside `try` and another one inside `except`.",
+    "Good case: `return int(text)`. Bad case: `return usual`.",
+    "In the loop, add `to_number(note, usual)` to the sum."
+   ],
+   "plan": [
+    "In the function, try to return the number.",
+    "If a `ValueError` comes, return the usual value.",
+    "Walk through the notes and add what the function returns."
+   ],
+   "why": "The function hides the messy part. The loop outside always gets a number and stays short.",
+   "tests": [
+    [
+     "2\n4\n3 ? 1 x",
+     "8"
+    ],
+    [
+     "5\n2\n? ?",
+     "10"
+    ],
+    [
+     "9\n3\n1 2 3",
+     "6"
+    ],
+    [
+     "0\n3\n4 no 4",
+     "8"
+    ]
+   ],
+   "answer": {
+    "python": "def to_number(text, usual):\n    try:\n        return int(text)\n    except ValueError:\n        return usual\n\n\nusual = int(input())\nn = int(input())\nnotes = input().split()\ntotal = 0\nfor note in notes:\n    total += to_number(note, usual)\nprint(total)"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\n\nusual = int(input())\nn = int(input())\nnotes = input().split()\n# Write your code here\n\nprint(total)\n"
+   },
+   "slips": [
+    [
+     "Notes you can't read count as 0 tiffins, and those houses get nothing. Return the usual number.",
+     [
+      "4",
+      "0",
+      "6",
+      "8"
+     ]
+    ],
+    [
+     "Only the last note is left. Add each one to the sum with `+=`.",
+     [
+      "2",
+      "5",
+      "3",
+      "4"
+     ]
+    ],
+    [
+     "You used 1 for every bad note. The usual number comes from the input and is in the second parameter.",
+     [
+      "6",
+      "2",
+      "6",
+      "9"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "ask-again",
+   "level": "medium",
+   "name": "Ask again until it is right",
+   "teaches": "Repeat with `while True` and leave with `else` and `break`.",
+   "story": "A machine asks for a number until it gets one. Read line after line. For each line that is not a whole number, print `Try again`. When the first whole number comes, stop reading. Then print this number, and on the next line how many lines you read. A whole number always comes at some point.",
+   "because": "`abc` and `five` are not numbers, so `Try again` appears twice. 12 is good and it was line 3.",
+   "think": "You don't know how many lines come. What kind of loop do you need?",
+   "hints": [
+    "`while True:` repeats until a `break` comes.",
+    "Count each line you read, before you check it.",
+    "Print `Try again` under `except`. Write `break` under `else`, because that part runs only if the number was good."
+   ],
+   "plan": [
+    "Start a counter at 0.",
+    "Repeat: read a line and count it.",
+    "Try to turn it into a number. If it fails, print `Try again`.",
+    "If nothing failed, leave the loop.",
+    "Print the number and the counter."
+   ],
+   "why": "The `else` part runs only after a good number, so it is the right place for `break`. After a bad line the loop goes back to the top by itself.",
+   "tests": [
+    [
+     "abc\nfive\n12",
+     "Try again\nTry again\n12\n3"
+    ],
+    [
+     "7",
+     "7\n1"
+    ],
+    [
+     "1.5\n0",
+     "Try again\n0\n2"
+    ]
+   ],
+   "answer": {
+    "python": "tries = 0\nwhile True:\n    text = input()\n    tries += 1\n    try:\n        number = int(text)\n    except ValueError:\n        print(\"Try again\")\n    else:\n        break\nprint(number)\nprint(tries)"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The number of lines is one too high. Nothing is read before the loop, so start at 0.",
+     [
+      "Try again\nTry again\n12\n4",
+      "7\n2",
+      "Try again\n0\n3"
+     ]
+    ],
+    [
+     "You counted only the good line. Count right after reading, before something can fail.",
+     [
+      "Try again\nTry again\n12\n1",
+      "7\n1",
+      "Try again\n0\n1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "cash-machine",
+   "level": "hard",
+   "name": "The cash machine",
+   "teaches": "One function with two reasons to say no, and a balance that stays safe.",
+   "story": "Write `withdraw(balance, amount)`. It returns the new balance. It raises a `ValueError` with the message `Only notes of 100` if the amount can't be paid in notes of 100. Otherwise, if the amount is bigger than the balance, the message is `Not enough money`. You get the balance, the number of people `n`, and `n` amounts, one per line, all bigger than 0. For each amount print `Take` and the amount, or the message of the error. The last line prints what is left.",
+   "because": "300 is paid and 700 is left. 250 does not fit into notes of 100. 800 is more than 700.",
+   "think": "What must happen to the balance when the machine says no?",
+   "hints": [
+    "`amount % 100` is 0 when the amount fits into notes of 100.",
+    "In the loop, try `balance = withdraw(balance, amount)`. If it raises an error, the balance is not touched.",
+    "`except ValueError as problem:` and then `print(problem)` shows the right message. `Take` goes into `else`."
+   ],
+   "plan": [
+    "In the function, check the notes first, then the balance. Raise an error for each.",
+    "Return the balance minus the amount.",
+    "In the loop, try to store the new balance.",
+    "Print the message of the error, or `Take` and the amount."
+   ],
+   "why": "When the function raises an error, it returns nothing, so the line `balance = ...` is not finished and the old balance stays.",
+   "tests": [
+    [
+     "1000\n3\n300\n250\n800",
+     "Take 300\nOnly notes of 100\nNot enough money\nLeft 700"
+    ],
+    [
+     "500\n2\n500\n100",
+     "Take 500\nNot enough money\nLeft 0"
+    ],
+    [
+     "200\n1\n250",
+     "Only notes of 100\nLeft 200"
+    ],
+    [
+     "900\n3\n100\n200\n300",
+     "Take 100\nTake 200\nTake 300\nLeft 300"
+    ]
+   ],
+   "answer": {
+    "python": "def withdraw(balance, amount):\n    if amount % 100 != 0:\n        raise ValueError(\"Only notes of 100\")\n    if amount > balance:\n        raise ValueError(\"Not enough money\")\n    return balance - amount\n\n\nbalance = int(input())\nn = int(input())\nfor i in range(n):\n    amount = int(input())\n    try:\n        balance = withdraw(balance, amount)\n    except ValueError as problem:\n        print(problem)\n    else:\n        print(\"Take\", amount)\nprint(\"Left\", balance)"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\n\nbalance = int(input())\nn = int(input())\nfor i in range(n):\n    amount = int(input())\n    # Write your code here\n    \nprint(\"Left\", balance)\n"
+   },
+   "slips": [
+    [
+     "The balance never gets smaller. The function returns the new balance, so store it again in `balance`.",
+     [
+      "Take 300\nOnly notes of 100\nTake 800\nLeft 1000",
+      "Take 500\nTake 100\nLeft 500",
+      "Only notes of 100\nLeft 200",
+      "Take 100\nTake 200\nTake 300\nLeft 900"
+     ]
+    ],
+    [
+     "Somebody who takes all the money is refused. Only an amount bigger than the balance is too much.",
+     [
+      "Take 300\nOnly notes of 100\nNot enough money\nLeft 700",
+      "Not enough money\nTake 100\nLeft 400",
+      "Only notes of 100\nLeft 200",
+      "Take 100\nTake 200\nTake 300\nLeft 300"
+     ]
+    ],
+    [
+     "The balance became the amount that was taken. Return the balance minus the amount.",
+     [
+      "Take 300\nOnly notes of 100\nNot enough money\nLeft 300",
+      "Take 500\nTake 100\nLeft 100",
+      "Only notes of 100\nLeft 200",
+      "Take 100\nNot enough money\nNot enough money\nLeft 100"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "broken-mark-list",
+   "level": "hard",
+   "name": "The broken mark list",
+   "teaches": "Different problems in one line of data can end in the same `except`.",
+   "story": "A file with marks is damaged. You get `n` and then `n` lines. A good line looks like `Asha:72`: a name, one colon, and whole marks from 0 to 100. All other lines are bad. Print `Good` and the number of good lines, then `Best` and the name with the highest marks (the first one, if several are equal), then `Bad lines` and the numbers of the bad lines, counted from 1. Print `Bad lines none` if there are none. At least one line is good.",
+   "because": "Line 2 has no colon and line 4 has no number. From the two good lines, Om has more marks.",
+   "think": "Which things can be wrong with a line, and which of them does Python notice for you?",
+   "hints": [
+    "`name, marks_text = line.split(\":\")` fails with a `ValueError` when there are not exactly two parts.",
+    "`int(marks_text)` fails with a `ValueError` too. For marks outside 0 to 100, raise one yourself.",
+    "Under `except ValueError`, append `number` to `bad_lines`. Under `else`, count the good line and compare it with the best."
+   ],
+   "plan": [
+    "Under `try`, split the line into name and marks.",
+    "Turn the marks into a number.",
+    "Raise a `ValueError` if the marks are outside 0 to 100.",
+    "On an error, remember the line number.",
+    "Otherwise count the line and keep the best name."
+   ],
+   "why": "Python notices a missing colon and a bad number. You add the rule about 0 to 100 with `raise`. All three end in one `except`, so the counting is written only once.",
+   "tests": [
+    [
+     "4\nAsha:72\nRavi 80\nOm:91\nTara:abc",
+     "Good 2\nBest Om\nBad lines 2 4"
+    ],
+    [
+     "3\nDev:150\nAnu:40\nAli:-3",
+     "Good 1\nBest Anu\nBad lines 1 3"
+    ],
+    [
+     "2\nZoya:60\nMira:60",
+     "Good 2\nBest Zoya\nBad lines none"
+    ],
+    [
+     "3\nOm:7:9\nRaj:0\n???",
+     "Good 1\nBest Raj\nBad lines 1 3"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\ngood = 0\nbest_name = \"\"\nbest_marks = -1\nbad_lines = []\nfor number in range(1, n + 1):\n    line = input()\n    try:\n        name, marks_text = line.split(\":\")\n        marks = int(marks_text)\n        if marks < 0 or marks > 100:\n            raise ValueError(\"Marks must be from 0 to 100\")\n    except ValueError:\n        bad_lines.append(number)\n    else:\n        good += 1\n        if marks > best_marks:\n            best_marks = marks\n            best_name = name\nprint(\"Good\", good)\nprint(\"Best\", best_name)\nif bad_lines:\n    print(\"Bad lines\", *bad_lines)\nelse:\n    print(\"Bad lines none\")"
+   },
+   "start": {
+    "python": "n = int(input())\ngood = 0\nbest_name = \"\"\nbest_marks = -1\nbad_lines = []\nfor number in range(1, n + 1):\n    line = input()\n    # Write your code here\n    \nprint(\"Good\", good)\nprint(\"Best\", best_name)\nif bad_lines:\n    print(\"Bad lines\", *bad_lines)\nelse:\n    print(\"Bad lines none\")\n"
+   },
+   "slips": [
+    [
+     "Marks of 150 were counted as good. Check both limits, 0 and 100.",
+     [
+      "Good 2\nBest Om\nBad lines 2 4",
+      "Good 2\nBest Dev\nBad lines 3",
+      "Good 2\nBest Zoya\nBad lines none",
+      "Good 1\nBest Raj\nBad lines 1 3"
+     ]
+    ],
+    [
+     "With equal marks you took the last name. Change the best only when the marks are really higher.",
+     [
+      "Good 2\nBest Om\nBad lines 2 4",
+      "Good 1\nBest Anu\nBad lines 1 3",
+      "Good 2\nBest Mira\nBad lines none",
+      "Good 1\nBest Raj\nBad lines 1 3"
+     ]
+    ],
+    [
+     "Your program stops at the first bad line. Remember its number and go on with the next one.",
+     [
+      "Good 1\nBest Asha\nBad lines 2",
+      "Good 0\nBest\nBad lines 1",
+      "Good 2\nBest Zoya\nBad lines none",
+      "Good 0\nBest\nBad lines 1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "safe-calculator",
+   "level": "hard",
+   "name": "A calculator that never stops",
+   "teaches": "Let the function raise errors and let the caller decide what to print.",
+   "story": "You get `n` and then `n` lines such as `12 / 4`: a whole number, a sign and a whole number, with spaces between. The sign is `+`, `-`, `*` or `/`. For `/` keep only the whole part. Numbers are never negative. Print the result of each line. Print `Can't divide by zero` if somebody divides by 0. Print `Bad line` if a line has not exactly three parts, a part is no number, or the sign is another one.",
+   "because": "12 / 4 is 3. The second line divides by 0. In the third line `x` is no number. 9 - 2 is 7.",
+   "think": "Which bad lines does Python notice, and for which one must you raise an error?",
+   "hints": [
+    "Write a function `calculate(line)` that returns the result and does not catch anything.",
+    "Opening the line into three variables and `int` raise a `ValueError` on their own. For an unknown sign raise a `ValueError` yourself.",
+    "In the loop, print `calculate(line)` under `try`, with one `except` for `ZeroDivisionError` and one for `ValueError`."
+   ],
+   "plan": [
+    "In the function, open the line into first number, sign and second number.",
+    "Turn both numbers from text into `int`.",
+    "Return the result that fits the sign, or raise a `ValueError`.",
+    "In the loop, try to print the result.",
+    "Catch both kinds of errors with their own message."
+   ],
+   "why": "An error inside the function travels up to the loop that called it. The function only calculates, and the loop decides what people see.",
+   "tests": [
+    [
+     "4\n12 / 4\n5 / 0\n7 + x\n9 - 2",
+     "3\nCan't divide by zero\nBad line\n7"
+    ],
+    [
+     "2\n6 % 4\n3 * 5",
+     "Bad line\n15"
+    ],
+    [
+     "3\n8 +\n10 + 20\n7 / 2",
+     "Bad line\n30\n3"
+    ],
+    [
+     "1\nhello",
+     "Bad line"
+    ]
+   ],
+   "answer": {
+    "python": "def calculate(line):\n    first, sign, second = line.split()\n    a = int(first)\n    b = int(second)\n    if sign == \"+\":\n        return a + b\n    if sign == \"-\":\n        return a - b\n    if sign == \"*\":\n        return a * b\n    if sign == \"/\":\n        return a // b\n    raise ValueError(\"Unknown sign\")\n\n\nn = int(input())\nfor i in range(n):\n    line = input()\n    try:\n        print(calculate(line))\n    except ZeroDivisionError:\n        print(\"Can't divide by zero\")\n    except ValueError:\n        print(\"Bad line\")"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\n\nn = int(input())\nfor i in range(n):\n    line = input()\n    # Write your code here\n"
+   },
+   "slips": [
+    [
+     "An unknown sign gives 0, which looks like a real result. Raise a `ValueError` for it.",
+     [
+      "3\nCan't divide by zero\nBad line\n7",
+      "0\n15",
+      "Bad line\n30\n3",
+      "Bad line"
+     ]
+    ],
+    [
+     "The line `5 / 0` is written correctly. Give the division by zero its own `except` and its own message.",
+     [
+      "3\nBad line\nBad line\n7",
+      "Bad line\n15",
+      "Bad line\n30\n3",
+      "Bad line"
+     ]
+    ],
+    [
+     "The minus is the wrong way round. Take the second number away from the first one.",
+     [
+      "3\nCan't divide by zero\nBad line\n-7",
+      "Bad line\n15",
+      "Bad line\n30\n3",
+      "Bad line"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "is-it-a-date",
+   "level": "hard",
+   "name": "Is it a real date?",
+   "teaches": "Catch a hard message and raise a friendly one.",
+   "story": "A form asks for a date as day and month, such as `15/08`. Write `check_date(text)`. It returns day and month as two numbers. If the text is not two whole numbers with one `/` between, it raises a `ValueError` with the message `Write day/month`. For a month outside 1 to 12 the message is `No such month`. For a day this month does not have it is `No such day`. February has 28 days here. The list `DAYS` holds the days of the 12 months. The given lines print the result.",
+   "because": "Month 8 exists and has 31 days, so day 15 is fine.",
+   "think": "In which order must you check text, month and day?",
+   "hints": [
+    "Put the splitting and both `int` calls under `try`. In `except ValueError` raise a new `ValueError` with your own message.",
+    "Check the month before the day, because you need a correct month to look into `DAYS`.",
+    "The days of month 1 are at position 0, so use `DAYS[month - 1]`."
+   ],
+   "plan": [
+    "Try to split the text and make two numbers.",
+    "If this fails, raise an error with the friendly message.",
+    "Check the month.",
+    "Check the day with the list of days.",
+    "Return day and month."
+   ],
+   "why": "The message of `int` is hard to read for a normal person. Catching it and raising your own keeps the function easy to use. After each check, the next line can trust the values.",
+   "tests": [
+    [
+     "15/08",
+     "Day 15 of month 8"
+    ],
+    [
+     "31/04",
+     "No such day"
+    ],
+    [
+     "10/13",
+     "No such month"
+    ],
+    [
+     "5 March",
+     "Write day/month"
+    ],
+    [
+     "31/01",
+     "Day 31 of month 1"
+    ],
+    [
+     "40/20",
+     "No such month"
+    ]
+   ],
+   "answer": {
+    "python": "DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]\n\n\ndef check_date(text):\n    try:\n        day_text, month_text = text.split(\"/\")\n        day = int(day_text)\n        month = int(month_text)\n    except ValueError:\n        raise ValueError(\"Write day/month\")\n    if month < 1 or month > 12:\n        raise ValueError(\"No such month\")\n    if day < 1 or day > DAYS[month - 1]:\n        raise ValueError(\"No such day\")\n    return day, month\n\n\ntext = input()\ntry:\n    day, month = check_date(text)\n    print(\"Day\", day, \"of month\", month)\nexcept ValueError as problem:\n    print(problem)"
+   },
+   "start": {
+    "python": "DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]\n\n\n# Write your code here\n\n\n\ntext = input()\ntry:\n    day, month = check_date(text)\n    print(\"Day\", day, \"of month\", month)\nexcept ValueError as problem:\n    print(problem)\n"
+   },
+   "slips": [
+    [
+     "April got 31 days. Each month has its own number, so look it up in `DAYS`.",
+     [
+      "Day 15 of month 8",
+      "Day 31 of month 4",
+      "No such month",
+      "Write day/month",
+      "Day 31 of month 1",
+      "No such month"
+     ]
+    ],
+    [
+     "You looked at the next month. The list starts at position 0, so month 1 is at position 0.",
+     [
+      "Day 15 of month 8",
+      "Day 31 of month 4",
+      "No such month",
+      "Write day/month",
+      "No such day",
+      "No such month"
+     ]
+    ],
+    [
+     "Day and month are swapped. The caller opens them in the order you return them.",
+     [
+      "Day 8 of month 15",
+      "No such day",
+      "No such month",
+      "Write day/month",
+      "Day 1 of month 31",
+      "No such month"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "all-or-nothing",
+   "level": "hard",
+   "name": "All or nothing",
+   "teaches": "Work on a copy, so a failed order changes nothing.",
+   "story": "A shop sends an order only if it has everything in it. You get `n` and `n` lines with an item and its count: the stock. Then `m` and `m` lines in the same form: the order. An item can be in the order more than once. Write `take_all(stock, order)`. It returns the stock after the order. At the first problem it raises a `ValueError`: `No ink` if the shop never had this item, `Only 2 pen` if too few are left. Print `Order done` or the message. Then print the stock. After a problem the stock is as before.",
+   "because": "5 pens minus 2 are 3. 3 books minus 3 are 0. Everything was there, so the order is done.",
+   "think": "The first item is already taken and then the second one fails. How do you get the first one back?",
+   "hints": [
+    "Don't touch the real stock. `stock.copy()` gives you a second dictionary for the work.",
+    "For each line of the order check first if the item exists, then if enough is left in the copy. Then take it from the copy.",
+    "Outside, write `stock = take_all(stock, order)` under `try`. If an error comes, `stock` keeps the old dictionary."
+   ],
+   "plan": [
+    "In the function, make a copy of the stock.",
+    "For each item: unknown or too few means raise an error.",
+    "Take the count from the copy.",
+    "Return the copy when all items are taken.",
+    "Outside, try to replace the stock, or print the message."
+   ],
+   "why": "All changes happen in the copy. Only if the whole order works does the copy become the real stock. If not, the copy is thrown away and nothing has to be repaired.",
+   "tests": [
+    [
+     "2\npen 5\nbook 3\n2\npen 2\nbook 3",
+     "Order done\npen 3\nbook 0"
+    ],
+    [
+     "2\npen 5\nbook 3\n2\npen 4\nbook 9",
+     "Only 3 book\npen 5\nbook 3"
+    ],
+    [
+     "1\npen 5\n2\npen 3\npen 3",
+     "Only 2 pen\npen 5"
+    ],
+    [
+     "2\ncup 1\nbag 2\n2\nbag 1\nink 1",
+     "No ink\ncup 1\nbag 2"
+    ]
+   ],
+   "answer": {
+    "python": "def take_all(stock, order):\n    left = stock.copy()\n    for item, count in order:\n        if item not in left:\n            raise ValueError(\"No \" + item)\n        if count > left[item]:\n            raise ValueError(\"Only \" + str(left[item]) + \" \" + item)\n        left[item] -= count\n    return left\n\n\nn = int(input())\nstock = {}\nfor i in range(n):\n    item, count = input().split()\n    stock[item] = int(count)\nm = int(input())\norder = []\nfor i in range(m):\n    item, count = input().split()\n    order.append((item, int(count)))\ntry:\n    stock = take_all(stock, order)\n    print(\"Order done\")\nexcept ValueError as problem:\n    print(problem)\nfor item in stock:\n    print(item, stock[item])"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\n\nn = int(input())\nstock = {}\nfor i in range(n):\n    item, count = input().split()\n    stock[item] = int(count)\nm = int(input())\norder = []\nfor i in range(m):\n    item, count = input().split()\n    order.append((item, int(count)))\n# Write your code here\n\nfor item in stock:\n    print(item, stock[item])\n"
+   },
+   "slips": [
+    [
+     "After a failed order some things are missing from the stock. `left = stock` is no copy, it is a second name for the same dictionary. Use `stock.copy()`.",
+     [
+      "Order done\npen 3\nbook 0",
+      "Only 3 book\npen 1\nbook 3",
+      "Only 2 pen\npen 2",
+      "No ink\ncup 1\nbag 1"
+     ]
+    ],
+    [
+     "An item that stands twice in the order makes the stock negative. Compare with what is left in the copy, not with the old stock.",
+     [
+      "Order done\npen 3\nbook 0",
+      "Only 3 book\npen 5\nbook 3",
+      "Order done\npen -1",
+      "No ink\ncup 1\nbag 2"
+     ]
+    ],
+    [
+     "Taking the last pieces is refused. It is a problem only if the count is bigger than what is left.",
+     [
+      "Only 3 book\npen 5\nbook 3",
+      "Only 3 book\npen 5\nbook 3",
+      "Only 2 pen\npen 5",
+      "No ink\ncup 1\nbag 2"
+     ]
+    ]
+   ]
+  }
+ ]
+}

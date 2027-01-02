@@ -45,6 +45,8 @@ public record SitePage(String path, String template, String group, String menu, 
                     List.of(
                             new Faq("What is the easiest way to start learning to code?",
                                     "Choose one language, practise about 45 minutes a day, and write code from memory after each lesson. Most people find Python the easiest start."),
+                            new Faq("Do the lessons need an AI?",
+                                    "No. The lessons, hints, checks and explanations are ready before you come, and your code is really run. So they are fast, free and without a limit."),
                             new Faq("Do I need a powerful laptop?",
                                     "No. The lessons here run in a browser. Python, JavaScript and SQL even run on your own device, so nothing has to be installed."),
                             new Faq("How long until I can build something?",
@@ -54,12 +56,27 @@ public record SitePage(String path, String template, String group, String menu, 
                             new Faq("Should I pay for a course?",
                                     "Not at the beginning. Use free material until you know that you enjoy it and which direction you want. A course cannot practise for you."))),
 
+            new SitePage("/dsa", "dsa", LEARN, "DSA",
+                    "Learn DSA from zero in simple words, with practice | Code2Job",
+                    "Data structures and algorithms in very simple words. Every topic has a moving picture and 15 problems: 5 easy, 5 medium, 5 hard. Free, runs in the browser.",
+                    List.of(
+                            new Faq("What is DSA?",
+                                    "A data structure is a way to keep things, such as a list or a tree. An algorithm is a way to do something step by step, such as finding a name. DSA means choosing the right way to keep and the right way to do, so that a program stays fast."),
+                            new Faq("What do I need to know before I start DSA?",
+                                    "Variables, loops, if, lists and functions in one language. If you can write a loop that adds the numbers in a list, you are ready."),
+                            new Faq("Which language is best for DSA?",
+                                    "The one you know best. Python is the quickest to write, Java and C++ are common in interviews. Here you can practise in Python, Java, C++ and JavaScript."),
+                            new Faq("How long does it take to learn DSA?",
+                                    "With an hour a day, most beginners need about three to four months for all topics here. Two or three problems a day, understood well, beat ten copied ones."),
+                            new Faq("What if I don't understand a topic?",
+                                    "Ask in the box on that page, in your own language. Many answers are ready, and for the rest the AI tutor looks at the topic and your code."))),
+
             new SitePage("/tutor", "tutor", LEARN, "Code tutor",
                     "Free online code tutor and compiler for beginners | Code2Job",
                     "Practise Python, Java, JavaScript, C, C++ and SQL online. Run your code, get it checked, see errors in simple words and always know what to do next.",
                     List.of(
                             new Faq("Which languages can I run here?",
-                                    "Lessons cover Python, JavaScript, Java, C, C++ and SQL. In free practice you can also run HTML and CSS, TypeScript, C#, Go, Rust, PHP, Ruby and Swift."),
+                                    "Python, JavaScript, Java, C, C++, SQL, TypeScript, C#, Go, Rust, PHP, Ruby, Swift, and HTML with CSS. All of them except HTML have a full course from zero with practice problems."),
                             new Faq("Where does my code run?",
                                     "Python, JavaScript, SQL and HTML run inside your own browser. Other languages are sent to Wandbox, a free public compiler, so do not put passwords or private code in them."),
                             new Faq("Why is the first Python run slow?",
@@ -302,7 +319,43 @@ public record SitePage(String path, String template, String group, String menu, 
                             new Faq("How many classes can I miss and stay above 75%?",
                                     "Enter your numbers and the calculator counts it for you. If you attended 60 of 70 classes, you can miss the next 10 and still be at 75%."),
                             new Faq("How is attendance calculated?",
-                                    "Classes attended ÷ classes held × 100.")))
+                                    "Classes attended ÷ classes held × 100."))),
+
+            new SitePage("/calculators/percentage", "calculator", "", "Marks percentage",
+                    "Marks percentage calculator: from marks to percent",
+                    "Enter your marks and the total and get your percentage at once. Also shows the marks you need for 60%, 75% and 90%.",
+                    List.of(
+                            new Faq("How do I calculate the percentage of my marks?",
+                                    "Your marks ÷ total marks × 100. For 412 out of 500 that is 82.4%."),
+                            new Faq("What is best of five?",
+                                    "Some colleges count only your five best subjects. Add the marks of these five and divide by their total."))),
+
+            new SitePage("/calculators/sgpa-to-cgpa", "calculator", "", "SGPA to CGPA",
+                    "SGPA to CGPA calculator, with or without credits",
+                    "Enter the SGPA of each semester and get your CGPA. Add the credits if your university counts them.",
+                    List.of(
+                            new Faq("What is the difference between SGPA and CGPA?",
+                                    "SGPA is your result in one semester. CGPA is the result of all semesters together."),
+                            new Faq("Do I need the credits?",
+                                    "Only if the semesters have different credits. Your mark sheet shows them. If all are equal, the plain average is right."))),
+
+            new SitePage("/calculators/age", "calculator", "", "Age on a date",
+                    "Age calculator for exam and job forms: years, months, days",
+                    "Enter your date of birth and the cut-off date of the form and see your exact age in years, months and days.",
+                    List.of(
+                            new Faq("Which date should I use for an exam form?",
+                                    "The cut-off date in the official notice, for example 1 August. It is often not the day you fill in the form."),
+                            new Faq("Which date of birth counts?",
+                                    "The one on your class 10 certificate. Most exams and companies check that one."))),
+
+            new SitePage("/calculators/gratuity", "calculator", "", "Gratuity",
+                    "Gratuity calculator India: amount for your years of service",
+                    "Enter your last basic pay and your years of service and see how much gratuity you get when you leave.",
+                    List.of(
+                            new Faq("After how many years do I get gratuity?",
+                                    "Permanent employees need five years in the same company. Under the new labour codes, fixed-term employees can get it after one year."),
+                            new Faq("Is gratuity part of my CTC?",
+                                    "Often yes. Then the company counts it in the yearly amount, but you get it only when you leave.")))
     );
 
     static final Map<String, SitePage> BY_PATH = Stream.concat(ALL.stream(), CALCULATORS.stream()).collect(Collectors.toMap(SitePage::path, p -> p));

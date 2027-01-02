@@ -1,0 +1,1665 @@
+{
+ "slug": "structs",
+ "langs": [
+  "c"
+ ],
+ "name": "Structs",
+ "group": "Going deeper",
+ "words": "struct structure record fields members dot arrow array of structs form",
+ "line": "A struct puts values that belong together, such as a name and marks, into one variable.",
+ "picture": "Think of a tiffin with three boxes: rice, dal and sabzi. You don't carry three things in your hand, you carry one tiffin. When you want the dal, you open that one box. A struct is such a tiffin for values. One student has a name and marks. Together they are one variable, and each part has its own name.",
+ "idea": [
+  "First describe the parts: `struct Student { char name[20]; int marks; };`. This is only the plan, no student exists yet.",
+  "Then make a variable from the plan: `struct Student asha;`.",
+  "A dot opens one part: `asha.marks = 61;`. A part is also called a field.",
+  "An array of structs is a list of such tiffins: `students[i].name`.",
+  "If you have a pointer to a struct, use an arrow: `p->marks`."
+ ],
+ "mistakes": [
+  [
+   "Writing `student.name = \"Asha\"`.",
+   "A text array can't be filled with `=` later. Use `strcpy(student.name, \"Asha\")` and include `string.h`."
+  ],
+  [
+   "A function gets a struct, changes it, and nothing changes in `main`.",
+   "The function got a copy. Give it the address with `&` and use `->` inside."
+  ],
+  [
+   "Using a dot on a pointer: `p.marks`.",
+   "`p` is an address. Write `p->marks`."
+  ],
+  [
+   "Comparing names with `==`.",
+   "This compares addresses. Use `strcmp(a, b) == 0` to ask if two texts are the same."
+  ]
+ ],
+ "doubts": [
+  [
+   "Why not use two arrays, one for names and one for marks?",
+   "You can, but then you must always move both together. With a struct, the name and the marks of one student can't get separated."
+  ],
+  [
+   "Where do I write the struct?",
+   "Above the functions that use it, most often right after the `#include` lines."
+  ],
+  [
+   "When do I use the dot and when the arrow?",
+   "Dot if the variable is the struct itself. Arrow if the variable is a pointer to it."
+  ],
+  [
+   "Can a struct be inside another struct?",
+   "Yes. Then you use two dots, for example `friend.birthday.month`."
+  ],
+  [
+   "Can a function return a struct?",
+   "Yes, like a number. All parts come back together in one `return`."
+  ],
+  [
+   "What is `typedef`?",
+   "It gives a type a second name. With `typedef struct Student Student;` you can write `Student asha;` without the word `struct`. You don't need it here."
+  ]
+ ],
+ "notes": {
+  "c": [
+   "Don't forget the semicolon after the last bracket of the struct: `};`.",
+   "The type has two words: `struct Student`. Write both each time.",
+   "`scanf(\"%19s %d\", s.name, &s.marks)`: a text field needs no `&`, a number field does.",
+   "`p->marks` is a short way to write `(*p).marks`.",
+   "You can't compare two structs with `==`. Compare the parts one by one, and texts with `strcmp`."
+  ]
+ },
+ "code": {
+  "c": "#include <stdio.h>\n\nstruct Student {\n    char name[20];\n    int marks;\n};\n\nvoid addMarks(struct Student *student, int extra) {\n    student->marks = student->marks + extra;\n}\n\nint main() {\n    struct Student students[2] = {{\"Asha\", 61}, {\"Ravi\", 50}};\n    addMarks(&students[1], 20);\n    for (int i = 0; i < 2; i++) {\n        printf(\"%s %d\\n\", students[i].name, students[i].marks);\n    }\n    return 0;\n}"
+ },
+ "prints": "Asha 61\nRavi 70",
+ "demo": [
+  {
+   "say": "First the plan with two parts, then one real student made from it.",
+   "c": "struct Student {\n    char name[20];\n    int marks;\n};\nstruct Student asha = {\"Asha\", 61};"
+  },
+  {
+   "say": "Change one part with a dot. The other part stays.",
+   "c": "asha.marks = asha.marks + 4;"
+  },
+  {
+   "say": "The sign `=` copies all parts in one go. Now there are two separate tiffins.",
+   "c": "struct Student other = asha;"
+  },
+  {
+   "say": "Give the copy another name. A text needs `strcpy`, not `=`.",
+   "c": "strcpy(other.name, \"Ravi\");"
+  },
+  {
+   "say": "And other marks. Look: `asha` does not change.",
+   "c": "other.marks = 50;"
+  },
+  {
+   "say": "`p` holds the address of `asha`. There is no new student. `p` only shows us the real one.",
+   "c": "struct Student *p = &asha;"
+  },
+  {
+   "say": "The arrow goes to the address and opens the part. So the real `asha` changes.",
+   "c": "p->marks = p->marks + 10;"
+  },
+  {
+   "say": "Put both students into an array. Each row is one student.",
+   "c": "struct Student group[2] = {asha, other};"
+  },
+  {
+   "say": "Go through the array, as with numbers.",
+   "c": "for (int i = 0; i < 2; i++) {"
+  },
+  {
+   "say": "First choose the student with `[i]`, then the part with the dot.",
+   "c": "    printf(\"%s %d\\n\", group[i].name, group[i].marks);\n}"
+  }
+ ],
+ "view": {
+  "draw": [
+   "asha",
+   "other",
+   "group"
+  ],
+  "marks": {
+   "group": [
+    "i"
+   ]
+  },
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        61
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        65
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        65
+       ]
+      ]
+     },
+     "other": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        65
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        65
+       ]
+      ]
+     },
+     "other": {
+      "$d": [
+       [
+        "name",
+        "Ravi"
+       ],
+       [
+        "marks",
+        65
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        65
+       ]
+      ]
+     },
+     "other": {
+      "$d": [
+       [
+        "name",
+        "Ravi"
+       ],
+       [
+        "marks",
+        50
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    6,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        65
+       ]
+      ]
+     },
+     "other": {
+      "$d": [
+       [
+        "name",
+        "Ravi"
+       ],
+       [
+        "marks",
+        50
+       ]
+      ]
+     },
+     "p": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        65
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    7,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        75
+       ]
+      ]
+     },
+     "other": {
+      "$d": [
+       [
+        "name",
+        "Ravi"
+       ],
+       [
+        "marks",
+        50
+       ]
+      ]
+     },
+     "p": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        75
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    8,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        75
+       ]
+      ]
+     },
+     "other": {
+      "$d": [
+       [
+        "name",
+        "Ravi"
+       ],
+       [
+        "marks",
+        50
+       ]
+      ]
+     },
+     "p": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        75
+       ]
+      ]
+     },
+     "group": [
+      [
+       "Asha",
+       75
+      ],
+      [
+       "Ravi",
+       50
+      ]
+     ]
+    },
+    [],
+    0
+   ],
+   [
+    9,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        75
+       ]
+      ]
+     },
+     "other": {
+      "$d": [
+       [
+        "name",
+        "Ravi"
+       ],
+       [
+        "marks",
+        50
+       ]
+      ]
+     },
+     "p": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        75
+       ]
+      ]
+     },
+     "group": [
+      [
+       "Asha",
+       75
+      ],
+      [
+       "Ravi",
+       50
+      ]
+     ],
+     "i": 0
+    },
+    [],
+    0
+   ],
+   [
+    8,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        75
+       ]
+      ]
+     },
+     "other": {
+      "$d": [
+       [
+        "name",
+        "Ravi"
+       ],
+       [
+        "marks",
+        50
+       ]
+      ]
+     },
+     "p": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        75
+       ]
+      ]
+     },
+     "group": [
+      [
+       "Asha",
+       75
+      ],
+      [
+       "Ravi",
+       50
+      ]
+     ],
+     "i": 0
+    },
+    [],
+    8
+   ],
+   [
+    9,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        75
+       ]
+      ]
+     },
+     "other": {
+      "$d": [
+       [
+        "name",
+        "Ravi"
+       ],
+       [
+        "marks",
+        50
+       ]
+      ]
+     },
+     "p": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        75
+       ]
+      ]
+     },
+     "group": [
+      [
+       "Asha",
+       75
+      ],
+      [
+       "Ravi",
+       50
+      ]
+     ],
+     "i": 1
+    },
+    [],
+    8
+   ],
+   [
+    8,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        75
+       ]
+      ]
+     },
+     "other": {
+      "$d": [
+       [
+        "name",
+        "Ravi"
+       ],
+       [
+        "marks",
+        50
+       ]
+      ]
+     },
+     "p": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        75
+       ]
+      ]
+     },
+     "group": [
+      [
+       "Asha",
+       75
+      ],
+      [
+       "Ravi",
+       50
+      ]
+     ],
+     "i": 1
+    },
+    [],
+    16
+   ],
+   [
+    -1,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        75
+       ]
+      ]
+     },
+     "other": {
+      "$d": [
+       [
+        "name",
+        "Ravi"
+       ],
+       [
+        "marks",
+        50
+       ]
+      ]
+     },
+     "p": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        75
+       ]
+      ]
+     },
+     "group": [
+      [
+       "Asha",
+       75
+      ],
+      [
+       "Ravi",
+       50
+      ]
+     ],
+     "i": 1
+    },
+    [],
+    16
+   ]
+  ],
+  "printed": "Asha 75\nRavi 50\n"
+ },
+ "problems": [
+  {
+   "slug": "one-thing-one-bill",
+   "level": "easy",
+   "name": "One thing, one bill",
+   "teaches": "Use the parts of a struct with a dot.",
+   "story": "The struct `Item` has a name, a price and a count. One `item` is already read for you. Print its name, a space, and the money to pay: price times count.",
+   "because": "Three pens for 10 rupees each cost 30 rupees.",
+   "think": "How do you write: the price of this item?",
+   "hints": [
+    "A dot opens one part: `item.price`.",
+    "The money is `item.price * item.count`.",
+    "Print with `printf(\"%s %d\\n\", ...)`. First comes `item.name`, then the money."
+   ],
+   "plan": [
+    "Take the price and the count out of the struct.",
+    "Multiply them.",
+    "Print the name and the result."
+   ],
+   "why": "All three values travel in one variable, and the dot takes out the one you need.",
+   "tests": [
+    [
+     "pen 10 3",
+     "pen 30"
+    ],
+    [
+     "bag 450 1",
+     "bag 450"
+    ],
+    [
+     "egg 7 12",
+     "egg 84"
+    ],
+    [
+     "cup 60 0",
+     "cup 0"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nstruct Item {\n    char name[20];\n    int price;\n    int count;\n};\n\nint main() {\n    struct Item item;\n    scanf(\"%19s %d %d\", item.name, &item.price, &item.count);\n    int total = item.price * item.count;\n    printf(\"%s %d\\n\", item.name, total);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\nstruct Item {\n    char name[20];\n    int price;\n    int count;\n};\n\nint main() {\n    struct Item item;\n    scanf(\"%19s %d %d\", item.name, &item.price, &item.count);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You added price and count. Three pens cost three times the price, so multiply.",
+     [
+      "pen 13",
+      "bag 451",
+      "egg 19",
+      "cup 60"
+     ]
+    ],
+    [
+     "This is the price of only one piece. Use the count too.",
+     [
+      "pen 10",
+      "bag 450",
+      "egg 7",
+      "cup 60"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "length-of-a-film",
+   "level": "easy",
+   "name": "How long is the film?",
+   "teaches": "Write your own struct and fill it.",
+   "story": "You get the length of a film in minutes. Write a struct `Length` with two parts, `hours` and `minutes`. Make one variable from it, fill both parts, and print them like this: `2 hours 15 minutes`. Always use the words `hours` and `minutes`. This time you write the whole program.",
+   "because": "Two hours are 120 minutes. 15 minutes are left from 135.",
+   "think": "Which part of the program is only a plan, and where does the real variable start?",
+   "hints": [
+    "Above `main`, write `struct Length {`, then `int hours;`, `int minutes;` and `};`.",
+    "In `main`: `struct Length film;`.",
+    "`film.hours = total / 60;` and `film.minutes = total % 60;`."
+   ],
+   "plan": [
+    "Describe the struct with its two parts.",
+    "Read the minutes.",
+    "Make a variable and fill its parts.",
+    "Print both parts."
+   ],
+   "why": "The division gives the full hours, the remainder gives the minutes that are left. The struct keeps both together.",
+   "tests": [
+    [
+     "135",
+     "2 hours 15 minutes"
+    ],
+    [
+     "59",
+     "0 hours 59 minutes"
+    ],
+    [
+     "120",
+     "2 hours 0 minutes"
+    ],
+    [
+     "61",
+     "1 hours 1 minutes"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nstruct Length {\n    int hours;\n    int minutes;\n};\n\nint main() {\n    int total;\n    scanf(\"%d\", &total);\n    struct Length film;\n    film.hours = total / 60;\n    film.minutes = total % 60;\n    printf(\"%d hours %d minutes\\n\", film.hours, film.minutes);\n    return 0;\n}"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The minutes still have the hours in them. Take only the rest after the full hours.",
+     [
+      "2 hours 135 minutes",
+      "0 hours 59 minutes",
+      "2 hours 120 minutes",
+      "1 hours 61 minutes"
+     ]
+    ],
+    [
+     "One hour has 60 minutes, not 100.",
+     [
+      "1 hours 15 minutes",
+      "0 hours 59 minutes",
+      "1 hours 0 minutes",
+      "0 hours 1 minutes"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "a-ticket-for-my-friend",
+   "level": "easy",
+   "name": "A ticket for my friend",
+   "teaches": "Copy a whole struct with one equals sign.",
+   "story": "You have a train ticket `mine` with the name of the train and a seat number. Your friend wants the same train, and the seat with the next number. Make a second ticket as a copy of yours and change only its seat. Print your ticket, then the second ticket, one line each.",
+   "because": "Both are on the train Shatabdi. Your seat is 41, so your friend has 42.",
+   "think": "If you change the copy, does your own ticket change too?",
+   "hints": [
+    "`struct Ticket second = mine;` copies all parts.",
+    "Change only one part: `second.seat = second.seat + 1;`.",
+    "Print `mine.train` and `mine.seat`, then the same two parts of `second`."
+   ],
+   "plan": [
+    "Copy the ticket.",
+    "Add 1 to the seat of the copy.",
+    "Print both tickets."
+   ],
+   "why": "After the copy there are two separate tickets. A change in one does not touch the other.",
+   "tests": [
+    [
+     "Shatabdi 41",
+     "Shatabdi 41\nShatabdi 42"
+    ],
+    [
+     "Duronto 1",
+     "Duronto 1\nDuronto 2"
+    ],
+    [
+     "Garib 99",
+     "Garib 99\nGarib 100"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nstruct Ticket {\n    char train[20];\n    int seat;\n};\n\nint main() {\n    struct Ticket mine;\n    scanf(\"%19s %d\", mine.train, &mine.seat);\n    struct Ticket second = mine;\n    second.seat = second.seat + 1;\n    printf(\"%s %d\\n\", mine.train, mine.seat);\n    printf(\"%s %d\\n\", second.train, second.seat);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\nstruct Ticket {\n    char train[20];\n    int seat;\n};\n\nint main() {\n    struct Ticket mine;\n    scanf(\"%19s %d\", mine.train, &mine.seat);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You changed your own ticket. Your seat stays, the second ticket gets the next number.",
+     [
+      "Shatabdi 42\nShatabdi 41",
+      "Duronto 2\nDuronto 1",
+      "Garib 100\nGarib 99"
+     ]
+    ],
+    [
+     "Two people have the same seat. The copy needs the next seat number.",
+     [
+      "Shatabdi 41\nShatabdi 41",
+      "Duronto 1\nDuronto 1",
+      "Garib 99\nGarib 99"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "tiles-for-a-room",
+   "level": "easy",
+   "name": "Tiles for a room",
+   "teaches": "Give a whole struct to a function.",
+   "story": "A room has a length and a width in feet. One tile covers 1 foot by 1 foot. Write the function `countTiles`. It gets one `struct Room` and returns how many tiles the floor needs. `main` is given and prints the result.",
+   "because": "4 rows with 5 tiles each make 20 tiles.",
+   "think": "The function gets one thing, the room. Where are the two numbers?",
+   "hints": [
+    "The function starts with `int countTiles(struct Room room)`.",
+    "The numbers are `room.length` and `room.width`.",
+    "Return the one times the other."
+   ],
+   "plan": [
+    "Write a function with one struct as parameter.",
+    "Multiply length and width.",
+    "Return the result."
+   ],
+   "why": "The struct carries both numbers into the function, so one parameter is enough.",
+   "tests": [
+    [
+     "5 4",
+     "20"
+    ],
+    [
+     "1 1",
+     "1"
+    ],
+    [
+     "12 10",
+     "120"
+    ],
+    [
+     "2 2",
+     "4"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nstruct Room {\n    int length;\n    int width;\n};\n\nint countTiles(struct Room room) {\n    return room.length * room.width;\n}\n\nint main() {\n    struct Room room;\n    scanf(\"%d %d\", &room.length, &room.width);\n    printf(\"%d\\n\", countTiles(room));\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\nstruct Room {\n    int length;\n    int width;\n};\n\n// Write your code here\n\n\nint main() {\n    struct Room room;\n    scanf(\"%d %d\", &room.length, &room.width);\n    printf(\"%d\\n\", countTiles(room));\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You added the two sides. Count the tiles in all rows: length times width.",
+     [
+      "9",
+      "2",
+      "22",
+      "4"
+     ]
+    ],
+    [
+     "This is the way around the room. Tiles cover the floor: length times width.",
+     [
+      "18",
+      "4",
+      "44",
+      "8"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "two-innings",
+   "level": "easy",
+   "name": "Two innings together",
+   "teaches": "A function can return a struct.",
+   "story": "In a long cricket match a team bats two times. Each `struct Score` has `runs` and `wickets`. Write the function `addScores`. It gets two scores and returns one new score with all runs and all wickets. `main` is given and prints the runs, a space, and the wickets.",
+   "because": "150 + 98 = 248 runs and 6 + 4 = 10 wickets.",
+   "think": "You want to send back two numbers. What can carry both?",
+   "hints": [
+    "The function starts with `struct Score addScores(struct Score first, struct Score second)`.",
+    "Make a new variable inside: `struct Score total;`.",
+    "Fill `total.runs` and `total.wickets`, then `return total;`."
+   ],
+   "plan": [
+    "Make an empty score.",
+    "Add the runs of both innings.",
+    "Add the wickets of both innings.",
+    "Return the new score."
+   ],
+   "why": "A struct counts as one value, so one `return` brings back both numbers.",
+   "tests": [
+    [
+     "150 6\n98 4",
+     "248 10"
+    ],
+    [
+     "0 10\n36 10",
+     "36 20"
+    ],
+    [
+     "200 0\n1 1",
+     "201 1"
+    ],
+    [
+     "5 2\n5 2",
+     "10 4"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nstruct Score {\n    int runs;\n    int wickets;\n};\n\nstruct Score addScores(struct Score first, struct Score second) {\n    struct Score total;\n    total.runs = first.runs + second.runs;\n    total.wickets = first.wickets + second.wickets;\n    return total;\n}\n\nint main() {\n    struct Score first, second;\n    scanf(\"%d %d\", &first.runs, &first.wickets);\n    scanf(\"%d %d\", &second.runs, &second.wickets);\n    struct Score match = addScores(first, second);\n    printf(\"%d %d\\n\", match.runs, match.wickets);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\nstruct Score {\n    int runs;\n    int wickets;\n};\n\n// Write your code here\n\n\nint main() {\n    struct Score first, second;\n    scanf(\"%d %d\", &first.runs, &first.wickets);\n    scanf(\"%d %d\", &second.runs, &second.wickets);\n    struct Score match = addScores(first, second);\n    printf(\"%d %d\\n\", match.runs, match.wickets);\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The wickets of the second innings are missing. Add both parts, not only the runs.",
+     [
+      "248 6",
+      "36 10",
+      "201 0",
+      "10 2"
+     ]
+    ],
+    [
+     "The runs of the first innings are lost. Add the runs of both.",
+     [
+      "98 10",
+      "36 20",
+      "1 1",
+      "5 4"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "what-can-i-buy",
+   "level": "medium",
+   "name": "What can I buy?",
+   "teaches": "Walk through an array of structs.",
+   "story": "A shop has `n` things, each with a name and a price. You have `money` rupees and want to buy one thing. Print the names of all things you can pay for, one per line, in the same order. There is always at least one. The list and the money are already read.",
+   "because": "With 100 rupees you can pay for the pen (10) or the cup (60). The bag and the book cost more.",
+   "think": "You have 180 rupees and the oil costs 180. Can you buy it?",
+   "hints": [
+    "Use a normal loop from 0 to `n - 1`.",
+    "The price of one thing is `items[i].price`.",
+    "If `items[i].price <= money`, print `items[i].name`."
+   ],
+   "plan": [
+    "Go through all things.",
+    "Compare the price with the money.",
+    "If it is enough, print the name."
+   ],
+   "why": "`items[i]` is one complete thing. Its name and its price can't get mixed up with those of another thing.",
+   "tests": [
+    [
+     "4\npen 10\nbag 450\ncup 60\nbook 120\n100",
+     "pen\ncup"
+    ],
+    [
+     "2\nsoap 40\noil 180\n180",
+     "soap\noil"
+    ],
+    [
+     "3\nfan 900\nlamp 300\nwire 50\n60",
+     "wire"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nstruct Item {\n    char name[20];\n    int price;\n};\n\nint main() {\n    int n, money;\n    struct Item items[50];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s %d\", items[i].name, &items[i].price);\n    }\n    scanf(\"%d\", &money);\n    for (int i = 0; i < n; i++) {\n        if (items[i].price <= money) {\n            printf(\"%s\\n\", items[i].name);\n        }\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\nstruct Item {\n    char name[20];\n    int price;\n};\n\nint main() {\n    int n, money;\n    struct Item items[50];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s %d\", items[i].name, &items[i].price);\n    }\n    scanf(\"%d\", &money);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "A thing that costs all your money is missing. You can still buy it, so use `<=`.",
+     [
+      "pen\ncup",
+      "soap",
+      "wire"
+     ]
+    ],
+    [
+     "You always check the price of the first thing. Use `i` to look at the thing of this round.",
+     [
+      "pen\nbag\ncup\nbook",
+      "soap\noil",
+      ""
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "first-in-class",
+   "level": "medium",
+   "name": "First in class",
+   "teaches": "Remember where the best struct is.",
+   "story": "You get `n` students with name and marks. Print the name and the marks of the student with the highest marks. If two students have the same highest marks, take the one who comes first in the list.",
+   "because": "88 is the highest number, and it belongs to Ravi.",
+   "think": "At the end you need the name and the marks. What is the one thing to remember, so that you have both?",
+   "hints": [
+    "Remember the place of the best student: `int best = 0;`.",
+    "Compare `students[i].marks` with `students[best].marks`.",
+    "If it is larger, write `best = i;`. After the loop print both parts of `students[best]`."
+   ],
+   "plan": [
+    "Say that the student at place 0 is the best for now.",
+    "Compare every other student with the best one.",
+    "If the marks are higher, remember the new place.",
+    "Print name and marks of the best."
+   ],
+   "why": "The place leads to the whole student, so you get the name and the marks that belong together.",
+   "tests": [
+    [
+     "3\nAsha 71\nRavi 88\nMeena 64",
+     "Ravi 88"
+    ],
+    [
+     "1\nKiran 0",
+     "Kiran 0"
+    ],
+    [
+     "3\nAnu 90\nBala 90\nChitra 50",
+     "Anu 90"
+    ],
+    [
+     "4\nAnu 50\nBala 90\nChitra 60\nDev 40",
+     "Bala 90"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nstruct Student {\n    char name[20];\n    int marks;\n};\n\nint main() {\n    int n;\n    struct Student students[50];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s %d\", students[i].name, &students[i].marks);\n    }\n    int best = 0;\n    for (int i = 1; i < n; i++) {\n        if (students[i].marks > students[best].marks) {\n            best = i;\n        }\n    }\n    printf(\"%s %d\\n\", students[best].name, students[best].marks);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\nstruct Student {\n    char name[20];\n    int marks;\n};\n\nint main() {\n    int n;\n    struct Student students[50];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s %d\", students[i].name, &students[i].marks);\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "For equal marks you took the later student. The first one should stay, so use `>`.",
+     [
+      "Ravi 88",
+      "Kiran 0",
+      "Bala 90",
+      "Bala 90"
+     ]
+    ],
+    [
+     "You compare with the first student only. Compare with the best one so far.",
+     [
+      "Ravi 88",
+      "Kiran 0",
+      "Anu 90",
+      "Chitra 60"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "money-machine",
+   "level": "medium",
+   "name": "The money machine",
+   "teaches": "Change a real struct through a pointer with the arrow.",
+   "story": "An account has a `balance` and a counter `refused`. Write the function `withdraw`. It gets a pointer to the account and an amount. If there is enough money, take the amount from the balance. If not, leave the balance and add 1 to `refused`. `main` is given: it calls `withdraw` for every amount, then prints the balance and the counter.",
+   "because": "300 is paid, 700 are left. 900 is too much and is refused. 200 is paid, so 500 are left.",
+   "think": "What would happen if the function got the account itself and not its address?",
+   "hints": [
+    "The function starts with `void withdraw(struct Account *account, int amount)`.",
+    "Through a pointer you reach a part with an arrow: `account->balance`.",
+    "If `amount <= account->balance`, take it away. In the `else` part add 1 to `account->refused`."
+   ],
+   "plan": [
+    "Ask if the balance is large enough.",
+    "If yes, take the amount away.",
+    "If no, count one refusal."
+   ],
+   "why": "The function has the address of the account in `main`, so each call changes the real balance.",
+   "tests": [
+    [
+     "1000\n3\n300 900 200",
+     "500\n1"
+    ],
+    [
+     "100\n1\n100",
+     "0\n0"
+    ],
+    [
+     "50\n2\n60 70",
+     "50\n2"
+    ],
+    [
+     "500\n4\n100 100 100 300",
+     "200\n1"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nstruct Account {\n    int balance;\n    int refused;\n};\n\nvoid withdraw(struct Account *account, int amount) {\n    if (amount <= account->balance) {\n        account->balance = account->balance - amount;\n    } else {\n        account->refused = account->refused + 1;\n    }\n}\n\nint main() {\n    struct Account account;\n    int n;\n    scanf(\"%d\", &account.balance);\n    account.refused = 0;\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        int amount;\n        scanf(\"%d\", &amount);\n        withdraw(&account, amount);\n    }\n    printf(\"%d\\n\", account.balance);\n    printf(\"%d\\n\", account.refused);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\nstruct Account {\n    int balance;\n    int refused;\n};\n\n// Write your code here\n\n\nint main() {\n    struct Account account;\n    int n;\n    scanf(\"%d\", &account.balance);\n    account.refused = 0;\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        int amount;\n        scanf(\"%d\", &amount);\n        withdraw(&account, amount);\n    }\n    printf(\"%d\\n\", account.balance);\n    printf(\"%d\\n\", account.refused);\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Somebody wanted all the money and was refused. This is allowed, so use `<=`.",
+     [
+      "500\n1",
+      "100\n1",
+      "50\n2",
+      "200\n1"
+     ]
+    ],
+    [
+     "You count every try. Count only the tries without enough money.",
+     [
+      "500\n3",
+      "0\n1",
+      "50\n2",
+      "200\n4"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "birthdays-this-month",
+   "level": "medium",
+   "name": "Birthdays this month",
+   "teaches": "A struct inside another struct needs two dots.",
+   "story": "Each friend has a name and a birthday, and the birthday is a struct with `day` and `month`. You get `n` friends and then one month as a number. Print the name and the day of every friend with a birthday in this month, in the same order. If there is none, print `nobody`.",
+   "because": "Month 3 is March. Asha has her birthday on day 12 and Meena on day 30.",
+   "think": "Which box do you open first, and which one is inside it?",
+   "hints": [
+    "The month of one friend is `friends[i].birthday.month`.",
+    "Use a variable `found` that starts at 0 and becomes 1 when you print somebody.",
+    "After the loop: if `found` is still 0, print `nobody`."
+   ],
+   "plan": [
+    "Set `found` to 0.",
+    "Go through all friends and compare the month.",
+    "If it fits, print the name and the day, and set `found` to 1.",
+    "If nobody was found, print `nobody`."
+   ],
+   "why": "The first dot gives you the whole birthday. The second dot takes the month out of it.",
+   "tests": [
+    [
+     "4\nAsha 12 3\nRavi 5 11\nMeena 30 3\nSunil 1 1\n3",
+     "Asha 12\nMeena 30"
+    ],
+    [
+     "1\nKiran 9 9\n8",
+     "nobody"
+    ],
+    [
+     "2\nAnu 3 4\nBala 4 3\n4",
+     "Anu 3"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nstruct Date {\n    int day;\n    int month;\n};\n\nstruct Friend {\n    char name[20];\n    struct Date birthday;\n};\n\nint main() {\n    int n, month;\n    struct Friend friends[50];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s %d %d\", friends[i].name, &friends[i].birthday.day, &friends[i].birthday.month);\n    }\n    scanf(\"%d\", &month);\n    int found = 0;\n    for (int i = 0; i < n; i++) {\n        if (friends[i].birthday.month == month) {\n            printf(\"%s %d\\n\", friends[i].name, friends[i].birthday.day);\n            found = 1;\n        }\n    }\n    if (found == 0) {\n        printf(\"nobody\\n\");\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\nstruct Date {\n    int day;\n    int month;\n};\n\nstruct Friend {\n    char name[20];\n    struct Date birthday;\n};\n\nint main() {\n    int n, month;\n    struct Friend friends[50];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s %d %d\", friends[i].name, &friends[i].birthday.day, &friends[i].birthday.month);\n    }\n    scanf(\"%d\", &month);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You compared the day with the month. Open the other part of the birthday.",
+     [
+      "nobody",
+      "nobody",
+      "Bala 4"
+     ]
+    ],
+    [
+     "You print `nobody` even after you found a friend. Remember that there was one.",
+     [
+      "Asha 12\nMeena 30\nnobody",
+      "nobody",
+      "Anu 3\nnobody"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "phone-book-search",
+   "level": "medium",
+   "name": "Search the contacts",
+   "teaches": "Find a struct by its text with strcmp.",
+   "story": "Your phone has `n` contacts with name and number. The number is stored as text, so a 0 at the start is not lost. Then comes one `wanted` name. Print the number of this contact, or `not found`. No name is there two times. Capital and small letters are different.",
+   "because": "Ravi is the second contact and has the number 98222.",
+   "think": "How do you ask in C if two texts are the same?",
+   "hints": [
+    "`strcmp(a, b)` gives 0 when the two texts are the same.",
+    "Remember the place: `int place = -1;` means not found yet.",
+    "In the loop: if `strcmp(contacts[i].name, wanted) == 0`, set `place = i;`."
+   ],
+   "plan": [
+    "Set the place to -1.",
+    "Compare each name with the wanted one.",
+    "If they are the same, remember the place.",
+    "Print the number, or `not found` if the place is still -1."
+   ],
+   "why": "-1 can never be a real place in an array, so it is a safe sign for: nothing found.",
+   "tests": [
+    [
+     "3\nAsha 98111\nRavi 98222\nMeena 98333\nRavi",
+     "98222"
+    ],
+    [
+     "2\nRavindra 222\nRavi 111\nRavindra",
+     "222"
+    ],
+    [
+     "1\nAnu 0555\nanu",
+     "not found"
+    ],
+    [
+     "2\nDev 071\nEsha 072\nDev",
+     "071"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n#include <string.h>\n\nstruct Contact {\n    char name[20];\n    char number[20];\n};\n\nint main() {\n    int n;\n    struct Contact contacts[50];\n    char wanted[20];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s %19s\", contacts[i].name, contacts[i].number);\n    }\n    scanf(\"%19s\", wanted);\n    int place = -1;\n    for (int i = 0; i < n; i++) {\n        if (strcmp(contacts[i].name, wanted) == 0) {\n            place = i;\n        }\n    }\n    if (place == -1) {\n        printf(\"not found\\n\");\n    } else {\n        printf(\"%s\\n\", contacts[place].number);\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n#include <string.h>\n\nstruct Contact {\n    char name[20];\n    char number[20];\n};\n\nint main() {\n    int n;\n    struct Contact contacts[50];\n    char wanted[20];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s %19s\", contacts[i].name, contacts[i].number);\n    }\n    scanf(\"%19s\", wanted);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You never find anybody. `==` compares the addresses of the texts, not the letters. Use `strcmp`.",
+     [
+      "not found",
+      "not found",
+      "not found",
+      "not found"
+     ]
+    ],
+    [
+     "You only compared the first letter. Ravi and Ravindra are different people.",
+     [
+      "98222",
+      "111",
+      "not found",
+      "071"
+     ]
+    ],
+    [
+     "You found somebody else. `strcmp` gives 0 when the texts are the same.",
+     [
+      "98333",
+      "111",
+      "0555",
+      "072"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "result-list",
+   "level": "hard",
+   "name": "The result list",
+   "teaches": "Sort whole structs by one part.",
+   "story": "The school hangs up a result list. You get `n` students with name and marks. Sort them so that the highest marks come first. Students with equal marks stay in the order of the input. The printing is given.",
+   "because": "95 is the highest. Asha and Meena both have 71, and Asha was first in the input.",
+   "think": "Two neighbours stand in the wrong order. What must move: the marks, or the whole student?",
+   "hints": [
+    "Compare neighbours `students[i]` and `students[i + 1]`. If the left one has lower marks, swap them.",
+    "Go through the whole row `n - 1` times. Then all are in order.",
+    "The extra variable for the swap is a whole student: `struct Student keep = students[i];`."
+   ],
+   "plan": [
+    "Repeat `n - 1` times: go through all neighbours.",
+    "If the left marks are lower than the right marks, swap the two students.",
+    "For equal marks do nothing."
+   ],
+   "why": "In each round the lowest marks that are left move to the end, and the name always moves with the marks.",
+   "tests": [
+    [
+     "4\nAsha 71\nRavi 88\nMeena 71\nKiran 95",
+     "Kiran 95\nRavi 88\nAsha 71\nMeena 71"
+    ],
+    [
+     "1\nAnu 5",
+     "Anu 5"
+    ],
+    [
+     "3\nBala 10\nChitra 20\nDev 30",
+     "Dev 30\nChitra 20\nBala 10"
+    ],
+    [
+     "3\nEsha 50\nFarhan 50\nGita 50",
+     "Esha 50\nFarhan 50\nGita 50"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nstruct Student {\n    char name[20];\n    int marks;\n};\n\nint main() {\n    int n;\n    struct Student students[50];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s %d\", students[i].name, &students[i].marks);\n    }\n    for (int round = 1; round < n; round++) {\n        for (int i = 0; i < n - 1; i++) {\n            if (students[i].marks < students[i + 1].marks) {\n                struct Student keep = students[i];\n                students[i] = students[i + 1];\n                students[i + 1] = keep;\n            }\n        }\n    }\n    for (int i = 0; i < n; i++) {\n        printf(\"%s %d\\n\", students[i].name, students[i].marks);\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\nstruct Student {\n    char name[20];\n    int marks;\n};\n\nint main() {\n    int n;\n    struct Student students[50];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s %d\", students[i].name, &students[i].marks);\n    }\n    // Write your code here\n\n    for (int i = 0; i < n; i++) {\n        printf(\"%s %d\\n\", students[i].name, students[i].marks);\n    }\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Students with equal marks changed places. Swap only if the left marks are really lower.",
+     [
+      "Kiran 95\nRavi 88\nMeena 71\nAsha 71",
+      "Anu 5",
+      "Dev 30\nChitra 20\nBala 10",
+      "Gita 50\nEsha 50\nFarhan 50"
+     ]
+    ],
+    [
+     "The lowest marks are at the top. Turn the comparison around.",
+     [
+      "Asha 71\nMeena 71\nRavi 88\nKiran 95",
+      "Anu 5",
+      "Bala 10\nChitra 20\nDev 30",
+      "Esha 50\nFarhan 50\nGita 50"
+     ]
+    ],
+    [
+     "Students have the marks of somebody else. You swapped only the marks. Swap the whole struct.",
+     [
+      "Asha 95\nRavi 88\nMeena 71\nKiran 71",
+      "Anu 5",
+      "Bala 30\nChitra 20\nDev 10",
+      "Esha 50\nFarhan 50\nGita 50"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "send-money",
+   "level": "hard",
+   "name": "Send money to a friend",
+   "teaches": "One function changes two structs, and checks for NULL first.",
+   "story": "An app sends money between accounts. Write the function `sendMoney`. It gets two pointers, `from` and `to`, and an amount. A pointer is `NULL` if this account does not exist. If one of them is `NULL`, or `from` has too little money, change nothing and return 0. Else move the money and return 1. `main` is given: it finds the accounts, prints `ok` or `refused` for each transfer, and at the end all balances.",
+   "because": "Asha sends 200, so she has 300 and Ravi has 300. Then Ravi wants to send 400, but he has only 300.",
+   "think": "What must you check before you may write `from->balance`?",
+   "hints": [
+    "First check: `if (from == NULL || to == NULL)`, then `return 0;`.",
+    "Second check: if `from->balance < amount`, then `return 0;`.",
+    "Now it is safe. Take the amount from `from->balance`, add it to `to->balance`, and `return 1;`."
+   ],
+   "plan": [
+    "If an account is missing, return 0.",
+    "If there is too little money, return 0.",
+    "Take the money from one account and add it to the other.",
+    "Return 1."
+   ],
+   "why": "All checks come before the first change. So a refused transfer leaves both accounts as they were.",
+   "tests": [
+    [
+     "3\nAsha 500\nRavi 100\nMeena 0\n2\nAsha Ravi 200\nRavi Meena 400",
+     "ok\nrefused\nAsha 300\nRavi 300\nMeena 0"
+    ],
+    [
+     "2\nAnu 50\nBala 50\n1\nAnu Chitra 10",
+     "refused\nAnu 50\nBala 50"
+    ],
+    [
+     "2\nDev 80\nEsha 20\n1\nDev Esha 80",
+     "ok\nDev 0\nEsha 100"
+    ],
+    [
+     "1\nKiran 30\n1\nKiran Kiran 10",
+     "ok\nKiran 30"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n#include <string.h>\n\nstruct Account {\n    char name[20];\n    int balance;\n};\n\nint sendMoney(struct Account *from, struct Account *to, int amount) {\n    if (from == NULL || to == NULL) {\n        return 0;\n    }\n    if (from->balance < amount) {\n        return 0;\n    }\n    from->balance = from->balance - amount;\n    to->balance = to->balance + amount;\n    return 1;\n}\n\nstruct Account *findAccount(struct Account *accounts, int n, char *name) {\n    for (int i = 0; i < n; i++) {\n        if (strcmp(accounts[i].name, name) == 0) {\n            return &accounts[i];\n        }\n    }\n    return NULL;\n}\n\nint main() {\n    int n, transfers;\n    struct Account accounts[50];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s %d\", accounts[i].name, &accounts[i].balance);\n    }\n    scanf(\"%d\", &transfers);\n    for (int i = 0; i < transfers; i++) {\n        char sender[20], receiver[20];\n        int amount;\n        scanf(\"%19s %19s %d\", sender, receiver, &amount);\n        struct Account *from = findAccount(accounts, n, sender);\n        struct Account *to = findAccount(accounts, n, receiver);\n        if (sendMoney(from, to, amount) == 1) {\n            printf(\"ok\\n\");\n        } else {\n            printf(\"refused\\n\");\n        }\n    }\n    for (int i = 0; i < n; i++) {\n        printf(\"%s %d\\n\", accounts[i].name, accounts[i].balance);\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n#include <string.h>\n\nstruct Account {\n    char name[20];\n    int balance;\n};\n\n// Write your code here\n\n\nstruct Account *findAccount(struct Account *accounts, int n, char *name) {\n    for (int i = 0; i < n; i++) {\n        if (strcmp(accounts[i].name, name) == 0) {\n            return &accounts[i];\n        }\n    }\n    return NULL;\n}\n\nint main() {\n    int n, transfers;\n    struct Account accounts[50];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s %d\", accounts[i].name, &accounts[i].balance);\n    }\n    scanf(\"%d\", &transfers);\n    for (int i = 0; i < transfers; i++) {\n        char sender[20], receiver[20];\n        int amount;\n        scanf(\"%19s %19s %d\", sender, receiver, &amount);\n        struct Account *from = findAccount(accounts, n, sender);\n        struct Account *to = findAccount(accounts, n, receiver);\n        if (sendMoney(from, to, amount) == 1) {\n            printf(\"ok\\n\");\n        } else {\n            printf(\"refused\\n\");\n        }\n    }\n    for (int i = 0; i < n; i++) {\n        printf(\"%s %d\\n\", accounts[i].name, accounts[i].balance);\n    }\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Somebody wanted to send all the money and was refused. Refuse only if the balance is smaller than the amount.",
+     [
+      "ok\nrefused\nAsha 300\nRavi 300\nMeena 0",
+      "refused\nAnu 50\nBala 50",
+      "refused\nDev 80\nEsha 20",
+      "ok\nKiran 30"
+     ]
+    ],
+    [
+     "The money left one account but never arrived. Add it to the other one.",
+     [
+      "ok\nrefused\nAsha 300\nRavi 100\nMeena 0",
+      "refused\nAnu 50\nBala 50",
+      "ok\nDev 0\nEsha 20",
+      "ok\nKiran 20"
+     ]
+    ],
+    [
+     "Somebody sent more than he had. Check the balance before you move the money.",
+     [
+      "ok\nok\nAsha 300\nRavi -100\nMeena 400",
+      "refused\nAnu 50\nBala 50",
+      "ok\nDev 0\nEsha 100",
+      "ok\nKiran 30"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "total-for-each-customer",
+   "level": "hard",
+   "name": "A total for each customer",
+   "teaches": "An array of structs that grows while you read.",
+   "story": "A tea shop writes down `n` orders, each with a name and an amount in rupees. One customer can have many orders. Print each customer one time with the sum of all orders, in the order of their first visit. The array `customers` is empty at the start, and `count` tells how many customers are in it. Write what happens with one order.",
+   "because": "Ravi has the orders 40 and 60, which make 100. Asha has 100 and 5, which make 105.",
+   "think": "A name comes in. What do you do if it is new, and what if you know it already?",
+   "hints": [
+    "Search the name in the first `count` customers with `strcmp`. Keep the place, or -1.",
+    "If the place is -1, the customer is new. The new place is `count`. Copy the name with `strcpy`, set the total to 0, and add 1 to `count`.",
+    "At the end, for old and new customers: `customers[place].total = customers[place].total + amount;`."
+   ],
+   "plan": [
+    "Search the name in the customers you have.",
+    "If it is not there, add a new customer with total 0.",
+    "Add the amount to the total of this customer."
+   ],
+   "why": "After the `if`, the customer is there in any case. So one line can add the amount for everybody.",
+   "tests": [
+    [
+     "5\nRavi 40\nAsha 100\nRavi 60\nMeena 20\nAsha 5",
+     "Ravi 100\nAsha 105\nMeena 20"
+    ],
+    [
+     "1\nAnu 15",
+     "Anu 15"
+    ],
+    [
+     "3\nBala 10\nBala 10\nBala 10",
+     "Bala 30"
+    ],
+    [
+     "3\nDev 1\nEsha 2\nFarhan 3",
+     "Dev 1\nEsha 2\nFarhan 3"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n#include <string.h>\n\nstruct Customer {\n    char name[20];\n    int total;\n};\n\nint main() {\n    int n;\n    struct Customer customers[50];\n    int count = 0;\n    scanf(\"%d\", &n);\n    for (int order = 0; order < n; order++) {\n        char name[20];\n        int amount;\n        scanf(\"%19s %d\", name, &amount);\n        int place = -1;\n        for (int i = 0; i < count; i++) {\n            if (strcmp(customers[i].name, name) == 0) {\n                place = i;\n            }\n        }\n        if (place == -1) {\n            place = count;\n            strcpy(customers[place].name, name);\n            customers[place].total = 0;\n            count++;\n        }\n        customers[place].total = customers[place].total + amount;\n    }\n    for (int i = 0; i < count; i++) {\n        printf(\"%s %d\\n\", customers[i].name, customers[i].total);\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n#include <string.h>\n\nstruct Customer {\n    char name[20];\n    int total;\n};\n\nint main() {\n    int n;\n    struct Customer customers[50];\n    int count = 0;\n    scanf(\"%d\", &n);\n    for (int order = 0; order < n; order++) {\n        char name[20];\n        int amount;\n        scanf(\"%19s %d\", name, &amount);\n        // Write your code here\n\n    }\n    for (int i = 0; i < count; i++) {\n        printf(\"%s %d\\n\", customers[i].name, customers[i].total);\n    }\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You kept only the last order of each customer. Add the amount to the old total.",
+     [
+      "Ravi 60\nAsha 5\nMeena 20",
+      "Anu 15",
+      "Bala 10",
+      "Dev 1\nEsha 2\nFarhan 3"
+     ]
+    ],
+    [
+     "The same name is printed more than once. Add a new customer only if the name was not found.",
+     [
+      "Ravi 40\nAsha 100\nRavi 60\nMeena 20\nAsha 5",
+      "Anu 15",
+      "Bala 10\nBala 10\nBala 10",
+      "Dev 1\nEsha 2\nFarhan 3"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "the-oldest-person",
+   "level": "hard",
+   "name": "The oldest person",
+   "teaches": "Compare two structs part by part.",
+   "story": "A village wants to honour its oldest person. Everybody has a name and a birth date with day, month and year. Write the function `isEarlier`. It gets two dates and returns 1 if the first date is before the second, else 0. `main` is given: it uses your function and prints the name of the oldest person. No two people have the same date.",
+   "because": "Ravi and Meena were both born in 1999. Meena was born in January, and Ravi in August.",
+   "think": "You compare two dates. What do you look at first, and when do you need to look at the next part?",
+   "hints": [
+    "If the years are different, they decide. Return 1 if `a.year < b.year`, else 0.",
+    "If the years are the same, look at the months. If they are the same too, look at the days.",
+    "A comparison is 1 or 0 in C, so you can write `return a.year < b.year;`."
+   ],
+   "plan": [
+    "If the years are different, compare the years.",
+    "Else, if the months are different, compare the months.",
+    "Else compare the days."
+   ],
+   "why": "A smaller part only counts when all larger parts are the same. That is why the year comes first.",
+   "tests": [
+    [
+     "3\nAsha 12 5 2001\nRavi 3 8 1999\nMeena 20 1 1999",
+     "Meena"
+    ],
+    [
+     "2\nAnu 5 6 2000\nBala 4 6 2000",
+     "Bala"
+    ],
+    [
+     "1\nKiran 1 1 1950",
+     "Kiran"
+    ],
+    [
+     "2\nDev 1 12 1990\nEsha 28 2 1991",
+     "Dev"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nstruct Date {\n    int day;\n    int month;\n    int year;\n};\n\nstruct Person {\n    char name[20];\n    struct Date born;\n};\n\nint isEarlier(struct Date a, struct Date b) {\n    if (a.year != b.year) {\n        return a.year < b.year;\n    }\n    if (a.month != b.month) {\n        return a.month < b.month;\n    }\n    return a.day < b.day;\n}\n\nint main() {\n    int n;\n    struct Person people[50];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s %d %d %d\", people[i].name, &people[i].born.day, &people[i].born.month, &people[i].born.year);\n    }\n    int oldest = 0;\n    for (int i = 1; i < n; i++) {\n        if (isEarlier(people[i].born, people[oldest].born)) {\n            oldest = i;\n        }\n    }\n    printf(\"%s\\n\", people[oldest].name);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\nstruct Date {\n    int day;\n    int month;\n    int year;\n};\n\nstruct Person {\n    char name[20];\n    struct Date born;\n};\n\n// Write your code here\n\n\nint main() {\n    int n;\n    struct Person people[50];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s %d %d %d\", people[i].name, &people[i].born.day, &people[i].born.month, &people[i].born.year);\n    }\n    int oldest = 0;\n    for (int i = 1; i < n; i++) {\n        if (isEarlier(people[i].born, people[oldest].born)) {\n            oldest = i;\n        }\n    }\n    printf(\"%s\\n\", people[oldest].name);\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Two people were born in the same year, and you went on with the day. The month comes before the day.",
+     [
+      "Ravi",
+      "Bala",
+      "Kiran",
+      "Dev"
+     ]
+    ],
+    [
+     "You found a younger person. An earlier date has a smaller year.",
+     [
+      "Asha",
+      "Bala",
+      "Kiran",
+      "Esha"
+     ]
+    ],
+    [
+     "Same year, same month, and you stopped. The day must decide then.",
+     [
+      "Meena",
+      "Anu",
+      "Kiran",
+      "Dev"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "treasure-notes",
+   "level": "hard",
+   "name": "Follow the notes",
+   "teaches": "A struct can hold a pointer to the next struct.",
+   "story": "In a treasure game there are `n` notes. Each note has one word and the number of the next note. Notes are counted from 1, and the number 0 means: this is the last note. Start at note 1, follow the numbers, and print the words in this order, one per line. The words are read into `notes`, the numbers into `numbers`. First set the pointer `next` in every note, `NULL` for the last one. Then walk with a pointer from note to note.",
+   "because": "Note 1 says `look` and sends you to note 3, `under`. Then come note 4, `the`, and note 2, `tree`. There it ends.",
+   "think": "Note number 3 is at which place in the array?",
+   "hints": [
+    "For each `i`: if `numbers[i]` is 0, then `notes[i].next = NULL;`, else `notes[i].next = &notes[numbers[i] - 1];`.",
+    "Start the walk with `struct Note *here = &notes[0];`.",
+    "While `here != NULL`, print `here->word` and go on with `here = here->next;`."
+   ],
+   "plan": [
+    "Set the pointer `next` in every note.",
+    "Point to the first note.",
+    "While there is a note, print its word and go to the next one."
+   ],
+   "why": "Each note knows where the next one is, so their order in the array is not important. This is called a linked list.",
+   "tests": [
+    [
+     "4\nlook 3\ntree 0\nunder 4\nthe 2",
+     "look\nunder\nthe\ntree"
+    ],
+    [
+     "1\nhere 0",
+     "here"
+    ],
+    [
+     "3\ngo 2\nhome 0\nnever 1",
+     "go\nhome"
+    ],
+    [
+     "3\nred 3\nblue 0\ngreen 2",
+     "red\ngreen\nblue"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nstruct Note {\n    char word[20];\n    struct Note *next;\n};\n\nint main() {\n    int n;\n    struct Note notes[50];\n    int numbers[50];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s %d\", notes[i].word, &numbers[i]);\n    }\n    for (int i = 0; i < n; i++) {\n        if (numbers[i] == 0) {\n            notes[i].next = NULL;\n        } else {\n            notes[i].next = &notes[numbers[i] - 1];\n        }\n    }\n    struct Note *here = &notes[0];\n    while (here != NULL) {\n        printf(\"%s\\n\", here->word);\n        here = here->next;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\nstruct Note {\n    char word[20];\n    struct Note *next;\n};\n\nint main() {\n    int n;\n    struct Note notes[50];\n    int numbers[50];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s %d\", notes[i].word, &numbers[i]);\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The last word is missing. Stop when there is no note, not when there is no next note.",
+     [
+      "look\nunder\nthe",
+      "",
+      "go",
+      "red\ngreen"
+     ]
+    ],
+    [
+     "The first word is missing. Start at note 1 itself, not at the note behind it.",
+     [
+      "under\nthe\ntree",
+      "",
+      "home",
+      "green\nblue"
+     ]
+    ]
+   ]
+  }
+ ]
+}

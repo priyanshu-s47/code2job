@@ -47,6 +47,7 @@
         <ul>
             <li th:each="g : ${guides}"><a th:href="${'/learn/' + g.slug}"><strong th:text="${g.name}">Python</strong><span th:text="${g.goodFor[0]}">Good for</span></a></li>
         </ul>
+        <a class="after-language" href="/dsa"><strong>DSA</strong><span>Know loops and lists already? Learn to solve problems. Every topic in simple words, with a moving picture and 15 problems.</span></a>
     </section>
 
     <section class="wrap habits">

@@ -119,6 +119,11 @@ public class RunController {
             RunResult result = result(send(HttpRequest.newBuilder(URI.create(url + "/compile.json"))
                     .header("Content-Type", "application/json")
                     .POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(body))), 75));
+            if (result.error().contains("failed to exec pid1")) {
+                // The compiler itself is broken over there. The learner did nothing wrong, and it may work again later.
+                throw new AiException(HttpStatus.BAD_GATEWAY,
+                        "The free compiler cannot start this language at the moment. Your code is fine and still here. Try again later.", null);
+            }
             if (!result.error().equals(STOPPED)) {
                 remembered.put(request, result);
             }

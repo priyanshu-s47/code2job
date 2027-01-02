@@ -1,0 +1,1699 @@
+{
+ "slug": "text",
+ "langs": [
+  "python",
+  "javascript",
+  "java",
+  "c",
+  "cpp"
+ ],
+ "name": "Working with text",
+ "group": "Building blocks",
+ "words": "string text letters characters length upper lower case reverse palindrome words split akshar shabd naam likhna",
+ "line": "A text is a row of letters, and every letter has a numbered place.",
+ "picture": "Look at the signboard above a shop. Each letter is a separate piece, fixed next to the other. You can point at the first letter, count all letters, or read them from the back. A text in a program is like this board. Programmers call it a string. The places have numbers, and they start at 0, the same as in a list. A space or a dot takes one place too.",
+ "idea": [
+  "A text such as `chai` has 4 letters. Their places are 0, 1, 2 and 3.",
+  "The length says how many letters there are. The last letter is at the length minus 1.",
+  "A loop visits all letters, one after the other. Then you can count them, compare them or change them.",
+  "To make a changed text, start with an empty text and add one letter after the other.",
+  "For the computer `A` and `a` are two different letters. Spaces and digits count as letters of the text too."
+ ],
+ "mistakes": [
+  [
+   "Using the length as the last place.",
+   "Places start at 0. The last letter is at the length minus 1."
+  ],
+  [
+   "Changing a text to capitals and then printing the old one.",
+   "Store the changed text in a variable, or print it at once."
+  ],
+  [
+   "Forgetting that `A` and `a` are different.",
+   "Change both to small letters before you compare them, if the size does not matter."
+  ],
+  [
+   "Forgetting the spaces.",
+   "A space has a place and counts for the length. Ask for it with an `if` when you don't want it."
+  ]
+ ],
+ "doubts": [
+  [
+   "Is the text 25 the same as the number 25?",
+   "No. The text has two letters, `2` and `5`. You can't calculate with it before you turn it into a number."
+  ],
+  [
+   "Why is a text called a string?",
+   "Think of beads on a string. The letters are the beads, and they stay in their order."
+  ],
+  [
+   "Can a text be empty?",
+   "Yes. An empty text has the length 0. It is a good start when you build a new text."
+  ],
+  [
+   "How can the computer say that a letter comes before another one?",
+   "Inside the computer every letter is a number. `a` is 97, `b` is 98 and so on. So letters can be compared like numbers."
+  ],
+  [
+   "Should I use the ready commands or write a loop?",
+   "Ready commands are fine. But write the loop a few times yourself, because many tasks have no ready command."
+  ]
+ ],
+ "notes": {
+  "python": [
+   "`len(word)` is the length. `word[0]` is the first letter.",
+   "`word.upper()` and `word.lower()` give you a new text. The old one stays the same, so store or print the new one.",
+   "You can't change one letter of a text. Build a new text with `+=`.",
+   "`line.split()` cuts a line at the spaces and gives you a list of words.",
+   "`ord(\"a\")` gives the number of a letter, here 97. `chr(97)` gives the letter of a number. `letter.isalpha()` asks if it is a letter."
+  ],
+  "javascript": [
+   "`word.length` is the length, without round brackets. `word[0]` is the first letter.",
+   "`word.toUpperCase()` and `word.toLowerCase()` give you a new text. The old one stays the same, so store or print the new one.",
+   "You can't change one letter of a text. Build a new text with `+=`. To ask if a letter is a small one, write `letter >= \"a\" && letter <= \"z\"`.",
+   "`line.split(\" \")` cuts a line at the spaces and gives you a list of words.",
+   "`word.charCodeAt(0)` gives the number of the first letter, for `a` it is 97. `String.fromCharCode(97)` gives the letter of a number."
+  ],
+  "java": [
+   "`word.length()` is the length, with round brackets. `word.charAt(0)` is the first letter.",
+   "A `String` is a text in double quotes. A `char` is one letter in single quotes, such as `'a'`.",
+   "Compare two texts with `first.equals(second)`. With `==` you can get a wrong answer. For two `char` values `==` is right.",
+   "`word.toUpperCase()` changes a text, `Character.toUpperCase(letter)` changes one letter. `Character.isLetter(letter)` asks if it is a letter. `line.split(\" \")` gives you an array of words.",
+   "A `char` is a number inside: `'c' - 'a'` is 2. Write `(char) ('a' + 2)` to get the letter `c` back."
+  ],
+  "c": [
+   "A text is an array of `char`. After the last letter stands `'\\0'`, which means: the text ends here. When you build a text, put it there yourself.",
+   "`strlen(word)` from `<string.h>` is the length. Print a text with `%s` and one letter with `%c`.",
+   "Compare two texts with `strcmp(first, second) == 0`. Copy a text with `strcpy(target, source)`. The signs `==` and `=` don't work for that.",
+   "`toupper(letter)`, `tolower(letter)` and `isalpha(letter)` from `<ctype.h>` work on one letter.",
+   "A `char` is a number inside: `'c' - 'a'` is 2, and `'a' + 2` is the letter `c`."
+  ],
+  "cpp": [
+   "`word.size()` is the length. `word[0]` is the first letter. Write `(int)word.size()` when you compare it or take something away from it.",
+   "You can compare texts with `==` and add a letter at the end with `+=`.",
+   "`toupper(letter)`, `tolower(letter)` and `isalpha(letter)` from `<cctype>` work on one letter. A whole text needs a loop.",
+   "Double quotes are for a text, single quotes are for one letter: `\"a\"` and `'a'` are not the same.",
+   "A `char` is a number inside: `'c' - 'a'` is 2. Write `(char)('a' + 2)` to get the letter `c` back."
+  ],
+  "csharp": [
+   "`word[0]` is the first letter and `word.Length` is the number of letters. The last letter is `word[word.Length - 1]`.",
+   "A `string` is a text in double quotes. A `char` is one letter in single quotes, such as `'a'`. If one letter stands alone in a line of the input, read it with `char wanted = Console.ReadLine()[0];`.",
+   "`word.ToUpper()` and `word.ToLower()` give you a changed copy of the text. For one letter use `char.ToUpper(letter)`. `char.IsLetter(letter)` asks if it is a letter.",
+   "`string[] words = line.Split();` cuts a line into words. To build a new text, start with `string result = \"\";` and add to it with `result += letter;`.",
+   "A `char` is a number inside: `'c' - 'a'` is 2. Write `(char)('a' + 2)` to get the letter `c` back."
+  ],
+  "go": [
+   "`len(word)` is the number of letters in an English word. `word[0]` is the first letter, but Go keeps it as a number. Write `string(word[0])` to print it or add it to a text.",
+   "A text has double quotes, one letter has single quotes: `if word[i] == 'a' { ... }`. Go through a text with `for _, letter := range word { ... }`.",
+   "Add `\"strings\"` to the imports. Then `strings.ToUpper(word)` and `strings.ToLower(word)` give you a changed copy, and `strings.Fields(line)` cuts a line into words.",
+   "With `\"unicode\"` in the imports, `unicode.IsLetter(letter)` asks if it is a letter. For small letters alone, `letter >= 'a' && letter <= 'z'` does the same.",
+   "A letter is a number inside: `'c' - 'a'` is 2, and `string(rune('a' + 2))` is `c`. Turn the number into a whole number with `int(letter - 'a')` before you add an `int` to it."
+  ],
+  "php": [
+   "`strlen($word)` is the length. `$word[0]` is the first letter, `$word[strlen($word) - 1]` is the last one.",
+   "`strtoupper($word)` and `strtolower($word)` give you a new text. The old one stays the same, so store or print the new one.",
+   "`$result .= $letter;` puts a letter at the end of a text. Start with an empty text: `$result = \"\";`.",
+   "`explode(\" \", $line)` cuts a line at the spaces and gives you a list of words. Walk through it with `foreach`.",
+   "`ord(\"a\")` gives the number of a letter, here 97. `chr(97)` gives the letter of a number. `ctype_alpha($letter)` asks if it is a letter, `ctype_digit($letter)` if it is a digit."
+  ],
+  "ruby": [
+   "`word.length` is the length. `word[0]` is the first letter, `word[-1]` the last one. `word.each_char do |letter|` visits every letter.",
+   "`word.upcase` and `word.downcase` give you a new text. The old one stays the same, so store or print the new one.",
+   "`result += letter` puts a letter at the end of a text. Start with an empty text: `result = \"\"`.",
+   "`line.split` cuts a line at the spaces and gives you a list of words.",
+   "`\"a\".ord` gives the number of a letter, here 97. `97.chr` gives the letter of a number. `letter.match?(/[a-zA-Z]/)` asks if it is a letter, `letter.match?(/[0-9]/)` if it is a digit."
+  ],
+  "rust": [
+   "You can't write `word[0]` in Rust. Make a list of letters first: `let letters: Vec<char> = word.chars().collect();`. Then `letters[0]` is the first letter and `letters.len()` is the number of letters.",
+   "A text has double quotes, one letter has single quotes: `if letter == 'a' { ... }`. Go through a text with `for letter in word.chars() { ... }`.",
+   "To build a new text, start with `let mut result = String::new();`. `result.push(letter);` adds one letter, `result.push_str(\"abc\");` adds a text.",
+   "`word.to_uppercase()` and `word.to_lowercase()` give you a changed copy. For one English letter use `letter.to_ascii_uppercase()`. `letter.is_alphabetic()` asks if it is a letter. `for word in line.split_whitespace()` gives you the words.",
+   "Every letter has a number: `letter as u8 - b'a'` is 2 for the letter `c`. `(b'a' + 2) as char` gives you `c` back. The type `u8` is for small numbers from 0 to 255."
+  ],
+  "swift": [
+   "`word.count` is the length. `for letter in word` visits every letter.",
+   "`word[0]` does not work in Swift. First make a list of letters: `let letters = Array(word)`. Then `letters[0]` is the first one.",
+   "`word.uppercased()` and `word.lowercased()` give you a new text. `result.append(letter)` puts a letter at the end of a text made with `var result = \"\"`.",
+   "`line.split(separator: \" \")` cuts a line at the spaces and gives you a list of words. `letter.isLetter` and `letter.isNumber` ask what a letter is.",
+   "The number of a letter: `let code = Int(letter.asciiValue!)`, for `a` it is 97. Back to a letter: `Character(UnicodeScalar(UInt8(code)))`."
+  ],
+  "typescript": [
+   "`word[0]` is the first letter and `word.length` is the number of letters. The last letter is `word[word.length - 1]`. One letter is also a `string`.",
+   "`word.toUpperCase()` and `word.toLowerCase()` give you a changed copy. The old text stays as it was.",
+   "`const words: string[] = line.split(\" \");` cuts a line into words. To build a new text, start with `let result: string = \"\";` and add to it with `result += letter;`.",
+   "You can compare letters: `letter >= \"0\" && letter <= \"9\"` asks if it is a digit, `letter >= \"a\" && letter <= \"z\"` if it is a small letter.",
+   "Every letter has a number: `\"a\".charCodeAt(0)` is 97. `String.fromCharCode(97 + 2)` gives the letter `c`."
+  ]
+ },
+ "code": {
+  "python": "line = \"masala chai\"\nshorter = \"\"\nfor letter in line:\n    if letter != \" \":\n        shorter += letter\nprint(shorter)\nprint(len(shorter))",
+  "javascript": "const line = \"masala chai\";\nlet shorter = \"\";\nfor (const letter of line) {\n    if (letter !== \" \") {\n        shorter += letter;\n    }\n}\nconsole.log(shorter);\nconsole.log(shorter.length);",
+  "java": "class Main {\n    public static void main(String[] args) {\n        String line = \"masala chai\";\n        String shorter = \"\";\n        for (int i = 0; i < line.length(); i++) {\n            char letter = line.charAt(i);\n            if (letter != ' ') {\n                shorter += letter;\n            }\n        }\n        System.out.println(shorter);\n        System.out.println(shorter.length());\n    }\n}",
+  "c": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char line[] = \"masala chai\";\n    char shorter[50];\n    int count = 0;\n    for (int i = 0; i < (int)strlen(line); i++) {\n        if (line[i] != ' ') {\n            shorter[count] = line[i];\n            count++;\n        }\n    }\n    shorter[count] = '\\0';\n    printf(\"%s\\n\", shorter);\n    printf(\"%d\\n\", count);\n    return 0;\n}",
+  "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string line = \"masala chai\";\n    string shorter = \"\";\n    for (char letter : line) {\n        if (letter != ' ') {\n            shorter += letter;\n        }\n    }\n    cout << shorter << endl;\n    cout << shorter.size() << endl;\n    return 0;\n}",
+  "csharp": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        string line = \"masala chai\";\n        string shorter = \"\";\n        foreach (char letter in line)\n        {\n            if (letter != ' ')\n            {\n                shorter += letter;\n            }\n        }\n        Console.WriteLine(shorter);\n        Console.WriteLine(shorter.Length);\n    }\n}\n",
+  "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tline := \"masala chai\"\n\tshorter := \"\"\n\tfor _, letter := range line {\n\t\tif letter != ' ' {\n\t\t\tshorter += string(letter)\n\t\t}\n\t}\n\tfmt.Println(shorter)\n\tfmt.Println(len(shorter))\n}\n",
+  "php": "<?php\n$line = \"masala chai\";\n$shorter = \"\";\nfor ($i = 0; $i < strlen($line); $i++) {\n    $letter = $line[$i];\n    if ($letter !== \" \") {\n        $shorter .= $letter;\n    }\n}\necho $shorter . \"\\n\";\necho strlen($shorter) . \"\\n\";\n",
+  "ruby": "line = \"masala chai\"\nshorter = \"\"\nline.each_char do |letter|\n  if letter != \" \"\n    shorter += letter\n  end\nend\nputs shorter\nputs shorter.length\n",
+  "rust": "fn main() {\n    let line = \"masala chai\";\n    let mut shorter = String::new();\n    for letter in line.chars() {\n        if letter != ' ' {\n            shorter.push(letter);\n        }\n    }\n    println!(\"{}\", shorter);\n    println!(\"{}\", shorter.len());\n}\n",
+  "swift": "let line = \"masala chai\"\nvar shorter = \"\"\nfor letter in line {\n    if letter != \" \" {\n        shorter.append(letter)\n    }\n}\nprint(shorter)\nprint(shorter.count)\n",
+  "typescript": "const line: string = \"masala chai\";\nlet shorter: string = \"\";\nfor (const letter of line) {\n    if (letter !== \" \") {\n        shorter += letter;\n    }\n}\nconsole.log(shorter);\nconsole.log(shorter.length);\n"
+ },
+ "prints": "masalachai\n10",
+ "demo": [
+  {
+   "say": "Store a text with four letters.",
+   "python": "word = \"chai\"",
+   "javascript": "const word = \"chai\";",
+   "java": "String word = \"chai\";",
+   "c": "char word[] = \"chai\";",
+   "cpp": "string word = \"chai\";"
+  },
+  {
+   "say": "Read the letter at place 0. That is the first one.",
+   "python": "print(word[0])",
+   "javascript": "console.log(word[0]);",
+   "java": "System.out.println(word.charAt(0));",
+   "c": "printf(\"%c\\n\", word[0]);",
+   "cpp": "cout << word[0] << endl;"
+  },
+  {
+   "say": "Ask for the length. The word has 4 letters.",
+   "python": "print(len(word))",
+   "javascript": "console.log(word.length);",
+   "java": "System.out.println(word.length());",
+   "c": "int length = strlen(word);\nprintf(\"%d\\n\", length);",
+   "cpp": "cout << word.size() << endl;"
+  },
+  {
+   "say": "The new text starts empty.",
+   "python": "result = \"\"",
+   "javascript": "let result = \"\";",
+   "java": "String result = \"\";",
+   "c": "char result[20] = \"\";",
+   "cpp": "string result = \"\";"
+  },
+  {
+   "say": "Visit every place of the word.",
+   "python": "for i in range(len(word)):",
+   "javascript": "for (let i = 0; i < word.length; i++) {",
+   "java": "for (int i = 0; i < word.length(); i++) {",
+   "c": "for (int i = 0; i < length; i++) {",
+   "cpp": "for (int i = 0; i < (int)word.size(); i++) {"
+  },
+  {
+   "say": "Take the letter at this place.",
+   "python": "    letter = word[i]",
+   "javascript": "    const letter = word[i];",
+   "java": "    char letter = word.charAt(i);",
+   "c": "    char letter = word[i];",
+   "cpp": "    char letter = word[i];"
+  },
+  {
+   "say": "Make it a capital letter and put it at the end of the new text.",
+   "python": "    result += letter.upper()",
+   "javascript": "    result += letter.toUpperCase();\n}",
+   "java": "    result += Character.toUpperCase(letter);\n}",
+   "c": "    result[i] = toupper(letter);\n}\nresult[length] = '\\0';",
+   "cpp": "    result += toupper(letter);\n}"
+  },
+  {
+   "say": "All letters are done. Print the new text.",
+   "python": "print(result)",
+   "javascript": "console.log(result);",
+   "java": "System.out.println(result);",
+   "c": "printf(\"%s\\n\", result);",
+   "cpp": "cout << result << endl;"
+  }
+ ],
+ "view": {
+  "draw": [
+   "word",
+   "result"
+  ],
+  "marks": {
+   "word": [
+    "i"
+   ]
+  },
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "word": "chai"
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "word": "chai"
+    },
+    [],
+    2
+   ],
+   [
+    3,
+    {
+     "word": "chai"
+    },
+    [],
+    4
+   ],
+   [
+    4,
+    {
+     "word": "chai",
+     "result": ""
+    },
+    [],
+    4
+   ],
+   [
+    5,
+    {
+     "word": "chai",
+     "result": "",
+     "i": 0
+    },
+    [],
+    4
+   ],
+   [
+    6,
+    {
+     "word": "chai",
+     "result": "",
+     "i": 0,
+     "letter": "c"
+    },
+    [],
+    4
+   ],
+   [
+    4,
+    {
+     "word": "chai",
+     "result": "C",
+     "i": 0,
+     "letter": "c"
+    },
+    [],
+    4
+   ],
+   [
+    5,
+    {
+     "word": "chai",
+     "result": "C",
+     "i": 1,
+     "letter": "c"
+    },
+    [],
+    4
+   ],
+   [
+    6,
+    {
+     "word": "chai",
+     "result": "C",
+     "i": 1,
+     "letter": "h"
+    },
+    [],
+    4
+   ],
+   [
+    4,
+    {
+     "word": "chai",
+     "result": "CH",
+     "i": 1,
+     "letter": "h"
+    },
+    [],
+    4
+   ],
+   [
+    5,
+    {
+     "word": "chai",
+     "result": "CH",
+     "i": 2,
+     "letter": "h"
+    },
+    [],
+    4
+   ],
+   [
+    6,
+    {
+     "word": "chai",
+     "result": "CH",
+     "i": 2,
+     "letter": "a"
+    },
+    [],
+    4
+   ],
+   [
+    4,
+    {
+     "word": "chai",
+     "result": "CHA",
+     "i": 2,
+     "letter": "a"
+    },
+    [],
+    4
+   ],
+   [
+    5,
+    {
+     "word": "chai",
+     "result": "CHA",
+     "i": 3,
+     "letter": "a"
+    },
+    [],
+    4
+   ],
+   [
+    6,
+    {
+     "word": "chai",
+     "result": "CHA",
+     "i": 3,
+     "letter": "i"
+    },
+    [],
+    4
+   ],
+   [
+    4,
+    {
+     "word": "chai",
+     "result": "CHAI",
+     "i": 3,
+     "letter": "i"
+    },
+    [],
+    4
+   ],
+   [
+    7,
+    {
+     "word": "chai",
+     "result": "CHAI",
+     "i": 3,
+     "letter": "i"
+    },
+    [],
+    4
+   ],
+   [
+    -1,
+    {
+     "word": "chai",
+     "result": "CHAI",
+     "i": 3,
+     "letter": "i"
+    },
+    [],
+    9
+   ]
+  ],
+  "printed": "c\n4\nCHAI\n"
+ },
+ "problems": [
+  {
+   "slug": "name-badge",
+   "level": "easy",
+   "name": "Name badge",
+   "teaches": "Read one letter by its place, and ask for the length.",
+   "story": "A school prints badges. You get a name without spaces in `name`. Print its first letter. On the next line print how many letters the name has.",
+   "because": "Meera starts with M. The letters M, e, e, r, a are 5 letters.",
+   "think": "Which number does the place of the first letter have?",
+   "hints": [
+    "Letters have places, the same as values in a list.",
+    "The first letter is at place 0.",
+    "Print the letter at place 0. Then print the length of `name`. The notes show how your language writes this."
+   ],
+   "plan": [
+    "Print the letter at place 0.",
+    "Print the length."
+   ],
+   "why": "Every name has a first letter at place 0. The length counts all letters, so you don't have to count them yourself.",
+   "tests": [
+    [
+     "Meera",
+     "M\n5"
+    ],
+    [
+     "Om",
+     "O\n2"
+    ],
+    [
+     "Priyanka",
+     "P\n8"
+    ],
+    [
+     "J",
+     "J\n1"
+    ]
+   ],
+   "answer": {
+    "python": "name = input()\nprint(name[0])\nprint(len(name))",
+    "javascript": "const name = prompt();\nconsole.log(name[0]);\nconsole.log(name.length);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String name = in.nextLine();\n        System.out.println(name.charAt(0));\n        System.out.println(name.length());\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char name[200];\n    scanf(\" %199[^\\n]\", name);\n    printf(\"%c\\n\", name[0]);\n    printf(\"%d\\n\", (int)strlen(name));\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string name;\n    getline(cin, name);\n    cout << name[0] << endl;\n    cout << name.size() << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "name = input()\n# Write your code here\n",
+    "javascript": "const name = prompt();\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String name = in.nextLine();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char name[200];\n    scanf(\" %199[^\\n]\", name);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string name;\n    getline(cin, name);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You print the second letter. The first place is 0, not 1.",
+     [
+      "e\n5",
+      "m\n2",
+      "r\n8",
+      null
+     ]
+    ],
+    [
+     "Your number is one too low. The length is the number of letters. Only the last place is one less.",
+     [
+      "M\n4",
+      "O\n1",
+      "P\n7",
+      "J\n0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "spell-the-word",
+   "level": "easy",
+   "name": "Spell the word",
+   "teaches": "A loop visits every letter of a text.",
+   "story": "A child learns to spell. You get one word in `word`. Print each letter of it on its own line, from the first to the last.",
+   "because": "The word dosa has the letters d, o, s and a. Each one gets its own line.",
+   "think": "How often must the print run for a word with 4 letters?",
+   "hints": [
+    "Use a loop that goes through the word.",
+    "In each round you have one letter.",
+    "Print this one letter inside the loop, not the whole word."
+   ],
+   "plan": [
+    "Go through all letters of the word.",
+    "Print each letter."
+   ],
+   "why": "The loop runs once for every letter, and each print starts a new line. So every letter stands alone.",
+   "tests": [
+    [
+     "dosa",
+     "d\no\ns\na"
+    ],
+    [
+     "I",
+     "I"
+    ],
+    [
+     "Roti",
+     "R\no\nt\ni"
+    ],
+    [
+     "egg",
+     "e\ng\ng"
+    ]
+   ],
+   "answer": {
+    "python": "word = input()\nfor letter in word:\n    print(letter)",
+    "javascript": "const word = prompt();\nfor (const letter of word) {\n    console.log(letter);\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String word = in.nextLine();\n        for (int i = 0; i < word.length(); i++) {\n            System.out.println(word.charAt(i));\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char word[200];\n    scanf(\" %199[^\\n]\", word);\n    for (int i = 0; i < (int)strlen(word); i++) {\n        printf(\"%c\\n\", word[i]);\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string word;\n    getline(cin, word);\n    for (char letter : word) {\n        cout << letter << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "word = input()\n# Write your code here\n",
+    "javascript": "const word = prompt();\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String word = in.nextLine();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char word[200];\n    scanf(\" %199[^\\n]\", word);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string word;\n    getline(cin, word);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The first letter is missing. Your loop must start at place 0.",
+     [
+      "o\ns\na",
+      "",
+      "o\nt\ni",
+      "g\ng"
+     ]
+    ],
+    [
+     "The last letter is missing. The loop must also visit the place length minus 1.",
+     [
+      "d\no\ns",
+      "",
+      "R\no\nt",
+      "e\ng"
+     ]
+    ],
+    [
+     "You print the whole word again and again. Print only the letter of this round.",
+     [
+      "dosa\ndosa\ndosa\ndosa",
+      "I",
+      "Roti\nRoti\nRoti\nRoti",
+      "egg\negg\negg"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "big-shop-sign",
+   "level": "easy",
+   "name": "A big shop sign",
+   "teaches": "Change a whole text to capital letters.",
+   "story": "A painter writes shop signs only with capital letters. You get a line of text in `line`. Print the line with all letters as capitals. Digits and spaces stay as they are.",
+   "because": "Every small letter becomes a capital letter. The spaces and the number 20 don't change.",
+   "think": "The original line does not change by itself. Where does the changed text go?",
+   "hints": [
+    "Your language has a ready command for capital letters. Look at the notes.",
+    "In C and C++ it works on one letter, so use a loop over all places.",
+    "Make sure that you print the changed text and not the old one."
+   ],
+   "plan": [
+    "Change all letters to capitals.",
+    "Print the changed line."
+   ],
+   "why": "The command changes only small letters. All other signs pass through without a change, so you need no extra check.",
+   "tests": [
+    [
+     "mango juice 20",
+     "MANGO JUICE 20"
+    ],
+    [
+     "Fresh Milk",
+     "FRESH MILK"
+    ],
+    [
+     "TEA",
+     "TEA"
+    ],
+    [
+     "a",
+     "A"
+    ]
+   ],
+   "answer": {
+    "python": "line = input()\nprint(line.upper())",
+    "javascript": "const line = prompt();\nconsole.log(line.toUpperCase());",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String line = in.nextLine();\n        System.out.println(line.toUpperCase());\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char line[200];\n    scanf(\" %199[^\\n]\", line);\n    for (int i = 0; i < (int)strlen(line); i++) {\n        line[i] = toupper(line[i]);\n    }\n    printf(\"%s\\n\", line);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string line;\n    getline(cin, line);\n    for (int i = 0; i < (int)line.size(); i++) {\n        line[i] = toupper(line[i]);\n    }\n    cout << line << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "line = input()\n# Write your code here\n",
+    "javascript": "const line = prompt();\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String line = in.nextLine();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char line[200];\n    scanf(\" %199[^\\n]\", line);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string line;\n    getline(cin, line);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The old line came out. The command makes a new text. Store that new text or print it directly.",
+     [
+      "mango juice 20",
+      "Fresh Milk",
+      "TEA",
+      "a"
+     ]
+    ],
+    [
+     "Only the first letter became a capital. Change all letters of the line.",
+     [
+      "Mango juice 20",
+      "Fresh Milk",
+      "TEA",
+      "A"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "count-one-letter",
+   "level": "easy",
+   "name": "Count one letter",
+   "teaches": "Compare each letter with the letter you look for.",
+   "story": "You get a line of text in `line` and one letter in `wanted`. Print how many times this letter is in the line. Capital and small letters are different here: `A` is not `a`.",
+   "because": "The letter a stands at the places 1, 3 and 5 of banana. That makes 3.",
+   "think": "What do you do when a letter is the wanted one? What do you do when it is not?",
+   "hints": [
+    "Start a counter at 0.",
+    "Go through all letters of the line.",
+    "If the letter is equal to `wanted`, add 1 to the counter. Print the counter after the loop."
+   ],
+   "plan": [
+    "Start a counter at 0.",
+    "Compare every letter with `wanted`.",
+    "Add 1 for each equal letter.",
+    "Print the counter."
+   ],
+   "why": "Every letter is checked exactly once. So each equal letter adds exactly 1.",
+   "tests": [
+    [
+     "banana\na",
+     "3"
+    ],
+    [
+     "bus stop\ns",
+     "2"
+    ],
+    [
+     "Apple\na",
+     "0"
+    ],
+    [
+     "x\nx",
+     "1"
+    ]
+   ],
+   "answer": {
+    "python": "line = input()\nwanted = input()\ncount = 0\nfor letter in line:\n    if letter == wanted:\n        count += 1\nprint(count)",
+    "javascript": "const line = prompt();\nconst wanted = prompt();\nlet count = 0;\nfor (const letter of line) {\n    if (letter === wanted) {\n        count++;\n    }\n}\nconsole.log(count);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String line = in.nextLine();\n        char wanted = in.nextLine().charAt(0);\n        int count = 0;\n        for (int i = 0; i < line.length(); i++) {\n            if (line.charAt(i) == wanted) {\n                count++;\n            }\n        }\n        System.out.println(count);\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char line[200];\n    scanf(\" %199[^\\n]\", line);\n    char wanted;\n    scanf(\" %c\", &wanted);\n    int count = 0;\n    for (int i = 0; i < (int)strlen(line); i++) {\n        if (line[i] == wanted) {\n            count++;\n        }\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string line;\n    getline(cin, line);\n    char wanted;\n    cin >> wanted;\n    int count = 0;\n    for (char letter : line) {\n        if (letter == wanted) {\n            count++;\n        }\n    }\n    cout << count << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "line = input()\nwanted = input()\n# Write your code here\n",
+    "javascript": "const line = prompt();\nconst wanted = prompt();\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String line = in.nextLine();\n        char wanted = in.nextLine().charAt(0);\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char line[200];\n    scanf(\" %199[^\\n]\", line);\n    char wanted;\n    scanf(\" %c\", &wanted);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string line;\n    getline(cin, line);\n    char wanted;\n    cin >> wanted;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You count capital letters as small ones. Here `A` and `a` are different, so compare the letter as it is.",
+     [
+      "3",
+      "2",
+      "1",
+      "1"
+     ]
+    ],
+    [
+     "You are always one too high. Before the loop you have found nothing, so start at 0.",
+     [
+      "4",
+      "3",
+      "1",
+      "2"
+     ]
+    ],
+    [
+     "You never get more than 1. Add 1 to the old counter, don't set it to 1.",
+     [
+      "1",
+      "1",
+      "0",
+      "1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "same-city",
+   "level": "easy",
+   "name": "Did they write the same city?",
+   "teaches": "Make both texts small before you compare them.",
+   "story": "Two friends type the name of a city. You get the names in `first` and `second`. Print `same` if it is the same name. Print `different` if it is not. Big or small letters don't matter: `Delhi` and `delhi` are the same.",
+   "because": "Only the letter D is written in two ways, big and small. That does not matter here.",
+   "think": "How can you make both texts look alike, so that big and small letters play no role?",
+   "hints": [
+    "Change both names to small letters first.",
+    "Then compare the two small texts.",
+    "Look at the notes: some languages have their own way to compare two texts."
+   ],
+   "plan": [
+    "Turn the first name into small letters.",
+    "Turn the second name into small letters.",
+    "Compare them and print the answer."
+   ],
+   "why": "After the change there are no capital letters left. So two names are equal only if all their letters are the same.",
+   "tests": [
+    [
+     "Delhi\ndelhi",
+     "same"
+    ],
+    [
+     "PUNE\nPune",
+     "same"
+    ],
+    [
+     "Goa\nGoal",
+     "different"
+    ],
+    [
+     "Agra\nPuri",
+     "different"
+    ],
+    [
+     "Surat\nSurat",
+     "same"
+    ]
+   ],
+   "answer": {
+    "python": "first = input()\nsecond = input()\nif first.lower() == second.lower():\n    print(\"same\")\nelse:\n    print(\"different\")",
+    "javascript": "const first = prompt();\nconst second = prompt();\nif (first.toLowerCase() === second.toLowerCase()) {\n    console.log(\"same\");\n} else {\n    console.log(\"different\");\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String first = in.nextLine();\n        String second = in.nextLine();\n        if (first.toLowerCase().equals(second.toLowerCase())) {\n            System.out.println(\"same\");\n        } else {\n            System.out.println(\"different\");\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char first[200];\n    scanf(\" %199[^\\n]\", first);\n    char second[200];\n    scanf(\" %199[^\\n]\", second);\n    for (int i = 0; i < (int)strlen(first); i++) {\n        first[i] = tolower(first[i]);\n    }\n    for (int i = 0; i < (int)strlen(second); i++) {\n        second[i] = tolower(second[i]);\n    }\n    if (strcmp(first, second) == 0) {\n        printf(\"same\\n\");\n    } else {\n        printf(\"different\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string first;\n    getline(cin, first);\n    string second;\n    getline(cin, second);\n    for (int i = 0; i < (int)first.size(); i++) {\n        first[i] = tolower(first[i]);\n    }\n    for (int i = 0; i < (int)second.size(); i++) {\n        second[i] = tolower(second[i]);\n    }\n    if (first == second) {\n        cout << \"same\" << endl;\n    } else {\n        cout << \"different\" << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "first = input()\nsecond = input()\n# Write your code here\n",
+    "javascript": "const first = prompt();\nconst second = prompt();\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String first = in.nextLine();\n        String second = in.nextLine();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char first[200];\n    scanf(\" %199[^\\n]\", first);\n    char second[200];\n    scanf(\" %199[^\\n]\", second);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string first;\n    getline(cin, first);\n    string second;\n    getline(cin, second);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You compare the names as they were typed. For the computer `D` and `d` are different. Make both small first.",
+     [
+      "different",
+      "different",
+      "different",
+      "different",
+      "same"
+     ]
+    ],
+    [
+     "You changed only one name. The other one can still have capital letters.",
+     [
+      "same",
+      "different",
+      "different",
+      "different",
+      "different"
+     ]
+    ],
+    [
+     "You compare only the lengths. Two different names can have the same number of letters.",
+     [
+      "same",
+      "same",
+      "different",
+      "same",
+      "same"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "read-from-the-back",
+   "level": "medium",
+   "name": "Read it from the back",
+   "teaches": "Build a new text while you walk from the end to the start.",
+   "story": "You see a signboard from behind, so the last letter comes first. You get a line in `text`. Print the line from the last letter to the first. Spaces change their place too.",
+   "because": "The last letter of namaste is e, then comes t, then s, and so on back to n.",
+   "think": "At which place do you start? At which place do you stop?",
+   "hints": [
+    "Start with an empty text called `result`.",
+    "Write a loop that goes backwards. It starts at the length minus 1 and ends at 0.",
+    "In each round add the letter at this place to the end of `result`. Print it after the loop."
+   ],
+   "plan": [
+    "Start with an empty text.",
+    "Walk from the last place down to place 0.",
+    "Add each letter to the new text.",
+    "Print the new text."
+   ],
+   "why": "The letter you add first stands first. You start with the last letter, so the order is turned around.",
+   "tests": [
+    [
+     "namaste",
+     "etsaman"
+    ],
+    [
+     "hot tea",
+     "aet toh"
+    ],
+    [
+     "a",
+     "a"
+    ],
+    [
+     "noon",
+     "noon"
+    ]
+   ],
+   "answer": {
+    "python": "text = input()\nresult = \"\"\nfor i in range(len(text) - 1, -1, -1):\n    result += text[i]\nprint(result)",
+    "javascript": "const text = prompt();\nlet result = \"\";\nfor (let i = text.length - 1; i >= 0; i--) {\n    result += text[i];\n}\nconsole.log(result);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String text = in.nextLine();\n        String result = \"\";\n        for (int i = text.length() - 1; i >= 0; i--) {\n            result += text.charAt(i);\n        }\n        System.out.println(result);\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char text[200];\n    scanf(\" %199[^\\n]\", text);\n    char result[200];\n    int count = 0;\n    for (int i = (int)strlen(text) - 1; i >= 0; i--) {\n        result[count] = text[i];\n        count++;\n    }\n    result[count] = '\\0';\n    printf(\"%s\\n\", result);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string text;\n    getline(cin, text);\n    string result = \"\";\n    for (int i = (int)text.size() - 1; i >= 0; i--) {\n        result += text[i];\n    }\n    cout << result << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "text = input()\n# Write your code here\n",
+    "javascript": "const text = prompt();\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String text = in.nextLine();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char text[200];\n    scanf(\" %199[^\\n]\", text);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string text;\n    getline(cin, text);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "One letter is missing at the end. Your loop stops before place 0, but place 0 holds the first letter of the text.",
+     [
+      "etsama",
+      "aet to",
+      "",
+      "noo"
+     ]
+    ],
+    [
+     "The last letter of the text is missing. Start at the length minus 1.",
+     [
+      "tsaman",
+      "et toh",
+      "",
+      "oon"
+     ]
+    ],
+    [
+     "Only one letter is left. You replace the new text each time. Add the letter to it.",
+     [
+      "n",
+      "h",
+      "a",
+      "n"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "good-file-name",
+   "level": "medium",
+   "name": "A good file name",
+   "teaches": "Decide for each letter what goes into the new text.",
+   "story": "You want to save a file, but the name may not have spaces or capital letters. You get a title in `title`. Print the file name: each space becomes `_`, and each capital letter becomes a small one. All other signs stay.",
+   "because": "M, B and T become small letters. The two spaces become `_`.",
+   "think": "Which two kinds of signs do you have to treat in different ways?",
+   "hints": [
+    "Start with an empty text and go through the title.",
+    "Ask for each letter: is it a space?",
+    "If yes, add `_` to the new text. If no, add the letter as a small letter."
+   ],
+   "plan": [
+    "Start with an empty text.",
+    "Visit every letter of the title.",
+    "For a space add `_`, for all others add the small letter.",
+    "Print the new text."
+   ],
+   "why": "Each sign of the title puts exactly one sign into the file name. So nothing is lost and the order stays the same.",
+   "tests": [
+    [
+     "My Bus Ticket",
+     "my_bus_ticket"
+    ],
+    [
+     "Exam Result 2026",
+     "exam_result_2026"
+    ],
+    [
+     "PHOTO",
+     "photo"
+    ],
+    [
+     "a b c",
+     "a_b_c"
+    ]
+   ],
+   "answer": {
+    "python": "title = input()\nresult = \"\"\nfor letter in title:\n    if letter == \" \":\n        result += \"_\"\n    else:\n        result += letter.lower()\nprint(result)",
+    "javascript": "const title = prompt();\nlet result = \"\";\nfor (const letter of title) {\n    if (letter === \" \") {\n        result += \"_\";\n    } else {\n        result += letter.toLowerCase();\n    }\n}\nconsole.log(result);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String title = in.nextLine();\n        String result = \"\";\n        for (int i = 0; i < title.length(); i++) {\n            char letter = title.charAt(i);\n            if (letter == ' ') {\n                result += '_';\n            } else {\n                result += Character.toLowerCase(letter);\n            }\n        }\n        System.out.println(result);\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char title[200];\n    scanf(\" %199[^\\n]\", title);\n    char result[200];\n    int length = strlen(title);\n    for (int i = 0; i < length; i++) {\n        char letter = title[i];\n        if (letter == ' ') {\n            result[i] = '_';\n        } else {\n            result[i] = tolower(letter);\n        }\n    }\n    result[length] = '\\0';\n    printf(\"%s\\n\", result);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string title;\n    getline(cin, title);\n    string result = \"\";\n    for (char letter : title) {\n        if (letter == ' ') {\n            result += '_';\n        } else {\n            result += tolower(letter);\n        }\n    }\n    cout << result << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "title = input()\n# Write your code here\n",
+    "javascript": "const title = prompt();\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String title = in.nextLine();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char title[200];\n    scanf(\" %199[^\\n]\", title);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string title;\n    getline(cin, title);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The words stick together. A space must not vanish, it must become `_`.",
+     [
+      "mybusticket",
+      "examresult2026",
+      "photo",
+      "abc"
+     ]
+    ],
+    [
+     "The capital letters are still there. Add the small form of each letter.",
+     [
+      "My_Bus_Ticket",
+      "Exam_Result_2026",
+      "PHOTO",
+      "a_b_c"
+     ]
+    ],
+    [
+     "The space is still there after each `_`. You add both. Use else, so that only one of them is added.",
+     [
+      "my_ bus_ ticket",
+      "exam_ result_ 2026",
+      "photo",
+      "a_ b_ c"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "hide-the-phone-number",
+   "level": "medium",
+   "name": "Hide the phone number",
+   "teaches": "The place of a letter can decide what happens to it.",
+   "story": "A bank message shows only the last 4 digits of your phone number. You get the number as a text in `phone`. It has 4 digits or more. Print it with a `*` in place of every digit, but keep the last 4 digits.",
+   "because": "The number has 10 digits. The first 6 are hidden and the last 4 stay: 3210.",
+   "think": "If the phone number has 10 digits, which places do the last 4 digits have?",
+   "hints": [
+    "Here you need the place of each digit, so loop over the places.",
+    "The last 4 digits start at the place length minus 4.",
+    "If the place `i` is smaller than the length minus 4, add `*`. If not, add the digit."
+   ],
+   "plan": [
+    "Start with an empty text.",
+    "Visit every place of the number.",
+    "Add `*` for early places and the digit for the last 4.",
+    "Print the new text."
+   ],
+   "why": "Counting from the end works for a number of any length. Exactly 4 places are not smaller than the length minus 4.",
+   "tests": [
+    [
+     "9876543210",
+     "******3210"
+    ],
+    [
+     "12345",
+     "*2345"
+    ],
+    [
+     "1234",
+     "1234"
+    ],
+    [
+     "900001111",
+     "*****1111"
+    ]
+   ],
+   "answer": {
+    "python": "phone = input()\nresult = \"\"\nfor i in range(len(phone)):\n    if i < len(phone) - 4:\n        result += \"*\"\n    else:\n        result += phone[i]\nprint(result)",
+    "javascript": "const phone = prompt();\nlet result = \"\";\nfor (let i = 0; i < phone.length; i++) {\n    if (i < phone.length - 4) {\n        result += \"*\";\n    } else {\n        result += phone[i];\n    }\n}\nconsole.log(result);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String phone = in.nextLine();\n        String result = \"\";\n        for (int i = 0; i < phone.length(); i++) {\n            if (i < phone.length() - 4) {\n                result += '*';\n            } else {\n                result += phone.charAt(i);\n            }\n        }\n        System.out.println(result);\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char phone[200];\n    scanf(\" %199[^\\n]\", phone);\n    char result[200];\n    int length = strlen(phone);\n    for (int i = 0; i < length; i++) {\n        if (i < length - 4) {\n            result[i] = '*';\n        } else {\n            result[i] = phone[i];\n        }\n    }\n    result[length] = '\\0';\n    printf(\"%s\\n\", result);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string phone;\n    getline(cin, phone);\n    string result = \"\";\n    int length = phone.size();\n    for (int i = 0; i < length; i++) {\n        if (i < length - 4) {\n            result += '*';\n        } else {\n            result += phone[i];\n        }\n    }\n    cout << result << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "phone = input()\n# Write your code here\n",
+    "javascript": "const phone = prompt();\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String phone = in.nextLine();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char phone[200];\n    scanf(\" %199[^\\n]\", phone);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string phone;\n    getline(cin, phone);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You hide one digit too many. The place length minus 4 is already one of the last four.",
+     [
+      "*******210",
+      "**345",
+      "*234",
+      "******111"
+     ]
+    ],
+    [
+     "You hide the first 4 digits. The story wants to keep the last 4, and the number can have another length.",
+     [
+      "****543210",
+      "****5",
+      "****",
+      "****01111"
+     ]
+    ],
+    [
+     "You hide the wrong part. The last 4 digits must stay, the others become `*`.",
+     [
+      "987654****",
+      "1****",
+      "****",
+      "90000****"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "initials-of-a-name",
+   "level": "medium",
+   "name": "Initials of a name",
+   "teaches": "A line can be cut into words, and each word is a text again.",
+   "story": "On a cricket board there is little room, so only the first letter of each name is shown. You get a full name. The given lines cut it into words and store them in the list `words`. Print the first letter of every word as a capital, all together without spaces.",
+   "because": "asha gives A and devi gives D. Together that is AD.",
+   "think": "`words` is a list of texts. How do you get the first letter of one word?",
+   "hints": [
+    "Go through the list `words`. Each value is one word.",
+    "The first letter of a word is at place 0 of that word.",
+    "Make this letter a capital and add it to a new text. Print the new text after the loop."
+   ],
+   "plan": [
+    "Start with an empty text.",
+    "Go through all words.",
+    "Add the first letter of each word as a capital.",
+    "Print the new text."
+   ],
+   "why": "Each word gives exactly one letter. It is added at the end, so the letters stand in the same order as the words.",
+   "tests": [
+    [
+     "asha devi",
+     "AD"
+    ],
+    [
+     "Ravi Kumar Sharma",
+     "RKS"
+    ],
+    [
+     "meena",
+     "M"
+    ],
+    [
+     "a b c d",
+     "ABCD"
+    ]
+   ],
+   "answer": {
+    "python": "words = input().split()\nresult = \"\"\nfor word in words:\n    result += word[0].upper()\nprint(result)",
+    "javascript": "const words = prompt().split(\" \");\nlet result = \"\";\nfor (const word of words) {\n    result += word[0].toUpperCase();\n}\nconsole.log(result);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String[] words = in.nextLine().split(\" \");\n        String result = \"\";\n        for (String word : words) {\n            result += Character.toUpperCase(word.charAt(0));\n        }\n        System.out.println(result);\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char words[100][100];\n    int n = 0;\n    while (n < 100 && scanf(\"%99s\", words[n]) == 1) {\n        n++;\n    }\n    char result[200];\n    for (int i = 0; i < n; i++) {\n        result[i] = toupper(words[i][0]);\n    }\n    result[n] = '\\0';\n    printf(\"%s\\n\", result);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    vector<string> words;\n    string piece;\n    while (cin >> piece) {\n        words.push_back(piece);\n    }\n    string result = \"\";\n    for (string word : words) {\n        result += toupper(word[0]);\n    }\n    cout << result << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "words = input().split()\n# Write your code here\n",
+    "javascript": "const words = prompt().split(\" \");\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String[] words = in.nextLine().split(\" \");\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char words[100][100];\n    int n = 0;\n    while (n < 100 && scanf(\"%99s\", words[n]) == 1) {\n        n++;\n    }\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    vector<string> words;\n    string piece;\n    while (cin >> piece) {\n        words.push_back(piece);\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The letters are right but still small. Make each one a capital before you add it.",
+     [
+      "ad",
+      "RKS",
+      "m",
+      "abcd"
+     ]
+    ],
+    [
+     "You add the whole word. Only its first letter is needed, the one at place 0.",
+     [
+      "ASHADEVI",
+      "RAVIKUMARSHARMA",
+      "MEENA",
+      "ABCD"
+     ]
+    ],
+    [
+     "Only the last letter is left. Add each letter to the text, don't replace the text.",
+     [
+      "D",
+      "S",
+      "M",
+      "D"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "check-the-pin-code",
+   "level": "medium",
+   "name": "Check the PIN code",
+   "teaches": "One bad letter is enough to make the whole text wrong.",
+   "story": "A PIN code in an address has exactly 6 digits, and the first digit is not 0. You get what somebody typed in `code`. Print `valid` if it follows these rules. Print `not valid` if it breaks one of them.",
+   "because": "560001 has 6 signs, all of them are digits, and the first one is 5.",
+   "think": "Is it easier to look for a proof that the code is right, or for something that is wrong?",
+   "hints": [
+    "Start with `valid` as yes. Then look for anything that is wrong.",
+    "Check the length, and check if the first letter is a 0. If a rule is broken, set `valid` to no.",
+    "Then go through all letters. A digit lies between `0` and `9`. If a letter is smaller than `0` or bigger than `9`, set `valid` to no."
+   ],
+   "plan": [
+    "Believe that the code is valid.",
+    "Check the length.",
+    "Check the first digit.",
+    "Check every letter.",
+    "Print the answer."
+   ],
+   "why": "`valid` can only change from yes to no, never back. So it stays yes only if no rule is broken.",
+   "tests": [
+    [
+     "560001",
+     "valid"
+    ],
+    [
+     "56001",
+     "not valid"
+    ],
+    [
+     "56a001",
+     "not valid"
+    ],
+    [
+     "012345",
+     "not valid"
+    ],
+    [
+     "5600011",
+     "not valid"
+    ]
+   ],
+   "answer": {
+    "python": "code = input()\nvalid = True\nif len(code) != 6:\n    valid = False\nif code[0] == \"0\":\n    valid = False\nfor letter in code:\n    if letter < \"0\" or letter > \"9\":\n        valid = False\nif valid:\n    print(\"valid\")\nelse:\n    print(\"not valid\")",
+    "javascript": "const code = prompt();\nlet valid = true;\nif (code.length !== 6) {\n    valid = false;\n}\nif (code[0] === \"0\") {\n    valid = false;\n}\nfor (const letter of code) {\n    if (letter < \"0\" || letter > \"9\") {\n        valid = false;\n    }\n}\nif (valid) {\n    console.log(\"valid\");\n} else {\n    console.log(\"not valid\");\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String code = in.nextLine();\n        boolean valid = true;\n        if (code.length() != 6) {\n            valid = false;\n        }\n        if (code.charAt(0) == '0') {\n            valid = false;\n        }\n        for (int i = 0; i < code.length(); i++) {\n            char letter = code.charAt(i);\n            if (letter < '0' || letter > '9') {\n                valid = false;\n            }\n        }\n        if (valid) {\n            System.out.println(\"valid\");\n        } else {\n            System.out.println(\"not valid\");\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char code[200];\n    scanf(\" %199[^\\n]\", code);\n    int valid = 1;\n    int length = strlen(code);\n    if (length != 6) {\n        valid = 0;\n    }\n    if (code[0] == '0') {\n        valid = 0;\n    }\n    for (int i = 0; i < length; i++) {\n        if (code[i] < '0' || code[i] > '9') {\n            valid = 0;\n        }\n    }\n    if (valid) {\n        printf(\"valid\\n\");\n    } else {\n        printf(\"not valid\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string code;\n    getline(cin, code);\n    bool valid = true;\n    if (code.size() != 6) {\n        valid = false;\n    }\n    if (code[0] == '0') {\n        valid = false;\n    }\n    for (char letter : code) {\n        if (letter < '0' || letter > '9') {\n            valid = false;\n        }\n    }\n    if (valid) {\n        cout << \"valid\" << endl;\n    } else {\n        cout << \"not valid\" << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "code = input()\n# Write your code here\n",
+    "javascript": "const code = prompt();\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String code = in.nextLine();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char code[200];\n    scanf(\" %199[^\\n]\", code);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string code;\n    getline(cin, code);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You accept codes that are too long. Exactly 6 means: not less and not more.",
+     [
+      "valid",
+      "not valid",
+      "not valid",
+      "not valid",
+      "valid"
+     ]
+    ],
+    [
+     "You accept a code that starts with 0. The first digit needs its own check.",
+     [
+      "valid",
+      "not valid",
+      "not valid",
+      "valid",
+      "not valid"
+     ]
+    ],
+    [
+     "A good digit at the end makes a bad code valid again. Once the code is wrong, it must stay wrong.",
+     [
+      "valid",
+      "valid",
+      "valid",
+      "valid",
+      "valid"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "same-from-both-sides",
+   "level": "hard",
+   "name": "The same from both sides",
+   "teaches": "First clean the text, then compare it from both ends.",
+   "story": "Some texts read the same from the front and from the back. Such a text is called a palindrome. You get a line in `line` with letters and spaces. Spaces don't count, and big or small letters don't matter. Print `yes` if the line reads the same from both sides. Print `no` if it does not.",
+   "because": "Without the space and with small letters it is topspot. From the back it is topspot too.",
+   "think": "If the spaces were gone and all letters were small, which two letters would you compare first?",
+   "hints": [
+    "Build a new text `clean`. Leave the spaces out and add all letters as small ones.",
+    "Use two places: `left` at the start of `clean` and `right` at its end.",
+    "While `left` is smaller than `right`, compare the two letters. If they differ, the answer is no. Then move both places one step to the middle."
+   ],
+   "plan": [
+    "Build a text without spaces, only with small letters.",
+    "Put `left` at the start and `right` at the end.",
+    "Compare the two letters and move to the middle.",
+    "Print `yes` if no pair was different."
+   ],
+   "why": "The first letter must match the last, the second must match the one before the last, and so on. If all pairs match, both directions read the same.",
+   "tests": [
+    [
+     "Top spot",
+     "yes"
+    ],
+    [
+     "Malayalam",
+     "yes"
+    ],
+    [
+     "bus stop",
+     "no"
+    ],
+    [
+     "a bc a",
+     "no"
+    ],
+    [
+     "x",
+     "yes"
+    ]
+   ],
+   "answer": {
+    "python": "line = input()\nclean = \"\"\nfor letter in line:\n    if letter != \" \":\n        clean += letter.lower()\nsame = True\nleft = 0\nright = len(clean) - 1\nwhile left < right:\n    if clean[left] != clean[right]:\n        same = False\n    left += 1\n    right -= 1\nif same:\n    print(\"yes\")\nelse:\n    print(\"no\")",
+    "javascript": "const line = prompt();\nlet clean = \"\";\nfor (const letter of line) {\n    if (letter !== \" \") {\n        clean += letter.toLowerCase();\n    }\n}\nlet same = true;\nlet left = 0;\nlet right = clean.length - 1;\nwhile (left < right) {\n    if (clean[left] !== clean[right]) {\n        same = false;\n    }\n    left++;\n    right--;\n}\nif (same) {\n    console.log(\"yes\");\n} else {\n    console.log(\"no\");\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String line = in.nextLine();\n        String clean = \"\";\n        for (int i = 0; i < line.length(); i++) {\n            char letter = line.charAt(i);\n            if (letter != ' ') {\n                clean += Character.toLowerCase(letter);\n            }\n        }\n        boolean same = true;\n        int left = 0;\n        int right = clean.length() - 1;\n        while (left < right) {\n            if (clean.charAt(left) != clean.charAt(right)) {\n                same = false;\n            }\n            left++;\n            right--;\n        }\n        if (same) {\n            System.out.println(\"yes\");\n        } else {\n            System.out.println(\"no\");\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char line[200];\n    scanf(\" %199[^\\n]\", line);\n    char clean[200];\n    int count = 0;\n    for (int i = 0; i < (int)strlen(line); i++) {\n        if (line[i] != ' ') {\n            clean[count] = tolower(line[i]);\n            count++;\n        }\n    }\n    clean[count] = '\\0';\n    int same = 1;\n    int left = 0;\n    int right = count - 1;\n    while (left < right) {\n        if (clean[left] != clean[right]) {\n            same = 0;\n        }\n        left++;\n        right--;\n    }\n    if (same) {\n        printf(\"yes\\n\");\n    } else {\n        printf(\"no\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string line;\n    getline(cin, line);\n    string clean = \"\";\n    for (char letter : line) {\n        if (letter != ' ') {\n            clean += tolower(letter);\n        }\n    }\n    bool same = true;\n    int left = 0;\n    int right = (int)clean.size() - 1;\n    while (left < right) {\n        if (clean[left] != clean[right]) {\n            same = false;\n        }\n        left++;\n        right--;\n    }\n    if (same) {\n        cout << \"yes\" << endl;\n    } else {\n        cout << \"no\" << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "line = input()\n# Write your code here\n",
+    "javascript": "const line = prompt();\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String line = in.nextLine();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char line[200];\n    scanf(\" %199[^\\n]\", line);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string line;\n    getline(cin, line);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You compare big and small letters as they are. Make all letters small when you build the clean text.",
+     [
+      "no",
+      "no",
+      "no",
+      "no",
+      "yes"
+     ]
+    ],
+    [
+     "The spaces are still in your text, so wrong pairs are compared. Leave them out first.",
+     [
+      "no",
+      "yes",
+      "no",
+      "no",
+      "yes"
+     ]
+    ],
+    [
+     "You check only the first and the last letter. The pairs in the middle must match too, so you need a loop.",
+     [
+      "yes",
+      "yes",
+      "no",
+      "yes",
+      "yes"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "longest-word",
+   "level": "hard",
+   "name": "The longest word",
+   "teaches": "Clean every word before you measure it.",
+   "story": "You get one sentence. The given lines cut it at the spaces into the list `words`. A word can still have a sign such as `,` `.` `!` or `?` at its end, and these signs don't belong to the word. Print the longest word without the signs. If two words are equally long, print the one that comes first.",
+   "because": "Without the signs the words are I, eat, rice, dal, and, paneer. The word paneer has 6 letters, more than all others.",
+   "think": "`Wait.....` has 9 signs, but how long is the word really? What must happen before you ask for the length?",
+   "hints": [
+    "Keep the longest word so far in `longest`. It starts as an empty text.",
+    "For each word build a new text `clean`, which starts empty. Go through the word and add only real letters.",
+    "Then compare the length of `clean` with the length of `longest`. If it is bigger, `clean` is the new longest word."
+   ],
+   "plan": [
+    "Start with an empty longest word.",
+    "Take one word after the other.",
+    "Build the clean word from its letters only.",
+    "If it is longer than the longest so far, remember it.",
+    "Print the longest word."
+   ],
+   "why": "Only real letters reach `clean`, so its length is the true length of the word. Asking for longer, and not for equal, keeps the earlier word.",
+   "tests": [
+    [
+     "I eat rice, dal and paneer.",
+     "paneer"
+    ],
+    [
+     "Wait..... I am coming",
+     "coming"
+    ],
+    [
+     "one two six",
+     "one"
+    ],
+    [
+     "Hi! Bye!",
+     "Bye"
+    ],
+    [
+     "Mother, sister and me",
+     "Mother"
+    ]
+   ],
+   "answer": {
+    "python": "words = input().split()\nlongest = \"\"\nfor word in words:\n    clean = \"\"\n    for letter in word:\n        if letter.isalpha():\n            clean += letter\n    if len(clean) > len(longest):\n        longest = clean\nprint(longest)",
+    "javascript": "const words = prompt().split(\" \");\nlet longest = \"\";\nfor (const word of words) {\n    let clean = \"\";\n    for (const letter of word) {\n        const small = letter.toLowerCase();\n        if (small >= \"a\" && small <= \"z\") {\n            clean += letter;\n        }\n    }\n    if (clean.length > longest.length) {\n        longest = clean;\n    }\n}\nconsole.log(longest);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String[] words = in.nextLine().split(\" \");\n        String longest = \"\";\n        for (String word : words) {\n            String clean = \"\";\n            for (int i = 0; i < word.length(); i++) {\n                char letter = word.charAt(i);\n                if (Character.isLetter(letter)) {\n                    clean += letter;\n                }\n            }\n            if (clean.length() > longest.length()) {\n                longest = clean;\n            }\n        }\n        System.out.println(longest);\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char words[100][100];\n    int n = 0;\n    while (n < 100 && scanf(\"%99s\", words[n]) == 1) {\n        n++;\n    }\n    char longest[100] = \"\";\n    for (int w = 0; w < n; w++) {\n        char clean[100];\n        int count = 0;\n        for (int i = 0; i < (int)strlen(words[w]); i++) {\n            if (isalpha(words[w][i])) {\n                clean[count] = words[w][i];\n                count++;\n            }\n        }\n        clean[count] = '\\0';\n        if (strlen(clean) > strlen(longest)) {\n            strcpy(longest, clean);\n        }\n    }\n    printf(\"%s\\n\", longest);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    vector<string> words;\n    string piece;\n    while (cin >> piece) {\n        words.push_back(piece);\n    }\n    string longest = \"\";\n    for (string word : words) {\n        string clean = \"\";\n        for (char letter : word) {\n            if (isalpha(letter)) {\n                clean += letter;\n            }\n        }\n        if (clean.size() > longest.size()) {\n            longest = clean;\n        }\n    }\n    cout << longest << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "words = input().split()\n# Write your code here\n",
+    "javascript": "const words = prompt().split(\" \");\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String[] words = in.nextLine().split(\" \");\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char words[100][100];\n    int n = 0;\n    while (n < 100 && scanf(\"%99s\", words[n]) == 1) {\n        n++;\n    }\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    vector<string> words;\n    string piece;\n    while (cin >> piece) {\n        words.push_back(piece);\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You measure the words with their signs. Add only real letters to the clean word.",
+     [
+      "paneer.",
+      "Wait.....",
+      "one",
+      "Bye!",
+      "Mother,"
+     ]
+    ],
+    [
+     "When two words are equally long, you print the later one. Change it only if the new word is really longer.",
+     [
+      "paneer",
+      "coming",
+      "six",
+      "Bye",
+      "sister"
+     ]
+    ],
+    [
+     "Your words grow together. Each word needs its own clean text, so empty it at the start of each round.",
+     [
+      "Ieatricedalandpaneer",
+      "WaitIamcoming",
+      "onetwosix",
+      "HiBye",
+      "Mothersisterandme"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "cars-at-the-gate",
+   "level": "hard",
+   "name": "Cars at the gate",
+   "teaches": "Find groups of equal letters that stand next to each other.",
+   "story": "A camera writes one letter for the colour of each car that passes: `R` for red, `W` for white, and so on. You get all letters as one text in `cars`. Cars of the same colour that come directly one after the other are a group. For each group print the letter, a space and the number of cars, one group per line.",
+   "because": "First come three red cars, then one white car, then two blue cars.",
+   "think": "How do you notice that a group is over? And what about the last group, when no other car comes?",
+   "hints": [
+    "Compare each letter with the letter before it. If they are equal, the group goes on and you add 1 to `count`.",
+    "If they are different, the old group is over. Print the letter before and its count. Then start again with `count` 1.",
+    "After the last letter one group is still waiting to be printed. Let the loop go one place further, or print that group after the loop."
+   ],
+   "plan": [
+    "Start with `count` 1 for the first car.",
+    "Go through the places from 1 on.",
+    "If the letter is equal to the one before, count it.",
+    "If not, print the old group and start a new one with 1.",
+    "Don't forget to print the last group."
+   ],
+   "why": "A group ends where the letter changes or where the text ends. Both cases lead to one printed line, so no group is missed.",
+   "tests": [
+    [
+     "RRRWBB",
+     "R 3\nW 1\nB 2"
+    ],
+    [
+     "RWR",
+     "R 1\nW 1\nR 1"
+    ],
+    [
+     "GGGGGGGGGGGG",
+     "G 12"
+    ],
+    [
+     "B",
+     "B 1"
+    ],
+    [
+     "WWRRR",
+     "W 2\nR 3"
+    ]
+   ],
+   "answer": {
+    "python": "cars = input()\ncount = 1\nfor i in range(1, len(cars) + 1):\n    if i < len(cars) and cars[i] == cars[i - 1]:\n        count += 1\n    else:\n        print(cars[i - 1], count)\n        count = 1",
+    "javascript": "const cars = prompt();\nlet count = 1;\nfor (let i = 1; i <= cars.length; i++) {\n    if (i < cars.length && cars[i] === cars[i - 1]) {\n        count++;\n    } else {\n        console.log(cars[i - 1] + \" \" + count);\n        count = 1;\n    }\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String cars = in.nextLine();\n        int count = 1;\n        for (int i = 1; i <= cars.length(); i++) {\n            if (i < cars.length() && cars.charAt(i) == cars.charAt(i - 1)) {\n                count++;\n            } else {\n                System.out.println(cars.charAt(i - 1) + \" \" + count);\n                count = 1;\n            }\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char cars[200];\n    scanf(\" %199[^\\n]\", cars);\n    int count = 1;\n    int length = strlen(cars);\n    for (int i = 1; i <= length; i++) {\n        if (i < length && cars[i] == cars[i - 1]) {\n            count++;\n        } else {\n            printf(\"%c %d\\n\", cars[i - 1], count);\n            count = 1;\n        }\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string cars;\n    getline(cin, cars);\n    int count = 1;\n    int length = cars.size();\n    for (int i = 1; i <= length; i++) {\n        if (i < length && cars[i] == cars[i - 1]) {\n            count++;\n        } else {\n            cout << cars[i - 1] << \" \" << count << endl;\n            count = 1;\n        }\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "cars = input()\n# Write your code here\n",
+    "javascript": "const cars = prompt();\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String cars = in.nextLine();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char cars[200];\n    scanf(\" %199[^\\n]\", cars);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string cars;\n    getline(cin, cars);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The last group is missing. No other colour comes after it, so it must be printed at the end of the text.",
+     [
+      "R 3\nW 1",
+      "R 1\nW 1",
+      "",
+      "",
+      "W 2"
+     ]
+    ],
+    [
+     "All groups after the first are one too small. The car that starts a new group already counts as 1.",
+     [
+      "R 3\nW 0\nB 1",
+      "R 1\nW 0\nR 0",
+      "G 12",
+      "B 1",
+      "W 2\nR 2"
+     ]
+    ],
+    [
+     "Your numbers keep growing. After you print a group, the counter must start again.",
+     [
+      "R 3\nW 3\nB 4",
+      "R 1\nW 1\nR 1",
+      "G 12",
+      "B 1",
+      "W 2\nR 4"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "secret-message",
+   "level": "hard",
+   "name": "A secret message",
+   "teaches": "Letters are numbers inside, so you can calculate with them.",
+   "story": "Two friends write secret messages. Every letter moves `k` steps forward in the alphabet. With `k` = 1 the letter `a` becomes `b`. After `z` it starts again with `a`. You get a line in `line` with small letters and spaces, and then `k` from 1 to 25. Spaces stay as they are. Print the secret line.",
+   "because": "Each letter moves one step: a becomes b, b becomes c and c becomes d.",
+   "think": "Give `a` the number 0 and `z` the number 25. What must happen when you get to 26 or more?",
+   "hints": [
+    "Turn a letter into a number from 0 to 25: take its inner number and subtract the inner number of `a`. The notes show how.",
+    "Add `k`. The remainder after dividing by 26 brings you back to the start of the alphabet when you go past `z`.",
+    "Turn the number back into a letter by adding the inner number of `a`. Add a space without any change."
+   ],
+   "plan": [
+    "Start with an empty text.",
+    "Add a space as it is.",
+    "Turn each letter into a number from 0 to 25.",
+    "Add `k` and take the remainder by 26.",
+    "Turn it back into a letter and add it."
+   ],
+   "why": "The remainder by 26 is always between 0 and 25, so the result is always a letter. Numbers below 26 don't change, and 26 becomes 0, which is `a`.",
+   "tests": [
+    [
+     "abc\n1",
+     "bcd"
+    ],
+    [
+     "xyz\n3",
+     "abc"
+    ],
+    [
+     "hello zoo\n2",
+     "jgnnq bqq"
+    ],
+    [
+     "a\n25",
+     "z"
+    ],
+    [
+     "see you\n10",
+     "coo iye"
+    ]
+   ],
+   "answer": {
+    "python": "line = input()\nk = int(input())\nresult = \"\"\nfor letter in line:\n    if letter == \" \":\n        result += letter\n    else:\n        number = ord(letter) - ord(\"a\")\n        number = (number + k) % 26\n        result += chr(ord(\"a\") + number)\nprint(result)",
+    "javascript": "const line = prompt();\nconst k = Number(prompt());\nlet result = \"\";\nfor (const letter of line) {\n    if (letter === \" \") {\n        result += letter;\n    } else {\n        let number = letter.charCodeAt(0) - \"a\".charCodeAt(0);\n        number = (number + k) % 26;\n        result += String.fromCharCode(\"a\".charCodeAt(0) + number);\n    }\n}\nconsole.log(result);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String line = in.nextLine();\n        int k = Integer.parseInt(in.nextLine());\n        String result = \"\";\n        for (int i = 0; i < line.length(); i++) {\n            char letter = line.charAt(i);\n            if (letter == ' ') {\n                result += letter;\n            } else {\n                int number = letter - 'a';\n                number = (number + k) % 26;\n                result += (char) ('a' + number);\n            }\n        }\n        System.out.println(result);\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char line[200];\n    scanf(\" %199[^\\n]\", line);\n    int k;\n    scanf(\"%d\", &k);\n    char result[200];\n    int length = strlen(line);\n    for (int i = 0; i < length; i++) {\n        char letter = line[i];\n        if (letter == ' ') {\n            result[i] = letter;\n        } else {\n            int number = letter - 'a';\n            number = (number + k) % 26;\n            result[i] = 'a' + number;\n        }\n    }\n    result[length] = '\\0';\n    printf(\"%s\\n\", result);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string line;\n    getline(cin, line);\n    int k;\n    cin >> k;\n    string result = \"\";\n    for (char letter : line) {\n        if (letter == ' ') {\n            result += letter;\n        } else {\n            int number = letter - 'a';\n            number = (number + k) % 26;\n            result += (char)('a' + number);\n        }\n    }\n    cout << result << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "line = input()\nk = int(input())\n# Write your code here\n",
+    "javascript": "const line = prompt();\nconst k = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String line = in.nextLine();\n        int k = Integer.parseInt(in.nextLine());\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char line[200];\n    scanf(\" %199[^\\n]\", line);\n    int k;\n    scanf(\"%d\", &k);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string line;\n    getline(cin, line);\n    int k;\n    cin >> k;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "After `z` you get strange signs. When the number goes past 25, it must start again at 0. The remainder by 26 does that.",
+     [
+      "bcd",
+      "{|}",
+      "jgnnq |qq",
+      "z",
+      "}oo y"
+     ]
+    ],
+    [
+     "The alphabet has 26 letters, with numbers from 0 to 25. So divide by 26, or the letter `z` can never come out.",
+     [
+      "bcd",
+      "bcd",
+      "jgnnq cqq",
+      "a",
+      "doo jyf"
+     ]
+    ],
+    [
+     "The spaces became letters. Check for a space first and add it without a change.",
+     [
+      "bcd",
+      "abc",
+      "jgnnqpbqq",
+      "z",
+      "cooxiye"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "find-it-in-the-text",
+   "level": "hard",
+   "name": "Find it in the text",
+   "teaches": "Try every starting place and compare letter by letter.",
+   "story": "Your phone can search inside a message. You get a line in `text` and a shorter piece in `part`. Print how many places there are in `text` where `part` starts. Two finds may share letters: in `banana` the piece `ana` starts at place 1 and at place 3. Big and small letters are different.",
+   "because": "ana starts at place 1 and again at place 3. The two finds share the letter a in the middle.",
+   "think": "The text has 6 letters and the part has 3. What is the last place where the part can still start?",
+   "hints": [
+    "Use one loop for the starting place. The last one is the length of `text` minus the length of `part`.",
+    "For each start say that it matches. Then a second loop compares all letters: `text[start + i]` with `part[i]`.",
+    "If one pair is different, it is no match. After the inner loop add 1 to the counter if it still matches."
+   ],
+   "plan": [
+    "Start a counter at 0.",
+    "Try every starting place where the part still fits.",
+    "Compare all letters of the part from there.",
+    "If no letter was different, count this place.",
+    "Print the counter."
+   ],
+   "why": "Every place where the part fits is tried once, so no find is missed, also when two finds share letters. One different letter is enough to say no.",
+   "tests": [
+    [
+     "banana\nana",
+     "2"
+    ],
+    [
+     "tick tock tick\ntick",
+     "2"
+    ],
+    [
+     "aaaa\naa",
+     "3"
+    ],
+    [
+     "hi\nhello",
+     "0"
+    ],
+    [
+     "chai\nchai",
+     "1"
+    ]
+   ],
+   "answer": {
+    "python": "text = input()\npart = input()\ncount = 0\nfor start in range(len(text) - len(part) + 1):\n    matches = True\n    for i in range(len(part)):\n        if text[start + i] != part[i]:\n            matches = False\n    if matches:\n        count += 1\nprint(count)",
+    "javascript": "const text = prompt();\nconst part = prompt();\nlet count = 0;\nfor (let start = 0; start <= text.length - part.length; start++) {\n    let matches = true;\n    for (let i = 0; i < part.length; i++) {\n        if (text[start + i] !== part[i]) {\n            matches = false;\n        }\n    }\n    if (matches) {\n        count++;\n    }\n}\nconsole.log(count);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String text = in.nextLine();\n        String part = in.nextLine();\n        int count = 0;\n        for (int start = 0; start <= text.length() - part.length(); start++) {\n            boolean matches = true;\n            for (int i = 0; i < part.length(); i++) {\n                if (text.charAt(start + i) != part.charAt(i)) {\n                    matches = false;\n                }\n            }\n            if (matches) {\n                count++;\n            }\n        }\n        System.out.println(count);\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char text[200];\n    scanf(\" %199[^\\n]\", text);\n    char part[200];\n    scanf(\" %199[^\\n]\", part);\n    int count = 0;\n    int textLength = strlen(text);\n    int partLength = strlen(part);\n    for (int start = 0; start <= textLength - partLength; start++) {\n        int matches = 1;\n        for (int i = 0; i < partLength; i++) {\n            if (text[start + i] != part[i]) {\n                matches = 0;\n            }\n        }\n        if (matches) {\n            count++;\n        }\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string text;\n    getline(cin, text);\n    string part;\n    getline(cin, part);\n    int count = 0;\n    int textLength = text.size();\n    int partLength = part.size();\n    for (int start = 0; start <= textLength - partLength; start++) {\n        bool matches = true;\n        for (int i = 0; i < partLength; i++) {\n            if (text[start + i] != part[i]) {\n                matches = false;\n            }\n        }\n        if (matches) {\n            count++;\n        }\n    }\n    cout << count << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "text = input()\npart = input()\n# Write your code here\n",
+    "javascript": "const text = prompt();\nconst part = prompt();\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String text = in.nextLine();\n        String part = in.nextLine();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main() {\n    char text[200];\n    scanf(\" %199[^\\n]\", text);\n    char part[200];\n    scanf(\" %199[^\\n]\", part);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string text;\n    getline(cin, text);\n    string part;\n    getline(cin, part);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You don't try the last starting place. The length of the text minus the length of the part is still a good start.",
+     [
+      "1",
+      "1",
+      "2",
+      "0",
+      "0"
+     ]
+    ],
+    [
+     "Only the last letter decides. Once a letter is different, this place is no match, and it must stay so.",
+     [
+      "2",
+      "3",
+      "3",
+      "0",
+      "1"
+     ]
+    ],
+    [
+     "You miss finds that share letters. After a find go on with the very next place, don't jump over the whole part.",
+     [
+      "1",
+      "2",
+      "2",
+      "0",
+      "1"
+     ]
+    ]
+   ]
+  }
+ ]
+}

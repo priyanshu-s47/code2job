@@ -1,0 +1,1763 @@
+{
+ "slug": "lists",
+ "langs": [
+  "python",
+  "javascript",
+  "java",
+  "c",
+  "cpp"
+ ],
+ "name": "Lists and arrays",
+ "group": "Building blocks",
+ "words": "list array vector index position element append push search reverse largest swap suchi kai values ek saath",
+ "line": "A list keeps many values under one name, and every value has a numbered place.",
+ "picture": "Think of a tiffin with boxes on top of each other. It is one tiffin with one name, but it has many boxes. You can say: open the first box, or put rice in the third box. A list works like this. It is one variable with many places. Some languages call it an array. The number of a place is called the index, and the computer starts counting at 0.",
+ "idea": [
+  "A list stores values in a row, such as `40, 75, 60`.",
+  "The index says which place you mean. The first place is 0, the second is 1. With `n` values the last place is `n - 1`.",
+  "You can read one place, and you can put a new value in it. The other places stay the same.",
+  "A loop visits all places, one after the other. This is called walking through the list."
+ ],
+ "mistakes": [
+  [
+   "Using place `n` for the last value.",
+   "Counting starts at 0, so the last place is `n - 1`. Place `n` is not in the list."
+  ],
+  [
+   "Mixing up the place and the value.",
+   "`i` is the number of the box. `prices[i]` is what lies inside the box."
+  ],
+  [
+   "Starting the largest value at 0.",
+   "If all values are below zero, 0 wins and it was never in the list. Start with the first value."
+  ],
+  [
+   "Writing over a value that you still need.",
+   "Save it in another variable first, then write the new value in its place."
+  ]
+ ],
+ "doubts": [
+  [
+   "Why does counting start at 0?",
+   "The index says how many steps you go from the start. For the first value you go 0 steps."
+  ],
+  [
+   "What is the difference between a list and an array?",
+   "Both are a row of values with numbered places. A list can usually grow. An array in Java or C keeps the size it was made with."
+  ],
+  [
+   "When do I need a list? Can't I use many variables?",
+   "With 3 values you can. With 100 values you would need 100 names. A list needs one name and one loop."
+  ],
+  [
+   "Should I loop over values or over places?",
+   "Take the values when you only look at them. Take the places when you change the list, need the place number, or look at neighbours."
+  ],
+  [
+   "What happens if I use a place that is not there?",
+   "Python and Java stop with an error. JavaScript gives you `undefined`. C and C++ may give you a strange number, so be careful."
+  ],
+  [
+   "How do I swap two values?",
+   "Save the first value in an extra variable. Copy the second over the first. Then put the saved value in the second place."
+  ]
+ ],
+ "notes": {
+  "python": [
+   "`len(scores)` tells how many values the list has.",
+   "`scores.append(50)` puts a new value at the end. `[]` is an empty list.",
+   "`for score in scores` gives you the values. `for i in range(len(scores))` gives you the places.",
+   "`list(map(int, input().split()))` cuts a line at the spaces and turns every piece into a whole number. We give you this line.",
+   "`print(*scores)` prints all values in one line with spaces between them."
+  ],
+  "javascript": [
+   "`scores.length` tells how many values the list has. There are no round brackets after it.",
+   "`scores.push(50)` puts a new value at the end. `[]` is an empty list.",
+   "`for (const score of scores)` gives you the values. Use `of`, not `in`.",
+   "A list made with `const` can still get new values inside. You only can't give the name to another list.",
+   "`scores.join(\" \")` makes one text from all values, with a space between them."
+  ],
+  "java": [
+   "`scores.length` tells how many places the array has. There are no round brackets after it.",
+   "`new int[5]` makes an array with 5 places. Every place starts with 0.",
+   "An array can't grow. When more values may come, we make it big enough and count the used places.",
+   "With `chosen[count] = value; count++;` you put a value in the next free place.",
+   "`for (int score : scores)` gives you the values one by one, without their places."
+  ],
+  "c": [
+   "`int scores[200];` makes 200 places. In these problems a list never has more than 100 values.",
+   "C doesn't remember how many places you use. Keep that number in a variable such as `n` or `count`.",
+   "With `chosen[count] = value; count++;` you put a value in the next free place.",
+   "C doesn't warn you when you use a place that is not there. You get strange numbers or a crash."
+  ],
+  "cpp": [
+   "`vector` is the list of C++. It needs `#include <vector>`.",
+   "`scores.size()` tells how many values it has. `scores.push_back(50)` puts a new value at the end.",
+   "`vector<int> scores(5);` makes 5 places with 0 in each. `vector<int> scores;` is empty, so fill it with `push_back`.",
+   "`for (int score : scores)` gives you the values one by one, without their places.",
+   "C++ doesn't warn you when you use a place that is not there. You get strange numbers or a crash."
+  ],
+  "csharp": [
+   "Read a line with many numbers into an array: `int[] runs = Array.ConvertAll(Console.ReadLine().Split(), int.Parse);`.",
+   "The first place is 0, so the last one is `runs[runs.Length - 1]`. `runs.Length` has no round brackets.",
+   "An array can't grow. A list can: `List<int> chosen = new List<int>();`, then `chosen.Add(5);`. Its size is `chosen.Count`. It needs `using System.Collections.Generic;` at the top.",
+   "`foreach (int score in scores)` gives you the values one by one. Use `for (int i = 0; i < scores.Length; i++)` when you need the place too.",
+   "Print all values in one line with spaces: `Console.WriteLine(string.Join(\" \", scores));`. This works for arrays and lists."
+  ],
+  "go": [
+   "A list is called a slice in Go: `scores := []int{12, 45, 30}`. An empty one is `chosen := []int{}`. The first place is 0, and `len(scores)` is the size.",
+   "Add at the end and store the result: `chosen = append(chosen, 5)`.",
+   "Read a line with many numbers: start with `runs := []int{}`. Then `for _, part := range strings.Fields(input()) { ... }`, and inside `value, _ := strconv.Atoi(part)` and `runs = append(runs, value)`. Add `\"strings\"` and `\"strconv\"` to the imports.",
+   "`for i, score := range scores` gives you the place and the value. Write `_` for the one you don't need: `for _, score := range scores`.",
+   "Print all values in one line: `fmt.Print(score, \" \")` in a loop, then `fmt.Println()`. `fmt.Println(scores)` adds square brackets, so it is good only for a quick look."
+  ],
+  "php": [
+   "A list is called an array in PHP. `count($scores)` tells how many values it has. The first place is 0, the last is `count($scores) - 1`.",
+   "`$scores[] = 50;` puts a new value at the end. `$scores = [];` makes an empty list.",
+   "`foreach ($scores as $score)` gives you the values. `for ($i = 0; $i < count($scores); $i++)` gives you the places.",
+   "Read many numbers from one line: `$scores = array_map('intval', explode(\" \", trim(fgets(STDIN))));`.",
+   "Print all values in one line: `echo implode(\" \", $scores) . \"\\n\";`. `sort($scores);` puts the list itself in order."
+  ],
+  "ruby": [
+   "A list is called an array in Ruby. `scores.length` tells how many values it has. The first place is 0, and `scores[-1]` is the last value.",
+   "`scores.push(50)` puts a new value at the end. `[]` is an empty list.",
+   "`scores.each do |score|` gives you the values. `scores.length.times do |i|` gives you the places 0, 1, 2 and so on.",
+   "Read many numbers from one line: `scores = gets.split.map(&:to_i)`.",
+   "Print all values in one line: `puts scores.join(\" \")`. `puts scores` would print every value on its own line. `scores.sort` gives you a new list in order."
+  ],
+  "rust": [
+   "A list is called a `Vec`. Read a line with many numbers: `let runs: Vec<i32> = input().split_whitespace().map(|x| x.parse().unwrap()).collect();`.",
+   "The first place is 0, the last one is `runs[runs.len() - 1]`. A place must have the type `usize`, so read it with `let place: usize = input().parse().unwrap();`.",
+   "An empty list is `let mut chosen: Vec<i32> = Vec::new();`. Then `chosen.push(5);` adds a value at the end. Without `mut` you can't change a list.",
+   "`for score in &scores` gives you the values and keeps the list for later. To compare or push a value, write `*score`. With places: `for i in 0..scores.len() { ... }` and `scores[i]`.",
+   "Print all values in one line: `print!(\"{} \", score);` in a loop, then `println!();`."
+  ],
+  "swift": [
+   "A list is called an array in Swift. `scores.count` tells how many values it has. The first place is 0. Make it with `var` if you want to change it.",
+   "`scores.append(50)` puts a new value at the end. An empty list of whole numbers is `var scores: [Int] = []`.",
+   "`for score in scores` gives you the values. `for i in 0..<scores.count` gives you the places.",
+   "Read many numbers from one line: `var scores = readLine()!.split(separator: \" \").map { Int($0)! }`.",
+   "Print all values in one line: `print(scores.map { String($0) }.joined(separator: \" \"))`. `scores.sort()` puts the list itself in order."
+  ],
+  "typescript": [
+   "Read a line with many numbers into an array: `const runs: number[] = input().split(\" \").map(Number);`.",
+   "The first place is 0, so the last one is `runs[runs.length - 1]`.",
+   "An empty array needs its type: `const chosen: number[] = [];`. Then `chosen.push(5);` adds a value at the end.",
+   "`for (const score of scores)` gives you the values one by one. Use `for (let i = 0; i < scores.length; i++)` when you need the place too.",
+   "Print all values in one line with spaces: `console.log(scores.join(\" \"));`."
+  ]
+ },
+ "code": {
+  "python": "scores = [12, 45, 30]\nscores[0] = 20\ntotal = 0\nfor score in scores:\n    total += score\nprint(total)",
+  "javascript": "const scores = [12, 45, 30];\nscores[0] = 20;\nlet total = 0;\nfor (const score of scores) {\n    total += score;\n}\nconsole.log(total);",
+  "java": "class Main {\n    public static void main(String[] args) {\n        int[] scores = {12, 45, 30};\n        scores[0] = 20;\n        int total = 0;\n        for (int score : scores) {\n            total += score;\n        }\n        System.out.println(total);\n    }\n}",
+  "c": "#include <stdio.h>\n\nint main() {\n    int scores[] = {12, 45, 30};\n    scores[0] = 20;\n    int total = 0;\n    for (int i = 0; i < 3; i++) {\n        total += scores[i];\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+  "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> scores = {12, 45, 30};\n    scores[0] = 20;\n    int total = 0;\n    for (int score : scores) {\n        total += score;\n    }\n    cout << total << endl;\n    return 0;\n}",
+  "csharp": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int[] scores = { 12, 45, 30 };\n        scores[0] = 20;\n        int total = 0;\n        foreach (int score in scores)\n        {\n            total += score;\n        }\n        Console.WriteLine(total);\n    }\n}\n",
+  "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tscores := []int{12, 45, 30}\n\tscores[0] = 20\n\ttotal := 0\n\tfor _, score := range scores {\n\t\ttotal += score\n\t}\n\tfmt.Println(total)\n}\n",
+  "php": "<?php\n$scores = [12, 45, 30];\n$scores[0] = 20;\n$total = 0;\nforeach ($scores as $score) {\n    $total += $score;\n}\necho $total . \"\\n\";\n",
+  "ruby": "scores = [12, 45, 30]\nscores[0] = 20\ntotal = 0\nscores.each do |score|\n  total += score\nend\nputs total\n",
+  "rust": "fn main() {\n    let mut scores = vec![12, 45, 30];\n    scores[0] = 20;\n    let mut total = 0;\n    for score in &scores {\n        total += score;\n    }\n    println!(\"{}\", total);\n}\n",
+  "swift": "var scores = [12, 45, 30]\nscores[0] = 20\nvar total = 0\nfor score in scores {\n    total += score\n}\nprint(total)\n",
+  "typescript": "const scores: number[] = [12, 45, 30];\nscores[0] = 20;\nlet total: number = 0;\nfor (const score of scores) {\n    total += score;\n}\nconsole.log(total);\n"
+ },
+ "prints": "95",
+ "demo": [
+  {
+   "say": "Make a list with the prices of four things. The places are 0, 1, 2 and 3.",
+   "python": "prices = [40, 75, 60, 90]",
+   "javascript": "const prices = [40, 75, 60, 90];",
+   "java": "int[] prices = {40, 75, 60, 90};",
+   "c": "int prices[] = {40, 75, 60, 90};",
+   "cpp": "vector<int> prices = {40, 75, 60, 90};"
+  },
+  {
+   "say": "Read the value at place 0. That is the first price.",
+   "python": "print(prices[0])",
+   "javascript": "console.log(prices[0]);",
+   "java": "System.out.println(prices[0]);",
+   "c": "printf(\"%d\\n\", prices[0]);",
+   "cpp": "cout << prices[0] << endl;"
+  },
+  {
+   "say": "Put a new value in place 2. The old 60 is gone.",
+   "python": "prices[2] = 80",
+   "javascript": "prices[2] = 80;",
+   "java": "prices[2] = 80;",
+   "c": "prices[2] = 80;",
+   "cpp": "prices[2] = 80;"
+  },
+  {
+   "say": "Now look for the largest price. The first one is the largest so far.",
+   "python": "largest = prices[0]",
+   "javascript": "let largest = prices[0];",
+   "java": "int largest = prices[0];",
+   "c": "int largest = prices[0];",
+   "cpp": "int largest = prices[0];"
+  },
+  {
+   "say": "Visit the places 0, 1, 2 and 3. `i` is the place where we are now.",
+   "python": "for i in range(4):",
+   "javascript": "for (let i = 0; i < 4; i++) {",
+   "java": "for (int i = 0; i < 4; i++) {",
+   "c": "for (int i = 0; i < 4; i++) {",
+   "cpp": "for (int i = 0; i < 4; i++) {"
+  },
+  {
+   "say": "Is the price at this place larger than the largest so far?",
+   "python": "    if prices[i] > largest:",
+   "javascript": "    if (prices[i] > largest) {",
+   "java": "    if (prices[i] > largest) {",
+   "c": "    if (prices[i] > largest) {",
+   "cpp": "    if (prices[i] > largest) {"
+  },
+  {
+   "say": "Yes, so remember this price.",
+   "python": "        largest = prices[i]",
+   "javascript": "        largest = prices[i];\n    }\n}",
+   "java": "        largest = prices[i];\n    }\n}",
+   "c": "        largest = prices[i];\n    }\n}",
+   "cpp": "        largest = prices[i];\n    }\n}"
+  },
+  {
+   "say": "All places were visited. Print the largest price.",
+   "python": "print(largest)",
+   "javascript": "console.log(largest);",
+   "java": "System.out.println(largest);",
+   "c": "printf(\"%d\\n\", largest);",
+   "cpp": "cout << largest << endl;"
+  }
+ ],
+ "view": {
+  "draw": [
+   "prices"
+  ],
+  "marks": {
+   "prices": [
+    "i"
+   ]
+  },
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "prices": [
+      40,
+      75,
+      60,
+      90
+     ]
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "prices": [
+      40,
+      75,
+      60,
+      90
+     ]
+    },
+    [],
+    3
+   ],
+   [
+    3,
+    {
+     "prices": [
+      40,
+      75,
+      80,
+      90
+     ]
+    },
+    [],
+    3
+   ],
+   [
+    4,
+    {
+     "prices": [
+      40,
+      75,
+      80,
+      90
+     ],
+     "largest": 40
+    },
+    [],
+    3
+   ],
+   [
+    5,
+    {
+     "prices": [
+      40,
+      75,
+      80,
+      90
+     ],
+     "largest": 40,
+     "i": 0
+    },
+    [],
+    3
+   ],
+   [
+    4,
+    {
+     "prices": [
+      40,
+      75,
+      80,
+      90
+     ],
+     "largest": 40,
+     "i": 0
+    },
+    [],
+    3
+   ],
+   [
+    5,
+    {
+     "prices": [
+      40,
+      75,
+      80,
+      90
+     ],
+     "largest": 40,
+     "i": 1
+    },
+    [],
+    3
+   ],
+   [
+    6,
+    {
+     "prices": [
+      40,
+      75,
+      80,
+      90
+     ],
+     "largest": 40,
+     "i": 1
+    },
+    [],
+    3
+   ],
+   [
+    4,
+    {
+     "prices": [
+      40,
+      75,
+      80,
+      90
+     ],
+     "largest": 75,
+     "i": 1
+    },
+    [],
+    3
+   ],
+   [
+    5,
+    {
+     "prices": [
+      40,
+      75,
+      80,
+      90
+     ],
+     "largest": 75,
+     "i": 2
+    },
+    [],
+    3
+   ],
+   [
+    6,
+    {
+     "prices": [
+      40,
+      75,
+      80,
+      90
+     ],
+     "largest": 75,
+     "i": 2
+    },
+    [],
+    3
+   ],
+   [
+    4,
+    {
+     "prices": [
+      40,
+      75,
+      80,
+      90
+     ],
+     "largest": 80,
+     "i": 2
+    },
+    [],
+    3
+   ],
+   [
+    5,
+    {
+     "prices": [
+      40,
+      75,
+      80,
+      90
+     ],
+     "largest": 80,
+     "i": 3
+    },
+    [],
+    3
+   ],
+   [
+    6,
+    {
+     "prices": [
+      40,
+      75,
+      80,
+      90
+     ],
+     "largest": 80,
+     "i": 3
+    },
+    [],
+    3
+   ],
+   [
+    4,
+    {
+     "prices": [
+      40,
+      75,
+      80,
+      90
+     ],
+     "largest": 90,
+     "i": 3
+    },
+    [],
+    3
+   ],
+   [
+    7,
+    {
+     "prices": [
+      40,
+      75,
+      80,
+      90
+     ],
+     "largest": 90,
+     "i": 3
+    },
+    [],
+    3
+   ],
+   [
+    -1,
+    {
+     "prices": [
+      40,
+      75,
+      80,
+      90
+     ],
+     "largest": 90,
+     "i": 3
+    },
+    [],
+    6
+   ]
+  ],
+  "printed": "40\n90\n"
+ },
+ "problems": [
+  {
+   "slug": "first-and-last-match",
+   "level": "easy",
+   "name": "First and last match",
+   "teaches": "You can read any place of a list with its index.",
+   "story": "A batter played `n` matches. The list `runs` holds the runs of each match in order. Print the runs of the first match. Then print the runs of the last match on the next line. If there was only one match, it is the first and the last.",
+   "because": "The list is 12, 50, 7, 33. The first value is 12 and the last value is 33.",
+   "think": "The first place has the number 0. Which number does the last place have when there are 4 values?",
+   "hints": [
+    "A place is written in square brackets after the name of the list.",
+    "The first value is at place 0.",
+    "With `n` values the last place is `n - 1`. Print `runs[0]` and then `runs[n - 1]`."
+   ],
+   "plan": [
+    "Print the value at place 0.",
+    "Print the value at place `n - 1`."
+   ],
+   "why": "The places go from 0 to `n - 1`. So these two places are always the first and the last one, also when the list has one value.",
+   "tests": [
+    [
+     "4\n12 50 7 33",
+     "12\n33"
+    ],
+    [
+     "2\n5 9",
+     "5\n9"
+    ],
+    [
+     "1\n40",
+     "40\n40"
+    ],
+    [
+     "5\n0 1 2 3 4",
+     "0\n4"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nruns = list(map(int, input().split()))\nprint(runs[0])\nprint(runs[n - 1])",
+    "javascript": "const n = Number(prompt());\nconst runs = prompt().split(\" \").map(Number);\nconsole.log(runs[0]);\nconsole.log(runs[n - 1]);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] runs = new int[n];\n        for (int i = 0; i < n; i++) {\n            runs[i] = in.nextInt();\n        }\n        System.out.println(runs[0]);\n        System.out.println(runs[n - 1]);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int runs[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &runs[i]);\n    }\n    printf(\"%d\\n\", runs[0]);\n    printf(\"%d\\n\", runs[n - 1]);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> runs(n);\n    for (int i = 0; i < n; i++) {\n        cin >> runs[i];\n    }\n    cout << runs[0] << endl;\n    cout << runs[n - 1] << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\nruns = list(map(int, input().split()))\n# Write your code here\n",
+    "javascript": "const n = Number(prompt());\nconst runs = prompt().split(\" \").map(Number);\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] runs = new int[n];\n        for (int i = 0; i < n; i++) {\n            runs[i] = in.nextInt();\n        }\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int runs[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &runs[i]);\n    }\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> runs(n);\n    for (int i = 0; i < n; i++) {\n        cin >> runs[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Your first line is the second match. The computer counts places from 0, so the first match is at place 0.",
+     [
+      "50\n33",
+      "9\n9",
+      null,
+      "1\n4"
+     ]
+    ],
+    [
+     "Your last line is one match too early. With `n` values the last place is `n - 1`.",
+     [
+      "12\n7",
+      "5\n5",
+      "40\n40",
+      "0\n3"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "double-points-day",
+   "level": "easy",
+   "name": "Double points day",
+   "teaches": "A loop visits every value of a list.",
+   "story": "A shop gives points to its customers. Today is a festival, so every customer gets double points. The list `points` holds the normal points of `n` customers. Print the doubled points of each customer, one number per line, in the same order.",
+   "because": "5 becomes 10, 10 becomes 20 and 2 becomes 4. Each one stands on its own line.",
+   "think": "What do you do with one customer? And how can you do the same for all of them?",
+   "hints": [
+    "Write a loop that goes through all values of the list.",
+    "Inside the loop you have one value. Multiply it by 2.",
+    "The print stands inside the loop, so it runs once for each customer."
+   ],
+   "plan": [
+    "Go through all values of the list.",
+    "Print each value times 2."
+   ],
+   "why": "The loop runs once for every value. So each customer gets exactly one line, and the order stays the same.",
+   "tests": [
+    [
+     "3\n5 10 2",
+     "10\n20\n4"
+    ],
+    [
+     "1\n0",
+     "0"
+    ],
+    [
+     "4\n7 7 1 100",
+     "14\n14\n2\n200"
+    ],
+    [
+     "5\n1 2 3 4 5",
+     "2\n4\n6\n8\n10"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\npoints = list(map(int, input().split()))\nfor point in points:\n    print(point * 2)",
+    "javascript": "const n = Number(prompt());\nconst points = prompt().split(\" \").map(Number);\nfor (const point of points) {\n    console.log(point * 2);\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] points = new int[n];\n        for (int i = 0; i < n; i++) {\n            points[i] = in.nextInt();\n        }\n        for (int point : points) {\n            System.out.println(point * 2);\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int points[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &points[i]);\n    }\n    for (int i = 0; i < n; i++) {\n        printf(\"%d\\n\", points[i] * 2);\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> points(n);\n    for (int i = 0; i < n; i++) {\n        cin >> points[i];\n    }\n    for (int point : points) {\n        cout << point * 2 << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\npoints = list(map(int, input().split()))\n# Write your code here\n",
+    "javascript": "const n = Number(prompt());\nconst points = prompt().split(\" \").map(Number);\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] points = new int[n];\n        for (int i = 0; i < n; i++) {\n            points[i] = in.nextInt();\n        }\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int points[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &points[i]);\n    }\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> points(n);\n    for (int i = 0; i < n; i++) {\n        cin >> points[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The first customer is missing. Your loop starts at place 1, but the first place is 0.",
+     [
+      "20\n4",
+      "",
+      "14\n2\n200",
+      "4\n6\n8\n10"
+     ]
+    ],
+    [
+     "The last customer is missing. Your loop stops one place too early. It must also visit place `n - 1`.",
+     [
+      "10\n20",
+      "",
+      "14\n14\n2",
+      "2\n4\n6\n8"
+     ]
+    ],
+    [
+     "You add 2. Double means the value times 2.",
+     [
+      "7\n12\n4",
+      "2",
+      "9\n9\n3\n102",
+      "3\n4\n5\n6\n7"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "correct-one-mark",
+   "level": "easy",
+   "name": "Correct one mark",
+   "teaches": "You can put a new value in one place of a list.",
+   "story": "A teacher wrote one mark wrong. You get the list `marks`, then the place of the wrong mark, then the right mark. The teacher counts like all people do: the first mark has place 1. Put the right mark in that place. The last lines of the program are given. They print the whole list.",
+   "because": "Place 2 holds 60. It is changed to 66. The other marks stay as they are.",
+   "think": "The teacher says place 2. Which index does the computer use for that mark?",
+   "hints": [
+    "People start counting at 1, the computer starts at 0.",
+    "So the index is one smaller than the teacher's place.",
+    "Put the new mark in `marks[place - 1]`."
+   ],
+   "plan": [
+    "Take 1 away from the place to get the index.",
+    "Store the right mark at this index."
+   ],
+   "why": "An index is always one less than the place a person counts. When you store a value at an index, the old value there is replaced.",
+   "tests": [
+    [
+     "4\n35 60 48 72\n2\n66",
+     "35 66 48 72"
+    ],
+    [
+     "3\n50 40 30\n1\n55",
+     "55 40 30"
+    ],
+    [
+     "3\n50 40 30\n3\n90",
+     "50 40 90"
+    ],
+    [
+     "1\n10\n1\n20",
+     "20"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nmarks = list(map(int, input().split()))\nplace = int(input())\nnew_mark = int(input())\nmarks[place - 1] = new_mark\nprint(*marks)",
+    "javascript": "const n = Number(prompt());\nconst marks = prompt().split(\" \").map(Number);\nconst place = Number(prompt());\nconst newMark = Number(prompt());\nmarks[place - 1] = newMark;\nconsole.log(marks.join(\" \"));",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] marks = new int[n];\n        for (int i = 0; i < n; i++) {\n            marks[i] = in.nextInt();\n        }\n        int place = in.nextInt();\n        int newMark = in.nextInt();\n        marks[place - 1] = newMark;\n        for (int spot = 0; spot < n; spot++) {\n            System.out.print(marks[spot] + \" \");\n        }\n        System.out.println();\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int marks[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &marks[i]);\n    }\n    int place;\n    scanf(\"%d\", &place);\n    int newMark;\n    scanf(\"%d\", &newMark);\n    marks[place - 1] = newMark;\n    for (int spot = 0; spot < n; spot++) {\n        printf(\"%d \", marks[spot]);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> marks(n);\n    for (int i = 0; i < n; i++) {\n        cin >> marks[i];\n    }\n    int place;\n    cin >> place;\n    int newMark;\n    cin >> newMark;\n    marks[place - 1] = newMark;\n    for (int number : marks) {\n        cout << number << \" \";\n    }\n    cout << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\nmarks = list(map(int, input().split()))\nplace = int(input())\nnew_mark = int(input())\n# Write your code here\n\nprint(*marks)\n",
+    "javascript": "const n = Number(prompt());\nconst marks = prompt().split(\" \").map(Number);\nconst place = Number(prompt());\nconst newMark = Number(prompt());\n// Write your code here\n\nconsole.log(marks.join(\" \"));\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] marks = new int[n];\n        for (int i = 0; i < n; i++) {\n            marks[i] = in.nextInt();\n        }\n        int place = in.nextInt();\n        int newMark = in.nextInt();\n        // Write your code here\n\n        for (int spot = 0; spot < n; spot++) {\n            System.out.print(marks[spot] + \" \");\n        }\n        System.out.println();\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int marks[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &marks[i]);\n    }\n    int place;\n    scanf(\"%d\", &place);\n    int newMark;\n    scanf(\"%d\", &newMark);\n    // Write your code here\n\n    for (int spot = 0; spot < n; spot++) {\n        printf(\"%d \", marks[spot]);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> marks(n);\n    for (int i = 0; i < n; i++) {\n        cin >> marks[i];\n    }\n    int place;\n    cin >> place;\n    int newMark;\n    cin >> newMark;\n    // Write your code here\n\n    for (int number : marks) {\n        cout << number << \" \";\n    }\n    cout << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You changed the mark after the right one. The teacher counts from 1, but the index starts at 0. Take 1 away.",
+     [
+      "35 60 66 72",
+      "50 55 30",
+      null,
+      null
+     ]
+    ],
+    [
+     "The list became longer and the wrong mark is still there. Don't squeeze the new mark in. Put it over the old one.",
+     [
+      "35 66 60 48 72",
+      "55 50 40 30",
+      "50 40 90 30",
+      "20 10"
+     ]
+    ],
+    [
+     "You added the new mark to the old one. The old mark was wrong, so it must go away.",
+     [
+      "35 126 48 72",
+      "105 40 30",
+      "50 40 120",
+      "30"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "one-more-in-the-queue",
+   "level": "easy",
+   "name": "One more in the queue",
+   "teaches": "A new value can go to the end of a list.",
+   "story": "People wait at a hospital. The list `tokens` holds their token numbers. Then one more person comes, and you get the new token number. Put it at the end of the list. Print how many people wait now. The given lines after that print the list.",
+   "because": "Three people waited: 11, 14 and 12. Token 20 stands behind them, so now 4 people wait.",
+   "think": "The old list uses the places 0 to `n - 1`. Which place is the next free one?",
+   "hints": [
+    "The next free place comes right after the last value.",
+    "Read the notes of your language: they show how to put a value at the end.",
+    "After that the list has one value more than before. Print this new number."
+   ],
+   "plan": [
+    "Put the new token at the end.",
+    "Print the new number of people."
+   ],
+   "why": "A new person stands behind all others, so no old value moves. The number of people grows by exactly one.",
+   "tests": [
+    [
+     "3\n11 14 12\n20",
+     "4\n11 14 12 20"
+    ],
+    [
+     "1\n5\n6",
+     "2\n5 6"
+    ],
+    [
+     "4\n9 8 7 6\n1",
+     "5\n9 8 7 6 1"
+    ],
+    [
+     "2\n3 3\n3",
+     "3\n3 3 3"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\ntokens = list(map(int, input().split()))\nnew_token = int(input())\ntokens.append(new_token)\nprint(len(tokens))\nprint(*tokens)",
+    "javascript": "const n = Number(prompt());\nconst tokens = prompt().split(\" \").map(Number);\nconst newToken = Number(prompt());\ntokens.push(newToken);\nconsole.log(tokens.length);\nconsole.log(tokens.join(\" \"));",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] tokens = new int[n + 1];\n        for (int i = 0; i < n; i++) {\n            tokens[i] = in.nextInt();\n        }\n        int newToken = in.nextInt();\n        tokens[n] = newToken;\n        n++;\n        System.out.println(n);\n        for (int spot = 0; spot < n; spot++) {\n            System.out.print(tokens[spot] + \" \");\n        }\n        System.out.println();\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int tokens[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &tokens[i]);\n    }\n    int newToken;\n    scanf(\"%d\", &newToken);\n    tokens[n] = newToken;\n    n++;\n    printf(\"%d\\n\", n);\n    for (int spot = 0; spot < n; spot++) {\n        printf(\"%d \", tokens[spot]);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> tokens(n);\n    for (int i = 0; i < n; i++) {\n        cin >> tokens[i];\n    }\n    int newToken;\n    cin >> newToken;\n    tokens.push_back(newToken);\n    cout << tokens.size() << endl;\n    for (int number : tokens) {\n        cout << number << \" \";\n    }\n    cout << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\ntokens = list(map(int, input().split()))\nnew_token = int(input())\n# Write your code here\n\nprint(*tokens)\n",
+    "javascript": "const n = Number(prompt());\nconst tokens = prompt().split(\" \").map(Number);\nconst newToken = Number(prompt());\n// Write your code here\n\nconsole.log(tokens.join(\" \"));\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] tokens = new int[n + 1];\n        for (int i = 0; i < n; i++) {\n            tokens[i] = in.nextInt();\n        }\n        int newToken = in.nextInt();\n        // Write your code here\n\n        for (int spot = 0; spot < n; spot++) {\n            System.out.print(tokens[spot] + \" \");\n        }\n        System.out.println();\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int tokens[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &tokens[i]);\n    }\n    int newToken;\n    scanf(\"%d\", &newToken);\n    // Write your code here\n\n    for (int spot = 0; spot < n; spot++) {\n        printf(\"%d \", tokens[spot]);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> tokens(n);\n    for (int i = 0; i < n; i++) {\n        cin >> tokens[i];\n    }\n    int newToken;\n    cin >> newToken;\n    // Write your code here\n\n    for (int number : tokens) {\n        cout << number << \" \";\n    }\n    cout << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The last person has lost the place. `n - 1` is already used. The next free place is `n`.",
+     [
+      "3\n11 14 20",
+      "1\n6",
+      "4\n9 8 7 1",
+      "2\n3 3"
+     ]
+    ],
+    [
+     "The new person stands in front of all others. A new person goes to the end of a queue.",
+     [
+      "4\n20 11 14 12",
+      "2\n6 5",
+      "5\n1 9 8 7 6",
+      "3\n3 3 3"
+     ]
+    ],
+    [
+     "The list is right, but your number is the old one. Nobody changed `n` when the new person came.",
+     [
+      "3\n11 14 12 20",
+      "1\n5 6",
+      "4\n9 8 7 6 1",
+      "2\n3 3 3"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "is-my-ticket-there",
+   "level": "easy",
+   "name": "Is my ticket there?",
+   "teaches": "Searching means: look at every value and remember if you found it.",
+   "story": "A lucky draw is over. The list `winners` holds the ticket numbers that won. Then you get your own ticket number. Print `yes` if your ticket is in the list. Print `no` if it is not.",
+   "because": "The ticket 23 is the second number in the list, so the answer is `yes`.",
+   "think": "When can you say `yes`? And when can you be sure that the answer is `no`?",
+   "hints": [
+    "Use a variable `found`. Before the search nothing is found.",
+    "Compare every ticket in the list with your ticket. If they are equal, change `found`.",
+    "Print only after the loop, because only then you have seen all tickets."
+   ],
+   "plan": [
+    "Start with: not found.",
+    "Compare each value with your ticket.",
+    "If one is equal, remember: found.",
+    "After the loop print `yes` or `no`."
+   ],
+   "why": "One equal ticket is enough for `yes`. For `no` you must have seen the whole list. That is why the answer is printed after the loop.",
+   "tests": [
+    [
+     "4\n81 23 57 40\n23",
+     "yes"
+    ],
+    [
+     "3\n10 20 30\n25",
+     "no"
+    ],
+    [
+     "3\n7 8 9\n7",
+     "yes"
+    ],
+    [
+     "3\n7 8 9\n9",
+     "yes"
+    ],
+    [
+     "1\n5\n50",
+     "no"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nwinners = list(map(int, input().split()))\nmy_ticket = int(input())\nfound = False\nfor ticket in winners:\n    if ticket == my_ticket:\n        found = True\nif found:\n    print(\"yes\")\nelse:\n    print(\"no\")",
+    "javascript": "const n = Number(prompt());\nconst winners = prompt().split(\" \").map(Number);\nconst myTicket = Number(prompt());\nlet found = false;\nfor (const ticket of winners) {\n    if (ticket === myTicket) {\n        found = true;\n    }\n}\nif (found) {\n    console.log(\"yes\");\n} else {\n    console.log(\"no\");\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] winners = new int[n];\n        for (int i = 0; i < n; i++) {\n            winners[i] = in.nextInt();\n        }\n        int myTicket = in.nextInt();\n        boolean found = false;\n        for (int ticket : winners) {\n            if (ticket == myTicket) {\n                found = true;\n            }\n        }\n        if (found) {\n            System.out.println(\"yes\");\n        } else {\n            System.out.println(\"no\");\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int winners[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &winners[i]);\n    }\n    int myTicket;\n    scanf(\"%d\", &myTicket);\n    int found = 0;\n    for (int i = 0; i < n; i++) {\n        if (winners[i] == myTicket) {\n            found = 1;\n        }\n    }\n    if (found) {\n        printf(\"yes\\n\");\n    } else {\n        printf(\"no\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> winners(n);\n    for (int i = 0; i < n; i++) {\n        cin >> winners[i];\n    }\n    int myTicket;\n    cin >> myTicket;\n    bool found = false;\n    for (int ticket : winners) {\n        if (ticket == myTicket) {\n            found = true;\n        }\n    }\n    if (found) {\n        cout << \"yes\" << endl;\n    } else {\n        cout << \"no\" << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\nwinners = list(map(int, input().split()))\nmy_ticket = int(input())\n# Write your code here\n",
+    "javascript": "const n = Number(prompt());\nconst winners = prompt().split(\" \").map(Number);\nconst myTicket = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] winners = new int[n];\n        for (int i = 0; i < n; i++) {\n            winners[i] = in.nextInt();\n        }\n        int myTicket = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int winners[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &winners[i]);\n    }\n    int myTicket;\n    scanf(\"%d\", &myTicket);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> winners(n);\n    for (int i = 0; i < n; i++) {\n        cin >> winners[i];\n    }\n    int myTicket;\n    cin >> myTicket;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Only the last ticket decides your answer. A later ticket that is different must not change `found` back.",
+     [
+      "no",
+      "no",
+      "no",
+      "yes",
+      "no"
+     ]
+    ],
+    [
+     "You always print `yes`. Before the search you have found nothing, so start with no.",
+     [
+      "yes",
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    ],
+    [
+     "You don't check the first ticket. The loop must start at place 0.",
+     [
+      "yes",
+      "no",
+      "no",
+      "yes",
+      "no"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "hottest-day",
+   "level": "medium",
+   "name": "The hottest day",
+   "teaches": "Remember the place of the largest value, not only the value.",
+   "story": "You get the temperature of `n` days in a hill town. It can be below zero. Print the number of the hottest day. The first day is day 1. If two days are equally hot, print the earlier one.",
+   "because": "The highest temperature is 30. It is the third value, so the answer is day 3.",
+   "think": "If you remember only the place of the hottest day, how do you find its temperature again?",
+   "hints": [
+    "Use a variable `hottest` for a place. Start with place 0.",
+    "Go through the other places. Compare the temperature there with the temperature at place `hottest`.",
+    "If the new one is higher, `hottest` becomes this place. At the end print `hottest + 1`."
+   ],
+   "plan": [
+    "Say that place 0 is the hottest so far.",
+    "Visit the other places.",
+    "If a day is hotter, remember its place.",
+    "Print the place plus 1."
+   ],
+   "why": "From the place you can always get the value, but not the other way round. Asking for hotter, and not for equal, keeps the earlier day.",
+   "tests": [
+    [
+     "5\n21 25 30 28 19",
+     "3"
+    ],
+    [
+     "4\n18 22 22 20",
+     "2"
+    ],
+    [
+     "3\n-5 -2 -9",
+     "2"
+    ],
+    [
+     "1\n30",
+     "1"
+    ],
+    [
+     "4\n35 30 25 20",
+     "1"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\ntemperatures = list(map(int, input().split()))\nhottest = 0\nfor i in range(1, n):\n    if temperatures[i] > temperatures[hottest]:\n        hottest = i\nprint(hottest + 1)",
+    "javascript": "const n = Number(prompt());\nconst temperatures = prompt().split(\" \").map(Number);\nlet hottest = 0;\nfor (let i = 1; i < n; i++) {\n    if (temperatures[i] > temperatures[hottest]) {\n        hottest = i;\n    }\n}\nconsole.log(hottest + 1);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] temperatures = new int[n];\n        for (int i = 0; i < n; i++) {\n            temperatures[i] = in.nextInt();\n        }\n        int hottest = 0;\n        for (int i = 1; i < n; i++) {\n            if (temperatures[i] > temperatures[hottest]) {\n                hottest = i;\n            }\n        }\n        System.out.println(hottest + 1);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int temperatures[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &temperatures[i]);\n    }\n    int hottest = 0;\n    for (int i = 1; i < n; i++) {\n        if (temperatures[i] > temperatures[hottest]) {\n            hottest = i;\n        }\n    }\n    printf(\"%d\\n\", hottest + 1);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> temperatures(n);\n    for (int i = 0; i < n; i++) {\n        cin >> temperatures[i];\n    }\n    int hottest = 0;\n    for (int i = 1; i < n; i++) {\n        if (temperatures[i] > temperatures[hottest]) {\n            hottest = i;\n        }\n    }\n    cout << hottest + 1 << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\ntemperatures = list(map(int, input().split()))\n# Write your code here\n",
+    "javascript": "const n = Number(prompt());\nconst temperatures = prompt().split(\" \").map(Number);\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] temperatures = new int[n];\n        for (int i = 0; i < n; i++) {\n            temperatures[i] = in.nextInt();\n        }\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int temperatures[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &temperatures[i]);\n    }\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> temperatures(n);\n    for (int i = 0; i < n; i++) {\n        cin >> temperatures[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You are one day too low. The index starts at 0, but the days start at 1.",
+     [
+      "2",
+      "1",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    [
+     "When two days are equally hot, you print the later one. Change the place only if the new day is really hotter.",
+     [
+      "3",
+      "3",
+      "2",
+      "1",
+      "1"
+     ]
+    ],
+    [
+     "You print the temperature. The story asks for the number of the day.",
+     [
+      "30",
+      "22",
+      "-2",
+      "30",
+      "35"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "turn-the-train",
+   "level": "medium",
+   "name": "Turn the train around",
+   "teaches": "Swap values from both ends to turn a list around.",
+   "story": "A train has `n` coaches with numbers. The train drives back, so the last coach is now the first one. Turn the list `coaches` around. The given lines at the end print the list.",
+   "because": "1 and 5 change places, then 2 and 4 change places. The 3 in the middle stays.",
+   "think": "Which coach changes its place with the first one? And which one with the second?",
+   "hints": [
+    "Use two places: `left` starts at the first coach, `right` at the last one.",
+    "Swap the two values. Save one of them in an extra variable first.",
+    "Then `left` goes one step up and `right` one step down. Stop when they meet."
+   ],
+   "plan": [
+    "Put `left` at the start and `right` at the end.",
+    "While `left` is smaller than `right`, swap the two values.",
+    "Move both one step towards the middle."
+   ],
+   "why": "Each swap puts two values in their final places. When `left` and `right` meet, all values have moved.",
+   "tests": [
+    [
+     "5\n1 2 3 4 5",
+     "5 4 3 2 1"
+    ],
+    [
+     "4\n10 20 30 40",
+     "40 30 20 10"
+    ],
+    [
+     "1\n7",
+     "7"
+    ],
+    [
+     "2\n8 3",
+     "3 8"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\ncoaches = list(map(int, input().split()))\nleft = 0\nright = n - 1\nwhile left < right:\n    saved = coaches[left]\n    coaches[left] = coaches[right]\n    coaches[right] = saved\n    left += 1\n    right -= 1\nprint(*coaches)",
+    "javascript": "const n = Number(prompt());\nconst coaches = prompt().split(\" \").map(Number);\nlet left = 0;\nlet right = n - 1;\nwhile (left < right) {\n    const saved = coaches[left];\n    coaches[left] = coaches[right];\n    coaches[right] = saved;\n    left++;\n    right--;\n}\nconsole.log(coaches.join(\" \"));",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] coaches = new int[n];\n        for (int i = 0; i < n; i++) {\n            coaches[i] = in.nextInt();\n        }\n        int left = 0;\n        int right = n - 1;\n        while (left < right) {\n            int saved = coaches[left];\n            coaches[left] = coaches[right];\n            coaches[right] = saved;\n            left++;\n            right--;\n        }\n        for (int spot = 0; spot < n; spot++) {\n            System.out.print(coaches[spot] + \" \");\n        }\n        System.out.println();\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int coaches[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &coaches[i]);\n    }\n    int left = 0;\n    int right = n - 1;\n    while (left < right) {\n        int saved = coaches[left];\n        coaches[left] = coaches[right];\n        coaches[right] = saved;\n        left++;\n        right--;\n    }\n    for (int spot = 0; spot < n; spot++) {\n        printf(\"%d \", coaches[spot]);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> coaches(n);\n    for (int i = 0; i < n; i++) {\n        cin >> coaches[i];\n    }\n    int left = 0;\n    int right = n - 1;\n    while (left < right) {\n        int saved = coaches[left];\n        coaches[left] = coaches[right];\n        coaches[right] = saved;\n        left++;\n        right--;\n    }\n    for (int number : coaches) {\n        cout << number << \" \";\n    }\n    cout << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\ncoaches = list(map(int, input().split()))\n# Write your code here\n\nprint(*coaches)\n",
+    "javascript": "const n = Number(prompt());\nconst coaches = prompt().split(\" \").map(Number);\n// Write your code here\n\nconsole.log(coaches.join(\" \"));\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] coaches = new int[n];\n        for (int i = 0; i < n; i++) {\n            coaches[i] = in.nextInt();\n        }\n        // Write your code here\n\n        for (int spot = 0; spot < n; spot++) {\n            System.out.print(coaches[spot] + \" \");\n        }\n        System.out.println();\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int coaches[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &coaches[i]);\n    }\n    // Write your code here\n\n    for (int spot = 0; spot < n; spot++) {\n        printf(\"%d \", coaches[spot]);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> coaches(n);\n    for (int i = 0; i < n; i++) {\n        cin >> coaches[i];\n    }\n    // Write your code here\n\n    for (int number : coaches) {\n        cout << number << \" \";\n    }\n    cout << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Some numbers appear twice. You wrote over a value before you used it. Save it in an extra variable before the swap.",
+     [
+      "5 4 3 4 5",
+      "40 30 30 40",
+      "7",
+      "3 3"
+     ]
+    ],
+    [
+     "The last coach never moves. `right` must start at the last place, which is `n - 1`.",
+     [
+      "4 3 2 1 5",
+      "30 20 10 40",
+      "7",
+      "8 3"
+     ]
+    ],
+    [
+     "You swapped every pair two times, so the list looks like before. Stop in the middle, when `left` and `right` meet.",
+     [
+      "1 2 3 4 5",
+      "10 20 30 40",
+      "7",
+      "8 3"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "mangoes-for-the-gift-box",
+   "level": "medium",
+   "name": "Mangoes for the gift box",
+   "teaches": "Build a new list with only the values you want.",
+   "story": "You get the weights of `n` mangoes in grams, then a number `limit`. A mango goes into the gift box if it weighs `limit` grams or more. Put these weights into the list `chosen`, in the same order. At least one mango is heavy enough. The given lines print `chosen`.",
+   "because": "200, 300 and 250 are 200 or more. 150 and 180 are too light.",
+   "think": "The new list starts empty. When does it grow?",
+   "hints": [
+    "Go through all weights, one after the other.",
+    "Ask for each weight: is it `limit` or more?",
+    "If yes, put it at the end of `chosen`. If no, do nothing."
+   ],
+   "plan": [
+    "Go through all weights.",
+    "If a weight is `limit` or more, add it to the end of `chosen`."
+   ],
+   "why": "You look at the mangoes from first to last and always add at the end. So the order in the new list is the same as before.",
+   "tests": [
+    [
+     "5\n200 150 300 180 250\n200",
+     "200 300 250"
+    ],
+    [
+     "3\n100 100 90\n100",
+     "100 100"
+    ],
+    [
+     "1\n400\n50",
+     "400"
+    ],
+    [
+     "4\n90 80 70 260\n100",
+     "260"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nweights = list(map(int, input().split()))\nlimit = int(input())\nchosen = []\nfor weight in weights:\n    if weight >= limit:\n        chosen.append(weight)\nprint(*chosen)",
+    "javascript": "const n = Number(prompt());\nconst weights = prompt().split(\" \").map(Number);\nconst limit = Number(prompt());\nconst chosen = [];\nfor (const weight of weights) {\n    if (weight >= limit) {\n        chosen.push(weight);\n    }\n}\nconsole.log(chosen.join(\" \"));",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] weights = new int[n];\n        for (int i = 0; i < n; i++) {\n            weights[i] = in.nextInt();\n        }\n        int limit = in.nextInt();\n        int[] chosen = new int[n];\n        int count = 0;\n        for (int weight : weights) {\n            if (weight >= limit) {\n                chosen[count] = weight;\n                count++;\n            }\n        }\n        for (int spot = 0; spot < count; spot++) {\n            System.out.print(chosen[spot] + \" \");\n        }\n        System.out.println();\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int weights[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &weights[i]);\n    }\n    int limit;\n    scanf(\"%d\", &limit);\n    int chosen[200];\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        if (weights[i] >= limit) {\n            chosen[count] = weights[i];\n            count++;\n        }\n    }\n    for (int spot = 0; spot < count; spot++) {\n        printf(\"%d \", chosen[spot]);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> weights(n);\n    for (int i = 0; i < n; i++) {\n        cin >> weights[i];\n    }\n    int limit;\n    cin >> limit;\n    vector<int> chosen;\n    for (int weight : weights) {\n        if (weight >= limit) {\n            chosen.push_back(weight);\n        }\n    }\n    for (int number : chosen) {\n        cout << number << \" \";\n    }\n    cout << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\nweights = list(map(int, input().split()))\nlimit = int(input())\nchosen = []\n# Write your code here\n\nprint(*chosen)\n",
+    "javascript": "const n = Number(prompt());\nconst weights = prompt().split(\" \").map(Number);\nconst limit = Number(prompt());\nconst chosen = [];\n// Write your code here\n\nconsole.log(chosen.join(\" \"));\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] weights = new int[n];\n        for (int i = 0; i < n; i++) {\n            weights[i] = in.nextInt();\n        }\n        int limit = in.nextInt();\n        int[] chosen = new int[n];\n        int count = 0;\n        // Write your code here\n\n        for (int spot = 0; spot < count; spot++) {\n            System.out.print(chosen[spot] + \" \");\n        }\n        System.out.println();\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int weights[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &weights[i]);\n    }\n    int limit;\n    scanf(\"%d\", &limit);\n    int chosen[200];\n    int count = 0;\n    // Write your code here\n\n    for (int spot = 0; spot < count; spot++) {\n        printf(\"%d \", chosen[spot]);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> weights(n);\n    for (int i = 0; i < n; i++) {\n        cin >> weights[i];\n    }\n    int limit;\n    cin >> limit;\n    vector<int> chosen;\n    // Write your code here\n\n    for (int number : chosen) {\n        cout << number << \" \";\n    }\n    cout << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "A mango with exactly `limit` grams is missing. The story says `limit` or more, so equal is fine too.",
+     [
+      "300 250",
+      "",
+      "400",
+      "260"
+     ]
+    ],
+    [
+     "The order is turned around. Add each new mango at the end, not at the front.",
+     [
+      "250 300 200",
+      "100 100",
+      "400",
+      "260"
+     ]
+    ],
+    [
+     "Only the last good mango is left. Each new one replaces the one before. Put it in the next free place instead.",
+     [
+      "250",
+      "100",
+      "400",
+      "260"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "who-won-more-rounds",
+   "level": "medium",
+   "name": "Who won more rounds?",
+   "teaches": "One index can walk through two lists together.",
+   "story": "Asha and Ravi played `n` rounds of a game. You get the list `asha` with her points in each round, then the list `ravi` with his points. In each round the one with more points wins. If the points are equal, nobody wins the round. Print how many rounds Asha won. Print how many rounds Ravi won on the next line.",
+   "because": "Asha wins round 1 (5 and 4) and round 4 (6 and 2). Ravi wins round 2 (8 and 9). Round 3 is equal.",
+   "think": "Where do you find the points of both players for the same round?",
+   "hints": [
+    "The points of one round have the same index in both lists.",
+    "Walk through the places and compare `asha[i]` with `ravi[i]`.",
+    "You need two counters. A round with equal points changes none of them."
+   ],
+   "plan": [
+    "Start two counters at 0.",
+    "For each place compare both lists.",
+    "Raise the counter of the winner.",
+    "Print both counters."
+   ],
+   "why": "The same index means the same round. There are three cases, she wins, he wins, or equal, and only two of them count something.",
+   "tests": [
+    [
+     "4\n5 8 3 6\n4 9 3 2",
+     "2\n1"
+    ],
+    [
+     "3\n1 1 1\n1 1 1",
+     "0\n0"
+    ],
+    [
+     "2\n0 0\n7 8",
+     "0\n2"
+    ],
+    [
+     "5\n9 2 9 2 5\n1 3 1 3 4",
+     "3\n2"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nasha = list(map(int, input().split()))\nravi = list(map(int, input().split()))\nasha_wins = 0\nravi_wins = 0\nfor i in range(n):\n    if asha[i] > ravi[i]:\n        asha_wins += 1\n    elif ravi[i] > asha[i]:\n        ravi_wins += 1\nprint(asha_wins)\nprint(ravi_wins)",
+    "javascript": "const n = Number(prompt());\nconst asha = prompt().split(\" \").map(Number);\nconst ravi = prompt().split(\" \").map(Number);\nlet ashaWins = 0;\nlet raviWins = 0;\nfor (let i = 0; i < n; i++) {\n    if (asha[i] > ravi[i]) {\n        ashaWins++;\n    } else if (ravi[i] > asha[i]) {\n        raviWins++;\n    }\n}\nconsole.log(ashaWins);\nconsole.log(raviWins);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] asha = new int[n];\n        for (int i = 0; i < n; i++) {\n            asha[i] = in.nextInt();\n        }\n        int[] ravi = new int[n];\n        for (int i = 0; i < n; i++) {\n            ravi[i] = in.nextInt();\n        }\n        int ashaWins = 0;\n        int raviWins = 0;\n        for (int i = 0; i < n; i++) {\n            if (asha[i] > ravi[i]) {\n                ashaWins++;\n            } else if (ravi[i] > asha[i]) {\n                raviWins++;\n            }\n        }\n        System.out.println(ashaWins);\n        System.out.println(raviWins);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int asha[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &asha[i]);\n    }\n    int ravi[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &ravi[i]);\n    }\n    int ashaWins = 0;\n    int raviWins = 0;\n    for (int i = 0; i < n; i++) {\n        if (asha[i] > ravi[i]) {\n            ashaWins++;\n        } else if (ravi[i] > asha[i]) {\n            raviWins++;\n        }\n    }\n    printf(\"%d\\n\", ashaWins);\n    printf(\"%d\\n\", raviWins);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> asha(n);\n    for (int i = 0; i < n; i++) {\n        cin >> asha[i];\n    }\n    vector<int> ravi(n);\n    for (int i = 0; i < n; i++) {\n        cin >> ravi[i];\n    }\n    int ashaWins = 0;\n    int raviWins = 0;\n    for (int i = 0; i < n; i++) {\n        if (asha[i] > ravi[i]) {\n            ashaWins++;\n        } else if (ravi[i] > asha[i]) {\n            raviWins++;\n        }\n    }\n    cout << ashaWins << endl;\n    cout << raviWins << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\nasha = list(map(int, input().split()))\nravi = list(map(int, input().split()))\n# Write your code here\n",
+    "javascript": "const n = Number(prompt());\nconst asha = prompt().split(\" \").map(Number);\nconst ravi = prompt().split(\" \").map(Number);\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] asha = new int[n];\n        for (int i = 0; i < n; i++) {\n            asha[i] = in.nextInt();\n        }\n        int[] ravi = new int[n];\n        for (int i = 0; i < n; i++) {\n            ravi[i] = in.nextInt();\n        }\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int asha[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &asha[i]);\n    }\n    int ravi[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &ravi[i]);\n    }\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> asha(n);\n    for (int i = 0; i < n; i++) {\n        cin >> asha[i];\n    }\n    vector<int> ravi(n);\n    for (int i = 0; i < n; i++) {\n        cin >> ravi[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Ravi also gets the rounds with equal points. Check if he really has more points.",
+     [
+      "2\n2",
+      "0\n3",
+      "0\n2",
+      "3\n2"
+     ]
+    ],
+    [
+     "Asha never has more than 1. Add 1 to the old counter, don't set it to 1.",
+     [
+      "1\n1",
+      "0\n0",
+      "0\n2",
+      "1\n2"
+     ]
+    ],
+    [
+     "Your two lines are in the wrong order. Asha comes first.",
+     [
+      "1\n2",
+      "0\n0",
+      "2\n0",
+      "2\n3"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "better-than-average",
+   "level": "medium",
+   "name": "Better than average",
+   "teaches": "Because the list keeps the values, you can walk through it two times.",
+   "story": "You get the marks of `n` students. The average is the total of all marks divided by `n`. Print how many students have more than the average. You don't need decimal numbers: asking if `mark * n` is bigger than the total is the same question.",
+   "because": "The total is 120 and there are 4 students, so the average is 30. Only 60 is more than 30.",
+   "think": "Can you judge the first student before you have seen all the others?",
+   "hints": [
+    "First you need the total of all marks. That is one whole loop.",
+    "Then start a second loop over the same list.",
+    "In the second loop count every mark for which `mark * n` is bigger than the total."
+   ],
+   "plan": [
+    "Add all marks.",
+    "Go through the list again.",
+    "Count the marks that are above the average.",
+    "Print the counter."
+   ],
+   "why": "The total is only right after the last mark. So comparing must wait for a second loop. The list makes this possible, because it still has all marks.",
+   "tests": [
+    [
+     "4\n10 20 30 60",
+     "1"
+    ],
+    [
+     "4\n90 80 10 70",
+     "3"
+    ],
+    [
+     "3\n50 50 50",
+     "0"
+    ],
+    [
+     "1\n35",
+     "0"
+    ],
+    [
+     "5\n1 2 3 4 100",
+     "1"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nmarks = list(map(int, input().split()))\ntotal = 0\nfor mark in marks:\n    total += mark\ncount = 0\nfor mark in marks:\n    if mark * n > total:\n        count += 1\nprint(count)",
+    "javascript": "const n = Number(prompt());\nconst marks = prompt().split(\" \").map(Number);\nlet total = 0;\nfor (const mark of marks) {\n    total += mark;\n}\nlet count = 0;\nfor (const mark of marks) {\n    if (mark * n > total) {\n        count++;\n    }\n}\nconsole.log(count);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] marks = new int[n];\n        for (int i = 0; i < n; i++) {\n            marks[i] = in.nextInt();\n        }\n        int total = 0;\n        for (int mark : marks) {\n            total += mark;\n        }\n        int count = 0;\n        for (int mark : marks) {\n            if (mark * n > total) {\n                count++;\n            }\n        }\n        System.out.println(count);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int marks[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &marks[i]);\n    }\n    int total = 0;\n    for (int i = 0; i < n; i++) {\n        total += marks[i];\n    }\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        if (marks[i] * n > total) {\n            count++;\n        }\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> marks(n);\n    for (int i = 0; i < n; i++) {\n        cin >> marks[i];\n    }\n    int total = 0;\n    for (int mark : marks) {\n        total += mark;\n    }\n    int count = 0;\n    for (int mark : marks) {\n        if (mark * n > total) {\n            count++;\n        }\n    }\n    cout << count << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\nmarks = list(map(int, input().split()))\n# Write your code here\n",
+    "javascript": "const n = Number(prompt());\nconst marks = prompt().split(\" \").map(Number);\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] marks = new int[n];\n        for (int i = 0; i < n; i++) {\n            marks[i] = in.nextInt();\n        }\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int marks[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &marks[i]);\n    }\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> marks(n);\n    for (int i = 0; i < n; i++) {\n        cin >> marks[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You also count students who have exactly the average. The story says more than the average.",
+     [
+      "2",
+      "3",
+      "3",
+      "1",
+      "1"
+     ]
+    ],
+    [
+     "You compare while you are still adding. Then the total is not complete. Finish the first loop, then start a second one.",
+     [
+      "4",
+      "3",
+      "2",
+      "0",
+      "5"
+     ]
+    ],
+    [
+     "You compare one mark with the total of all marks. Compare it with the average: use `mark * n`.",
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "turns-on-the-swing",
+   "level": "hard",
+   "name": "Turns on the swing",
+   "teaches": "Move all values one place, and save the one that would be lost.",
+   "story": "`n` children stand in a line for a swing. The list `children` holds their numbers. The first child plays and then goes to the end of the line. This happens `k` times. `k` can be 0, and it can be bigger than `n`. Change the list so that it shows the line at the end. The given lines print it.",
+   "because": "After turn 1 the line is 2 3 4 5 1. After turn 2 it is 3 4 5 1 2.",
+   "think": "When everybody moves one step forward, what happens to the number in the first place?",
+   "hints": [
+    "Write one turn first. Then put a loop around it that runs `k` times.",
+    "Save the first child in a variable. Then copy each value one place to the left: `children[i]` gets `children[i + 1]`.",
+    "After the copying, the last place `n - 1` is free. The saved child goes there."
+   ],
+   "plan": [
+    "Repeat everything `k` times.",
+    "Save the first child.",
+    "Move all others one place to the left.",
+    "Put the saved child in the last place."
+   ],
+   "why": "Moving the values writes over the first place. Since you saved that child before, nobody is lost. One turn done `k` times is exactly the story.",
+   "tests": [
+    [
+     "5\n1 2 3 4 5\n2",
+     "3 4 5 1 2"
+    ],
+    [
+     "3\n7 8 9\n0",
+     "7 8 9"
+    ],
+    [
+     "4\n10 20 30 40\n4",
+     "10 20 30 40"
+    ],
+    [
+     "3\n4 5 6\n7",
+     "5 6 4"
+    ],
+    [
+     "1\n9\n3",
+     "9"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nchildren = list(map(int, input().split()))\nk = int(input())\nfor turn in range(k):\n    first = children[0]\n    for i in range(n - 1):\n        children[i] = children[i + 1]\n    children[n - 1] = first\nprint(*children)",
+    "javascript": "const n = Number(prompt());\nconst children = prompt().split(\" \").map(Number);\nconst k = Number(prompt());\nfor (let turn = 0; turn < k; turn++) {\n    const first = children[0];\n    for (let i = 0; i < n - 1; i++) {\n        children[i] = children[i + 1];\n    }\n    children[n - 1] = first;\n}\nconsole.log(children.join(\" \"));",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] children = new int[n];\n        for (int i = 0; i < n; i++) {\n            children[i] = in.nextInt();\n        }\n        int k = in.nextInt();\n        for (int turn = 0; turn < k; turn++) {\n            int first = children[0];\n            for (int i = 0; i < n - 1; i++) {\n                children[i] = children[i + 1];\n            }\n            children[n - 1] = first;\n        }\n        for (int spot = 0; spot < n; spot++) {\n            System.out.print(children[spot] + \" \");\n        }\n        System.out.println();\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int children[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &children[i]);\n    }\n    int k;\n    scanf(\"%d\", &k);\n    for (int turn = 0; turn < k; turn++) {\n        int first = children[0];\n        for (int i = 0; i < n - 1; i++) {\n            children[i] = children[i + 1];\n        }\n        children[n - 1] = first;\n    }\n    for (int spot = 0; spot < n; spot++) {\n        printf(\"%d \", children[spot]);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> children(n);\n    for (int i = 0; i < n; i++) {\n        cin >> children[i];\n    }\n    int k;\n    cin >> k;\n    for (int turn = 0; turn < k; turn++) {\n        int first = children[0];\n        for (int i = 0; i < n - 1; i++) {\n            children[i] = children[i + 1];\n        }\n        children[n - 1] = first;\n    }\n    for (int number : children) {\n        cout << number << \" \";\n    }\n    cout << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\nchildren = list(map(int, input().split()))\nk = int(input())\n# Write your code here\n\nprint(*children)\n",
+    "javascript": "const n = Number(prompt());\nconst children = prompt().split(\" \").map(Number);\nconst k = Number(prompt());\n// Write your code here\n\nconsole.log(children.join(\" \"));\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] children = new int[n];\n        for (int i = 0; i < n; i++) {\n            children[i] = in.nextInt();\n        }\n        int k = in.nextInt();\n        // Write your code here\n\n        for (int spot = 0; spot < n; spot++) {\n            System.out.print(children[spot] + \" \");\n        }\n        System.out.println();\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int children[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &children[i]);\n    }\n    int k;\n    scanf(\"%d\", &k);\n    // Write your code here\n\n    for (int spot = 0; spot < n; spot++) {\n        printf(\"%d \", children[spot]);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> children(n);\n    for (int i = 0; i < n; i++) {\n        cin >> children[i];\n    }\n    int k;\n    cin >> k;\n    // Write your code here\n\n    for (int number : children) {\n        cout << number << \" \";\n    }\n    cout << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "One child is lost and another one is there twice. After moving, place 0 holds the second child. Save the first child before you move.",
+     [
+      "3 4 5 2 3",
+      "7 8 9",
+      "20 30 40 20",
+      "5 6 5",
+      "9"
+     ]
+    ],
+    [
+     "You play one turn too few. The loop must run exactly `k` times.",
+     [
+      "2 3 4 5 1",
+      "7 8 9",
+      "40 10 20 30",
+      "4 5 6",
+      "9"
+     ]
+    ],
+    [
+     "The last child does not move forward and gets lost. `n - 1` children take one step, so the inner loop runs `n - 1` times.",
+     [
+      "3 4 4 4 2",
+      "7 8 9",
+      "30 30 30 30",
+      "5 5 5",
+      "9"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "every-visitor-once",
+   "level": "hard",
+   "name": "Every visitor once",
+   "teaches": "Search in the new list before you add a value to it.",
+   "story": "A library writes down the card number of each visitor. Some people come more than once. The list `visitors` holds all visits in order. Put every card number only once into the list `different`, in the order of the first visits. The given lines print `different`.",
+   "because": "4, 7 and 9 came. The other visits are by people who are already in the new list.",
+   "think": "You hold one card number in your hand. Where do you look to know if it is new?",
+   "hints": [
+    "For each visitor search the list `different`. It holds everybody who is already written down.",
+    "Start each search with `seen` as no. Set it to yes if you find an equal number.",
+    "After the search, and only if `seen` is still no, add the number at the end of `different`."
+   ],
+   "plan": [
+    "Take one visitor after the other.",
+    "Start with: not seen.",
+    "Compare with every number in `different`.",
+    "If it was not seen, add it to `different`."
+   ],
+   "why": "At every moment `different` holds each earlier card exactly once. A number that is not in there is new. So no number is added two times.",
+   "tests": [
+    [
+     "6\n4 7 4 9 7 4",
+     "4 7 9"
+    ],
+    [
+     "3\n5 5 5",
+     "5"
+    ],
+    [
+     "4\n8 6 4 2",
+     "8 6 4 2"
+    ],
+    [
+     "1\n3",
+     "3"
+    ],
+    [
+     "5\n1 2 2 1 3",
+     "1 2 3"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nvisitors = list(map(int, input().split()))\ndifferent = []\nfor visitor in visitors:\n    seen = False\n    for old in different:\n        if old == visitor:\n            seen = True\n    if not seen:\n        different.append(visitor)\nprint(*different)",
+    "javascript": "const n = Number(prompt());\nconst visitors = prompt().split(\" \").map(Number);\nconst different = [];\nfor (const visitor of visitors) {\n    let seen = false;\n    for (const old of different) {\n        if (old === visitor) {\n            seen = true;\n        }\n    }\n    if (!seen) {\n        different.push(visitor);\n    }\n}\nconsole.log(different.join(\" \"));",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] visitors = new int[n];\n        for (int i = 0; i < n; i++) {\n            visitors[i] = in.nextInt();\n        }\n        int[] different = new int[n];\n        int count = 0;\n        for (int visitor : visitors) {\n            boolean seen = false;\n            for (int i = 0; i < count; i++) {\n                if (different[i] == visitor) {\n                    seen = true;\n                }\n            }\n            if (!seen) {\n                different[count] = visitor;\n                count++;\n            }\n        }\n        for (int spot = 0; spot < count; spot++) {\n            System.out.print(different[spot] + \" \");\n        }\n        System.out.println();\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int visitors[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &visitors[i]);\n    }\n    int different[200];\n    int count = 0;\n    for (int v = 0; v < n; v++) {\n        int seen = 0;\n        for (int i = 0; i < count; i++) {\n            if (different[i] == visitors[v]) {\n                seen = 1;\n            }\n        }\n        if (!seen) {\n            different[count] = visitors[v];\n            count++;\n        }\n    }\n    for (int spot = 0; spot < count; spot++) {\n        printf(\"%d \", different[spot]);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> visitors(n);\n    for (int i = 0; i < n; i++) {\n        cin >> visitors[i];\n    }\n    vector<int> different;\n    for (int visitor : visitors) {\n        bool seen = false;\n        for (int old : different) {\n            if (old == visitor) {\n                seen = true;\n            }\n        }\n        if (!seen) {\n            different.push_back(visitor);\n        }\n    }\n    for (int number : different) {\n        cout << number << \" \";\n    }\n    cout << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\nvisitors = list(map(int, input().split()))\ndifferent = []\n# Write your code here\n\nprint(*different)\n",
+    "javascript": "const n = Number(prompt());\nconst visitors = prompt().split(\" \").map(Number);\nconst different = [];\n// Write your code here\n\nconsole.log(different.join(\" \"));\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] visitors = new int[n];\n        for (int i = 0; i < n; i++) {\n            visitors[i] = in.nextInt();\n        }\n        int[] different = new int[n];\n        int count = 0;\n        // Write your code here\n\n        for (int spot = 0; spot < count; spot++) {\n            System.out.print(different[spot] + \" \");\n        }\n        System.out.println();\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int visitors[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &visitors[i]);\n    }\n    int different[200];\n    int count = 0;\n    // Write your code here\n\n    for (int spot = 0; spot < count; spot++) {\n        printf(\"%d \", different[spot]);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> visitors(n);\n    for (int i = 0; i < n; i++) {\n        cin >> visitors[i];\n    }\n    vector<int> different;\n    // Write your code here\n\n    for (int number : different) {\n        cout << number << \" \";\n    }\n    cout << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You compare only with the last number you added. The same card can be anywhere in the new list, so search all of it.",
+     [
+      "4 7 4 9 7 4",
+      "5",
+      "8 6 4 2",
+      "3",
+      "1 2 1 3"
+     ]
+    ],
+    [
+     "After the first repeated card nobody is added any more. Each visitor needs a new search, so set `seen` back to no inside the loop.",
+     [
+      "4 7",
+      "5",
+      "8 6 4 2",
+      "3",
+      "1 2"
+     ]
+    ],
+    [
+     "You add every visit. Add the number only if the search did not find it.",
+     [
+      "4 7 4 9 7 4",
+      "5 5 5",
+      "8 6 4 2",
+      "3",
+      "1 2 2 1 3"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "longest-growing-time",
+   "level": "hard",
+   "name": "The longest good time",
+   "teaches": "Compare neighbours and count how long something goes on.",
+   "story": "A tea stall writes down its sales of `n` days. A good time is a group of days next to each other where every day sells more than the day before. Print how many days the longest good time has. One day alone counts as a good time of 1 day.",
+   "because": "10, 20, 30 grows for 3 days. 5, 6 grows for 2 days. So the longest good time is 3 days.",
+   "think": "You stand on a new day. Which one other day do you need to look at?",
+   "hints": [
+    "Compare each day with the day before it: `sales[i]` and `sales[i - 1]`. Start at place 1.",
+    "`current` counts the days of the good time you are in now. If the sales did not grow, a new good time starts with 1 day.",
+    "After each day check if `current` is bigger than `longest`, and remember it."
+   ],
+   "plan": [
+    "Start `current` and `longest` at 1.",
+    "Visit the days from the second one on.",
+    "If the day is better than the day before, raise `current`. If not, set it to 1.",
+    "Keep the biggest `current` in `longest`.",
+    "Print `longest`."
+   ],
+   "why": "Each good time is counted day by day, and `longest` looks after every day. So the longest one is seen, also if it ends on the last day.",
+   "tests": [
+    [
+     "6\n10 20 30 5 6 4",
+     "3"
+    ],
+    [
+     "5\n1 2 2 3 4",
+     "3"
+    ],
+    [
+     "1\n50",
+     "1"
+    ],
+    [
+     "4\n9 7 7 3",
+     "1"
+    ],
+    [
+     "7\n5 1 2 3 4 5 6",
+     "6"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nsales = list(map(int, input().split()))\ncurrent = 1\nlongest = 1\nfor i in range(1, n):\n    if sales[i] > sales[i - 1]:\n        current += 1\n    else:\n        current = 1\n    if current > longest:\n        longest = current\nprint(longest)",
+    "javascript": "const n = Number(prompt());\nconst sales = prompt().split(\" \").map(Number);\nlet current = 1;\nlet longest = 1;\nfor (let i = 1; i < n; i++) {\n    if (sales[i] > sales[i - 1]) {\n        current++;\n    } else {\n        current = 1;\n    }\n    if (current > longest) {\n        longest = current;\n    }\n}\nconsole.log(longest);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] sales = new int[n];\n        for (int i = 0; i < n; i++) {\n            sales[i] = in.nextInt();\n        }\n        int current = 1;\n        int longest = 1;\n        for (int i = 1; i < n; i++) {\n            if (sales[i] > sales[i - 1]) {\n                current++;\n            } else {\n                current = 1;\n            }\n            if (current > longest) {\n                longest = current;\n            }\n        }\n        System.out.println(longest);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int sales[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &sales[i]);\n    }\n    int current = 1;\n    int longest = 1;\n    for (int i = 1; i < n; i++) {\n        if (sales[i] > sales[i - 1]) {\n            current++;\n        } else {\n            current = 1;\n        }\n        if (current > longest) {\n            longest = current;\n        }\n    }\n    printf(\"%d\\n\", longest);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> sales(n);\n    for (int i = 0; i < n; i++) {\n        cin >> sales[i];\n    }\n    int current = 1;\n    int longest = 1;\n    for (int i = 1; i < n; i++) {\n        if (sales[i] > sales[i - 1]) {\n            current++;\n        } else {\n            current = 1;\n        }\n        if (current > longest) {\n            longest = current;\n        }\n    }\n    cout << longest << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\nsales = list(map(int, input().split()))\n# Write your code here\n",
+    "javascript": "const n = Number(prompt());\nconst sales = prompt().split(\" \").map(Number);\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] sales = new int[n];\n        for (int i = 0; i < n; i++) {\n            sales[i] = in.nextInt();\n        }\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int sales[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &sales[i]);\n    }\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> sales(n);\n    for (int i = 0; i < n; i++) {\n        cin >> sales[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Your later groups are one day too short. The day that breaks the old group is already the first day of a new group.",
+     [
+      "3",
+      "2",
+      "1",
+      "1",
+      "5"
+     ]
+    ],
+    [
+     "You also go on when two days are equal. A good time needs more sales each day.",
+     [
+      "3",
+      "5",
+      "1",
+      "2",
+      "6"
+     ]
+    ],
+    [
+     "You print the length of the last group, not of the longest one. Change `longest` only if the new number is bigger.",
+     [
+      "1",
+      "3",
+      "1",
+      "1",
+      "6"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "new-child-in-the-row",
+   "level": "hard",
+   "name": "A new child in the row",
+   "teaches": "Make room in the middle of a list by moving values to the right.",
+   "story": "For a class photo `n` children stand in a row, from the smallest to the tallest. The list `heights` holds their heights in centimetres. A new child comes with the height `new_height` (in some languages the name is `newHeight`). Put the new height in the right place, so that the row still goes from small to tall. The given lines print the row.",
+   "because": "135 is taller than 130 and smaller than 140. So the new child stands between them.",
+   "think": "Which children must take one step to the right? Who of them has to move first?",
+   "hints": [
+    "First the list needs one more place at the end. That is place `n`.",
+    "Start at the end. As long as the child on the left is taller than the new one, copy that height one place to the right.",
+    "Use `i` for the free place. It starts at `n` and goes down by 1 with each copy. At the end put the new height at place `i`."
+   ],
+   "plan": [
+    "Make sure the list has a place `n`.",
+    "Start with the free place `i` at `n`.",
+    "While the left neighbour is taller, move it to the right and go one place down.",
+    "Put the new height in the free place."
+   ],
+   "why": "All taller children move one place, so exactly one place is free between the smaller and the taller ones. Starting at the end means no height is written over before it is copied.",
+   "tests": [
+    [
+     "5\n120 125 130 140 150\n135",
+     "120 125 130 135 140 150"
+    ],
+    [
+     "3\n110 120 130\n100",
+     "100 110 120 130"
+    ],
+    [
+     "3\n110 120 130\n160",
+     "110 120 130 160"
+    ],
+    [
+     "1\n140\n140",
+     "140 140"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nheights = list(map(int, input().split()))\nnew_height = int(input())\nheights.append(new_height)\ni = n\nwhile i > 0 and heights[i - 1] > new_height:\n    heights[i] = heights[i - 1]\n    i -= 1\nheights[i] = new_height\nprint(*heights)",
+    "javascript": "const n = Number(prompt());\nconst heights = prompt().split(\" \").map(Number);\nconst newHeight = Number(prompt());\nheights.push(newHeight);\nlet i = n;\nwhile (i > 0 && heights[i - 1] > newHeight) {\n    heights[i] = heights[i - 1];\n    i--;\n}\nheights[i] = newHeight;\nconsole.log(heights.join(\" \"));",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] heights = new int[n + 1];\n        for (int i = 0; i < n; i++) {\n            heights[i] = in.nextInt();\n        }\n        int newHeight = in.nextInt();\n        int i = n;\n        while (i > 0 && heights[i - 1] > newHeight) {\n            heights[i] = heights[i - 1];\n            i--;\n        }\n        heights[i] = newHeight;\n        for (int spot = 0; spot < n + 1; spot++) {\n            System.out.print(heights[spot] + \" \");\n        }\n        System.out.println();\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int heights[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &heights[i]);\n    }\n    int newHeight;\n    scanf(\"%d\", &newHeight);\n    int i = n;\n    while (i > 0 && heights[i - 1] > newHeight) {\n        heights[i] = heights[i - 1];\n        i--;\n    }\n    heights[i] = newHeight;\n    for (int spot = 0; spot < n + 1; spot++) {\n        printf(\"%d \", heights[spot]);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> heights(n);\n    for (int i = 0; i < n; i++) {\n        cin >> heights[i];\n    }\n    int newHeight;\n    cin >> newHeight;\n    heights.push_back(newHeight);\n    int i = n;\n    while (i > 0 && heights[i - 1] > newHeight) {\n        heights[i] = heights[i - 1];\n        i--;\n    }\n    heights[i] = newHeight;\n    for (int number : heights) {\n        cout << number << \" \";\n    }\n    cout << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\nheights = list(map(int, input().split()))\nnew_height = int(input())\n# Write your code here\n\nprint(*heights)\n",
+    "javascript": "const n = Number(prompt());\nconst heights = prompt().split(\" \").map(Number);\nconst newHeight = Number(prompt());\n// Write your code here\n\nconsole.log(heights.join(\" \"));\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] heights = new int[n + 1];\n        for (int i = 0; i < n; i++) {\n            heights[i] = in.nextInt();\n        }\n        int newHeight = in.nextInt();\n        // Write your code here\n\n        for (int spot = 0; spot < n + 1; spot++) {\n            System.out.print(heights[spot] + \" \");\n        }\n        System.out.println();\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int heights[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &heights[i]);\n    }\n    int newHeight;\n    scanf(\"%d\", &newHeight);\n    // Write your code here\n\n    for (int spot = 0; spot < n + 1; spot++) {\n        printf(\"%d \", heights[spot]);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> heights(n);\n    for (int i = 0; i < n; i++) {\n        cin >> heights[i];\n    }\n    int newHeight;\n    cin >> newHeight;\n    // Write your code here\n\n    for (int number : heights) {\n        cout << number << \" \";\n    }\n    cout << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Your program never looks at the first child. If the new child is the smallest, everybody must move, also place 0.",
+     [
+      "120 125 130 135 140 150",
+      "110 100 120 130",
+      "110 120 130 160",
+      "140 140"
+     ]
+    ],
+    [
+     "You wrote over a child that should stay. The free place is `i`, not the one before it.",
+     [
+      "120 125 135 140 140 150",
+      "110 110 120 100",
+      "110 120 160 160",
+      "140 140"
+     ]
+    ],
+    [
+     "The wrong children move. The taller ones must go to the right, the smaller ones stay.",
+     [
+      "120 125 130 140 150 135",
+      "110 120 130 100",
+      "160 110 120 130",
+      "140 140"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "two-queues-become-one",
+   "level": "hard",
+   "name": "Two queues become one",
+   "teaches": "Walk through two sorted lists, each with its own index.",
+   "story": "A bank has two queues. In each queue the token numbers go from small to big. One counter closes, so both queues become one. You get `n` and the list `first`, then `m` and the list `second`. Put all tokens into the list `merged`, from small to big. The given lines print `merged`.",
+   "because": "1 is the smallest of all. Then 2 comes from the first queue, 3 from the second, and so on. The 9 is left at the end.",
+   "think": "Only two people can be the next one. Which two?",
+   "hints": [
+    "The next token is always at the front of one of the two queues. Compare `first[i]` with `second[j]`.",
+    "Add the smaller one to `merged`. Move only the index of the queue it came from.",
+    "When one queue is empty, the other may still have people. Add all of them with two more loops."
+   ],
+   "plan": [
+    "Start `i` and `j` at 0.",
+    "While both queues have people, add the smaller front token.",
+    "Add everybody who is left in the first queue.",
+    "Add everybody who is left in the second queue."
+   ],
+   "why": "Both lists are sorted, so the smallest token left is always at one of the two fronts. At the end only one queue has people, and they are already in order.",
+   "tests": [
+    [
+     "3\n2 5 9\n4\n1 3 6 8",
+     "1 2 3 5 6 8 9"
+    ],
+    [
+     "2\n1 2\n3\n5 6 7",
+     "1 2 5 6 7"
+    ],
+    [
+     "3\n10 20 30\n1\n4",
+     "4 10 20 30"
+    ],
+    [
+     "2\n4 4\n2\n4 5",
+     "4 4 4 5"
+    ],
+    [
+     "1\n3\n1\n2",
+     "2 3"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nfirst = list(map(int, input().split()))\nm = int(input())\nsecond = list(map(int, input().split()))\nmerged = []\ni = 0\nj = 0\nwhile i < n and j < m:\n    if first[i] < second[j]:\n        merged.append(first[i])\n        i += 1\n    else:\n        merged.append(second[j])\n        j += 1\nwhile i < n:\n    merged.append(first[i])\n    i += 1\nwhile j < m:\n    merged.append(second[j])\n    j += 1\nprint(*merged)",
+    "javascript": "const n = Number(prompt());\nconst first = prompt().split(\" \").map(Number);\nconst m = Number(prompt());\nconst second = prompt().split(\" \").map(Number);\nconst merged = [];\nlet i = 0;\nlet j = 0;\nwhile (i < n && j < m) {\n    if (first[i] < second[j]) {\n        merged.push(first[i]);\n        i++;\n    } else {\n        merged.push(second[j]);\n        j++;\n    }\n}\nwhile (i < n) {\n    merged.push(first[i]);\n    i++;\n}\nwhile (j < m) {\n    merged.push(second[j]);\n    j++;\n}\nconsole.log(merged.join(\" \"));",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] first = new int[n];\n        for (int i = 0; i < n; i++) {\n            first[i] = in.nextInt();\n        }\n        int m = in.nextInt();\n        int[] second = new int[m];\n        for (int i = 0; i < m; i++) {\n            second[i] = in.nextInt();\n        }\n        int[] merged = new int[n + m];\n        int count = 0;\n        int i = 0;\n        int j = 0;\n        while (i < n && j < m) {\n            if (first[i] < second[j]) {\n                merged[count] = first[i];\n                i++;\n            } else {\n                merged[count] = second[j];\n                j++;\n            }\n            count++;\n        }\n        while (i < n) {\n            merged[count] = first[i];\n            i++;\n            count++;\n        }\n        while (j < m) {\n            merged[count] = second[j];\n            j++;\n            count++;\n        }\n        for (int spot = 0; spot < count; spot++) {\n            System.out.print(merged[spot] + \" \");\n        }\n        System.out.println();\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int first[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &first[i]);\n    }\n    int m;\n    scanf(\"%d\", &m);\n    int second[200];\n    for (int i = 0; i < m; i++) {\n        scanf(\"%d\", &second[i]);\n    }\n    int merged[200];\n    int count = 0;\n    int i = 0;\n    int j = 0;\n    while (i < n && j < m) {\n        if (first[i] < second[j]) {\n            merged[count] = first[i];\n            i++;\n        } else {\n            merged[count] = second[j];\n            j++;\n        }\n        count++;\n    }\n    while (i < n) {\n        merged[count] = first[i];\n        i++;\n        count++;\n    }\n    while (j < m) {\n        merged[count] = second[j];\n        j++;\n        count++;\n    }\n    for (int spot = 0; spot < count; spot++) {\n        printf(\"%d \", merged[spot]);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> first(n);\n    for (int i = 0; i < n; i++) {\n        cin >> first[i];\n    }\n    int m;\n    cin >> m;\n    vector<int> second(m);\n    for (int i = 0; i < m; i++) {\n        cin >> second[i];\n    }\n    vector<int> merged;\n    int i = 0;\n    int j = 0;\n    while (i < n && j < m) {\n        if (first[i] < second[j]) {\n            merged.push_back(first[i]);\n            i++;\n        } else {\n            merged.push_back(second[j]);\n            j++;\n        }\n    }\n    while (i < n) {\n        merged.push_back(first[i]);\n        i++;\n    }\n    while (j < m) {\n        merged.push_back(second[j]);\n        j++;\n    }\n    for (int number : merged) {\n        cout << number << \" \";\n    }\n    cout << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\nfirst = list(map(int, input().split()))\nm = int(input())\nsecond = list(map(int, input().split()))\nmerged = []\n# Write your code here\n\nprint(*merged)\n",
+    "javascript": "const n = Number(prompt());\nconst first = prompt().split(\" \").map(Number);\nconst m = Number(prompt());\nconst second = prompt().split(\" \").map(Number);\nconst merged = [];\n// Write your code here\n\nconsole.log(merged.join(\" \"));\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] first = new int[n];\n        for (int i = 0; i < n; i++) {\n            first[i] = in.nextInt();\n        }\n        int m = in.nextInt();\n        int[] second = new int[m];\n        for (int i = 0; i < m; i++) {\n            second[i] = in.nextInt();\n        }\n        int[] merged = new int[n + m];\n        int count = 0;\n        // Write your code here\n\n        for (int spot = 0; spot < count; spot++) {\n            System.out.print(merged[spot] + \" \");\n        }\n        System.out.println();\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int first[200];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &first[i]);\n    }\n    int m;\n    scanf(\"%d\", &m);\n    int second[200];\n    for (int i = 0; i < m; i++) {\n        scanf(\"%d\", &second[i]);\n    }\n    int merged[200];\n    int count = 0;\n    // Write your code here\n\n    for (int spot = 0; spot < count; spot++) {\n        printf(\"%d \", merged[spot]);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> first(n);\n    for (int i = 0; i < n; i++) {\n        cin >> first[i];\n    }\n    int m;\n    cin >> m;\n    vector<int> second(m);\n    for (int i = 0; i < m; i++) {\n        cin >> second[i];\n    }\n    vector<int> merged;\n    // Write your code here\n\n    for (int number : merged) {\n        cout << number << \" \";\n    }\n    cout << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Some tokens of the first queue are missing. When the second queue is empty, the rest of the first one must be added too.",
+     [
+      "1 2 3 5 6 8",
+      "1 2 5 6 7",
+      "4",
+      "4 4 4 5",
+      "2"
+     ]
+    ],
+    [
+     "You take the bigger token first. The smaller one must go in first.",
+     [
+      "2 5 9 1 3 6 8",
+      "5 6 7 1 2",
+      "10 20 30 4",
+      "4 5 4 4",
+      "3 2"
+     ]
+    ],
+    [
+     "Only one person of the rest was added. More than one can be left, so you need a loop here, not one question.",
+     [
+      "1 2 3 5 6 8 9",
+      "1 2 5",
+      "4 10 20 30",
+      "4 4 4 5",
+      "2 3"
+     ]
+    ]
+   ]
+  }
+ ]
+}

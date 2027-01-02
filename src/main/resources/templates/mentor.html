@@ -1,22 +1,19 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{layout :: head(${ {'/js/mentor.js'} })}"></head>
+<head th:replace="~{layout :: head(${ {'/js/coder.js','/js/explain.js','/js/helper.js','/js/ask.js','/js/mentor.js'} })}"></head>
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main">
-    <section class="wrap intro">
-        <h1>Ask the question you're stuck on</h1>
-        <p class="lead">About learning, studies, jobs or interviews. In English, हिन्दी, Hinglish, தமிழ் or whatever you speak. No question is too small.</p>
-    </section>
-
-    <section class="wrap chat">
-        <div id="talk" class="talk" aria-live="polite"></div>
-        <form id="mentorForm" class="ask-bubble" novalidate>
-            <label class="sr" for="question">Your question</label>
-            <textarea id="question" rows="3" maxlength="1500" placeholder="I finished B.Com and want to move into tech. Is that possible?"></textarea>
-            <button class="button" type="submit">Ask</button>
-        </form>
-        <p class="error" role="alert"></p>
+    <section class="wall">
+        <div class="slate" id="board">
+            <div class="slate-head"><span>Date: <b data-date></b></span><span>Subject: <b>Anything</b></span></div>
+            <div class="slate-open">
+                <h1>Ask the question you're stuck on</h1>
+                <p class="lead">About code, studies, jobs or anything else. In English, हिन्दी, Hinglish, தமிழ் or whatever you speak. No question is too small.</p>
+            </div>
+            <div class="talk" aria-live="polite"></div>
+            <th:block th:replace="~{layout :: writing('question', 'I finished B.Com and want to move into tech. Is that possible?')}"></th:block>
+        </div>
     </section>
 
     <section class="wrap answers-list" id="library">

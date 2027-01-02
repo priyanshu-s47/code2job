@@ -1,0 +1,2578 @@
+{
+ "slug": "group",
+ "langs": [
+  "sql"
+ ],
+ "name": "Count and sum",
+ "group": "Building blocks",
+ "words": "group by count sum avg min max having aggregate total average per category ginti jod",
+ "line": "COUNT, SUM, AVG, MIN and MAX turn many rows into one number, and GROUP BY does it for each group.",
+ "picture": "In the evening you sort your coins into small piles: all 1 rupee coins together, all 2 rupee coins, all 5 rupee coins. Then you write one line for each pile: how many coins it has and how much money it is. Making the piles is `GROUP BY`. Counting and adding inside a pile is done by `COUNT` and `SUM`.",
+ "idea": [
+  "`COUNT(*)` counts rows, `SUM(price)` adds up, `AVG(price)` gives the average, `MIN` and `MAX` find the smallest and the biggest value.",
+  "Without `GROUP BY` the whole table is one big pile, and you get one row.",
+  "`GROUP BY category` makes one pile for each category, and you get one row for each pile.",
+  "`WHERE` throws out rows before the piles are made.",
+  "`HAVING` throws out whole piles after the counting."
+ ],
+ "mistakes": [
+  [
+   "Showing a column that is not in `GROUP BY`, such as the name next to a count for each category.",
+   "A pile has many names, so which one should be shown? Show only the columns you group by, and the counted values."
+  ],
+  [
+   "Writing `WHERE COUNT(*) > 1`. This stops with an error.",
+   "`WHERE` works before counting. Use `HAVING COUNT(*) > 1`."
+  ],
+  [
+   "Using `COUNT(quantity)` to add up the pieces.",
+   "`COUNT` counts rows. `SUM(quantity)` adds the numbers in them."
+  ],
+  [
+   "Expecting `GROUP BY` to sort the result.",
+   "Add `ORDER BY` if the order matters."
+  ]
+ ],
+ "doubts": [
+  [
+   "WHERE or HAVING, which one do I use?",
+   "If the question is about one row, such as its price, use `WHERE`. If it is about a whole pile, such as its count, use `HAVING`."
+  ],
+  [
+   "What does the star in COUNT(*) mean?",
+   "It means: count the rows, no matter what is in them."
+  ],
+  [
+   "What is an aggregate function?",
+   "A function that takes many values and gives back one, such as `SUM` or `MAX`. It is the official name for these tools."
+  ],
+  [
+   "Can I group by two columns?",
+   "Yes. `GROUP BY department, manager_id` makes one pile for each pair of values."
+  ],
+  [
+   "What happens to rows with NULL in the group column?",
+   "They all go into one pile of their own, and its name is NULL."
+  ],
+  [
+   "Why does AVG show a number with a point?",
+   "An average is often not a whole number. The average of 10 and 15 is 12.5."
+  ]
+ ],
+ "notes": {
+  "sql": [
+   "The order of the parts is: `SELECT`, `FROM`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `LIMIT`.",
+   "`COUNT(*)` counts all rows. `COUNT(city)` counts only the rows where the city is not missing.",
+   "`COUNT(DISTINCT city)` counts how many different cities there are.",
+   "`SUM`, `AVG`, `MIN` and `MAX` leave out missing values (NULL).",
+   "You can also group by something you cut or calculate, such as `GROUP BY substr(order_date, 1, 7)`."
+  ]
+ },
+ "code": {
+  "sql": "SELECT category,\n       COUNT(*) AS products,\n       SUM(stock) AS pieces\nFROM products\nWHERE price > 20\nGROUP BY category\nHAVING SUM(stock) > 10\nORDER BY pieces DESC;"
+ },
+ "prints": "",
+ "demo": [
+  {
+   "say": "All products. Look at the column `category`.",
+   "sql": "SELECT name, category, stock FROM products"
+  },
+  {
+   "say": "Count all rows. Six rows became one number.",
+   "sql": "SELECT COUNT(*) AS products FROM products"
+  },
+  {
+   "say": "Several answers about the whole table in one row.",
+   "sql": "SELECT COUNT(*) AS products, SUM(stock) AS pieces, MAX(price) AS highest_price FROM products"
+  },
+  {
+   "say": "Now one pile for each category. Each pile gives one row.",
+   "sql": "SELECT category, COUNT(*) AS products FROM products GROUP BY category"
+  },
+  {
+   "say": "Add up the stock inside each pile too.",
+   "sql": "SELECT category, COUNT(*) AS products, SUM(stock) AS pieces FROM products GROUP BY category"
+  },
+  {
+   "say": "`WHERE` works before the piles are made: the sold out bottle is not counted.",
+   "sql": "SELECT category, COUNT(*) AS products, SUM(stock) AS pieces FROM products WHERE stock > 0 GROUP BY category"
+  },
+  {
+   "say": "`HAVING` works after the counting: only piles with at least two products stay.",
+   "sql": "SELECT category, COUNT(*) AS products, SUM(stock) AS pieces FROM products WHERE stock > 0 GROUP BY category HAVING COUNT(*) >= 2"
+  }
+ ],
+ "view": {
+  "draw": [],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   {
+    "columns": [
+     "name",
+     "category",
+     "stock"
+    ],
+    "rows": [
+     [
+      "Pen",
+      "Stationery",
+      200
+     ],
+     [
+      "Notebook",
+      "Stationery",
+      80
+     ],
+     [
+      "Bag",
+      "Travel",
+      12
+     ],
+     [
+      "Bottle",
+      "Kitchen",
+      0
+     ],
+     [
+      "Lunch box",
+      "Kitchen",
+      15
+     ],
+     [
+      "Umbrella",
+      "Travel",
+      5
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "products"
+    ],
+    "rows": [
+     [
+      6
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "products",
+     "pieces",
+     "highest_price"
+    ],
+    "rows": [
+     [
+      6,
+      312,
+      650
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "category",
+     "products"
+    ],
+    "rows": [
+     [
+      "Kitchen",
+      2
+     ],
+     [
+      "Stationery",
+      2
+     ],
+     [
+      "Travel",
+      2
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "category",
+     "products",
+     "pieces"
+    ],
+    "rows": [
+     [
+      "Kitchen",
+      2,
+      15
+     ],
+     [
+      "Stationery",
+      2,
+      280
+     ],
+     [
+      "Travel",
+      2,
+      17
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "category",
+     "products",
+     "pieces"
+    ],
+    "rows": [
+     [
+      "Kitchen",
+      1,
+      15
+     ],
+     [
+      "Stationery",
+      2,
+      280
+     ],
+     [
+      "Travel",
+      2,
+      17
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "category",
+     "products",
+     "pieces"
+    ],
+    "rows": [
+     [
+      "Stationery",
+      2,
+      280
+     ],
+     [
+      "Travel",
+      2,
+      17
+     ]
+    ]
+   }
+  ],
+  "printed": ""
+ },
+ "problems": [
+  {
+   "slug": "how-many-customers",
+   "level": "easy",
+   "name": "How many customers?",
+   "teaches": "COUNT(*) counts rows.",
+   "story": "Show one number: how many customers are in the table `customers`?",
+   "because": "The table has the rows 1 to 6, so there are 6 customers.",
+   "think": "One customer is one row. What do you have to count?",
+   "hints": [
+    "You don't need the names. You need the number of rows.",
+    "`COUNT` with a star in the brackets counts rows.",
+    "Write `SELECT COUNT(*)`, and then `FROM customers`."
+   ],
+   "plan": [
+    "Count all rows.",
+    "Use the table `customers`."
+   ],
+   "why": "Without `GROUP BY` the whole table is one pile, so the result is one row with one number.",
+   "tests": [
+    [
+     [
+      6
+     ]
+    ],
+    [
+     [
+      7
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT COUNT(*) AS customers\nFROM customers;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You counted only customers with a city. A missing city is not counted. The star counts every row.",
+     [
+      [
+       [
+        5
+       ]
+      ],
+      [
+       [
+        6
+       ]
+      ]
+     ]
+    ],
+    [
+     "You counted the orders. One customer can have many orders, or none.",
+     [
+      [
+       [
+        8
+       ]
+      ],
+      [
+       [
+        9
+       ]
+      ]
+     ]
+    ],
+    [
+     "You added up the numbers of the customers. Counting is done with `COUNT`.",
+     [
+      [
+       [
+        21
+       ]
+      ],
+      [
+       [
+        28
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "pieces-sold",
+   "level": "easy",
+   "name": "How many pieces were sold?",
+   "teaches": "SUM adds up a column.",
+   "story": "In the table `orders` the column `quantity` says how many pieces were bought in this order. Show one number: how many pieces were sold in all orders together?",
+   "because": "5 + 1 + 3 + 2 + 1 + 10 + 2 + 1 = 25.",
+   "think": "Do you want the number of orders or the pieces inside them?",
+   "hints": [
+    "You need to add up a column.",
+    "The function for adding is called `SUM`.",
+    "Write `SELECT SUM(quantity)`, and then `FROM orders`."
+   ],
+   "plan": [
+    "Add up the column `quantity`.",
+    "Use the table `orders`."
+   ],
+   "why": "`SUM` walks through all rows and adds the value of each row to a total.",
+   "tests": [
+    [
+     [
+      25
+     ]
+    ],
+    [
+     [
+      28
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT SUM(quantity) AS pieces\nFROM orders;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You counted the orders. One order can have many pieces, so add them up with `SUM`.",
+     [
+      [
+       [
+        8
+       ]
+      ],
+      [
+       [
+        9
+       ]
+      ]
+     ]
+    ],
+    [
+     "This is only the biggest order. All orders together are asked for.",
+     [
+      [
+       [
+        10
+       ]
+      ],
+      [
+       [
+        10
+       ]
+      ]
+     ]
+    ],
+    [
+     "You added the product numbers. The pieces are in `quantity`.",
+     [
+      [
+       [
+        22
+       ]
+      ],
+      [
+       [
+        33
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "price-range",
+   "level": "easy",
+   "name": "From cheap to expensive",
+   "teaches": "MIN and MAX in one query.",
+   "story": "The shop wants to write on its door: prices from ... to ... rupees. Show the lowest `price` and then the highest `price` of all products, in one row.",
+   "because": "The pen costs 10, and nothing is cheaper. The bag costs 650, and nothing costs more.",
+   "think": "Can you ask for two numbers about the same pile?",
+   "hints": [
+    "`MIN` finds the smallest value, `MAX` the biggest.",
+    "Write both after `SELECT`, with a comma between them.",
+    "Write `SELECT MIN(price), MAX(price)`."
+   ],
+   "plan": [
+    "Find the lowest price.",
+    "Find the highest price.",
+    "Show both in one row."
+   ],
+   "why": "Each function looks at all rows and gives back one value, so both fit into one row.",
+   "tests": [
+    [
+     [
+      10,
+      650
+     ]
+    ],
+    [
+     [
+      5,
+      2400
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT MIN(price) AS lowest, MAX(price) AS highest\nFROM products;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The two numbers are the wrong way round. The lowest price comes first.",
+     [
+      [
+       [
+        650,
+        10
+       ]
+      ],
+      [
+       [
+        2400,
+        5
+       ]
+      ]
+     ]
+    ],
+    [
+     "The first number is the smallest stock. Look for the lowest price.",
+     [
+      [
+       [
+        0,
+        650
+       ]
+      ],
+      [
+       [
+        0,
+        2400
+       ]
+      ]
+     ]
+    ],
+    [
+     "The second number is all prices together. Use `MAX` for the highest one.",
+     [
+      [
+       [
+        10,
+        1625
+       ]
+      ],
+      [
+       [
+        5,
+        3540
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "people-per-department",
+   "level": "easy",
+   "name": "How big is each team?",
+   "teaches": "GROUP BY makes one pile for each value.",
+   "story": "Show every `department` from the table `staff`, and how many people work in it. Each department is one row.",
+   "because": "Neha is alone in the Office. Arjun, Fatima and Imran are in Sales, David and Lata in the Store.",
+   "think": "If you put the people into piles, what do the people of one pile have in common?",
+   "hints": [
+    "Make one pile for each department.",
+    "Show the department and `COUNT(*)`.",
+    "End the query with `GROUP BY department`."
+   ],
+   "plan": [
+    "Show `department` and the number of rows.",
+    "Make the piles with `GROUP BY department`."
+   ],
+   "why": "`COUNT(*)` is now done for each pile, not for the whole table.",
+   "tests": [
+    [
+     [
+      "Office",
+      1
+     ],
+     [
+      "Sales",
+      3
+     ],
+     [
+      "Store",
+      2
+     ]
+    ],
+    [
+     [
+      "Office",
+      2
+     ],
+     [
+      "Sales",
+      2
+     ],
+     [
+      "Store",
+      3
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT department, COUNT(*) AS people\nFROM staff\nGROUP BY department;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "Every person became a pile of one. Group by the column they have in common: the department.",
+     [
+      [
+       [
+        "Office",
+        1
+       ],
+       [
+        "Sales",
+        1
+       ],
+       [
+        "Sales",
+        1
+       ],
+       [
+        "Store",
+        1
+       ],
+       [
+        "Store",
+        1
+       ],
+       [
+        "Sales",
+        1
+       ]
+      ],
+      [
+       [
+        "Office",
+        1
+       ],
+       [
+        "Office",
+        1
+       ],
+       [
+        "Store",
+        1
+       ],
+       [
+        "Store",
+        1
+       ],
+       [
+        "Sales",
+        1
+       ],
+       [
+        "Sales",
+        1
+       ],
+       [
+        "Store",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "You added up the salaries. The story asks for the number of people.",
+     [
+      [
+       [
+        "Office",
+        60000
+       ],
+       [
+        "Sales",
+        112000
+       ],
+       [
+        "Store",
+        56000
+       ]
+      ],
+      [
+       [
+        "Office",
+        127000
+       ],
+       [
+        "Sales",
+        91000
+       ],
+       [
+        "Store",
+        96000
+       ]
+      ]
+     ]
+    ],
+    [
+     "Somebody without a manager was not counted. `COUNT(*)` counts every person.",
+     [
+      [
+       [
+        "Office",
+        0
+       ],
+       [
+        "Sales",
+        3
+       ],
+       [
+        "Store",
+        2
+       ]
+      ],
+      [
+       [
+        "Office",
+        1
+       ],
+       [
+        "Sales",
+        2
+       ],
+       [
+        "Store",
+        3
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "stock-per-category",
+   "level": "easy",
+   "name": "Pieces in each category",
+   "teaches": "SUM inside each pile.",
+   "story": "How many pieces does the shop have in each category? Show the `category` and the `stock` of all its products added together.",
+   "because": "Stationery has 200 pens and 80 notebooks. Together that is 280 pieces.",
+   "think": "What is one pile here, and what do you do inside the pile?",
+   "hints": [
+    "Make one pile for each category.",
+    "Inside each pile, add up the stock.",
+    "Use `SUM(stock)` and `GROUP BY category`."
+   ],
+   "plan": [
+    "Show `category` and the sum of `stock`.",
+    "Group by `category`."
+   ],
+   "why": "Each product lands in the pile of its category, and `SUM` adds only the values inside that pile.",
+   "tests": [
+    [
+     [
+      "Kitchen",
+      15
+     ],
+     [
+      "Stationery",
+      280
+     ],
+     [
+      "Travel",
+      17
+     ]
+    ],
+    [
+     [
+      "Kitchen",
+      47
+     ],
+     [
+      "Stationery",
+      360
+     ],
+     [
+      "Travel",
+      29
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT category, SUM(stock) AS pieces\nFROM products\nGROUP BY category;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You counted the products of each category. Add up their pieces with `SUM`.",
+     [
+      [
+       [
+        "Kitchen",
+        2
+       ],
+       [
+        "Stationery",
+        2
+       ],
+       [
+        "Travel",
+        2
+       ]
+      ],
+      [
+       [
+        "Kitchen",
+        2
+       ],
+       [
+        "Stationery",
+        3
+       ],
+       [
+        "Travel",
+        2
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show only the biggest stock in each category. All products together are asked for.",
+     [
+      [
+       [
+        "Kitchen",
+        15
+       ],
+       [
+        "Stationery",
+        200
+       ],
+       [
+        "Travel",
+        12
+       ]
+      ],
+      [
+       [
+        "Kitchen",
+        40
+       ],
+       [
+        "Stationery",
+        300
+       ],
+       [
+        "Travel",
+        25
+       ]
+      ]
+     ]
+    ],
+    [
+     "You added the prices. The pieces are in `stock`.",
+     [
+      [
+       [
+        "Kitchen",
+        570
+       ],
+       [
+        "Stationery",
+        55
+       ],
+       [
+        "Travel",
+        1000
+       ]
+      ],
+      [
+       [
+        "Kitchen",
+        1020
+       ],
+       [
+        "Stationery",
+        40
+       ],
+       [
+        "Travel",
+        2480
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "average-store-pay",
+   "level": "medium",
+   "name": "Average pay in the Store",
+   "teaches": "WHERE filters before the average.",
+   "story": "Show one number: the average `salary` of the people in the department `Store`. The average is all salaries together, divided by the number of people.",
+   "because": "David and Lata both get 28000. Together 56000, divided by 2 people, is 28000.",
+   "think": "Which people should be in the pile before you work out the average?",
+   "hints": [
+    "Only some rows count, so you need `WHERE`.",
+    "`AVG` works out the average for you.",
+    "Use `AVG(salary)` and `WHERE department = 'Store'`."
+   ],
+   "plan": [
+    "Keep only the people of the Store.",
+    "Work out the average of their salaries."
+   ],
+   "why": "`WHERE` is done first. `AVG` sees only the rows that are left.",
+   "tests": [
+    [
+     [
+      28000.0
+     ]
+    ],
+    [
+     [
+      32000.0
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT AVG(salary) AS average_pay\nFROM staff\nWHERE department = 'Store';"
+   },
+   "start": {},
+   "slips": [
+    [
+     "This is the average of everybody. Keep only the people of the Store.",
+     [
+      [
+       [
+        38000.0
+       ]
+      ],
+      [
+       [
+        44857.142857142855
+       ]
+      ]
+     ]
+    ],
+    [
+     "These are all salaries of the Store together. The average also divides by the number of people.",
+     [
+      [
+       [
+        56000
+       ]
+      ],
+      [
+       [
+        96000
+       ]
+      ]
+     ]
+    ],
+    [
+     "This is the average of another department.",
+     [
+      [
+       [
+        37333.333333333336
+       ]
+      ],
+      [
+       [
+        45500.0
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "different-cities",
+   "level": "medium",
+   "name": "How many different cities?",
+   "teaches": "COUNT with DISTINCT.",
+   "story": "The owner asks: from how many different cities do our customers come? Show one number. Customers without a city don't count.",
+   "because": "The cities are Pune, Delhi and Chennai. Pune and Delhi come twice, but each city counts once.",
+   "think": "What is the difference between counting customers and counting cities?",
+   "hints": [
+    "`COUNT(city)` counts a city again for each customer.",
+    "You know a word that removes repeats.",
+    "It goes inside the brackets: `COUNT(DISTINCT city)`."
+   ],
+   "plan": [
+    "Take the cities of all customers.",
+    "Remove the repeats.",
+    "Count what is left."
+   ],
+   "why": "`DISTINCT` inside the brackets removes repeated values before counting. NULL is not counted, because it is not a value.",
+   "tests": [
+    [
+     [
+      3
+     ]
+    ],
+    [
+     [
+      3
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT COUNT(DISTINCT city) AS cities\nFROM customers;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You counted the same city more than once. Put `DISTINCT` inside the brackets.",
+     [
+      [
+       [
+        5
+       ]
+      ],
+      [
+       [
+        6
+       ]
+      ]
+     ]
+    ],
+    [
+     "You counted the customers. The number of different cities is asked for.",
+     [
+      [
+       [
+        6
+       ]
+      ],
+      [
+       [
+        7
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "best-sellers",
+   "level": "medium",
+   "name": "The best sellers",
+   "teaches": "Sort the piles by their sum.",
+   "story": "Show the `product_id` and the number of pieces sold for every product in the table `orders`. The product with the most pieces comes first. If two products have the same number, the smaller `product_id` comes first.",
+   "because": "Product 1 was bought with 5 and with 10 pieces, so 15 together. Product 3 was bought two times with one piece.",
+   "think": "What is one pile, and by which number do you sort the piles?",
+   "hints": [
+    "Group the orders by `product_id` and add up `quantity`.",
+    "Give the sum a name, such as `pieces`.",
+    "Sort with `ORDER BY pieces DESC, product_id`."
+   ],
+   "plan": [
+    "Make one pile for each product.",
+    "Add up the pieces in each pile.",
+    "Sort by the sum, big first, then by product number."
+   ],
+   "why": "`ORDER BY` is done after the grouping, so it can sort by the finished sums.",
+   "tests": [
+    [
+     [
+      1,
+      15
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      2,
+      14
+     ],
+     [
+      4,
+      9
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      1
+     ]
+    ]
+   ],
+   "ordered": true,
+   "after": "",
+   "answer": {
+    "sql": "SELECT product_id, SUM(quantity) AS pieces\nFROM orders\nGROUP BY product_id\nORDER BY pieces DESC, product_id;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You counted the orders of each product. One order can have many pieces, so add them up.",
+     [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        5,
+        2
+       ]
+      ],
+      [
+       [
+        4,
+        3
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        6,
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "The weakest product is on top. Add `DESC` after the sum.",
+     [
+      [
+       [
+        3,
+        2
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        15
+       ]
+      ],
+      [
+       [
+        5,
+        1
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        4,
+        9
+       ],
+       [
+        2,
+        14
+       ]
+      ]
+     ]
+    ],
+    [
+     "You sorted by the product number. The number of pieces should decide first.",
+     [
+      [
+       [
+        1,
+        15
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        5,
+        3
+       ]
+      ],
+      [
+       [
+        2,
+        14
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        4,
+        9
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        6,
+        1
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "customers-who-came-back",
+   "level": "medium",
+   "name": "They came back",
+   "teaches": "HAVING filters whole piles.",
+   "story": "Which customers ordered more than once? Use the table `orders`. Show the `customer_id` and the number of orders, but only for customers with two or more orders.",
+   "because": "Customers 1, 2 and 3 have two orders each. Customers 4 and 6 ordered only once.",
+   "think": "Is your question about one order or about a whole pile of orders?",
+   "hints": [
+    "First make one pile for each customer and count it.",
+    "A test about the count can't stand in `WHERE`, because nothing is counted yet.",
+    "After `GROUP BY customer_id` write `HAVING COUNT(*) > 1`."
+   ],
+   "plan": [
+    "Make one pile for each customer.",
+    "Count the orders in each pile.",
+    "Keep only piles with more than one order."
+   ],
+   "why": "`HAVING` is a filter for piles. It works after the counting, so it can use `COUNT(*)`.",
+   "tests": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      5,
+      2
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT customer_id, COUNT(*) AS orders\nFROM orders\nGROUP BY customer_id\nHAVING COUNT(*) > 1;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You also show customers with one order. Filter the piles with `HAVING`.",
+     [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        6,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        7,
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "You tested the number of pieces. Somebody can buy 10 pieces in a single order.",
+     [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        7,
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "Your limit is too high. Two orders are enough.",
+     [
+      [],
+      [
+       [
+        2,
+        3
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "first-and-last-visit",
+   "level": "medium",
+   "name": "First and last order",
+   "teaches": "MIN and MAX work with dates.",
+   "story": "For every customer in the table `orders` show the `customer_id`, the date of the first order and the date of the last order. If there is only one order, both dates are the same.",
+   "because": "Customer 2 ordered on 2025-05-02 and on 2025-06-15. Customer 4 ordered only once, so the same date comes twice.",
+   "think": "Which date is the smallest: the oldest or the newest?",
+   "hints": [
+    "Make one pile for each customer.",
+    "The oldest date is the smallest one, the newest is the biggest.",
+    "Use `MIN(order_date)` and `MAX(order_date)`."
+   ],
+   "plan": [
+    "Group the orders by customer.",
+    "Show the smallest date of each pile.",
+    "Show the biggest date of each pile."
+   ],
+   "why": "Dates written as year, month, day are in the right order as text. So `MIN` is the first day and `MAX` is the last day.",
+   "tests": [
+    [
+     [
+      1,
+      "2025-05-01",
+      "2025-05-02"
+     ],
+     [
+      2,
+      "2025-05-02",
+      "2025-06-15"
+     ],
+     [
+      3,
+      "2025-05-10",
+      "2025-06-01"
+     ],
+     [
+      4,
+      "2025-06-03",
+      "2025-06-03"
+     ],
+     [
+      6,
+      "2025-06-20",
+      "2025-06-20"
+     ]
+    ],
+    [
+     [
+      1,
+      "2025-05-03",
+      "2025-06-09"
+     ],
+     [
+      2,
+      "2025-04-28",
+      "2025-07-01"
+     ],
+     [
+      4,
+      "2025-05-21",
+      "2025-05-21"
+     ],
+     [
+      5,
+      "2025-06-02",
+      "2025-06-02"
+     ],
+     [
+      7,
+      "2025-06-30",
+      "2025-06-30"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT customer_id, MIN(order_date) AS first_order, MAX(order_date) AS last_order\nFROM orders\nGROUP BY customer_id;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The two dates are the wrong way round. The first order is the smaller date.",
+     [
+      [
+       [
+        1,
+        "2025-05-02",
+        "2025-05-01"
+       ],
+       [
+        2,
+        "2025-06-15",
+        "2025-05-02"
+       ],
+       [
+        3,
+        "2025-06-01",
+        "2025-05-10"
+       ],
+       [
+        4,
+        "2025-06-03",
+        "2025-06-03"
+       ],
+       [
+        6,
+        "2025-06-20",
+        "2025-06-20"
+       ]
+      ],
+      [
+       [
+        1,
+        "2025-06-09",
+        "2025-05-03"
+       ],
+       [
+        2,
+        "2025-07-01",
+        "2025-04-28"
+       ],
+       [
+        4,
+        "2025-05-21",
+        "2025-05-21"
+       ],
+       [
+        5,
+        "2025-06-02",
+        "2025-06-02"
+       ],
+       [
+        7,
+        "2025-06-30",
+        "2025-06-30"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show the first date twice. The last order needs `MAX`.",
+     [
+      [
+       [
+        1,
+        "2025-05-01",
+        "2025-05-01"
+       ],
+       [
+        2,
+        "2025-05-02",
+        "2025-05-02"
+       ],
+       [
+        3,
+        "2025-05-10",
+        "2025-05-10"
+       ],
+       [
+        4,
+        "2025-06-03",
+        "2025-06-03"
+       ],
+       [
+        6,
+        "2025-06-20",
+        "2025-06-20"
+       ]
+      ],
+      [
+       [
+        1,
+        "2025-05-03",
+        "2025-05-03"
+       ],
+       [
+        2,
+        "2025-04-28",
+        "2025-04-28"
+       ],
+       [
+        4,
+        "2025-05-21",
+        "2025-05-21"
+       ],
+       [
+        5,
+        "2025-06-02",
+        "2025-06-02"
+       ],
+       [
+        7,
+        "2025-06-30",
+        "2025-06-30"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Every order became its own pile, so some customers come twice. Group by the customer.",
+     [
+      [
+       [
+        1,
+        "2025-05-01",
+        "2025-05-01"
+       ],
+       [
+        1,
+        "2025-05-02",
+        "2025-05-02"
+       ],
+       [
+        2,
+        "2025-05-02",
+        "2025-05-02"
+       ],
+       [
+        3,
+        "2025-05-10",
+        "2025-05-10"
+       ],
+       [
+        3,
+        "2025-06-01",
+        "2025-06-01"
+       ],
+       [
+        4,
+        "2025-06-03",
+        "2025-06-03"
+       ],
+       [
+        2,
+        "2025-06-15",
+        "2025-06-15"
+       ],
+       [
+        6,
+        "2025-06-20",
+        "2025-06-20"
+       ]
+      ],
+      [
+       [
+        2,
+        "2025-04-28",
+        "2025-04-28"
+       ],
+       [
+        2,
+        "2025-05-03",
+        "2025-05-03"
+       ],
+       [
+        1,
+        "2025-05-03",
+        "2025-05-03"
+       ],
+       [
+        4,
+        "2025-05-21",
+        "2025-05-21"
+       ],
+       [
+        5,
+        "2025-06-02",
+        "2025-06-02"
+       ],
+       [
+        5,
+        "2025-06-02",
+        "2025-06-02"
+       ],
+       [
+        1,
+        "2025-06-09",
+        "2025-06-09"
+       ],
+       [
+        7,
+        "2025-06-30",
+        "2025-06-30"
+       ],
+       [
+        2,
+        "2025-07-01",
+        "2025-07-01"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "sales-per-month",
+   "level": "hard",
+   "name": "Month by month",
+   "teaches": "Group by a part of a text.",
+   "story": "The owner wants a small report from the table `orders`. Show each month like `2025-05`, the number of orders in this month, and the number of pieces sold in it. The oldest month comes first.",
+   "because": "May has four orders with 5 + 1 + 3 + 2 = 11 pieces. June has four orders with 1 + 10 + 2 + 1 = 14 pieces.",
+   "think": "There is no column for the month. How can you make one?",
+   "hints": [
+    "The first 7 signs of `order_date` are the year and the month.",
+    "Cut them out with `substr(order_date, 1, 7) AS month`.",
+    "Then write `GROUP BY month` and `ORDER BY month`."
+   ],
+   "plan": [
+    "Cut the month out of the date.",
+    "Make one pile for each month.",
+    "Count the orders and add up the pieces.",
+    "Sort by month."
+   ],
+   "why": "All orders of one month give the same cut text, so they land in the same pile.",
+   "tests": [
+    [
+     [
+      "2025-05",
+      4,
+      11
+     ],
+     [
+      "2025-06",
+      4,
+      14
+     ]
+    ],
+    [
+     [
+      "2025-04",
+      1,
+      1
+     ],
+     [
+      "2025-05",
+      3,
+      11
+     ],
+     [
+      "2025-06",
+      4,
+      15
+     ],
+     [
+      "2025-07",
+      1,
+      1
+     ]
+    ]
+   ],
+   "ordered": true,
+   "after": "",
+   "answer": {
+    "sql": "SELECT substr(order_date, 1, 7) AS month, COUNT(*) AS orders, SUM(quantity) AS pieces\nFROM orders\nGROUP BY month\nORDER BY month;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You made a pile for each day. Year and month together have only 7 signs.",
+     [
+      [
+       [
+        "2025-05-01",
+        1,
+        5
+       ],
+       [
+        "2025-05-02",
+        2,
+        4
+       ],
+       [
+        "2025-05-10",
+        1,
+        2
+       ],
+       [
+        "2025-06-01",
+        1,
+        1
+       ],
+       [
+        "2025-06-03",
+        1,
+        10
+       ],
+       [
+        "2025-06-15",
+        1,
+        2
+       ],
+       [
+        "2025-06-20",
+        1,
+        1
+       ]
+      ],
+      [
+       [
+        "2025-04-28",
+        1,
+        1
+       ],
+       [
+        "2025-05-03",
+        2,
+        5
+       ],
+       [
+        "2025-05-21",
+        1,
+        6
+       ],
+       [
+        "2025-06-02",
+        2,
+        11
+       ],
+       [
+        "2025-06-09",
+        1,
+        2
+       ],
+       [
+        "2025-06-30",
+        1,
+        2
+       ],
+       [
+        "2025-07-01",
+        1,
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "You made a pile for the whole year. Take 7 signs to get the month too.",
+     [
+      [
+       [
+        "2025",
+        8,
+        25
+       ]
+      ],
+      [
+       [
+        "2025",
+        9,
+        28
+       ]
+      ]
+     ]
+    ],
+    [
+     "The two numbers are the wrong way round. First the orders, then the pieces.",
+     [
+      [
+       [
+        "2025-05",
+        11,
+        4
+       ],
+       [
+        "2025-06",
+        14,
+        4
+       ]
+      ],
+      [
+       [
+        "2025-04",
+        1,
+        1
+       ],
+       [
+        "2025-05",
+        11,
+        3
+       ],
+       [
+        "2025-06",
+        15,
+        4
+       ],
+       [
+        "2025-07",
+        1,
+        1
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "value-per-category",
+   "level": "hard",
+   "name": "Where is the money?",
+   "teaches": "Calculate in each row, then add up.",
+   "story": "The value of one product on the shelf is `price` multiplied by `stock`. Show each `category` and the value of all its products together. The category with the biggest value comes first.",
+   "because": "In Travel, 12 bags for 650 are 7800 and 5 umbrellas for 350 are 1750. Together that is 9550.",
+   "think": "What comes first: multiplying or adding up?",
+   "hints": [
+    "Each product has its own price, so multiply inside each row.",
+    "A calculation can stand inside the brackets of `SUM`.",
+    "Write `SUM(price * stock) AS value`, group by category, and sort by `value DESC`."
+   ],
+   "plan": [
+    "Multiply price and stock for each product.",
+    "Add up these values for each category.",
+    "Sort by the sum, big first."
+   ],
+   "why": "`SUM` first works out the brackets for every row, and then adds the results. So every piece counts with its own price.",
+   "tests": [
+    [
+     [
+      "Travel",
+      9550
+     ],
+     [
+      "Stationery",
+      5600
+     ],
+     [
+      "Kitchen",
+      5250
+     ]
+    ],
+    [
+     [
+      "Travel",
+      11600
+     ],
+     [
+      "Kitchen",
+      11100
+     ],
+     [
+      "Stationery",
+      3300
+     ]
+    ]
+   ],
+   "ordered": true,
+   "after": "",
+   "answer": {
+    "sql": "SELECT category, SUM(price * stock) AS value\nFROM products\nGROUP BY category\nORDER BY value DESC;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You multiplied two sums. Then every piece counts with the price of the other products too. Put the multiplication inside `SUM( )`.",
+     [
+      [
+       [
+        "Travel",
+        17000
+       ],
+       [
+        "Stationery",
+        15400
+       ],
+       [
+        "Kitchen",
+        8550
+       ]
+      ],
+      [
+       [
+        "Travel",
+        71920
+       ],
+       [
+        "Kitchen",
+        47940
+       ],
+       [
+        "Stationery",
+        14400
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show only the most valuable product of each category. Add up all of them.",
+     [
+      [
+       [
+        "Travel",
+        7800
+       ],
+       [
+        "Kitchen",
+        5250
+       ],
+       [
+        "Stationery",
+        3600
+       ]
+      ],
+      [
+       [
+        "Travel",
+        9600
+       ],
+       [
+        "Kitchen",
+        6300
+       ],
+       [
+        "Stationery",
+        1800
+       ]
+      ]
+     ]
+    ],
+    [
+     "The category with the smallest value is on top. Add `DESC`.",
+     [
+      [
+       [
+        "Kitchen",
+        5250
+       ],
+       [
+        "Stationery",
+        5600
+       ],
+       [
+        "Travel",
+        9550
+       ]
+      ],
+      [
+       [
+        "Stationery",
+        3300
+       ],
+       [
+        "Kitchen",
+        11100
+       ],
+       [
+        "Travel",
+        11600
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "pay-gap",
+   "level": "hard",
+   "name": "The gap in each team",
+   "teaches": "Calculate with two results of a pile.",
+   "story": "For each `department` in `staff` show the difference between the highest and the lowest `salary`. A department with only one person has no difference to show, so leave it out.",
+   "because": "In Sales the highest pay is 42000 and the lowest 35000, so the difference is 7000. In the Store both get 28000. The Office has only Neha.",
+   "think": "Which two numbers do you need for each pile, and which piles do not count?",
+   "hints": [
+    "`MAX(salary)` and `MIN(salary)` can be used in one calculation.",
+    "The difference is `MAX(salary) - MIN(salary)`.",
+    "Leave out small piles with `HAVING COUNT(*) >= 2`."
+   ],
+   "plan": [
+    "Make one pile for each department.",
+    "Take the lowest salary away from the highest.",
+    "Keep only piles with two or more people."
+   ],
+   "why": "Each function gives one number for the pile, and with these numbers you can calculate as usual.",
+   "tests": [
+    [
+     [
+      "Sales",
+      7000
+     ],
+     [
+      "Store",
+      0
+     ]
+    ],
+    [
+     [
+      "Office",
+      23000
+     ],
+     [
+      "Sales",
+      13000
+     ],
+     [
+      "Store",
+      3000
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT department, MAX(salary) - MIN(salary) AS gap\nFROM staff\nGROUP BY department\nHAVING COUNT(*) >= 2;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You also show a department with one person. Leave it out with `HAVING`.",
+     [
+      [
+       [
+        "Office",
+        0
+       ],
+       [
+        "Sales",
+        7000
+       ],
+       [
+        "Store",
+        0
+       ]
+      ],
+      [
+       [
+        "Office",
+        23000
+       ],
+       [
+        "Sales",
+        13000
+       ],
+       [
+        "Store",
+        3000
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show the highest salary. Take the lowest one away from it.",
+     [
+      [
+       [
+        "Sales",
+        42000
+       ],
+       [
+        "Store",
+        28000
+       ]
+      ],
+      [
+       [
+        "Office",
+        75000
+       ],
+       [
+        "Sales",
+        52000
+       ],
+       [
+        "Store",
+        33000
+       ]
+      ]
+     ]
+    ],
+    [
+     "Your numbers are below 0. Take the small number away from the big one.",
+     [
+      [
+       [
+        "Sales",
+        -7000
+       ],
+       [
+        "Store",
+        0
+       ]
+      ],
+      [
+       [
+        "Office",
+        -23000
+       ],
+       [
+        "Sales",
+        -13000
+       ],
+       [
+        "Store",
+        -3000
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "well-paid-teams",
+   "level": "hard",
+   "name": "Teams with good pay",
+   "teaches": "WHERE for rows and HAVING for piles together.",
+   "story": "Look only at people in `staff` who earn more than 30000 rupees. Show each `department` that has at least two such people, and how many they are.",
+   "because": "All three people in Sales earn more than 30000. In the Office it is only Neha, and in the Store nobody.",
+   "think": "Which test is about one person, and which test is about a whole department?",
+   "hints": [
+    "The salary belongs to one person, so test it with `WHERE`.",
+    "The number of people belongs to the pile, so test it with `HAVING`.",
+    "`WHERE salary > 30000` comes before `GROUP BY`, and `HAVING COUNT(*) >= 2` comes after it."
+   ],
+   "plan": [
+    "Keep the people who earn more than 30000.",
+    "Make one pile for each department.",
+    "Count each pile.",
+    "Keep piles with at least two people."
+   ],
+   "why": "First the rows are filtered, then the piles are made and counted, then the piles are filtered.",
+   "tests": [
+    [
+     [
+      "Sales",
+      3
+     ]
+    ],
+    [
+     [
+      "Office",
+      2
+     ],
+     [
+      "Sales",
+      2
+     ],
+     [
+      "Store",
+      2
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT department, COUNT(*) AS people\nFROM staff\nWHERE salary > 30000\nGROUP BY department\nHAVING COUNT(*) >= 2;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You counted everybody. Only people who earn more than 30000 count.",
+     [
+      [
+       [
+        "Sales",
+        3
+       ],
+       [
+        "Store",
+        2
+       ]
+      ],
+      [
+       [
+        "Office",
+        2
+       ],
+       [
+        "Sales",
+        2
+       ],
+       [
+        "Store",
+        3
+       ]
+      ]
+     ]
+    ],
+    [
+     "You also show departments with only one such person. Filter the piles with `HAVING`.",
+     [
+      [
+       [
+        "Office",
+        1
+       ],
+       [
+        "Sales",
+        3
+       ]
+      ],
+      [
+       [
+        "Office",
+        2
+       ],
+       [
+        "Sales",
+        2
+       ],
+       [
+        "Store",
+        2
+       ]
+      ]
+     ]
+    ],
+    [
+     "You counted the people with low pay. The sign looks the wrong way.",
+     [
+      [
+       [
+        "Store",
+        2
+       ]
+      ],
+      []
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "teams-of-each-manager",
+   "level": "hard",
+   "name": "The team of each manager",
+   "teaches": "Group by two columns.",
+   "story": "In `staff` the column `manager_id` is the number of a person's boss. For every pair of `department` and `manager_id` show both values, the number of people, and the highest `salary` among them. Leave out people without a manager.",
+   "because": "In Sales, manager 1 leads Arjun and Fatima, and the higher salary is 42000. Imran is in Sales too, but his manager is number 3.",
+   "think": "When do two people belong to the same pile here?",
+   "hints": [
+    "Remove people without a manager first: `manager_id IS NOT NULL`.",
+    "You can write two columns after `GROUP BY`.",
+    "Use `GROUP BY department, manager_id` with `COUNT(*)` and `MAX(salary)`."
+   ],
+   "plan": [
+    "Keep people who have a manager.",
+    "Make one pile for each pair of department and manager.",
+    "Count the people in each pile.",
+    "Find the highest salary in each pile."
+   ],
+   "why": "With two columns, rows share a pile only if both values are the same. So Sales has two piles here.",
+   "tests": [
+    [
+     [
+      "Sales",
+      1,
+      2,
+      42000
+     ],
+     [
+      "Sales",
+      3,
+      1,
+      35000
+     ],
+     [
+      "Store",
+      1,
+      1,
+      28000
+     ],
+     [
+      "Store",
+      4,
+      1,
+      28000
+     ]
+    ],
+    [
+     [
+      "Office",
+      1,
+      1,
+      52000
+     ],
+     [
+      "Sales",
+      1,
+      1,
+      52000
+     ],
+     [
+      "Sales",
+      5,
+      1,
+      39000
+     ],
+     [
+      "Store",
+      1,
+      1,
+      30000
+     ],
+     [
+      "Store",
+      3,
+      2,
+      33000
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT department, manager_id, COUNT(*) AS people, MAX(salary) AS highest\nFROM staff\nWHERE manager_id IS NOT NULL\nGROUP BY department, manager_id;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "People with different managers are in one pile. Group by both columns.",
+     [
+      [
+       [
+        "Sales",
+        1,
+        3,
+        42000
+       ],
+       [
+        "Store",
+        1,
+        2,
+        28000
+       ]
+      ],
+      [
+       [
+        "Office",
+        1,
+        1,
+        52000
+       ],
+       [
+        "Sales",
+        1,
+        2,
+        52000
+       ],
+       [
+        "Store",
+        3,
+        3,
+        33000
+       ]
+      ]
+     ]
+    ],
+    [
+     "There is a row for the person without a manager. Remove it with `WHERE`.",
+     [
+      [
+       [
+        "Office",
+        null,
+        1,
+        60000
+       ],
+       [
+        "Sales",
+        1,
+        2,
+        42000
+       ],
+       [
+        "Sales",
+        3,
+        1,
+        35000
+       ],
+       [
+        "Store",
+        1,
+        1,
+        28000
+       ],
+       [
+        "Store",
+        4,
+        1,
+        28000
+       ]
+      ],
+      [
+       [
+        "Office",
+        null,
+        1,
+        75000
+       ],
+       [
+        "Office",
+        1,
+        1,
+        52000
+       ],
+       [
+        "Sales",
+        1,
+        1,
+        52000
+       ],
+       [
+        "Sales",
+        5,
+        1,
+        39000
+       ],
+       [
+        "Store",
+        1,
+        1,
+        30000
+       ],
+       [
+        "Store",
+        3,
+        2,
+        33000
+       ]
+      ]
+     ]
+    ],
+    [
+     "You added up the salaries of each pile. Only the highest one is asked for.",
+     [
+      [
+       [
+        "Sales",
+        1,
+        2,
+        77000
+       ],
+       [
+        "Sales",
+        3,
+        1,
+        35000
+       ],
+       [
+        "Store",
+        1,
+        1,
+        28000
+       ],
+       [
+        "Store",
+        4,
+        1,
+        28000
+       ]
+      ],
+      [
+       [
+        "Office",
+        1,
+        1,
+        52000
+       ],
+       [
+        "Sales",
+        1,
+        1,
+        52000
+       ],
+       [
+        "Sales",
+        5,
+        1,
+        39000
+       ],
+       [
+        "Store",
+        1,
+        1,
+        30000
+       ],
+       [
+        "Store",
+        3,
+        2,
+        66000
+       ]
+      ]
+     ]
+    ]
+   ]
+  }
+ ]
+}

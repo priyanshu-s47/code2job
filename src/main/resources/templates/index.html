@@ -1,35 +1,36 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{layout :: head(${ {'/js/runner.js','/js/home.js'} })}"></head>
+<head th:replace="~{layout :: head(${ {'/js/runner.js','/js/helper.js','/js/ask.js','/js/home.js'} })}"></head>
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main">
-    <section class="hero">
-        <div class="wrap">
-            <!-- Chalk drawing: code, then a resume, then the badge of a first job. -->
-            <svg class="chalk" viewBox="0 0 380 360" aria-hidden="true" fill="none" stroke="#e9f5ee" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 34c32-5 92-6 124-2 4 24 5 54 1 78-38 5-88 5-124 1-4-25-5-52-1-77z"/><path d="M66 134l38-1M84 113l1 20"/>
-                <path d="M62 56L46 72l17 15M106 55l16 17-15 16"/><path stroke="#ffb81c" d="M91 50L78 94"/>
-                <path stroke="#ffb81c" stroke-dasharray="1 13" stroke-width="5" d="M168 72c44-6 82 8 96 42"/><path stroke="#ffb81c" d="M250 104l15 14 9-19"/>
-                <path d="M214 136l74-3 24 22 3 92c-32 4-70 4-101 1-3-38-3-76 0-112z"/><path d="M288 134l1 22 23-1"/><path d="M232 170l34-1M232 188l62-2M232 205l60-1"/><path stroke="#ffb81c" stroke-width="5" d="M252 224l9 9 19-20"/>
-                <path stroke="#ffb81c" stroke-dasharray="1 13" stroke-width="5" d="M204 226c-34 4-54 16-68 36"/><path stroke="#ffb81c" d="M134 243l1 20 20-3"/>
-                <path d="M62 196l22 62M112 195l-20 63"/><path d="M38 262c32-4 70-4 100-1 3 24 3 52 0 77-32 4-68 4-100 0-3-26-3-52 0-76z"/><path d="M78 262l1 9 19-1 0-9"/>
-                <path d="M64 292c0-8 16-8 16 0s-16 9-16 0zM58 320c3-13 26-13 29 0"/><path d="M100 290l24-1M100 306l20-1"/>
-            </svg>
-            <h1>What do you need help with today?</h1>
-            <p class="lead">Coding, a resume, an interview, a letter, your salary. Type it in any language and we'll take you to the right place.</p>
-            <form id="askForm" class="ask-bubble" novalidate>
-                <label class="sr" for="need">What do you need help with?</label>
-                <textarea id="need" rows="1" maxlength="1500" placeholder="I want to learn coding but I don't know where to start"></textarea>
-                <button class="button" type="submit">Help me</button>
-            </form>
-            <div id="reply" class="reply" aria-live="polite" hidden></div>
+    <section class="wall">
+        <div class="slate" id="board">
+            <div class="slate-head"><span>Date: <b data-date></b></span><span>Subject: <b>Anything</b></span></div>
+            <div class="slate-open">
+                <!-- Chalk drawing: code, then a resume, then the badge of a first job. -->
+                <svg class="chalk" viewBox="0 0 380 360" aria-hidden="true" fill="none" stroke="#e9f5ee" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 34c32-5 92-6 124-2 4 24 5 54 1 78-38 5-88 5-124 1-4-25-5-52-1-77z"/><path d="M66 134l38-1M84 113l1 20"/>
+                    <path d="M62 56L46 72l17 15M106 55l16 17-15 16"/><path stroke="#ffb81c" d="M91 50L78 94"/>
+                    <path stroke="#ffb81c" stroke-dasharray="1 13" stroke-width="5" d="M168 72c44-6 82 8 96 42"/><path stroke="#ffb81c" d="M250 104l15 14 9-19"/>
+                    <path d="M214 136l74-3 24 22 3 92c-32 4-70 4-101 1-3-38-3-76 0-112z"/><path d="M288 134l1 22 23-1"/><path d="M232 170l34-1M232 188l62-2M232 205l60-1"/><path stroke="#ffb81c" stroke-width="5" d="M252 224l9 9 19-20"/>
+                    <path stroke="#ffb81c" stroke-dasharray="1 13" stroke-width="5" d="M204 226c-34 4-54 16-68 36"/><path stroke="#ffb81c" d="M134 243l1 20 20-3"/>
+                    <path d="M62 196l22 62M112 195l-20 63"/><path d="M38 262c32-4 70-4 100-1 3 24 3 52 0 77-32 4-68 4-100 0-3-26-3-52 0-76z"/><path d="M78 262l1 9 19-1 0-9"/>
+                    <path d="M64 292c0-8 16-8 16 0s-16 9-16 0zM58 320c3-13 26-13 29 0"/><path d="M100 290l24-1M100 306l20-1"/>
+                </svg>
+                <h1>What do you need help with today?</h1>
+                <p class="lead">Ask in any language. The answer comes on this board, in the language you wrote in.</p>
+            </div>
+            <div class="talk" aria-live="polite"></div>
+            <th:block th:replace="~{layout :: writing('question', 'Write your question here')}"></th:block>
             <ul class="say" aria-label="Examples you can click">
-                <li><button type="button">I have never written code</button></li>
-                <li><button type="button" lang="hi">मुझे रिज़्यूमे बनाना है</button></li>
-                <li><button type="button">My code gives an error</button></li>
+                <li><button type="button">What is recursion?</button></li>
+                <li><button type="button" lang="hi">भूकंप क्यों आते हैं?</button></li>
                 <li><button type="button" lang="hi-Latn">Kal interview hai</button></li>
+                <li><button type="button">18% of 2450</button></li>
                 <li><button type="button" lang="ta">எனக்கு Java கற்க வேண்டும்</button></li>
+                <li><button type="button" lang="bn">তাজমহল কে তৈরি করেন?</button></li>
+                <li><button type="button">My code gives an error</button></li>
             </ul>
         </div>
     </section>
@@ -42,6 +43,7 @@
             <ul>
                 <li><a href="/learn"><strong>Start coding from zero</strong><span>Three questions, then your first lesson</span></a></li>
                 <li><a href="/tutor"><strong>Practise with the code tutor</strong><span>Write, run, and see what to do next</span></a></li>
+                <li><a href="/dsa"><strong>DSA in simple words</strong><span>A moving picture and 15 problems for every topic</span></a></li>
                 <li><a href="/programs"><strong>Coding programs with output</strong><span>Prime, palindrome, patterns, in five languages</span></a></li>
                 <li><a href="/sanitizer"><strong>Ask anything about my code</strong><span>Paste it, find the mistake, understand it</span></a></li>
                 <li><a href="/roadmap"><strong>A plan for my weeks</strong><span>With a timetable for your calendar</span></a></li>

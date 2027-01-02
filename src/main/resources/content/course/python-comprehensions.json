@@ -1,0 +1,1678 @@
+{
+ "slug": "comprehensions",
+ "langs": [
+  "python"
+ ],
+ "name": "List comprehensions, sets and tuples",
+ "group": "Going deeper",
+ "words": "list comprehension set tuple sorted key lambda unique pair ek line me list filter",
+ "line": "Build a new list in one line, remove repeats with a set, and keep values together in a tuple.",
+ "picture": "You sort vegetables at home. You take each potato from the bag, look at it, and put the good ones into a new basket. The old bag stays as it was. A list comprehension is this work written in one line: what goes into the basket, where it comes from, and which ones you accept. A set is a guest list where each name can stand only once. A tuple is a small packet of values that stay together, such as a name and its marks.",
+ "idea": [
+  "A list comprehension builds a new list: `[price * 2 for price in prices]`. Read it as: take each `price` from `prices` and put `price * 2` into the new list.",
+  "Add `if` at the end to keep only some items: `[mark for mark in marks if mark > 50]`.",
+  "`set(names)` keeps every different value once. `a & b` is what both sets have, `a - b` is what only `a` has.",
+  "A tuple is a packet in round brackets: `student = (\"Asha\", 72)`. Open it into two variables with `name, marks = student`.",
+  "`sorted(names, key=len)` sorts by length. The `key` is a function that says what to compare. `lambda s: s[1]` is a tiny function without a name: it gets `s` and gives back `s[1]`."
+ ],
+ "mistakes": [
+  [
+   "Writing the line but not storing it. `[p * 2 for p in prices]` alone is lost at once.",
+   "Give the new list a name: `doubled = [p * 2 for p in prices]`."
+  ],
+  [
+   "Expecting a set to keep the order of the list.",
+   "Sort it before printing, or use a list when the order matters."
+  ],
+  [
+   "Writing `{}` for an empty set. That is an empty dictionary.",
+   "Write `set()` for an empty set."
+  ],
+  [
+   "Forgetting the comma in a tuple with one value. `(5)` is only the number 5.",
+   "Write `(5,)`."
+  ]
+ ],
+ "doubts": [
+  [
+   "Do I have to use a list comprehension?",
+   "No. A normal loop with `append` gives the same list. Use the short form when it is still easy to read, and the loop when you need several steps."
+  ],
+  [
+   "When do I use a tuple and when a list?",
+   "A list holds many things of the same kind and it may grow. A tuple holds a few values that belong together, such as a name and a price."
+  ],
+  [
+   "What does lambda mean?",
+   "It makes a small function without a name. `lambda s: s[1]` does the same as a function with the parameter `s` and the line `return s[1]`."
+  ],
+  [
+   "Why is checking `x in my_set` fast?",
+   "A list is searched item by item. A set knows directly where a value would be. With thousands of values you feel the difference."
+  ],
+  [
+   "How do I sort from big to small?",
+   "Write `reverse=True` inside `sorted`. For numbers you can also use the key with a minus: `key=lambda s: -s[1]`."
+  ],
+  [
+   "Can I build sets and dictionaries in one line too?",
+   "Yes, with curly brackets. `{len(word) for word in words}` builds a set, and `{word: len(word) for word in words}` builds a dictionary."
+  ]
+ ],
+ "notes": {
+  "python": [
+   "`print(*numbers)` prints the items of a list with spaces between them. The star opens the list.",
+   "A set has no order. Use `sorted(my_set)` before you print it. You get a list back.",
+   "`sorted(items)` gives you a new list. The old list does not change. Items that are equal for the key keep their old order, also with `reverse=True`.",
+   "You can't change a tuple after you made it. This is why a tuple may stand inside a set, and a list may not.",
+   "An `if` at the end of a comprehension drops items. `a if question else b` at the front chooses between two values and drops nothing."
+  ]
+ },
+ "code": {
+  "python": "students = [(\"Asha\", 72), (\"Om\", 30), (\"Ravi\", 88)]\n\npassed = [name for name, marks in students if marks >= 33]\nprint(passed)\n\nbest_first = sorted(students, key=lambda student: student[1], reverse=True)\nname, marks = best_first[0]\nprint(name, marks)\n\nprint(len(set([5, 7, 5, 5])))"
+ },
+ "prints": "['Asha', 'Ravi']\nRavi 88\n2",
+ "demo": [
+  {
+   "say": "Five names stand in a list. One name is there twice.",
+   "python": "names = [\"Asha\", \"Om\", \"Ravi\", \"Om\", \"Meena\"]"
+  },
+  {
+   "say": "First the long way you know. We start with an empty basket.",
+   "python": "long_names = []"
+  },
+  {
+   "say": "Take the names one by one.",
+   "python": "for name in names:"
+  },
+  {
+   "say": "Does this name have more than 2 letters?",
+   "python": "    if len(name) > 2:"
+  },
+  {
+   "say": "Yes, so it goes into the new list.",
+   "python": "        long_names.append(name)"
+  },
+  {
+   "say": "Now the same work in one line. Compare the two lists: they are equal.",
+   "python": "same = [name for name in names if len(name) > 2]"
+  },
+  {
+   "say": "A set keeps each name once. The second Om is gone.",
+   "python": "different = set(names)"
+  },
+  {
+   "say": "Sort by length. Names of the same length keep their old order.",
+   "python": "by_length = sorted(names, key=len)"
+  },
+  {
+   "say": "Put the first and the last name into one packet, a tuple.",
+   "python": "pair = (by_length[0], by_length[-1])"
+  },
+  {
+   "say": "Open the packet into two variables.",
+   "python": "shortest, longest = pair"
+  },
+  {
+   "say": "Print both.",
+   "python": "print(shortest, longest)"
+  }
+ ],
+ "view": {
+  "draw": [
+   "names",
+   "long_names",
+   "same",
+   "by_length",
+   "pair"
+  ],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "names": [
+      "Asha",
+      "Om",
+      "Ravi",
+      "Om",
+      "Meena"
+     ]
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "names": [
+      "Asha",
+      "Om",
+      "Ravi",
+      "Om",
+      "Meena"
+     ],
+     "long_names": []
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "names": [
+      "Asha",
+      "Om",
+      "Ravi",
+      "Om",
+      "Meena"
+     ],
+     "long_names": [],
+     "name": "Asha"
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "names": [
+      "Asha",
+      "Om",
+      "Ravi",
+      "Om",
+      "Meena"
+     ],
+     "long_names": [],
+     "name": "Asha"
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "names": [
+      "Asha",
+      "Om",
+      "Ravi",
+      "Om",
+      "Meena"
+     ],
+     "long_names": [
+      "Asha"
+     ],
+     "name": "Asha"
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "names": [
+      "Asha",
+      "Om",
+      "Ravi",
+      "Om",
+      "Meena"
+     ],
+     "long_names": [
+      "Asha"
+     ],
+     "name": "Om"
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "names": [
+      "Asha",
+      "Om",
+      "Ravi",
+      "Om",
+      "Meena"
+     ],
+     "long_names": [
+      "Asha"
+     ],
+     "name": "Om"
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "names": [
+      "Asha",
+      "Om",
+      "Ravi",
+      "Om",
+      "Meena"
+     ],
+     "long_names": [
+      "Asha"
+     ],
+     "name": "Ravi"
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "names": [
+      "Asha",
+      "Om",
+      "Ravi",
+      "Om",
+      "Meena"
+     ],
+     "long_names": [
+      "Asha"
+     ],
+     "name": "Ravi"
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "names": [
+      "Asha",
+      "Om",
+      "Ravi",
+      "Om",
+      "Meena"
+     ],
+     "long_names": [
+      "Asha",
+      "Ravi"
+     ],
+     "name": "Ravi"
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "names": [
+      "Asha",
+      "Om",
+      "Ravi",
+      "Om",
+      "Meena"
+     ],
+     "long_names": [
+      "Asha",
+      "Ravi"
+     ],
+     "name": "Om"
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "names": [
+      "Asha",
+      "Om",
+      "Ravi",
+      "Om",
+      "Meena"
+     ],
+     "long_names": [
+      "Asha",
+      "Ravi"
+     ],
+     "name": "Om"
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "names": [
+      "Asha",
+      "Om",
+      "Ravi",
+      "Om",
+      "Meena"
+     ],
+     "long_names": [
+      "Asha",
+      "Ravi"
+     ],
+     "name": "Meena"
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "names": [
+      "Asha",
+      "Om",
+      "Ravi",
+      "Om",
+      "Meena"
+     ],
+     "long_names": [
+      "Asha",
+      "Ravi"
+     ],
+     "name": "Meena"
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "names": [
+      "Asha",
+      "Om",
+      "Ravi",
+      "Om",
+      "Meena"
+     ],
+     "long_names": [
+      "Asha",
+      "Ravi",
+      "Meena"
+     ],
+     "name": "Meena"
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "names": [
+      "Asha",
+      "Om",
+      "Ravi",
+      "Om",
+      "Meena"
+     ],
+     "long_names": [
+      "Asha",
+      "Ravi",
+      "Meena"
+     ],
+     "name": "Meena"
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "name": "Asha"
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "name": "Om"
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "name": "Ravi"
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "name": "Om"
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "name": "Meena"
+    },
+    [],
+    0
+   ],
+   [
+    6,
+    {
+     "names": [
+      "Asha",
+      "Om",
+      "Ravi",
+      "Om",
+      "Meena"
+     ],
+     "long_names": [
+      "Asha",
+      "Ravi",
+      "Meena"
+     ],
+     "name": "Meena",
+     "same": [
+      "Asha",
+      "Ravi",
+      "Meena"
+     ]
+    },
+    [],
+    0
+   ],
+   [
+    7,
+    {
+     "names": [
+      "Asha",
+      "Om",
+      "Ravi",
+      "Om",
+      "Meena"
+     ],
+     "long_names": [
+      "Asha",
+      "Ravi",
+      "Meena"
+     ],
+     "name": "Meena",
+     "same": [
+      "Asha",
+      "Ravi",
+      "Meena"
+     ],
+     "different": {
+      "$s": [
+       "Asha",
+       "Meena",
+       "Om",
+       "Ravi"
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    8,
+    {
+     "names": [
+      "Asha",
+      "Om",
+      "Ravi",
+      "Om",
+      "Meena"
+     ],
+     "long_names": [
+      "Asha",
+      "Ravi",
+      "Meena"
+     ],
+     "name": "Meena",
+     "same": [
+      "Asha",
+      "Ravi",
+      "Meena"
+     ],
+     "different": {
+      "$s": [
+       "Asha",
+       "Meena",
+       "Om",
+       "Ravi"
+      ]
+     },
+     "by_length": [
+      "Om",
+      "Om",
+      "Asha",
+      "Ravi",
+      "Meena"
+     ]
+    },
+    [],
+    0
+   ],
+   [
+    9,
+    {
+     "names": [
+      "Asha",
+      "Om",
+      "Ravi",
+      "Om",
+      "Meena"
+     ],
+     "long_names": [
+      "Asha",
+      "Ravi",
+      "Meena"
+     ],
+     "name": "Meena",
+     "same": [
+      "Asha",
+      "Ravi",
+      "Meena"
+     ],
+     "different": {
+      "$s": [
+       "Asha",
+       "Meena",
+       "Om",
+       "Ravi"
+      ]
+     },
+     "by_length": [
+      "Om",
+      "Om",
+      "Asha",
+      "Ravi",
+      "Meena"
+     ],
+     "pair": [
+      "Om",
+      "Meena"
+     ]
+    },
+    [],
+    0
+   ],
+   [
+    10,
+    {
+     "names": [
+      "Asha",
+      "Om",
+      "Ravi",
+      "Om",
+      "Meena"
+     ],
+     "long_names": [
+      "Asha",
+      "Ravi",
+      "Meena"
+     ],
+     "name": "Meena",
+     "same": [
+      "Asha",
+      "Ravi",
+      "Meena"
+     ],
+     "different": {
+      "$s": [
+       "Asha",
+       "Meena",
+       "Om",
+       "Ravi"
+      ]
+     },
+     "by_length": [
+      "Om",
+      "Om",
+      "Asha",
+      "Ravi",
+      "Meena"
+     ],
+     "pair": [
+      "Om",
+      "Meena"
+     ],
+     "shortest": "Om",
+     "longest": "Meena"
+    },
+    [],
+    0
+   ],
+   [
+    -1,
+    {
+     "names": [
+      "Asha",
+      "Om",
+      "Ravi",
+      "Om",
+      "Meena"
+     ],
+     "long_names": [
+      "Asha",
+      "Ravi",
+      "Meena"
+     ],
+     "name": "Meena",
+     "same": [
+      "Asha",
+      "Ravi",
+      "Meena"
+     ],
+     "different": {
+      "$s": [
+       "Asha",
+       "Meena",
+       "Om",
+       "Ravi"
+      ]
+     },
+     "by_length": [
+      "Om",
+      "Om",
+      "Asha",
+      "Ravi",
+      "Meena"
+     ],
+     "pair": [
+      "Om",
+      "Meena"
+     ],
+     "shortest": "Om",
+     "longest": "Meena"
+    },
+    [],
+    9
+   ]
+  ],
+  "printed": "Om Meena\n"
+ },
+ "problems": [
+  {
+   "slug": "every-price-up",
+   "level": "easy",
+   "name": "Every price goes up",
+   "teaches": "Build a new list by changing every item.",
+   "story": "A tea shop makes everything 5 rupees more expensive. You get the number of prices `n` and then a line with `n` prices. Build the list `new_prices` in which every price is 5 bigger. The last line prints it for you.",
+   "because": "10 becomes 15, 20 becomes 25 and 15 becomes 20.",
+   "think": "What should go into the new list for one single price?",
+   "hints": [
+    "You need one line with square brackets.",
+    "Read it aloud: put this, for each price in prices.",
+    "The thing you put in is `price + 5`, then comes `for price in prices`."
+   ],
+   "plan": [
+    "Open a square bracket.",
+    "Write what goes in for one price.",
+    "Write where the prices come from and close the bracket."
+   ],
+   "why": "The part after `for` walks through all prices. The part before it says what each price turns into.",
+   "tests": [
+    [
+     "3\n10 20 15",
+     "15 25 20"
+    ],
+    [
+     "1\n95",
+     "100"
+    ],
+    [
+     "4\n0 7 7 100",
+     "5 12 12 105"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nprices = list(map(int, input().split()))\nnew_prices = [price + 5 for price in prices]\nprint(*new_prices)"
+   },
+   "start": {
+    "python": "n = int(input())\nprices = list(map(int, input().split()))\n# Write your code here\n\nprint(*new_prices)\n"
+   },
+   "slips": [
+    [
+     "These are still the old prices. Write the change in front of `for`: that is the value that goes into the new list.",
+     [
+      "10 20 15",
+      "95",
+      "0 7 7 100"
+     ]
+    ],
+    [
+     "The prices grew much too fast. 5 rupees more means plus 5, not 5 times as much.",
+     [
+      "50 100 75",
+      "475",
+      "0 35 35 500"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "only-passed",
+   "level": "easy",
+   "name": "Only the marks that passed",
+   "teaches": "Keep only some items with `if` at the end.",
+   "story": "You get the number of students `n` and a line with their `n` marks. You pass with 33 marks or more. Build the list `passed` with the marks that are enough, in the same order. The given lines print how many there are and then the marks.",
+   "because": "40, 33 and 75 are 33 or more. 20 and 32 are too low, so 3 marks stay.",
+   "think": "Does a mark of exactly 33 stay in the list?",
+   "hints": [
+    "This time the marks don't change, you only choose some.",
+    "The question goes to the end, after `for mark in marks`.",
+    "End the line with `if mark >= 33`."
+   ],
+   "plan": [
+    "Take each mark from `marks`.",
+    "Put it in unchanged.",
+    "Ask at the end if it is 33 or more."
+   ],
+   "why": "The `if` at the end works like a gate. Only marks for which the answer is yes go through.",
+   "tests": [
+    [
+     "5\n40 20 33 75 32",
+     "3\n40 33 75"
+    ],
+    [
+     "3\n90 50 60",
+     "3\n90 50 60"
+    ],
+    [
+     "2\n10 32",
+     "0"
+    ],
+    [
+     "1\n33",
+     "1\n33"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nmarks = list(map(int, input().split()))\npassed = [mark for mark in marks if mark >= 33]\nprint(len(passed))\nprint(*passed)"
+   },
+   "start": {
+    "python": "n = int(input())\nmarks = list(map(int, input().split()))\n# Write your code here\n\nprint(len(passed))\nprint(*passed)\n"
+   },
+   "slips": [
+    [
+     "A student with exactly 33 is missing. 33 is enough, so the question needs `>=`.",
+     [
+      "2\n40 75",
+      "3\n90 50 60",
+      "0",
+      "0"
+     ]
+    ],
+    [
+     "You kept the marks that failed. The `if` says what stays, not what goes away.",
+     [
+      "2\n20 32",
+      "0",
+      "2\n10 32",
+      "0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "different-visitors",
+   "level": "easy",
+   "name": "How many different visitors",
+   "teaches": "A set keeps every value once.",
+   "story": "A library writes down a name each time somebody comes in. Some people come more than once a day. You get the number of entries `n` and a line with `n` names. Print how many different people came.",
+   "because": "Ravi and Asha are written twice, Om once. That makes 3 different people.",
+   "think": "What happens to a name that is already in the set?",
+   "hints": [
+    "You don't need a loop.",
+    "Turn the list into a set.",
+    "`len` also works for a set."
+   ],
+   "plan": [
+    "Make a set from the names.",
+    "Print its length."
+   ],
+   "why": "A set ignores a value that is already inside, so its length is the number of different names.",
+   "tests": [
+    [
+     "5\nRavi Asha Ravi Om Asha",
+     "3"
+    ],
+    [
+     "3\nOm Om Om",
+     "1"
+    ],
+    [
+     "4\nAnu Tara Dev Ali",
+     "4"
+    ],
+    [
+     "1\nZoya",
+     "1"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nvisitors = input().split()\nprint(len(set(visitors)))"
+   },
+   "start": {
+    "python": "n = int(input())\nvisitors = input().split()\n# Write your code here\n"
+   },
+   "slips": [
+    [
+     "You counted all entries, also the repeated ones. Turn the list into a set first.",
+     [
+      "5",
+      "3",
+      "4",
+      "1"
+     ]
+    ],
+    [
+     "This is the number of repeated visits. The question asks for the different people, and that is the size of the set alone.",
+     [
+      "2",
+      "2",
+      "0",
+      "0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "cold-and-hot",
+   "level": "easy",
+   "name": "The coldest and the hottest",
+   "teaches": "A function can give back two values as a tuple.",
+   "story": "You get the number of days `n` and a line with `n` temperatures. Write the function `low_and_high(temps)`. It gives back two values together: first the lowest temperature, then the highest. The given lines open the packet and print both.",
+   "because": "The lowest of 31, 24, 38 and 29 is 24 and the highest is 38.",
+   "think": "Which value must come first in the packet?",
+   "hints": [
+    "Python has `min` and `max` for lists.",
+    "Write two values after `return` with a comma between them.",
+    "First `min(temps)`, then a comma, then `max(temps)`."
+   ],
+   "plan": [
+    "Find the lowest temperature.",
+    "Find the highest temperature.",
+    "Return both, the lowest first."
+   ],
+   "why": "The comma after `return` makes a tuple. The line `low, high = ...` opens it again in the same order.",
+   "tests": [
+    [
+     "4\n31 24 38 29",
+     "24\n38"
+    ],
+    [
+     "1\n20",
+     "20\n20"
+    ],
+    [
+     "3\n-2 5 0",
+     "-2\n5"
+    ],
+    [
+     "3\n40 35 30",
+     "30\n40"
+    ]
+   ],
+   "answer": {
+    "python": "def low_and_high(temps):\n    return min(temps), max(temps)\n\n\nn = int(input())\ntemps = list(map(int, input().split()))\nlow, high = low_and_high(temps)\nprint(low)\nprint(high)"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\n\nn = int(input())\ntemps = list(map(int, input().split()))\nlow, high = low_and_high(temps)\nprint(low)\nprint(high)\n"
+   },
+   "slips": [
+    [
+     "Right numbers, wrong order. The first value in the tuple goes into the first variable, so the lowest must come first.",
+     [
+      "38\n24",
+      "20\n20",
+      "5\n-2",
+      "40\n30"
+     ]
+    ],
+    [
+     "You took the first and the last day. The lowest and the highest can stand anywhere in the list.",
+     [
+      "31\n29",
+      "20\n20",
+      "-2\n0",
+      "40\n30"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "short-names-first",
+   "level": "easy",
+   "name": "Short names first",
+   "teaches": "Tell `sorted` what to compare with `key`.",
+   "story": "You write name cards and want to start with the short names. You get the number of names `n` and a line with `n` names. Print the names on one line, sorted by their length. Names with the same length stay in the order of the input.",
+   "because": "Om has 2 letters, Anu 3, Ravi 4 and Sunita 6.",
+   "think": "`sorted` normally compares the names by the alphabet. What should it compare here?",
+   "hints": [
+    "Use `sorted` with a `key`.",
+    "The key is a function that gets a name and gives back its length.",
+    "This function exists already: `key=len`, without brackets after `len`."
+   ],
+   "plan": [
+    "Sort the names with their length as the key.",
+    "Print the sorted list with spaces."
+   ],
+   "why": "`sorted` asks the key function about each name and compares only the answers. Equal answers keep their old order.",
+   "tests": [
+    [
+     "4\nSunita Om Ravi Anu",
+     "Om Anu Ravi Sunita"
+    ],
+    [
+     "3\nZara Amit Ravi",
+     "Zara Amit Ravi"
+    ],
+    [
+     "1\nOm",
+     "Om"
+    ],
+    [
+     "4\nPriya Dev Ali Jo",
+     "Jo Dev Ali Priya"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nnames = input().split()\nshort_first = sorted(names, key=len)\nprint(*short_first)"
+   },
+   "start": {
+    "python": "n = int(input())\nnames = input().split()\n# Write your code here\n"
+   },
+   "slips": [
+    [
+     "The names are in alphabet order. Tell `sorted` to compare the length with a `key`.",
+     [
+      "Anu Om Ravi Sunita",
+      "Amit Ravi Zara",
+      "Om",
+      "Ali Dev Jo Priya"
+     ]
+    ],
+    [
+     "The longest names come first now. Leave `reverse=True` away: small values come first on their own.",
+     [
+      "Sunita Ravi Anu Om",
+      "Zara Amit Ravi",
+      "Om",
+      "Priya Dev Ali Jo"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "loud-long-words",
+   "level": "medium",
+   "name": "Long words get loud",
+   "teaches": "Choose items and change them in the same line.",
+   "story": "You make a poster from a sentence. You get one line of text with words and spaces. Take only the words with more than 4 letters, write them in capital letters and print them on one line in the same order. At least one word is long enough.",
+   "because": "please, bring and water have more than 4 letters. rice has exactly 4, so it does not count.",
+   "think": "Which part of the line changes a word, and which part decides if it stays?",
+   "hints": [
+    "Split the line into words first.",
+    "The change stands in front of `for`, the question stands at the end.",
+    "In front: `word.upper()`. At the end: `if len(word) > 4`."
+   ],
+   "plan": [
+    "Split the text into words.",
+    "Build a list of capital words, but only from the long ones.",
+    "Print the list with spaces."
+   ],
+   "why": "Python asks the question first and changes only the words that pass. So one line can do both jobs.",
+   "tests": [
+    [
+     "please bring water and rice",
+     "PLEASE BRING WATER"
+    ],
+    [
+     "go to school",
+     "SCHOOL"
+    ],
+    [
+     "Bus number twelve is late today",
+     "NUMBER TWELVE TODAY"
+    ]
+   ],
+   "answer": {
+    "python": "text = input()\nwords = text.split()\nloud = [word.upper() for word in words if len(word) > 4]\nprint(*loud)"
+   },
+   "start": {
+    "python": "text = input()\n# Write your code here\n"
+   },
+   "slips": [
+    [
+     "Words with exactly 4 letters came through. More than 4 means `>`, not `>=`.",
+     [
+      "PLEASE BRING WATER RICE",
+      "SCHOOL",
+      "NUMBER TWELVE LATE TODAY"
+     ]
+    ],
+    [
+     "The right words, but in small letters. Write the change in front of `for`.",
+     [
+      "please bring water",
+      "school",
+      "number twelve today"
+     ]
+    ],
+    [
+     "All words are there. Add the question about the length at the end of the line.",
+     [
+      "PLEASE BRING WATER AND RICE",
+      "GO TO SCHOOL",
+      "BUS NUMBER TWELVE IS LATE TODAY"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "friends-of-both",
+   "level": "medium",
+   "name": "Friends of both",
+   "teaches": "Find what two sets have in common.",
+   "story": "Two people compare their phone contacts. You get the number of names of the first person and a line with these names, then the same for the second person. Print the names that both have, each name once, in alphabet order on one line. Print `none` if there is no such name.",
+   "because": "Ravi and Om are in both lists. In alphabet order Om comes before Ravi.",
+   "think": "Which sign between two sets means: in this one and also in that one?",
+   "hints": [
+    "Turn both lists into sets.",
+    "`a & b` gives the values that are in both sets.",
+    "Use `sorted` on the result. An empty list counts as no in an `if`."
+   ],
+   "plan": [
+    "Make a set from each list.",
+    "Take the common names and sort them.",
+    "Print them, or `none` if the list is empty."
+   ],
+   "why": "Sets remove repeats and find common values without any loop. `sorted` gives them a fixed order, because a set has none.",
+   "tests": [
+    [
+     "3\nRavi Asha Om\n3\nOm Ravi Tara",
+     "Om Ravi"
+    ],
+    [
+     "2\nAnu Anu\n1\nAnu",
+     "Anu"
+    ],
+    [
+     "2\nDev Ali\n2\nZoya Mira",
+     "none"
+    ],
+    [
+     "4\nTara Sita Gopal Anu\n3\nGopal Anu Tara",
+     "Anu Gopal Tara"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nfirst = input().split()\nm = int(input())\nsecond = input().split()\nboth = sorted(set(first) & set(second))\nif both:\n    print(*both)\nelse:\n    print(\"none\")"
+   },
+   "start": {
+    "python": "n = int(input())\nfirst = input().split()\nm = int(input())\nsecond = input().split()\n# Write your code here\n"
+   },
+   "slips": [
+    [
+     "These are all names of both people together. `|` means in one or the other, `&` means in both.",
+     [
+      "Asha Om Ravi Tara",
+      "Anu",
+      "Ali Dev Mira Zoya",
+      "Anu Gopal Sita Tara"
+     ]
+    ],
+    [
+     "The names are in the order of the first list and a repeated name can appear twice. Use sets and sort the result.",
+     [
+      "Ravi Om",
+      "Anu Anu",
+      "none",
+      "Tara Gopal Anu"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "best-marks-first",
+   "level": "medium",
+   "name": "Best marks first",
+   "teaches": "Sort a list of tuples by the second value.",
+   "story": "A teacher wants a list with the best marks on top. You get `n`, then `n` lines, each with a name and marks, with a space between. The given lines put them as tuples into `students`, such as `(\"Asha\", 72)`. Print name and marks line by line, highest marks first. Equal marks stay in the order of the input.",
+   "because": "91 is the highest, then 72, then 60.",
+   "think": "One student is a tuple. At which position are the marks?",
+   "hints": [
+    "Use `sorted` with a key and with `reverse=True`.",
+    "The key gets one tuple and must give back the marks.",
+    "The key is `lambda student: student[1]`."
+   ],
+   "plan": [
+    "Sort the tuples by the value at position 1, big values first.",
+    "Walk through the sorted list and open each tuple.",
+    "Print name and marks."
+   ],
+   "why": "The key pulls the marks out of the tuple, but `sorted` moves the whole tuple. So a name never loses its marks.",
+   "tests": [
+    [
+     "3\nAsha 72\nOm 91\nRavi 60",
+     "Om 91\nAsha 72\nRavi 60"
+    ],
+    [
+     "3\nZoya 50\nAli 50\nDev 80",
+     "Dev 80\nZoya 50\nAli 50"
+    ],
+    [
+     "1\nTara 0",
+     "Tara 0"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nstudents = []\nfor i in range(n):\n    name, marks = input().split()\n    students.append((name, int(marks)))\nbest_first = sorted(students, key=lambda student: student[1], reverse=True)\nfor name, marks in best_first:\n    print(name, marks)"
+   },
+   "start": {
+    "python": "n = int(input())\nstudents = []\nfor i in range(n):\n    name, marks = input().split()\n    students.append((name, int(marks)))\n# Write your code here\n"
+   },
+   "slips": [
+    [
+     "You sorted by name. Positions start at 0, so the marks are at position 1.",
+     [
+      "Ravi 60\nOm 91\nAsha 72",
+      "Zoya 50\nDev 80\nAli 50",
+      "Tara 0"
+     ]
+    ],
+    [
+     "The lowest marks are on top. Ask for big values first with `reverse=True`.",
+     [
+      "Ravi 60\nAsha 72\nOm 91",
+      "Zoya 50\nAli 50\nDev 80",
+      "Tara 0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "not-more-than-fifty",
+   "level": "medium",
+   "name": "Nobody gets more than 50",
+   "teaches": "Choose between two values for every item.",
+   "story": "In a quiz nobody can get more than 50 points. Some helpers wrote bigger numbers by mistake. You get `n` and a line with `n` scores. Print all scores on one line in the same order, but write 50 in place of every score that is bigger than 50.",
+   "because": "62 is too big and becomes 50. The other three stay.",
+   "think": "Should the new list have fewer items than the old one?",
+   "hints": [
+    "Every score gives one new value, so there is no `if` at the end.",
+    "Choose at the front: this value `if` question `else` the other value.",
+    "Start with `score if score <= 50 else 50`, then add the `for` part."
+   ],
+   "plan": [
+    "Take each score.",
+    "Put in the score itself, or 50 if it is too big.",
+    "Print the new list."
+   ],
+   "why": "The choice at the front always gives exactly one value, so the list keeps its length. An `if` at the end would throw items away.",
+   "tests": [
+    [
+     "4\n30 62 50 8",
+     "30 50 50 8"
+    ],
+    [
+     "2\n51 99",
+     "50 50"
+    ],
+    [
+     "3\n0 10 49",
+     "0 10 49"
+    ],
+    [
+     "1\n50",
+     "50"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nscores = list(map(int, input().split()))\nfixed = [score if score <= 50 else 50 for score in scores]\nprint(*fixed)"
+   },
+   "start": {
+    "python": "n = int(input())\nscores = list(map(int, input().split()))\n# Write your code here\n"
+   },
+   "slips": [
+    [
+     "The big scores are gone. An `if` at the end drops items. Put the choice in front of `for`.",
+     [
+      "30 50 8",
+      "",
+      "0 10 49",
+      "50"
+     ]
+    ],
+    [
+     "The choice is the wrong way round. The value before `if` is used when the answer is yes.",
+     [
+      "50 62 50 50",
+      "51 99",
+      "50 50 50",
+      "50"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "bill-from-pairs",
+   "level": "medium",
+   "name": "A bill from pairs",
+   "teaches": "Open tuples inside a comprehension and add the results.",
+   "story": "You get `n`, then `n` lines, each with the price of a thing and how many pieces you buy, with a space between. The given lines put them as tuples into `items`. Print how much you pay for everything.",
+   "because": "20 times 2 is 40, 15 times 1 is 15 and 5 times 4 is 20. Together 75.",
+   "think": "What do you pay for one single line of the bill?",
+   "hints": [
+    "Build a list with the cost of each line first.",
+    "You can open the tuple right in the `for` part: `for price, count in items`.",
+    "Give the list of `price * count` to `sum`."
+   ],
+   "plan": [
+    "Open each tuple into price and count.",
+    "Put price times count into a new list.",
+    "Print the sum of this list."
+   ],
+   "why": "The comprehension turns pairs into numbers, and `sum` adds numbers. Each part does one small job.",
+   "tests": [
+    [
+     "3\n20 2\n15 1\n5 4",
+     "75"
+    ],
+    [
+     "1\n99 0",
+     "0"
+    ],
+    [
+     "2\n10 10\n1 7",
+     "107"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nitems = []\nfor i in range(n):\n    price, count = input().split()\n    items.append((int(price), int(count)))\ncosts = [price * count for price, count in items]\nprint(sum(costs))"
+   },
+   "start": {
+    "python": "n = int(input())\nitems = []\nfor i in range(n):\n    price, count = input().split()\n    items.append((int(price), int(count)))\n# Write your code here\n"
+   },
+   "slips": [
+    [
+     "Price and count must be multiplied. 2 pieces for 20 rupees cost 40, not 22.",
+     [
+      "47",
+      "99",
+      "28"
+     ]
+    ],
+    [
+     "You paid for one piece of each thing. Multiply the price by the count.",
+     [
+      "40",
+      "99",
+      "11"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "free-seats",
+   "level": "hard",
+   "name": "Free seats in the bus",
+   "teaches": "Two `for` parts in one comprehension walk through a grid.",
+   "story": "You see the seats of a bus from above. You get the number of rows, then one line of text for each row. `.` is a free seat and `#` is a taken seat. First print how many seats are free. Then print each free seat on its own line as row and seat number, with a space between. Both are counted from 1. Go from the top row down, and in a row from left to right.",
+   "because": "In row 1 only seat 2 is free. In row 2 seats 1 and 2 are free. That makes 3 seats.",
+   "think": "What do you need to remember about a free seat, and how can you keep it in one packet?",
+   "hints": [
+    "Collect tuples of row and seat.",
+    "Write two `for` parts one after the other: first the rows, then the positions in this row. The `if` comes last.",
+    "Put in `(r + 1, c + 1)` for `r` in `range(rows)` and `c` in `range(len(plan[r]))`, if `plan[r][c]` is a dot."
+   ],
+   "plan": [
+    "Walk through all rows, and in each row through all positions.",
+    "For each dot, put a tuple of row and seat into the list, both plus 1.",
+    "Print the length of the list.",
+    "Open and print each tuple."
+   ],
+   "why": "Two `for` parts work like a loop inside a loop: the second one runs fully for each step of the first one. So the seats come out row by row.",
+   "tests": [
+    [
+     "2\n#.#\n..#",
+     "3\n1 2\n2 1\n2 2"
+    ],
+    [
+     "1\n###",
+     "0"
+    ],
+    [
+     "3\n.#\n##\n#.",
+     "2\n1 1\n3 2"
+    ],
+    [
+     "1\n...",
+     "3\n1 1\n1 2\n1 3"
+    ]
+   ],
+   "answer": {
+    "python": "rows = int(input())\nplan = []\nfor i in range(rows):\n    plan.append(input())\nfree = [(r + 1, c + 1) for r in range(rows) for c in range(len(plan[r])) if plan[r][c] == \".\"]\nprint(len(free))\nfor row, seat in free:\n    print(row, seat)"
+   },
+   "start": {
+    "python": "rows = int(input())\nplan = []\nfor i in range(rows):\n    plan.append(input())\n# Write your code here\n"
+   },
+   "slips": [
+    [
+     "All numbers are one too low. Positions in Python start at 0, but the seats are counted from 1.",
+     [
+      "3\n0 1\n1 0\n1 1",
+      "0",
+      "2\n0 0\n2 1",
+      "3\n0 0\n0 1\n0 2"
+     ]
+    ],
+    [
+     "Row and seat are swapped. The row must be the first value in the tuple.",
+     [
+      "3\n2 1\n1 2\n2 2",
+      "0",
+      "2\n1 1\n2 3",
+      "3\n1 1\n2 1\n3 1"
+     ]
+    ],
+    [
+     "These are the taken seats. A free seat is a dot.",
+     [
+      "3\n1 1\n1 3\n2 3",
+      "3\n1 1\n1 2\n1 3",
+      "4\n1 2\n2 1\n2 2\n3 1",
+      "0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "points-table",
+   "level": "hard",
+   "name": "The points table",
+   "teaches": "Sort by two things at once with a tuple as the key.",
+   "story": "You make the points table of a small cricket league. You get `n`, then `n` lines, each with a team name and its points. The given lines put them as tuples into `teams`. Print name and points line by line. The team with the most points comes first. Teams with equal points come in alphabet order.",
+   "because": "Lions have the most points. Eagles and Tigers both have 6, and E comes before T.",
+   "think": "Points go from big to small, but names go from A to Z. How can one sort do both?",
+   "hints": [
+    "The key may give back a tuple. Python compares the first values, and only if they are equal the second values.",
+    "With a minus in front, the biggest number becomes the smallest. So you don't need `reverse`.",
+    "The key gives back `(-team[1], team[0])`."
+   ],
+   "plan": [
+    "Make a key with two parts: minus points, then the name.",
+    "Sort the teams with it.",
+    "Print name and points of each team."
+   ],
+   "why": "The minus turns big to small into small to big. Then both parts of the key want the same direction and one sort is enough.",
+   "tests": [
+    [
+     "3\nTigers 6\nLions 8\nEagles 6",
+     "Lions 8\nEagles 6\nTigers 6"
+    ],
+    [
+     "3\nBulls 4\nCobras 4\nAces 4",
+     "Aces 4\nBulls 4\nCobras 4"
+    ],
+    [
+     "2\nStars 0\nKings 2",
+     "Kings 2\nStars 0"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nteams = []\nfor i in range(n):\n    name, points = input().split()\n    teams.append((name, int(points)))\ntable = sorted(teams, key=lambda team: (-team[1], team[0]))\nfor name, points in table:\n    print(name, points)"
+   },
+   "start": {
+    "python": "n = int(input())\nteams = []\nfor i in range(n):\n    name, points = input().split()\n    teams.append((name, int(points)))\n# Write your code here\n"
+   },
+   "slips": [
+    [
+     "The weakest team is on top. Put a minus in front of the points.",
+     [
+      "Eagles 6\nTigers 6\nLions 8",
+      "Aces 4\nBulls 4\nCobras 4",
+      "Stars 0\nKings 2"
+     ]
+    ],
+    [
+     "Teams with equal points are still in the order of the input. Add the name as the second part of the key.",
+     [
+      "Lions 8\nTigers 6\nEagles 6",
+      "Bulls 4\nCobras 4\nAces 4",
+      "Kings 2\nStars 0"
+     ]
+    ],
+    [
+     "With `reverse=True` the names are turned around too, from Z to A. Use a minus for the points only.",
+     [
+      "Lions 8\nTigers 6\nEagles 6",
+      "Cobras 4\nBulls 4\nAces 4",
+      "Kings 2\nStars 0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "picture-card-album",
+   "level": "hard",
+   "name": "The card album",
+   "teaches": "Take one set away from another to see what is missing.",
+   "story": "Your album has places for cards with the numbers 1 to `size`. You get `size`, then the number of cards you own, then a line with their numbers. Some cards you own more than once. On the first line print the numbers that are still missing, from small to big, or `complete` if none is missing. On the second line print how many cards you can give away, when you keep one of each number.",
+   "because": "You own 1, 2 and 5, so 3, 4 and 6 are missing. One 2 and one 5 are extra, that is 2 cards.",
+   "think": "Which set would you need to compare with the set of your cards?",
+   "hints": [
+    "Make a set of all numbers the album needs: `set(range(1, size + 1))`.",
+    "The needed set minus your set is what is missing.",
+    "Extra cards: the number of all cards minus the number of different cards."
+   ],
+   "plan": [
+    "Make a set of your cards.",
+    "Make a set of all numbers from 1 to `size` and take your cards away.",
+    "Print the rest sorted, or `complete`.",
+    "Print the number of cards minus the number of different cards."
+   ],
+   "why": "`a - b` keeps what is in `a` but not in `b`. The repeats you lost when making the set are exactly the cards you can give away.",
+   "tests": [
+    [
+     "6\n5\n2 5 2 1 5",
+     "3 4 6\n2"
+    ],
+    [
+     "3\n3\n3 1 2",
+     "complete\n0"
+    ],
+    [
+     "2\n4\n1 1 1 1",
+     "2\n3"
+    ],
+    [
+     "4\n3\n1 2 3",
+     "4\n0"
+    ]
+   ],
+   "answer": {
+    "python": "size = int(input())\nn = int(input())\ncards = list(map(int, input().split()))\nhave = set(cards)\nmissing = sorted(set(range(1, size + 1)) - have)\nif missing:\n    print(*missing)\nelse:\n    print(\"complete\")\nprint(len(cards) - len(have))"
+   },
+   "start": {
+    "python": "size = int(input())\nn = int(input())\ncards = list(map(int, input().split()))\n# Write your code here\n"
+   },
+   "slips": [
+    [
+     "The last card is never missing in your program. `range` stops before its end, so write `size + 1`.",
+     [
+      "3 4\n2",
+      "complete\n0",
+      "complete\n3",
+      "complete\n0"
+     ]
+    ],
+    [
+     "You took the album away from your cards, and nothing is left. Turn it around: needed numbers minus your cards.",
+     [
+      "complete\n2",
+      "complete\n0",
+      "complete\n3",
+      "complete\n0"
+     ]
+    ],
+    [
+     "This is the number of missing cards. Cards to give away are all your cards minus the different ones.",
+     [
+      "3 4 6\n3",
+      "complete\n0",
+      "2\n1",
+      "4\n1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "same-letters",
+   "level": "hard",
+   "name": "Words with the same letters",
+   "teaches": "Use a tuple as a label and collect the labels in a set.",
+   "story": "`tea` and `eat` are made from exactly the same letters, only in another order. Such words belong to one group. A word without a partner is a group on its own. You get `n` and a line with `n` words in small letters. Print how many groups there are.",
+   "because": "tea, eat and ate are one group. net and ten are the second group.",
+   "think": "What can you do with the letters of `tea` and `eat` so that both look the same?",
+   "hints": [
+    "`sorted(word)` gives the letters of a word in alphabet order, as a list.",
+    "A list can't go into a set, but a tuple can: `tuple(sorted(word))`.",
+    "Build a set with curly brackets: `{tuple(sorted(word)) for word in words}`. How many items does it have?"
+   ],
+   "plan": [
+    "For each word, make a label: its letters in alphabet order, as a tuple.",
+    "Put all labels into a set.",
+    "Print the number of labels."
+   ],
+   "why": "Words of one group get the same label, and the set keeps each label once. So the size of the set is the number of groups.",
+   "tests": [
+    [
+     "5\ntea eat ate net ten",
+     "2"
+    ],
+    [
+     "3\non no noon",
+     "2"
+    ],
+    [
+     "3\ncat dog sun",
+     "3"
+    ],
+    [
+     "1\nlevel",
+     "1"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nwords = input().split()\nlabels = {tuple(sorted(word)) for word in words}\nprint(len(labels))"
+   },
+   "start": {
+    "python": "n = int(input())\nwords = input().split()\n# Write your code here\n"
+   },
+   "slips": [
+    [
+     "You counted different words. Words with the same letters must get the same label, so sort the letters.",
+     [
+      "5",
+      "3",
+      "3",
+      "1"
+     ]
+    ],
+    [
+     "You grouped the words by their length. `cat` and `dog` have the same length but other letters.",
+     [
+      "1",
+      "2",
+      "1",
+      "1"
+     ]
+    ],
+    [
+     "`on` and `noon` are one group in your program. The set removed repeated letters, but they count.",
+     [
+      "2",
+      "1",
+      "3",
+      "1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "turn-the-table",
+   "level": "hard",
+   "name": "Turn the table",
+   "teaches": "A comprehension inside a comprehension builds a list of lists.",
+   "story": "In a table of marks each row is a student and each column is a subject. Now every row should be a subject and every column a student. You get the number of rows, the number of columns, and then the rows with numbers separated by spaces. Print the turned table: the first column becomes the first row, the second column the second row, and so on.",
+   "because": "The first column is 1 and 4, so the first new row is `1 4`. Then come `2 5` and `3 6`.",
+   "think": "How do you get the first column as a list, when you have a list of rows?",
+   "hints": [
+    "One column `c` is the value at position `c` from every row.",
+    "As a comprehension: `[row[c] for row in table]`.",
+    "You need this list for every `c` in `range(cols)`. Put the first comprehension inside a second one."
+   ],
+   "plan": [
+    "Write a comprehension that collects one column.",
+    "Put it inside another one that goes through all column numbers.",
+    "Print each new row with spaces."
+   ],
+   "why": "The inner part builds one new row from one column. The outer part repeats that for each column. Read such a line from the outside to the inside.",
+   "tests": [
+    [
+     "2\n3\n1 2 3\n4 5 6",
+     "1 4\n2 5\n3 6"
+    ],
+    [
+     "1\n4\n7 8 9 10",
+     "7\n8\n9\n10"
+    ],
+    [
+     "2\n2\n50 60\n70 80",
+     "50 70\n60 80"
+    ],
+    [
+     "3\n1\n5\n6\n7",
+     "5 6 7"
+    ]
+   ],
+   "answer": {
+    "python": "rows = int(input())\ncols = int(input())\ntable = []\nfor i in range(rows):\n    table.append(list(map(int, input().split())))\nturned = [[row[c] for row in table] for c in range(cols)]\nfor row in turned:\n    print(*row)"
+   },
+   "start": {
+    "python": "rows = int(input())\ncols = int(input())\ntable = []\nfor i in range(rows):\n    table.append(list(map(int, input().split())))\n# Write your code here\n"
+   },
+   "slips": [
+    [
+     "The table looks as before. You copied the rows. Each new row must take one value from every old row.",
+     [
+      "1 2 3\n4 5 6",
+      "7 8 9 10",
+      "50 60\n70 80",
+      "5\n6\n7"
+     ]
+    ],
+    [
+     "The number of new rows is wrong. There is one new row for each old column, so count up to `cols`.",
+     [
+      "1 4\n2 5",
+      "7",
+      "50 70\n60 80",
+      null
+     ]
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1425 @@
+{
+ "slug": "inheritance",
+ "langs": [
+  "java"
+ ],
+ "name": "Inheritance and interfaces",
+ "group": "Going deeper",
+ "words": "inheritance extends super override interface implements abstract polymorphism instanceof parent child class oop virasat",
+ "line": "A child class gets everything from its parent class and only says what is different.",
+ "picture": "A mother has a recipe for plain dosa. Her son uses the same recipe, but he adds potato filling. He does not write the whole recipe again. He writes: \"Do it like mother, then add the filling.\" If the mother improves her batter, his dosa gets better too. A guest asks both of them for \"a dosa\", and each one cooks it in their own way. In Java the son `extends` the mother, and `super` means \"do it like mother\".",
+ "idea": [
+  "`class GiftItem extends Item` means: a gift item is an item. It has all fields and methods of `Item`.",
+  "If the child writes a method with the same name and parameters, its version is used. This is called overriding.",
+  "`super.cost()` calls the version of the parent. `super(price)` calls the constructor of the parent.",
+  "A variable of the parent type can hold any child: `Item item = new GiftItem(50);`. Java runs the method of the real object.",
+  "An interface is a list of methods without a body. A class that `implements` it promises to have them all."
+ ],
+ "mistakes": [
+  [
+   "Writing the parent's field again in the child, such as a second `String name;`. Now there are two names, and the parent sees only its own.",
+   "Don't repeat it. The child already has the field."
+  ],
+  [
+   "Calling `cost()` inside your own `cost()` when you want the parent's version. The method calls itself and never ends.",
+   "Write `super.cost()`."
+  ],
+  [
+   "Different name or parameters in the child, such as `Ring()` in place of `ring()`. Then nothing is replaced.",
+   "Put `@Override` above it, and Java checks it for you."
+  ],
+  [
+   "Using `extends` when it is not true that the child is a kind of the parent.",
+   "Say the sentence: a cab is a ride. That sounds right. A bus is not a seat, it has seats, so seats belong into a field."
+  ]
+ ],
+ "doubts": [
+  [
+   "When do I use `extends` and when `implements`?",
+   "`extends` is for a parent class that already has code and fields you want to keep. `implements` is for an interface, which only says which methods must be there."
+  ],
+  [
+   "What does polymorphism mean?",
+   "It is a long word for a small idea: the same call, such as `ride.fare(10)`, does different things. It depends on the real object, not on the type of the variable."
+  ],
+  [
+   "What is an abstract class?",
+   "A parent that is not finished. It can have normal methods and also abstract ones without a body. You can't make an object of it, only of its children."
+  ],
+  [
+   "Abstract class or interface?",
+   "Take an abstract class if the children share fields or code. Take an interface if they only share that they can do something."
+  ],
+  [
+   "What does `instanceof` do?",
+   "It asks if an object is of a certain class: `vehicle instanceof ElectricVehicle`. If yes, you may treat it as that class and use its own fields."
+  ],
+  [
+   "Why can't I call the child's extra method on a parent variable?",
+   "Java only knows the type of the variable. A `Vehicle` may have no battery. Check with `instanceof` first and then change the type with `(ElectricVehicle) vehicle`."
+  ],
+  [
+   "Can the child remove a method of the parent?",
+   "No. It can replace the method, but everything the parent can do, the child can do too."
+  ]
+ ],
+ "notes": {
+  "java": [
+   "Write `@Override` above a method that replaces one of the parent. If you misspell the name, Java tells you at once.",
+   "`super(...)` must be the first line in the constructor of the child. You need it when the parent's constructor has parameters.",
+   "Methods of an interface are always public. So the class must write `public` in front of them.",
+   "A class can extend only one class, but it can implement many interfaces: `class Lamp implements Switch, Dimmer`.",
+   "A child can't use `private` fields of its parent directly. It asks through a method such as `getName()`."
+  ]
+ },
+ "code": {
+  "java": "interface Speaker {\n    String greet(String name);\n}\n\nclass Shopkeeper implements Speaker {\n    public String greet(String name) {\n        return \"Welcome, \" + name;\n    }\n}\n\nclass SweetSeller extends Shopkeeper {\n    @Override\n    public String greet(String name) {\n        return super.greet(name) + \", try a laddu\";\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Speaker[] people = {new Shopkeeper(), new SweetSeller()};\n        for (Speaker person : people) {\n            System.out.println(person.greet(\"Asha\"));\n        }\n    }\n}"
+ },
+ "prints": "Welcome, Asha\nWelcome, Asha, try a laddu",
+ "demo": [
+  {
+   "say": "The parent class. This method gives the price of a normal snack.",
+   "java": "class Snack {\n    int price() {"
+  },
+  {
+   "say": "A normal snack costs 10 rupees.",
+   "java": "        return 10;\n    }\n}"
+  },
+  {
+   "say": "The child class has its own version of `price`.",
+   "java": "class CheeseSnack extends Snack {\n    @Override\n    int price() {"
+  },
+  {
+   "say": "It asks the parent for the normal price and adds 15 for the cheese.",
+   "java": "        return super.price() + 15;\n    }\n}"
+  },
+  {
+   "say": "One array holds normal snacks and cheese snacks.",
+   "java": "Snack[] tray = {new Snack(), new CheeseSnack(), new Snack()};"
+  },
+  {
+   "say": "Nothing is added yet.",
+   "java": "int total = 0;"
+  },
+  {
+   "say": "Take the next snack from the tray.",
+   "java": "for (Snack snack : tray) {"
+  },
+  {
+   "say": "The same line for all. Java looks at the real object and runs its own `price`.",
+   "java": "    total += snack.price();\n}"
+  },
+  {
+   "say": "10 + 25 + 10 is 45.",
+   "java": "System.out.println(total);"
+  }
+ ],
+ "view": {
+  "draw": [
+   "tray"
+  ],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    2,
+    {},
+    [],
+    0
+   ],
+   [
+    4,
+    {},
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "tray": [
+      "Snack",
+      "CheeseSnack",
+      "Snack"
+     ]
+    },
+    [],
+    0
+   ],
+   [
+    6,
+    {
+     "tray": [
+      "Snack",
+      "CheeseSnack",
+      "Snack"
+     ],
+     "total": 0
+    },
+    [],
+    0
+   ],
+   [
+    7,
+    {
+     "tray": [
+      "Snack",
+      "CheeseSnack",
+      "Snack"
+     ],
+     "total": 0,
+     "snack": "Snack"
+    },
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "tray": [
+      "Snack",
+      "CheeseSnack",
+      "Snack"
+     ],
+     "total": 0,
+     "snack": "Snack"
+    },
+    [
+     "Snack_price()"
+    ],
+    0
+   ],
+   [
+    6,
+    {
+     "tray": [
+      "Snack",
+      "CheeseSnack",
+      "Snack"
+     ],
+     "total": 10,
+     "snack": "Snack"
+    },
+    [],
+    0
+   ],
+   [
+    7,
+    {
+     "tray": [
+      "Snack",
+      "CheeseSnack",
+      "Snack"
+     ],
+     "total": 10,
+     "snack": "CheeseSnack"
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "tray": [
+      "Snack",
+      "CheeseSnack",
+      "Snack"
+     ],
+     "total": 10,
+     "snack": "CheeseSnack"
+    },
+    [
+     "CheeseSnack_price()"
+    ],
+    0
+   ],
+   [
+    1,
+    {
+     "tray": [
+      "Snack",
+      "CheeseSnack",
+      "Snack"
+     ],
+     "total": 10,
+     "snack": "CheeseSnack"
+    },
+    [
+     "CheeseSnack_price()",
+     "Snack_price()"
+    ],
+    0
+   ],
+   [
+    6,
+    {
+     "tray": [
+      "Snack",
+      "CheeseSnack",
+      "Snack"
+     ],
+     "total": 35,
+     "snack": "CheeseSnack"
+    },
+    [],
+    0
+   ],
+   [
+    7,
+    {
+     "tray": [
+      "Snack",
+      "CheeseSnack",
+      "Snack"
+     ],
+     "total": 35,
+     "snack": "Snack"
+    },
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "tray": [
+      "Snack",
+      "CheeseSnack",
+      "Snack"
+     ],
+     "total": 35,
+     "snack": "Snack"
+    },
+    [
+     "Snack_price()"
+    ],
+    0
+   ],
+   [
+    6,
+    {
+     "tray": [
+      "Snack",
+      "CheeseSnack",
+      "Snack"
+     ],
+     "total": 45,
+     "snack": "Snack"
+    },
+    [],
+    0
+   ],
+   [
+    8,
+    {
+     "tray": [
+      "Snack",
+      "CheeseSnack",
+      "Snack"
+     ],
+     "total": 45,
+     "snack": "Snack"
+    },
+    [],
+    0
+   ],
+   [
+    -1,
+    {
+     "tray": [
+      "Snack",
+      "CheeseSnack",
+      "Snack"
+     ],
+     "total": 45,
+     "snack": "Snack"
+    },
+    [],
+    3
+   ]
+  ],
+  "printed": "45\n"
+ },
+ "problems": [
+  {
+   "slug": "student-is-a-person",
+   "level": "easy",
+   "name": "A student is a person",
+   "teaches": "With `extends` a class gets the fields and methods of another one.",
+   "story": "The class `Person` has the field `name` and the method `sayHello()`. Write the class `Student`. It gets everything from `Person`, and it also has a field `school` and a method `saySchool()`. This method prints `I go to ` and then the school. `main` fills both fields and calls both methods.",
+   "because": "The first line comes from the method of `Person`, the second from the new method of `Student`.",
+   "think": "Which parts do you get for free, and which two parts do you have to write?",
+   "hints": [
+    "The first line is `class Student extends Person {`.",
+    "Don't write `name` or `sayHello` again. They come from `Person`.",
+    "Inside you need `String school;` and a method `void saySchool()` that prints `\"I go to \" + school`."
+   ],
+   "plan": [
+    "Write a class that extends `Person`.",
+    "Add the field `school`.",
+    "Add the method `saySchool`."
+   ],
+   "why": "A student is a person, so `sayHello` works for a student without one more line of code.",
+   "tests": [
+    [
+     "Asha\nCity School",
+     "Hello, I am Asha\nI go to City School"
+    ],
+    [
+     "Ravi Kumar\nHill College",
+     "Hello, I am Ravi Kumar\nI go to Hill College"
+    ],
+    [
+     "Jo\nABC",
+     "Hello, I am Jo\nI go to ABC"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Person {\n    String name;\n\n    void sayHello() {\n        System.out.println(\"Hello, I am \" + name);\n    }\n}\n\nclass Student extends Person {\n    String school;\n\n    void saySchool() {\n        System.out.println(\"I go to \" + school);\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        Student student = new Student();\n        student.name = in.nextLine();\n        student.school = in.nextLine();\n        student.sayHello();\n        student.saySchool();\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Person {\n    String name;\n\n    void sayHello() {\n        System.out.println(\"Hello, I am \" + name);\n    }\n}\n\n// Write your code here\n\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        Student student = new Student();\n        student.name = in.nextLine();\n        student.school = in.nextLine();\n        student.sayHello();\n        student.saySchool();\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "The name is `null` in the greeting. You wrote a second field `name` in `Student`, but `Person` uses its own. Leave it out.",
+     [
+      "Hello, I am null\nI go to City School",
+      "Hello, I am null\nI go to Hill College",
+      "Hello, I am null\nI go to ABC"
+     ]
+    ],
+    [
+     "The word school stands inside the quotes, so it is only text. Use the field outside of the quotes.",
+     [
+      "Hello, I am Asha\nI go to school",
+      "Hello, I am Ravi Kumar\nI go to school",
+      "Hello, I am Jo\nI go to school"
+     ]
+    ],
+    [
+     "You printed the name of the person in the second line. It asks for the school.",
+     [
+      "Hello, I am Asha\nI go to Asha",
+      "Hello, I am Ravi Kumar\nI go to Ravi Kumar",
+      "Hello, I am Jo\nI go to Jo"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "train-ticket",
+   "level": "easy",
+   "name": "A train ticket has a seat",
+   "teaches": "The child's constructor calls the parent's constructor with `super(...)`.",
+   "story": "Every `Ticket` has a town and a price, and its constructor fills both. A `TrainTicket` is a ticket that also has a seat. The first line of `TrainTicket` and its field are given. Write its constructor. It gets the town, the price and the seat, in this order. Let the parent store the first two, and store the seat yourself.",
+   "because": "The parent stores Pune and 120. The child stores B7. `main` prints all three.",
+   "think": "The parent already knows how to store a town and a price. How do you ask it to do that?",
+   "hints": [
+    "The constructor begins with `TrainTicket(String town, int price, String seat) {`.",
+    "Its first line calls the parent: `super(town, price);`.",
+    "After that comes `this.seat = seat;`."
+   ],
+   "plan": [
+    "Write the constructor with three parameters.",
+    "Give town and price to the parent with `super`.",
+    "Store the seat in the new field."
+   ],
+   "why": "Each class fills its own fields. If `Ticket` later checks the price, train tickets get the same check for free.",
+   "tests": [
+    [
+     "Pune\n120\nB7",
+     "Pune, 120 rupees, seat B7"
+    ],
+    [
+     "Delhi\n900\nA1",
+     "Delhi, 900 rupees, seat A1"
+    ],
+    [
+     "Goa\n0\nC33",
+     "Goa, 0 rupees, seat C33"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Ticket {\n    String town;\n    int price;\n\n    Ticket(String town, int price) {\n        this.town = town;\n        this.price = price;\n    }\n}\n\nclass TrainTicket extends Ticket {\n    String seat;\n\n    TrainTicket(String town, int price, String seat) {\n        super(town, price);\n        this.seat = seat;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        TrainTicket ticket = new TrainTicket(in.next(), in.nextInt(), in.next());\n        System.out.println(ticket.town + \", \" + ticket.price + \" rupees, seat \" + ticket.seat);\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Ticket {\n    String town;\n    int price;\n\n    Ticket(String town, int price) {\n        this.town = town;\n        this.price = price;\n    }\n}\n\nclass TrainTicket extends Ticket {\n    String seat;\n\n    // Write your code here\n\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        TrainTicket ticket = new TrainTicket(in.next(), in.nextInt(), in.next());\n        System.out.println(ticket.town + \", \" + ticket.price + \" rupees, seat \" + ticket.seat);\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "The seat is `null`. Without `this.` you copy the parameter to itself and the field stays empty.",
+     [
+      "Pune, 120 rupees, seat null",
+      "Delhi, 900 rupees, seat null",
+      "Goa, 0 rupees, seat null"
+     ]
+    ],
+    [
+     "The seat stands where the town should be. The parent wants the town first and then the price.",
+     [
+      "B7, 120 rupees, seat B7",
+      "A1, 900 rupees, seat A1",
+      "C33, 0 rupees, seat C33"
+     ]
+    ],
+    [
+     "The price is always 0. Give the parameter `price` to the parent.",
+     [
+      "Pune, 0 rupees, seat B7",
+      "Delhi, 0 rupees, seat A1",
+      "Goa, 0 rupees, seat C33"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "silent-phone",
+   "level": "easy",
+   "name": "The silent phone",
+   "teaches": "A child can replace a method of its parent.",
+   "story": "A normal `Phone` answers a call with the text `Tring! Asha is calling`. Write the class `SilentPhone`. It is a phone, but its method `ring(String caller)` returns `Bzzz! Asha is calling`. `main` reads the name of the caller and lets a normal phone ring and then a silent one.",
+   "because": "The first line comes from `Phone`. The second comes from your version in `SilentPhone`.",
+   "think": "How must your method look, so that Java uses it in place of the old one?",
+   "hints": [
+    "Begin with `class SilentPhone extends Phone {`.",
+    "The method needs the same first line as in the parent: `String ring(String caller) {`. Put `@Override` above it.",
+    "Return `\"Bzzz! \" + caller + \" is calling\"`."
+   ],
+   "plan": [
+    "Write a class that extends `Phone`.",
+    "Write `ring` again with the same name and the same parameter.",
+    "Return the new text."
+   ],
+   "why": "The child has a method with the same name and parameter, so Java takes that one for a silent phone. The normal phone did not change.",
+   "tests": [
+    [
+     "Asha",
+     "Tring! Asha is calling\nBzzz! Asha is calling"
+    ],
+    [
+     "Ravi",
+     "Tring! Ravi is calling\nBzzz! Ravi is calling"
+    ],
+    [
+     "Mother",
+     "Tring! Mother is calling\nBzzz! Mother is calling"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Phone {\n    String ring(String caller) {\n        return \"Tring! \" + caller + \" is calling\";\n    }\n}\n\nclass SilentPhone extends Phone {\n    @Override\n    String ring(String caller) {\n        return \"Bzzz! \" + caller + \" is calling\";\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String caller = in.next();\n        Phone normal = new Phone();\n        SilentPhone silent = new SilentPhone();\n        System.out.println(normal.ring(caller));\n        System.out.println(silent.ring(caller));\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Phone {\n    String ring(String caller) {\n        return \"Tring! \" + caller + \" is calling\";\n    }\n}\n\n// Write your code here\n\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String caller = in.next();\n        Phone normal = new Phone();\n        SilentPhone silent = new SilentPhone();\n        System.out.println(normal.ring(caller));\n        System.out.println(silent.ring(caller));\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "The silent phone still says Tring. Your method has another name, so it replaces nothing. It must be called `ring`.",
+     [
+      "Tring! Asha is calling\nTring! Asha is calling",
+      "Tring! Ravi is calling\nTring! Ravi is calling",
+      "Tring! Mother is calling\nTring! Mother is calling"
+     ]
+    ],
+    [
+     "The word caller stands inside the quotes. End the text, and join the variable with a plus sign.",
+     [
+      "Tring! Asha is calling\nBzzz! caller is calling",
+      "Tring! Ravi is calling\nBzzz! caller is calling",
+      "Tring! Mother is calling\nBzzz! caller is calling"
+     ]
+    ],
+    [
+     "A space is missing after `Bzzz!`. Write it inside the quotes.",
+     [
+      "Tring! Asha is calling\nBzzz!Asha is calling",
+      "Tring! Ravi is calling\nBzzz!Ravi is calling",
+      "Tring! Mother is calling\nBzzz!Mother is calling"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "gift-wrapping",
+   "level": "easy",
+   "name": "Packed as a gift",
+   "teaches": "`super.cost()` uses the parent's work, and the child adds something.",
+   "story": "An `Item` has a price and a count, and `cost()` returns what the customer pays. A `GiftItem` costs the same, plus 20 rupees for gift paper. The paper is paid once, not for each piece. Write the method `cost()` of `GiftItem`. Use the parent's `cost()` inside it. `main` prints both costs.",
+   "because": "2 pieces for 50 rupees cost 100. With the paper it is 100 + 20 = 120.",
+   "think": "The parent can already work out the normal cost. How do you call its version from the child?",
+   "hints": [
+    "The method has the same first line as in `Item`: `int cost() {`.",
+    "`super.cost()` gives you the normal cost.",
+    "Return `super.cost() + 20`."
+   ],
+   "plan": [
+    "Write `cost` in the child.",
+    "Ask the parent for its cost.",
+    "Add 20 and return it."
+   ],
+   "why": "The child does not repeat how a price is worked out. If the shop changes that rule in `Item`, gifts follow on their own.",
+   "tests": [
+    [
+     "50\n2",
+     "Normal: 100\nGift: 120"
+    ],
+    [
+     "15\n1",
+     "Normal: 15\nGift: 35"
+    ],
+    [
+     "0\n4",
+     "Normal: 0\nGift: 20"
+    ],
+    [
+     "99\n3",
+     "Normal: 297\nGift: 317"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Item {\n    int price;\n    int count;\n\n    Item(int price, int count) {\n        this.price = price;\n        this.count = count;\n    }\n\n    int cost() {\n        return price * count;\n    }\n}\n\nclass GiftItem extends Item {\n    GiftItem(int price, int count) {\n        super(price, count);\n    }\n\n    @Override\n    int cost() {\n        return super.cost() + 20;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int price = in.nextInt();\n        int count = in.nextInt();\n        Item normal = new Item(price, count);\n        GiftItem gift = new GiftItem(price, count);\n        System.out.println(\"Normal: \" + normal.cost());\n        System.out.println(\"Gift: \" + gift.cost());\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Item {\n    int price;\n    int count;\n\n    Item(int price, int count) {\n        this.price = price;\n        this.count = count;\n    }\n\n    int cost() {\n        return price * count;\n    }\n}\n\nclass GiftItem extends Item {\n    GiftItem(int price, int count) {\n        super(price, count);\n    }\n\n    // Write your code here\n\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int price = in.nextInt();\n        int count = in.nextInt();\n        Item normal = new Item(price, count);\n        GiftItem gift = new GiftItem(price, count);\n        System.out.println(\"Normal: \" + normal.cost());\n        System.out.println(\"Gift: \" + gift.cost());\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "You forgot the count. The price is for one piece. Let the parent work out the whole cost.",
+     [
+      "Normal: 100\nGift: 70",
+      "Normal: 15\nGift: 35",
+      "Normal: 0\nGift: 20",
+      "Normal: 297\nGift: 119"
+     ]
+    ],
+    [
+     "Only the paper is paid. Ask the parent for the cost of the things and add the 20 to it.",
+     [
+      "Normal: 100\nGift: 20",
+      "Normal: 15\nGift: 20",
+      "Normal: 0\nGift: 20",
+      "Normal: 297\nGift: 20"
+     ]
+    ],
+    [
+     "Each piece got its own paper. The 20 rupees are added once, after the multiplication.",
+     [
+      "Normal: 100\nGift: 140",
+      "Normal: 15\nGift: 35",
+      "Normal: 0\nGift: 80",
+      "Normal: 297\nGift: 357"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "book-a-ride",
+   "level": "easy",
+   "name": "Book a ride",
+   "teaches": "A variable of the parent type can hold any child.",
+   "story": "Three kinds of ride are given: `Auto`, `Cab` and `Bike`. Each one extends `Ride` and has its own `fare(int km)`. The input has the word `auto`, `cab` or `bike` and then the kilometres. Put the right object into the variable `ride`. Then print its fare with one single line that works for all three.",
+   "because": "An auto costs 15 rupees for each km, and 10 * 15 is 150.",
+   "think": "The type of the variable is `Ride`. Which object should be inside it for each word?",
+   "hints": [
+    "Compare text with `kind.equals(\"auto\")`.",
+    "In each branch make another object: `ride = new Auto();` or `ride = new Cab();` or `ride = new Bike();`.",
+    "After the branches one line is enough: `System.out.println(ride.fare(km));`."
+   ],
+   "plan": [
+    "If the word is `auto`, make an `Auto`.",
+    "Else if it is `cab`, make a `Cab`.",
+    "Else make a `Bike`.",
+    "Print the fare of `ride`."
+   ],
+   "why": "The variable says only that it is some ride. When `fare` is called, Java looks at the real object inside and runs its version.",
+   "tests": [
+    [
+     "auto\n10",
+     "150"
+    ],
+    [
+     "cab\n10",
+     "170"
+    ],
+    [
+     "bike\n3",
+     "24"
+    ],
+    [
+     "auto\n1",
+     "15"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Ride {\n    int fare(int km) {\n        return 0;\n    }\n}\n\nclass Auto extends Ride {\n    @Override\n    int fare(int km) {\n        return 15 * km;\n    }\n}\n\nclass Cab extends Ride {\n    @Override\n    int fare(int km) {\n        return 50 + 12 * km;\n    }\n}\n\nclass Bike extends Ride {\n    @Override\n    int fare(int km) {\n        return 8 * km;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String kind = in.next();\n        int km = in.nextInt();\n        Ride ride;\n        if (kind.equals(\"auto\")) {\n            ride = new Auto();\n        } else if (kind.equals(\"cab\")) {\n            ride = new Cab();\n        } else {\n            ride = new Bike();\n        }\n        System.out.println(ride.fare(km));\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Ride {\n    int fare(int km) {\n        return 0;\n    }\n}\n\nclass Auto extends Ride {\n    @Override\n    int fare(int km) {\n        return 15 * km;\n    }\n}\n\nclass Cab extends Ride {\n    @Override\n    int fare(int km) {\n        return 50 + 12 * km;\n    }\n}\n\nclass Bike extends Ride {\n    @Override\n    int fare(int km) {\n        return 8 * km;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String kind = in.next();\n        int km = in.nextInt();\n        Ride ride;\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "An auto gets the price of a bike. `==` does not compare the letters of a text. Use `equals`.",
+     [
+      "80",
+      "170",
+      "24",
+      "8"
+     ]
+    ],
+    [
+     "A cab costs 0 in your program. You made a plain `Ride`, which has no real price. Make a `Cab`.",
+     [
+      "150",
+      "0",
+      "24",
+      "15"
+     ]
+    ],
+    [
+     "A bike ride has the price of an auto. Check which object you make in the last branch.",
+     [
+      "150",
+      "170",
+      "45",
+      "15"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "pay-day",
+   "level": "medium",
+   "name": "Pay day",
+   "teaches": "One loop over parent objects, and each child does the work in its own way.",
+   "story": "A shop has two kinds of workers. A `MonthlyWorker` has a fixed `salary` and gets exactly that. A `DailyWorker` has the fields `perDay` and `days` and gets the money per day times the days. The fields and constructors are given. Write the method `pay()` in both classes. Then walk through the array `workers`, print each name with the pay, and print the total at the end.",
+   "because": "Ravi gets 400 * 20 = 8000, Meena gets 500 * 3 = 1500. Together with the 9000 of Asha it is 18500.",
+   "think": "Does your loop need to ask what kind of worker it has?",
+   "hints": [
+    "Both methods are called `int pay()`, like the one in `Worker`.",
+    "The monthly version returns `salary`, the daily one returns `perDay * days`.",
+    "In the loop use `worker.pay()` for the line and also for `total += worker.pay();`."
+   ],
+   "plan": [
+    "Write `pay` in `MonthlyWorker`.",
+    "Write `pay` in `DailyWorker`.",
+    "Walk through the array, print the name and pay of each worker, and add it up.",
+    "Print the total."
+   ],
+   "why": "The loop has no question about the kind. Each object knows how it is paid. If a third kind of worker comes, the loop stays the same.",
+   "tests": [
+    [
+     "3\nmonthly Asha 9000\ndaily Ravi 400 20\ndaily Meena 500 3",
+     "Asha 9000\nRavi 8000\nMeena 1500\nTotal: 18500"
+    ],
+    [
+     "1\ndaily Dev 600 0",
+     "Dev 0\nTotal: 0"
+    ],
+    [
+     "2\nmonthly Anu 12000\nmonthly Bina 100",
+     "Anu 12000\nBina 100\nTotal: 12100"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Worker {\n    String name;\n\n    Worker(String name) {\n        this.name = name;\n    }\n\n    int pay() {\n        return 0;\n    }\n}\n\nclass MonthlyWorker extends Worker {\n    int salary;\n\n    MonthlyWorker(String name, int salary) {\n        super(name);\n        this.salary = salary;\n    }\n\n    @Override\n    int pay() {\n        return salary;\n    }\n}\n\nclass DailyWorker extends Worker {\n    int perDay;\n    int days;\n\n    DailyWorker(String name, int perDay, int days) {\n        super(name);\n        this.perDay = perDay;\n        this.days = days;\n    }\n\n    @Override\n    int pay() {\n        return perDay * days;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        Worker[] workers = new Worker[n];\n        for (int i = 0; i < n; i++) {\n            if (in.next().equals(\"monthly\")) {\n                workers[i] = new MonthlyWorker(in.next(), in.nextInt());\n            } else {\n                workers[i] = new DailyWorker(in.next(), in.nextInt(), in.nextInt());\n            }\n        }\n        int total = 0;\n        for (Worker worker : workers) {\n            System.out.println(worker.name + \" \" + worker.pay());\n            total += worker.pay();\n        }\n        System.out.println(\"Total: \" + total);\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Worker {\n    String name;\n\n    Worker(String name) {\n        this.name = name;\n    }\n\n    int pay() {\n        return 0;\n    }\n}\n\nclass MonthlyWorker extends Worker {\n    int salary;\n\n    MonthlyWorker(String name, int salary) {\n        super(name);\n        this.salary = salary;\n    }\n\n    // Write your code here\n\n}\n\nclass DailyWorker extends Worker {\n    int perDay;\n    int days;\n\n    DailyWorker(String name, int perDay, int days) {\n        super(name);\n        this.perDay = perDay;\n        this.days = days;\n    }\n\n    // Write your code here\n\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        Worker[] workers = new Worker[n];\n        for (int i = 0; i < n; i++) {\n            if (in.next().equals(\"monthly\")) {\n                workers[i] = new MonthlyWorker(in.next(), in.nextInt());\n            } else {\n                workers[i] = new DailyWorker(in.next(), in.nextInt(), in.nextInt());\n            }\n        }\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "Daily workers get too little. They get the money again for each day, so multiply.",
+     [
+      "Asha 9000\nRavi 420\nMeena 503\nTotal: 9923",
+      "Dev 600\nTotal: 600",
+      "Anu 12000\nBina 100\nTotal: 12100"
+     ]
+    ],
+    [
+     "The total shows only the last worker. Add each pay to what you already have.",
+     [
+      "Asha 9000\nRavi 8000\nMeena 1500\nTotal: 1500",
+      "Dev 0\nTotal: 0",
+      "Anu 12000\nBina 100\nTotal: 100"
+     ]
+    ],
+    [
+     "Monthly workers get 0. The loop calls `pay`, and your method has another name, so the version of `Worker` runs.",
+     [
+      "Asha 0\nRavi 8000\nMeena 1500\nTotal: 9500",
+      "Dev 0\nTotal: 0",
+      "Anu 0\nBina 0\nTotal: 0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "seeds-for-fields",
+   "level": "medium",
+   "name": "Seeds for the fields",
+   "teaches": "An abstract parent shares code and leaves one method open for its children.",
+   "story": "A farmer needs seeds for 3 rupees per square metre. Write the abstract class `Field`. It has an abstract method `area()` and a normal method `seedCost()`, which returns the area times 3. Then write two children: `SquareField` gets one side, `RectangleField` gets length and width. They only say how big their area is. `main` reads `n` fields and prints the area and the seed cost of each.",
+   "because": "The square has 5 * 5 = 25 square metres, and 25 * 3 is 75. The rectangle has 4 * 6 = 24, and 24 * 3 is 72.",
+   "think": "Which method is the same for all fields, and which one depends on the shape?",
+   "hints": [
+    "The parent begins with `abstract class Field {` and has the line `abstract int area();` without a body.",
+    "`seedCost` can call `area()` although the parent doesn't know it yet: `return area() * 3;`.",
+    "Each child needs its fields, a constructor and its own `area`, for example `return side * side;`."
+   ],
+   "plan": [
+    "Write the abstract class with the open method `area`.",
+    "Write `seedCost` in the parent with the help of `area`.",
+    "Write `SquareField` with one side.",
+    "Write `RectangleField` with length and width."
+   ],
+   "why": "`seedCost` is written once. When it calls `area()`, Java runs the version of the real field. The abstract line makes sure that no child forgets it.",
+   "tests": [
+    [
+     "2\nsquare 5\nrectangle 4 6",
+     "25 75\n24 72"
+    ],
+    [
+     "1\nrectangle 10 1",
+     "10 30"
+    ],
+    [
+     "3\nsquare 1\nsquare 20\nrectangle 7 9",
+     "1 3\n400 1200\n63 189"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nabstract class Field {\n    abstract int area();\n\n    int seedCost() {\n        return area() * 3;\n    }\n}\n\nclass SquareField extends Field {\n    private int side;\n\n    SquareField(int side) {\n        this.side = side;\n    }\n\n    @Override\n    int area() {\n        return side * side;\n    }\n}\n\nclass RectangleField extends Field {\n    private int length;\n    private int width;\n\n    RectangleField(int length, int width) {\n        this.length = length;\n        this.width = width;\n    }\n\n    @Override\n    int area() {\n        return length * width;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            Field field;\n            if (in.next().equals(\"square\")) {\n                field = new SquareField(in.nextInt());\n            } else {\n                field = new RectangleField(in.nextInt(), in.nextInt());\n            }\n            System.out.println(field.area() + \" \" + field.seedCost());\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\n// Write your code here\n\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            Field field;\n            if (in.next().equals(\"square\")) {\n                field = new SquareField(in.nextInt());\n            } else {\n                field = new RectangleField(in.nextInt(), in.nextInt());\n            }\n            System.out.println(field.area() + \" \" + field.seedCost());\n        }\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "You worked out the way around the square. The area is side times side.",
+     [
+      "20 60\n24 72",
+      "10 30",
+      "4 12\n80 240\n63 189"
+     ]
+    ],
+    [
+     "The cost is only 3 more than the area. Each square metre costs 3 rupees, so multiply.",
+     [
+      "25 28\n24 27",
+      "10 13",
+      "1 4\n400 403\n63 66"
+     ]
+    ],
+    [
+     "You added the two sides of the rectangle. The area is length times width.",
+     [
+      "25 75\n10 30",
+      "11 33",
+      "1 3\n400 1200\n16 48"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "festival-discount",
+   "level": "medium",
+   "name": "Festival discount",
+   "teaches": "An interface says what an object can do, and each class does it in its own way.",
+   "story": "A shop has two kinds of discount. Write the interface `Discount` with the method `int apply(int price)`, which returns the new price. Two classes implement it. `FlatOff` gets an amount in rupees and takes it away, but no price goes below 0. `PercentOff` gets a percent. Its discount is `price * percent / 100`, without the rest. `main` reads the kind, its value and `n` prices, and prints each new price.",
+   "because": "200 - 30 is 170 and 50 - 30 is 20. 20 - 30 would be below 0, so the price is 0.",
+   "think": "`main` doesn't know which discount it has. What is the only thing it must know?",
+   "hints": [
+    "The interface has one line inside: `int apply(int price);`.",
+    "Write `class FlatOff implements Discount {`. Its method needs `public int apply(int price)`.",
+    "`PercentOff` returns `price - price * percent / 100`. `FlatOff` works out `price - amount` and returns 0 if that is below 0."
+   ],
+   "plan": [
+    "Write the interface with one method.",
+    "Write `FlatOff` with a field, a constructor and `apply`.",
+    "In it, check that the new price is not below 0.",
+    "Write `PercentOff` in the same way with its own rule."
+   ],
+   "why": "`main` holds a `Discount` and calls `apply`. It works for both classes, because both keep the promise of the interface.",
+   "tests": [
+    [
+     "flat 30\n3\n200 50 20",
+     "170\n20\n0"
+    ],
+    [
+     "percent 10\n3\n200 50 5",
+     "180\n45\n5"
+    ],
+    [
+     "percent 50\n2\n99 1",
+     "50\n1"
+    ],
+    [
+     "flat 0\n1\n75",
+     "75"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\ninterface Discount {\n    int apply(int price);\n}\n\nclass FlatOff implements Discount {\n    private int amount;\n\n    FlatOff(int amount) {\n        this.amount = amount;\n    }\n\n    @Override\n    public int apply(int price) {\n        if (amount > price) {\n            return 0;\n        }\n        return price - amount;\n    }\n}\n\nclass PercentOff implements Discount {\n    private int percent;\n\n    PercentOff(int percent) {\n        this.percent = percent;\n    }\n\n    @Override\n    public int apply(int price) {\n        return price - price * percent / 100;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String kind = in.next();\n        int value = in.nextInt();\n        Discount discount;\n        if (kind.equals(\"flat\")) {\n            discount = new FlatOff(value);\n        } else {\n            discount = new PercentOff(value);\n        }\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            System.out.println(discount.apply(in.nextInt()));\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\n// Write your code here\n\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String kind = in.next();\n        int value = in.nextInt();\n        Discount discount;\n        if (kind.equals(\"flat\")) {\n            discount = new FlatOff(value);\n        } else {\n            discount = new PercentOff(value);\n        }\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            System.out.println(discount.apply(in.nextInt()));\n        }\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "A small price stays as it was. If the discount is bigger than the price, the customer pays 0.",
+     [
+      "170\n20\n20",
+      "180\n45\n5",
+      "50\n1",
+      "75"
+     ]
+    ],
+    [
+     "You return the discount and not the new price. Take it away from the old price.",
+     [
+      "170\n20\n0",
+      "20\n5\n0",
+      "49\n0",
+      "75"
+     ]
+    ],
+    [
+     "You took the percent away like rupees. 10 percent of 200 is 20, not 10.",
+     [
+      "170\n20\n0",
+      "190\n40\n-5",
+      "49\n-49",
+      "75"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "charging-station",
+   "level": "medium",
+   "name": "Who needs charging?",
+   "teaches": "`instanceof` asks what kind of object is really inside.",
+   "story": "The array `vehicles` holds all vehicles in a parking place. Some are an `ElectricVehicle`, which has one more field, `battery`, in percent. A normal `Vehicle` has only a `number`. Walk through the array. For each electric vehicle with less than 50 percent print `Charge` and its number. At the end print how many electric vehicles there are in total.",
+   "because": "KA02 has 35 and KA04 has 10, so they need charging. KA03 has enough, but it is electric too, so the count is 3.",
+   "think": "A petrol vehicle has no battery. What must you ask before you read the battery?",
+   "hints": [
+    "Ask `if (vehicle instanceof ElectricVehicle)`.",
+    "Inside, change the type: `ElectricVehicle electric = (ElectricVehicle) vehicle;`. Now you can use `electric.battery`.",
+    "Count every electric vehicle first. Then ask in a second `if` whether its battery is below 50."
+   ],
+   "plan": [
+    "Start a counter at 0.",
+    "For each vehicle, ask if it is electric.",
+    "If yes, count it and look at its battery.",
+    "If the battery is below 50, print the line.",
+    "Print the counter."
+   ],
+   "why": "The type of the variable is `Vehicle`, so Java doesn't let you read a battery. After the check with `instanceof` you can safely treat the object as electric.",
+   "tests": [
+    [
+     "4\npetrol KA01\nelectric KA02 35\nelectric KA03 80\nelectric KA04 10",
+     "Charge KA02\nCharge KA04\nElectric: 3"
+    ],
+    [
+     "2\npetrol DL11\npetrol DL12",
+     "Electric: 0"
+    ],
+    [
+     "2\nelectric MH05 50\npetrol MH06",
+     "Electric: 1"
+    ],
+    [
+     "1\nelectric TN09 49",
+     "Charge TN09\nElectric: 1"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Vehicle {\n    String number;\n\n    Vehicle(String number) {\n        this.number = number;\n    }\n}\n\nclass ElectricVehicle extends Vehicle {\n    int battery;\n\n    ElectricVehicle(String number, int battery) {\n        super(number);\n        this.battery = battery;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        Vehicle[] vehicles = new Vehicle[n];\n        for (int i = 0; i < n; i++) {\n            if (in.next().equals(\"electric\")) {\n                vehicles[i] = new ElectricVehicle(in.next(), in.nextInt());\n            } else {\n                vehicles[i] = new Vehicle(in.next());\n            }\n        }\n        int electricCount = 0;\n        for (Vehicle vehicle : vehicles) {\n            if (vehicle instanceof ElectricVehicle) {\n                ElectricVehicle electric = (ElectricVehicle) vehicle;\n                electricCount++;\n                if (electric.battery < 50) {\n                    System.out.println(\"Charge \" + electric.number);\n                }\n            }\n        }\n        System.out.println(\"Electric: \" + electricCount);\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Vehicle {\n    String number;\n\n    Vehicle(String number) {\n        this.number = number;\n    }\n}\n\nclass ElectricVehicle extends Vehicle {\n    int battery;\n\n    ElectricVehicle(String number, int battery) {\n        super(number);\n        this.battery = battery;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        Vehicle[] vehicles = new Vehicle[n];\n        for (int i = 0; i < n; i++) {\n            if (in.next().equals(\"electric\")) {\n                vehicles[i] = new ElectricVehicle(in.next(), in.nextInt());\n            } else {\n                vehicles[i] = new Vehicle(in.next());\n            }\n        }\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "A vehicle with exactly 50 percent is charged too. The story says less than 50.",
+     [
+      "Charge KA02\nCharge KA04\nElectric: 3",
+      "Electric: 0",
+      "Charge MH05\nElectric: 1",
+      "Charge TN09\nElectric: 1"
+     ]
+    ],
+    [
+     "You charge the full ones. Turn the sign around.",
+     [
+      "Charge KA03\nElectric: 3",
+      "Electric: 0",
+      "Electric: 1",
+      "Electric: 1"
+     ]
+    ],
+    [
+     "You counted all vehicles. Only those that passed the `instanceof` question belong in the count.",
+     [
+      "Charge KA02\nCharge KA04\nElectric: 4",
+      "Electric: 2",
+      "Electric: 2",
+      "Charge TN09\nElectric: 1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "school-badges",
+   "level": "medium",
+   "name": "School badges",
+   "teaches": "A child can have a child of its own, and each level adds its part.",
+   "story": "The badge of a `Person` shows only the name. A `Student` is a person with a class number, a monitor is a student with a job. Write the classes `Student(name, grade)` and `Monitor(name, grade, job)`. Each has its own `toString()`, which takes the text of its parent and adds one part. The badges look like `Meena`, `Meena, class 9` and `Meena, class 9, monitor for chalk`. `main` reads `n` people and prints their badges.",
+   "because": "Ravi is a student, so his class is added to the name. Meena gets the class and then her job.",
+   "think": "The text of a monitor begins exactly like the text of a student. Who can make this part for you?",
+   "hints": [
+    "`Student` extends `Person`, and `Monitor` extends `Student`.",
+    "The constructor of `Monitor` begins with `super(name, grade);`.",
+    "In `Student` return `super.toString() + \", class \" + grade`. In `Monitor` return `super.toString() + \", monitor for \" + job`."
+   ],
+   "plan": [
+    "Write `Student` as a child of `Person` with the field `grade`.",
+    "Its `toString` adds the class to the parent's text.",
+    "Write `Monitor` as a child of `Student` with the field `job`.",
+    "Its `toString` adds the job to the parent's text."
+   ],
+   "why": "`super.toString()` goes up one level each time. `Monitor` asks `Student`, and `Student` asks `Person`. So no part of the text is written twice.",
+   "tests": [
+    [
+     "3\nperson Asha\nstudent Ravi 8\nmonitor Meena 9 chalk",
+     "Asha\nRavi, class 8\nMeena, class 9, monitor for chalk"
+    ],
+    [
+     "1\nmonitor Dev 12 keys",
+     "Dev, class 12, monitor for keys"
+    ],
+    [
+     "2\nstudent Anu 1\nperson Bina",
+     "Anu, class 1\nBina"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Person {\n    String name;\n\n    Person(String name) {\n        this.name = name;\n    }\n\n    @Override\n    public String toString() {\n        return name;\n    }\n}\n\nclass Student extends Person {\n    int grade;\n\n    Student(String name, int grade) {\n        super(name);\n        this.grade = grade;\n    }\n\n    @Override\n    public String toString() {\n        return super.toString() + \", class \" + grade;\n    }\n}\n\nclass Monitor extends Student {\n    String job;\n\n    Monitor(String name, int grade, String job) {\n        super(name, grade);\n        this.job = job;\n    }\n\n    @Override\n    public String toString() {\n        return super.toString() + \", monitor for \" + job;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            String kind = in.next();\n            Person person;\n            if (kind.equals(\"person\")) {\n                person = new Person(in.next());\n            } else if (kind.equals(\"student\")) {\n                person = new Student(in.next(), in.nextInt());\n            } else {\n                person = new Monitor(in.next(), in.nextInt(), in.next());\n            }\n            System.out.println(person);\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Person {\n    String name;\n\n    Person(String name) {\n        this.name = name;\n    }\n\n    @Override\n    public String toString() {\n        return name;\n    }\n}\n\n// Write your code here\n\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            String kind = in.next();\n            Person person;\n            if (kind.equals(\"person\")) {\n                person = new Person(in.next());\n            } else if (kind.equals(\"student\")) {\n                person = new Student(in.next(), in.nextInt());\n            } else {\n                person = new Monitor(in.next(), in.nextInt(), in.next());\n            }\n            System.out.println(person);\n        }\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "The monitor lost the class number. Begin with the whole text of the parent, not only with the name.",
+     [
+      "Asha\nRavi, class 8\nMeena, monitor for chalk",
+      "Dev, monitor for keys",
+      "Anu, class 1\nBina"
+     ]
+    ],
+    [
+     "The class is always 0. The field was never filled, because `this.` is missing.",
+     [
+      "Asha\nRavi, class 0\nMeena, class 0, monitor for chalk",
+      "Dev, class 0, monitor for keys",
+      "Anu, class 0\nBina"
+     ]
+    ],
+    [
+     "The word grade stands inside the quotes. Close the text before it and join the field.",
+     [
+      "Asha\nRavi, class grade\nMeena, class grade, monitor for chalk",
+      "Dev, class grade, monitor for keys",
+      "Anu, class grade\nBina"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "cricket-ranking",
+   "level": "hard",
+   "name": "Cricket ranking",
+   "teaches": "With the interface `Comparable` your own objects can be sorted.",
+   "story": "`Arrays.sort(players)` can sort players only if `Player` implements Java's own interface `Comparable<Player>`. It has one method, `public int compareTo(Player other)`. Return a number below 0 if this player comes first, above 0 if the other one comes first. More runs come first. With equal runs, fewer balls come first. If the balls are equal too, sort by name from A to Z. Write this method. No two names are the same.",
+   "because": "Meena has the most runs. Ravi and Asha both have 45, but Ravi needed only 25 balls and Asha 30.",
+   "think": "You compare two players by hand. What do you look at first, and when do you look at the next thing?",
+   "hints": [
+    "If the runs are different, they decide alone. The same is true for the balls after that.",
+    "For big numbers first return `other.runs - runs`. For small numbers first return `balls - other.balls`.",
+    "Text already has its own `compareTo`. The last line is `return name.compareTo(other.name);`."
+   ],
+   "plan": [
+    "If the runs differ, return a number that puts more runs first.",
+    "If the balls differ, return a number that puts fewer balls first.",
+    "Else compare the names."
+   ],
+   "why": "`Arrays.sort` knows how to move things, but not what comes first. It asks your method about two players again and again until all are in order.",
+   "tests": [
+    [
+     "3\nAsha 45 30\nMeena 60 41\nRavi 45 25",
+     "1. Meena 60\n2. Ravi 45\n3. Asha 45"
+    ],
+    [
+     "3\nRavi 10 9\nAnu 10 9\nDev 10 9",
+     "1. Anu 10\n2. Dev 10\n3. Ravi 10"
+    ],
+    [
+     "1\nIrfan 0 1",
+     "1. Irfan 0"
+    ],
+    [
+     "4\nAnu 5 6\nBina 50 40\nChetan 7 3\nDev 50 39",
+     "1. Dev 50\n2. Bina 50\n3. Chetan 7\n4. Anu 5"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Arrays;\nimport java.util.Scanner;\n\nclass Player implements Comparable<Player> {\n    String name;\n    int runs;\n    int balls;\n\n    Player(String name, int runs, int balls) {\n        this.name = name;\n        this.runs = runs;\n        this.balls = balls;\n    }\n\n    @Override\n    public int compareTo(Player other) {\n        if (runs != other.runs) {\n            return other.runs - runs;\n        }\n        if (balls != other.balls) {\n            return balls - other.balls;\n        }\n        return name.compareTo(other.name);\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        Player[] players = new Player[n];\n        for (int i = 0; i < n; i++) {\n            players[i] = new Player(in.next(), in.nextInt(), in.nextInt());\n        }\n        Arrays.sort(players);\n        for (int i = 0; i < n; i++) {\n            System.out.println((i + 1) + \". \" + players[i].name + \" \" + players[i].runs);\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Arrays;\nimport java.util.Scanner;\n\nclass Player implements Comparable<Player> {\n    String name;\n    int runs;\n    int balls;\n\n    Player(String name, int runs, int balls) {\n        this.name = name;\n        this.runs = runs;\n        this.balls = balls;\n    }\n\n    // Write your code here\n\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        Player[] players = new Player[n];\n        for (int i = 0; i < n; i++) {\n            players[i] = new Player(in.next(), in.nextInt(), in.nextInt());\n        }\n        Arrays.sort(players);\n        for (int i = 0; i < n; i++) {\n            System.out.println((i + 1) + \". \" + players[i].name + \" \" + players[i].runs);\n        }\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "The fewest runs come first. Swap the two numbers to turn the order around.",
+     [
+      "1. Ravi 45\n2. Asha 45\n3. Meena 60",
+      "1. Anu 10\n2. Dev 10\n3. Ravi 10",
+      "1. Irfan 0",
+      "1. Anu 5\n2. Chetan 7\n3. Dev 50\n4. Bina 50"
+     ]
+    ],
+    [
+     "With equal runs the player with more balls comes first. Fewer balls are better.",
+     [
+      "1. Meena 60\n2. Asha 45\n3. Ravi 45",
+      "1. Anu 10\n2. Dev 10\n3. Ravi 10",
+      "1. Irfan 0",
+      "1. Bina 50\n2. Dev 50\n3. Chetan 7\n4. Anu 5"
+     ]
+    ],
+    [
+     "If runs and balls are equal, the players stay in the order of the input. Compare their names at the end.",
+     [
+      "1. Meena 60\n2. Ravi 45\n3. Asha 45",
+      "1. Ravi 10\n2. Anu 10\n3. Dev 10",
+      "1. Irfan 0",
+      "1. Dev 50\n2. Bina 50\n3. Chetan 7\n4. Anu 5"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "fan-and-lamp",
+   "level": "hard",
+   "name": "The fan and the lamp",
+   "teaches": "A class can implement two interfaces at the same time.",
+   "story": "The interfaces `Switch` and `Dimmer` are given. Write the class `Fan`, which is only a `Switch`, and the class `Lamp`, which is both. Both start switched off. `press()` turns on to off and off to on. The lamp starts with level 100. `setLevel(0)` switches it off and it keeps its old level. Any other level is stored and switches the lamp on. `toString()` returns `Fan on`, `Fan off`, `Lamp off`, or for a lamp that is on `Lamp on at 40`. `main` runs `n` commands and prints both devices.",
+   "because": "First both are on. Then the lamp goes to 40. The last command presses the fan again, so it is off.",
+   "think": "What does each device have to remember between two commands?",
+   "hints": [
+    "Both classes need `private boolean on = false;`. The lamp also needs `private int level = 100;`.",
+    "Turning around is short: `on = !on;`. The first line of the lamp is `class Lamp implements Switch, Dimmer {`.",
+    "In `setLevel`: if the new level is 0, set `on` to `false`. Else set `on` to `true` and store the new level."
+   ],
+   "plan": [
+    "Write `Fan` with `on`, `press` and `toString`.",
+    "Write `Lamp` with `on`, `level` and the same kind of `press`.",
+    "Write `setLevel` with its two cases.",
+    "Write `toString` of the lamp, which shows the level only if it is on."
+   ],
+   "why": "`press all` walks through an array of `Switch`. The fan and the lamp can both stand there, because both promised to have `press`. Only the lamp can be used as a `Dimmer`.",
+   "tests": [
+    [
+     "3\npress all\ndim 40\npress fan",
+     "Fan off\nLamp on at 40"
+    ],
+    [
+     "3\ndim 0\npress lamp\npress fan",
+     "Fan on\nLamp on at 100"
+    ],
+    [
+     "2\npress lamp\npress lamp",
+     "Fan off\nLamp off"
+    ],
+    [
+     "4\ndim 30\npress lamp\npress all\npress fan",
+     "Fan off\nLamp on at 30"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\ninterface Switch {\n    void press();\n}\n\ninterface Dimmer {\n    void setLevel(int newLevel);\n}\n\nclass Fan implements Switch {\n    private boolean on = false;\n\n    @Override\n    public void press() {\n        on = !on;\n    }\n\n    @Override\n    public String toString() {\n        if (on) {\n            return \"Fan on\";\n        }\n        return \"Fan off\";\n    }\n}\n\nclass Lamp implements Switch, Dimmer {\n    private boolean on = false;\n    private int level = 100;\n\n    @Override\n    public void press() {\n        on = !on;\n    }\n\n    @Override\n    public void setLevel(int newLevel) {\n        if (newLevel == 0) {\n            on = false;\n        } else {\n            on = true;\n            level = newLevel;\n        }\n    }\n\n    @Override\n    public String toString() {\n        if (on) {\n            return \"Lamp on at \" + level;\n        }\n        return \"Lamp off\";\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        Fan fan = new Fan();\n        Lamp lamp = new Lamp();\n        Switch[] switches = {fan, lamp};\n        Dimmer dimmer = lamp;\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            String command = in.next();\n            String word = in.next();\n            if (command.equals(\"dim\")) {\n                dimmer.setLevel(Integer.parseInt(word));\n            } else if (word.equals(\"fan\")) {\n                fan.press();\n            } else if (word.equals(\"lamp\")) {\n                lamp.press();\n            } else {\n                for (Switch one : switches) {\n                    one.press();\n                }\n            }\n        }\n        System.out.println(fan);\n        System.out.println(lamp);\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\ninterface Switch {\n    void press();\n}\n\ninterface Dimmer {\n    void setLevel(int newLevel);\n}\n\n// Write your code here\n\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        Fan fan = new Fan();\n        Lamp lamp = new Lamp();\n        Switch[] switches = {fan, lamp};\n        Dimmer dimmer = lamp;\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            String command = in.next();\n            String word = in.next();\n            if (command.equals(\"dim\")) {\n                dimmer.setLevel(Integer.parseInt(word));\n            } else if (word.equals(\"fan\")) {\n                fan.press();\n            } else if (word.equals(\"lamp\")) {\n                lamp.press();\n            } else {\n                for (Switch one : switches) {\n                    one.press();\n                }\n            }\n        }\n        System.out.println(fan);\n        System.out.println(lamp);\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "Choosing a level does not switch the lamp on in your program. Any level above 0 must also turn it on.",
+     [
+      "Fan off\nLamp on at 40",
+      "Fan on\nLamp on at 100",
+      "Fan off\nLamp off",
+      "Fan off\nLamp off"
+     ]
+    ],
+    [
+     "The lamp is on at 0. A number field starts at 0 if you don't give it a value. Start with 100.",
+     [
+      "Fan off\nLamp on at 40",
+      "Fan on\nLamp on at 0",
+      "Fan off\nLamp off",
+      "Fan off\nLamp on at 30"
+     ]
+    ],
+    [
+     "The lamp forgets the new level. The field stands on the left side, the new value on the right.",
+     [
+      "Fan off\nLamp on at 100",
+      "Fan on\nLamp on at 100",
+      "Fan off\nLamp off",
+      "Fan off\nLamp on at 100"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "how-low-can-it-go",
+   "level": "hard",
+   "name": "How low can it go?",
+   "teaches": "The parent holds the whole rule, and a child changes only one number in it.",
+   "story": "In a plain `Account` the balance can go down to 0. A `SavingsAccount` must keep at least 500. A `CreditAccount` has a limit: with a limit of 300 it can go down to -300. The method `lowest()` returns the lowest balance that is allowed. Write `withdraw(int amount)` once, in `Account`, with the help of `lowest()`. It returns `false` and changes nothing if the balance would go too low. Then write the two children. They only replace `lowest()`. `main` prints an answer for each amount and the balance at the end.",
+   "because": "1000 - 400 is 600, that is allowed. 600 - 200 would be 400, which is below 500. 600 - 100 is exactly 500.",
+   "think": "The three accounts work in the same way except for one number. Which number is it?",
+   "hints": [
+    "In `withdraw` look at the balance as it would be: `balance - amount`.",
+    "If `balance - amount < lowest()`, return `false`. Else take the money and return `true`.",
+    "`SavingsAccount` returns 500 from `lowest()`. `CreditAccount` stores the limit and returns `-limit`. Both constructors begin with `super(balance);`."
+   ],
+   "plan": [
+    "In `withdraw`, work out the balance after the payment.",
+    "Refuse if it is below `lowest()`, else store it.",
+    "Write `SavingsAccount` with its own `lowest`.",
+    "Write `CreditAccount` with a limit and its own `lowest`."
+   ],
+   "why": "`withdraw` stands in the parent, but its call of `lowest()` reaches the version of the real account. So the children change the rule without touching the code that moves money.",
+   "tests": [
+    [
+     "savings 1000\n3\n400 200 100",
+     "Paid 400\nRefused\nPaid 100\nBalance: 500"
+    ],
+    [
+     "credit 100 300\n3\n350 50 1",
+     "Paid 350\nPaid 50\nRefused\nBalance: -300"
+    ],
+    [
+     "plain 80\n2\n80 1",
+     "Paid 80\nRefused\nBalance: 0"
+    ],
+    [
+     "savings 300\n1\n10",
+     "Refused\nBalance: 300"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Account {\n    private int balance;\n\n    Account(int balance) {\n        this.balance = balance;\n    }\n\n    int getBalance() {\n        return balance;\n    }\n\n    int lowest() {\n        return 0;\n    }\n\n    boolean withdraw(int amount) {\n        if (balance - amount < lowest()) {\n            return false;\n        }\n        balance -= amount;\n        return true;\n    }\n}\n\nclass SavingsAccount extends Account {\n    SavingsAccount(int balance) {\n        super(balance);\n    }\n\n    @Override\n    int lowest() {\n        return 500;\n    }\n}\n\nclass CreditAccount extends Account {\n    private int limit;\n\n    CreditAccount(int balance, int limit) {\n        super(balance);\n        this.limit = limit;\n    }\n\n    @Override\n    int lowest() {\n        return -limit;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String kind = in.next();\n        int start = in.nextInt();\n        Account account;\n        if (kind.equals(\"savings\")) {\n            account = new SavingsAccount(start);\n        } else if (kind.equals(\"credit\")) {\n            account = new CreditAccount(start, in.nextInt());\n        } else {\n            account = new Account(start);\n        }\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            int amount = in.nextInt();\n            if (account.withdraw(amount)) {\n                System.out.println(\"Paid \" + amount);\n            } else {\n                System.out.println(\"Refused\");\n            }\n        }\n        System.out.println(\"Balance: \" + account.getBalance());\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Account {\n    private int balance;\n\n    Account(int balance) {\n        this.balance = balance;\n    }\n\n    int getBalance() {\n        return balance;\n    }\n\n    int lowest() {\n        return 0;\n    }\n\n    // Write your code here\n\n}\n\n// Write your code here\n\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String kind = in.next();\n        int start = in.nextInt();\n        Account account;\n        if (kind.equals(\"savings\")) {\n            account = new SavingsAccount(start);\n        } else if (kind.equals(\"credit\")) {\n            account = new CreditAccount(start, in.nextInt());\n        } else {\n            account = new Account(start);\n        }\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            int amount = in.nextInt();\n            if (account.withdraw(amount)) {\n                System.out.println(\"Paid \" + amount);\n            } else {\n                System.out.println(\"Refused\");\n            }\n        }\n        System.out.println(\"Balance: \" + account.getBalance());\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "You refuse a payment that reaches the lowest balance exactly. This is still allowed.",
+     [
+      "Paid 400\nRefused\nRefused\nBalance: 600",
+      "Paid 350\nRefused\nPaid 1\nBalance: -251",
+      "Refused\nPaid 1\nBalance: 79",
+      "Refused\nBalance: 300"
+     ]
+    ],
+    [
+     "All accounts stop at 0. Ask `lowest()`, so that each child can have its own number.",
+     [
+      "Paid 400\nPaid 200\nPaid 100\nBalance: 300",
+      "Refused\nPaid 50\nPaid 1\nBalance: 49",
+      "Paid 80\nRefused\nBalance: 0",
+      "Paid 10\nBalance: 290"
+     ]
+    ],
+    [
+     "The credit account can't go below 0. A limit of 300 means the balance may go down to -300, so the minus sign is needed.",
+     [
+      "Paid 400\nRefused\nPaid 100\nBalance: 500",
+      "Refused\nRefused\nRefused\nBalance: 100",
+      "Paid 80\nRefused\nBalance: 0",
+      "Refused\nBalance: 300"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "tea-with-extras",
+   "level": "hard",
+   "name": "Tea with extras",
+   "teaches": "An object can hold another object of the same interface and add something to it.",
+   "story": "A `Tea` costs 10 rupees. A customer can add extras, and each extra is wrapped around the drink before. `Ginger` adds 5 rupees and the text `, ginger` to the name. `DoubleCup` doubles the price so far and adds `, double`. Both classes implement `Drink` and hold the drink that is inside them. Write these two classes. Then, in the loop of `main`, wrap `drink` in the right extra for each `word`. The input has the number of extras `n` and then the extras. The output is the name and the price.",
+   "because": "The tea costs 10. With ginger it is 15. Doubled it is 30.",
+   "think": "`DoubleCup` must know the price so far. Which object can tell it?",
+   "hints": [
+    "Each extra has the field `private Drink inside;`, and the constructor fills it.",
+    "`Ginger` returns `inside.price() + 5`, `DoubleCup` returns `inside.price() * 2`. The names work in the same way.",
+    "In the loop write `drink = new Ginger(drink);`. The old drink goes inside and the variable leads to the new one."
+   ],
+   "plan": [
+    "Write `Ginger` with the drink that is inside it.",
+    "Its name and price ask the inner drink and add a part.",
+    "Write `DoubleCup` in the same way.",
+    "In the loop, wrap the drink in the extra and store it again."
+   ],
+   "why": "Each layer only asks the next one inside and adds its own part. So you can mix any number of extras in any order with two small classes.",
+   "tests": [
+    [
+     "2\nginger double",
+     "tea, ginger, double\n30"
+    ],
+    [
+     "2\ndouble ginger",
+     "tea, double, ginger\n25"
+    ],
+    [
+     "0",
+     "tea\n10"
+    ],
+    [
+     "4\ndouble double ginger ginger",
+     "tea, double, double, ginger, ginger\n50"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\ninterface Drink {\n    String name();\n    int price();\n}\n\nclass Tea implements Drink {\n    @Override\n    public String name() {\n        return \"tea\";\n    }\n\n    @Override\n    public int price() {\n        return 10;\n    }\n}\n\nclass Ginger implements Drink {\n    private Drink inside;\n\n    Ginger(Drink inside) {\n        this.inside = inside;\n    }\n\n    @Override\n    public String name() {\n        return inside.name() + \", ginger\";\n    }\n\n    @Override\n    public int price() {\n        return inside.price() + 5;\n    }\n}\n\nclass DoubleCup implements Drink {\n    private Drink inside;\n\n    DoubleCup(Drink inside) {\n        this.inside = inside;\n    }\n\n    @Override\n    public String name() {\n        return inside.name() + \", double\";\n    }\n\n    @Override\n    public int price() {\n        return inside.price() * 2;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        Drink drink = new Tea();\n        for (int i = 0; i < n; i++) {\n            String word = in.next();\n            if (word.equals(\"ginger\")) {\n                drink = new Ginger(drink);\n            } else {\n                drink = new DoubleCup(drink);\n            }\n        }\n        System.out.println(drink.name());\n        System.out.println(drink.price());\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\ninterface Drink {\n    String name();\n    int price();\n}\n\nclass Tea implements Drink {\n    @Override\n    public String name() {\n        return \"tea\";\n    }\n\n    @Override\n    public int price() {\n        return 10;\n    }\n}\n\n// Write your code here\n\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        Drink drink = new Tea();\n        for (int i = 0; i < n; i++) {\n            String word = in.next();\n            // Write your code here\n\n        }\n        System.out.println(drink.name());\n        System.out.println(drink.price());\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "You added the price of one plain tea. `DoubleCup` must double everything that is inside, with its extras.",
+     [
+      "tea, ginger, double\n25",
+      "tea, double, ginger\n25",
+      "tea\n10",
+      "tea, double, double, ginger, ginger\n40"
+     ]
+    ],
+    [
+     "The extras before the ginger are lost. Put the drink you already have inside, not a new tea.",
+     [
+      "tea, ginger, double\n30",
+      "tea, ginger\n15",
+      "tea\n10",
+      "tea, ginger\n15"
+     ]
+    ],
+    [
+     "The name forgets the extras before. Ask the drink inside for its name and add your part.",
+     [
+      "tea, double\n30",
+      "tea, double, ginger\n25",
+      "tea\n10",
+      "tea, double, ginger, ginger\n50"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "robot-race",
+   "level": "hard",
+   "name": "The robot race",
+   "teaches": "Each child has its own memory and its own way to move.",
+   "story": "The abstract class `Robot` is given. In each round it calls `step(round)` and moves that many steps. The rounds are 1, 2, 3 and so on. Write three children, each with a constructor that gets the name. `Walker` goes 2 steps in every round. `Jumper` goes 5 steps in rounds with an even number and 0 in the others. `Tired` goes 6 steps the first time, then 5, then 4, down to 0, and then it stays. After the race, print `Winner:` and the name of the robot that went furthest. If two are equally far, the one who comes first in the input wins.",
+   "because": "In 4 rounds Bolt goes 2 * 4 = 8. Hop jumps in rounds 2 and 4, so 10. Puff goes 6 + 5 + 4 + 3 = 18.",
+   "think": "Two of the robots need no memory. Which one must remember something from round to round?",
+   "hints": [
+    "Each class needs `extends Robot`, a constructor with `super(name);` and its own `int step(int round)`.",
+    "A round is even if `round % 2 == 0`. `Tired` needs a field `private int power = 6;` that gets smaller after each step.",
+    "In `Tired` keep the old value first: `int now = power;`. Then lower `power` if it is above 0, and return `now`. For the winner, compare `getPlace()` of each robot with the best one so far."
+   ],
+   "plan": [
+    "Write `Walker`, which always returns 2.",
+    "Write `Jumper`, which looks at the number of the round.",
+    "Write `Tired` with a field for its power that goes down to 0.",
+    "Walk through the robots and remember the one that is furthest.",
+    "Print the winner."
+   ],
+   "why": "The race only knows that each robot has a `step`. How it is worked out, and what it must remember, stays inside each child. So two tired robots don't disturb each other.",
+   "tests": [
+    [
+     "4\n3\nwalker Bolt\njumper Hop\ntired Puff",
+     "Bolt 8\nHop 10\nPuff 18\nWinner: Puff"
+    ],
+    [
+     "10\n3\nwalker Bolt\njumper Hop\ntired Puff",
+     "Bolt 20\nHop 25\nPuff 21\nWinner: Hop"
+    ],
+    [
+     "1\n2\njumper Hop\nwalker Bolt",
+     "Hop 0\nBolt 2\nWinner: Bolt"
+    ],
+    [
+     "2\n2\ntired Puff\ntired Snore",
+     "Puff 11\nSnore 11\nWinner: Puff"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nabstract class Robot {\n    private String name;\n    private int place = 0;\n\n    Robot(String name) {\n        this.name = name;\n    }\n\n    abstract int step(int round);\n\n    void move(int round) {\n        place += step(round);\n    }\n\n    String getName() {\n        return name;\n    }\n\n    int getPlace() {\n        return place;\n    }\n}\n\nclass Walker extends Robot {\n    Walker(String name) {\n        super(name);\n    }\n\n    @Override\n    int step(int round) {\n        return 2;\n    }\n}\n\nclass Jumper extends Robot {\n    Jumper(String name) {\n        super(name);\n    }\n\n    @Override\n    int step(int round) {\n        if (round % 2 == 0) {\n            return 5;\n        }\n        return 0;\n    }\n}\n\nclass Tired extends Robot {\n    private int power = 6;\n\n    Tired(String name) {\n        super(name);\n    }\n\n    @Override\n    int step(int round) {\n        int now = power;\n        if (power > 0) {\n            power--;\n        }\n        return now;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int rounds = in.nextInt();\n        int n = in.nextInt();\n        Robot[] robots = new Robot[n];\n        for (int i = 0; i < n; i++) {\n            String kind = in.next();\n            String name = in.next();\n            if (kind.equals(\"walker\")) {\n                robots[i] = new Walker(name);\n            } else if (kind.equals(\"jumper\")) {\n                robots[i] = new Jumper(name);\n            } else {\n                robots[i] = new Tired(name);\n            }\n        }\n        for (int round = 1; round <= rounds; round++) {\n            for (Robot robot : robots) {\n                robot.move(round);\n            }\n        }\n        for (Robot robot : robots) {\n            System.out.println(robot.getName() + \" \" + robot.getPlace());\n        }\n        Robot winner = robots[0];\n        for (Robot robot : robots) {\n            if (robot.getPlace() > winner.getPlace()) {\n                winner = robot;\n            }\n        }\n        System.out.println(\"Winner: \" + winner.getName());\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nabstract class Robot {\n    private String name;\n    private int place = 0;\n\n    Robot(String name) {\n        this.name = name;\n    }\n\n    abstract int step(int round);\n\n    void move(int round) {\n        place += step(round);\n    }\n\n    String getName() {\n        return name;\n    }\n\n    int getPlace() {\n        return place;\n    }\n}\n\n// Write your code here\n\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int rounds = in.nextInt();\n        int n = in.nextInt();\n        Robot[] robots = new Robot[n];\n        for (int i = 0; i < n; i++) {\n            String kind = in.next();\n            String name = in.next();\n            if (kind.equals(\"walker\")) {\n                robots[i] = new Walker(name);\n            } else if (kind.equals(\"jumper\")) {\n                robots[i] = new Jumper(name);\n            } else {\n                robots[i] = new Tired(name);\n            }\n        }\n        for (int round = 1; round <= rounds; round++) {\n            for (Robot robot : robots) {\n                robot.move(round);\n            }\n        }\n        for (Robot robot : robots) {\n            System.out.println(robot.getName() + \" \" + robot.getPlace());\n        }\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "The jumper jumps in rounds 1, 3 and 5. An even number has no rest when you divide it by 2.",
+     [
+      "Bolt 8\nHop 10\nPuff 18\nWinner: Puff",
+      "Bolt 20\nHop 25\nPuff 21\nWinner: Hop",
+      "Hop 5\nBolt 2\nWinner: Hop",
+      "Puff 11\nSnore 11\nWinner: Puff"
+     ]
+    ],
+    [
+     "The tired robot walks backwards after some rounds. Its power must stop at 0.",
+     [
+      "Bolt 8\nHop 10\nPuff 18\nWinner: Puff",
+      "Bolt 20\nHop 25\nPuff 15\nWinner: Hop",
+      "Hop 0\nBolt 2\nWinner: Bolt",
+      "Puff 11\nSnore 11\nWinner: Puff"
+     ]
+    ],
+    [
+     "Two tired robots share one power, so they get tired twice as fast. Leave out `static`: each robot needs its own.",
+     [
+      "Bolt 8\nHop 10\nPuff 18\nWinner: Puff",
+      "Bolt 20\nHop 25\nPuff 21\nWinner: Hop",
+      "Hop 0\nBolt 2\nWinner: Bolt",
+      "Puff 10\nSnore 8\nWinner: Puff"
+     ]
+    ],
+    [
+     "If two robots are equally far, you take the later one. Change the winner only for a longer way.",
+     [
+      "Bolt 8\nHop 10\nPuff 18\nWinner: Puff",
+      "Bolt 20\nHop 25\nPuff 21\nWinner: Hop",
+      "Hop 0\nBolt 2\nWinner: Bolt",
+      "Puff 11\nSnore 11\nWinner: Snore"
+     ]
+    ]
+   ]
+  }
+ ]
+}

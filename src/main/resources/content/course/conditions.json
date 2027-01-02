@@ -1,0 +1,1528 @@
+{
+ "slug": "conditions",
+ "langs": [
+  "python",
+  "javascript",
+  "java",
+  "c",
+  "cpp"
+ ],
+ "name": "Decisions with if and else",
+ "group": "First steps",
+ "words": "if else elif else if condition compare boolean true false and or not nested agar warna nahi to faisla shart",
+ "line": "With if and else the program asks a question and does different things for yes and for no.",
+ "picture": "You look out of the window in the morning. Is it raining? If yes, you take the umbrella. If no, you leave it at home. You never do both, and the answer decides. A program can ask questions like this about its variables. The word for it is `if`. The part for no is called `else`. The question itself is called a condition.",
+ "idea": [
+  "An `if` asks a question that has only two answers: yes (true) or no (false). The lines inside run only for yes.",
+  "`else` holds the lines for no. With an else-if in between you can ask more questions. The first yes wins, the rest is skipped.",
+  "Compare with `<`, `>`, `<=` (less or equal), `>=` (bigger or equal), `==` (the same) and `!=` (not the same).",
+  "Join questions: with \"and\" both must be yes, with \"or\" one yes is enough, \"not\" turns the answer around.",
+  "One `=` stores a value. Two `==` ask if two values are the same."
+ ],
+ "mistakes": [
+  [
+   "Writing `=` when you mean `==`.",
+   "One `=` puts a value into a box. Two `==` ask a question."
+  ],
+  [
+   "Using `>` when the number itself belongs to it.",
+   "Read the story again. \"At least 18\" and \"from 18\" mean `>= 18`. \"More than 18\" means `> 18`. Test the number 18 itself."
+  ],
+  [
+   "Writing many single ifs where only one answer is right.",
+   "Use else-if. Then the computer stops at the first yes and can't print two answers."
+  ],
+  [
+   "Writing only half of the second question, as in: day is Saturday or Sunday.",
+   "Each side of \"or\" and \"and\" must be a full question: day is the same as Saturday, or day is the same as Sunday."
+  ],
+  [
+   "Asking the questions in the wrong order.",
+   "Start with the strongest question. If you ask for 33 marks first, a student with 90 marks stops there too."
+  ]
+ ],
+ "doubts": [
+  [
+   "Does every if need an else?",
+   "No. Without `else` nothing happens when the answer is no, and the program goes on below."
+  ],
+  [
+   "What is the difference between two ifs and an else-if?",
+   "Two separate ifs are two questions, and both are always asked. An else-if is only asked when the questions before it got a no."
+  ],
+  [
+   "Can I put an if inside another if?",
+   "Yes, this is called nested. The inner question is asked only when the outer one was answered with yes."
+  ],
+  [
+   "Are yes and Yes the same text?",
+   "No. Capital and small letters are different for the computer. Compare with exactly the text the story gives."
+  ],
+  [
+   "What is stronger, and or or?",
+   "\"and\" is done before \"or\", like multiplying before adding. Put brackets around the parts, then nobody has to remember it."
+  ],
+  [
+   "How do I check that a number lies between two others?",
+   "Ask two full questions and join them with \"and\": `age` is at least 5, and `age` is at most 12."
+  ]
+ ],
+ "notes": {
+  "python": [
+   "Put a colon at the end of the `if`, `elif` and `else` lines. The lines inside get 4 spaces in front.",
+   "The word for else-if is `elif`.",
+   "Write `and`, `or` and `not` as words.",
+   "Compare text like numbers: `answer == \"yes\"`.",
+   "A yes or no can be stored: `is_late = hour > 9`. The value is `True` or `False`."
+  ],
+  "javascript": [
+   "The question needs round brackets, the lines inside need curly brackets: `if (age < 18) { ... }`.",
+   "\"and\" is `&&`, \"or\" is `||`, \"not\" is `!`.",
+   "You will often see `===`. It also checks that both values are of the same kind. Use it for text and numbers: `answer === \"yes\"`.",
+   "A yes or no can be stored: `let isLate = hour > 9;`. The value is `true` or `false`."
+  ],
+  "java": [
+   "The question needs round brackets, the lines inside need curly brackets: `if (age < 18) { ... }`.",
+   "Compare text with `equals`, not with `==`: `answer.equals(\"yes\")`. Numbers are compared with `==`.",
+   "\"and\" is `&&`, \"or\" is `||`, \"not\" is `!`.",
+   "A yes or no can be stored in a `boolean`: `boolean isLate = hour > 9;`.",
+   "No semicolon after the round brackets. It would end the `if` at once."
+  ],
+  "c": [
+   "The question needs round brackets, the lines inside need curly brackets: `if (age < 18) { ... }`.",
+   "Text can't be compared with `==`. Use `strcmp(answer, \"yes\") == 0`. It gives 0 when both texts are the same. It comes from `string.h`, which is given.",
+   "\"and\" is `&&`, \"or\" is `||`, \"not\" is `!`.",
+   "For C, 0 means no and every other number means yes. So you can store the answer in an `int`: `int is_late = hour > 9;`.",
+   "One letter or sign is a `char` and stands in single quotes: `sign == '+'`."
+  ],
+  "cpp": [
+   "The question needs round brackets, the lines inside need curly brackets: `if (age < 18) { ... }`.",
+   "A `string` can be compared with `==`: `answer == \"yes\"`.",
+   "\"and\" is `&&`, \"or\" is `||`, \"not\" is `!`.",
+   "A yes or no can be stored in a `bool`: `bool is_late = hour > 9;`.",
+   "One letter or sign is a `char` and stands in single quotes: `sign == '+'`."
+  ],
+  "csharp": [
+   "The question goes in round brackets, the lines that belong to it go in curly brackets: `if (age < 18) { ... }`. Use `else if` for the next question and `else` for the rest.",
+   "`==` asks if two values are the same. It works for numbers and for text: `if (answer == \"yes\")`. One `=` puts a value into a variable.",
+   "\"and\" is `&&`, \"or\" is `||`, \"not\" is `!`. Example: `if (day == \"Saturday\" || day == \"Sunday\")`.",
+   "A yes or no fits in a `bool`: `bool isHoliday = answer == \"yes\";`. Then you can ask `if (!isHoliday)`.",
+   "Two numbers in one line: `string[] parts = Console.ReadLine().Split();`, then `int first = int.Parse(parts[0]);` and `int second = int.Parse(parts[1]);`."
+  ],
+  "go": [
+   "The question needs no round brackets, but the curly brackets are a must: `if age < 18 { ... }`. Write `} else {` in one line.",
+   "`==` asks if two values are the same, for numbers and for text: `if answer == \"yes\" { ... }`. `!=` asks if they are different.",
+   "\"and\" is `&&`, \"or\" is `||`, \"not\" is `!`. Example: `if day == \"Saturday\" || day == \"Sunday\" { ... }`.",
+   "A yes or no can be stored: `isHoliday := answer == \"yes\"`. Then ask `if !isHoliday { ... }`.",
+   "Make a variable before the `if` when you need it after the `if`: `bill := 0`, and inside `bill = units * 5` with `=`, not `:=`. Two numbers in one line: `fmt.Sscan(input(), &first, &second)`."
+  ],
+  "php": [
+   "The question needs round brackets, the lines inside need curly brackets: `if ($age < 18) { ... }`. Else-if is `elseif`.",
+   "\"and\" is `&&`, \"or\" is `||`, \"not\" is `!`. Each side must be a full question: `$day === \"Saturday\" || $day === \"Sunday\"`.",
+   "One `=` stores a value. Compare texts with three: `$answer === \"yes\"`. For numbers, `$a == $b` is fine.",
+   "A yes or no can be stored: `$isLate = $hour > 9;`. The value is `true` or `false`. Use it in an `if`, because `echo` shows `true` as 1 and `false` as nothing.",
+   "To swap two values: `[$a, $b] = [$b, $a];`."
+  ],
+  "ruby": [
+   "An `if` has no brackets and no colon, but it needs an `end` after its last line. The word for else-if is `elsif`, without a second e.",
+   "\"and\" is `&&`, \"or\" is `||`, \"not\" is `!`. Each side must be a full question: `day == \"Saturday\" || day == \"Sunday\"`.",
+   "One `=` stores a value, two `==` compare. Texts work the same way: `answer == \"yes\"`. Read the text with `gets.chomp`, or it is never equal.",
+   "A yes or no can be stored: `is_late = hour > 9`. The value is `true` or `false`.",
+   "To swap two values: `a, b = b, a`."
+  ],
+  "rust": [
+   "The question needs no round brackets, but the curly brackets are a must: `if age < 18 { ... }`. Use `else if` for the next question and `else` for the rest.",
+   "`==` asks if two values are the same, for numbers and for text: `if answer == \"yes\" { ... }`. `!=` asks if they are different.",
+   "\"and\" is `&&`, \"or\" is `||`, \"not\" is `!`. Example: `if day == \"Saturday\" || day == \"Sunday\" { ... }`.",
+   "A yes or no can be stored: `let is_holiday = answer == \"yes\";`. Then ask `if !is_holiday { ... }`.",
+   "A value that changes inside the `if` needs `mut`: `let mut tallest = first;`. Two numbers in one line: `let parts: Vec<i32> = input().split_whitespace().map(|x| x.parse().unwrap()).collect();`."
+  ],
+  "swift": [
+   "The question needs no round brackets, but the curly brackets are always needed: `if age < 18 { ... }`. Else-if is `else if`.",
+   "\"and\" is `&&`, \"or\" is `||`, \"not\" is `!`. Each side must be a full question: `day == \"Saturday\" || day == \"Sunday\"`.",
+   "One `=` stores a value, two `==` compare. Put a space on both sides. Texts work the same way: `answer == \"yes\"`.",
+   "A yes or no can be stored: `let isLate = hour > 9`. The value is `true` or `false`.",
+   "To swap two variables: `swap(&a, &b)`. Both must be made with `var`."
+  ],
+  "typescript": [
+   "The question goes in round brackets, the lines that belong to it go in curly brackets: `if (age < 18) { ... }`. Use `else if` for the next question and `else` for the rest.",
+   "`===` asks if two values are the same, for numbers and for text: `if (answer === \"yes\")`. `!==` asks if they are different. One `=` puts a value into a variable.",
+   "\"and\" is `&&`, \"or\" is `||`, \"not\" is `!`. Example: `if (day === \"Saturday\" || day === \"Sunday\")`.",
+   "A yes or no has the type `boolean`: `const isHoliday: boolean = answer === \"yes\";`. Then ask `if (!isHoliday)`.",
+   "Use `let` for a value that changes inside the `if`: `let bill: number = 0;`. Two numbers in one line: `const parts: number[] = input().split(\" \").map(Number);`."
+  ]
+ },
+ "code": {
+  "python": "hour = 15\nif hour < 12:\n    print(\"Good morning\")\nelif hour < 18:\n    print(\"Good afternoon\")\nelse:\n    print(\"Good evening\")\nif hour >= 9 and hour <= 17:\n    print(\"The office is open\")",
+  "javascript": "let hour = 15;\nif (hour < 12) {\n    console.log(\"Good morning\");\n} else if (hour < 18) {\n    console.log(\"Good afternoon\");\n} else {\n    console.log(\"Good evening\");\n}\nif (hour >= 9 && hour <= 17) {\n    console.log(\"The office is open\");\n}",
+  "java": "class Main {\n    public static void main(String[] args) {\n        int hour = 15;\n        if (hour < 12) {\n            System.out.println(\"Good morning\");\n        } else if (hour < 18) {\n            System.out.println(\"Good afternoon\");\n        } else {\n            System.out.println(\"Good evening\");\n        }\n        if (hour >= 9 && hour <= 17) {\n            System.out.println(\"The office is open\");\n        }\n    }\n}",
+  "c": "#include <stdio.h>\n\nint main() {\n    int hour = 15;\n    if (hour < 12) {\n        printf(\"Good morning\\n\");\n    } else if (hour < 18) {\n        printf(\"Good afternoon\\n\");\n    } else {\n        printf(\"Good evening\\n\");\n    }\n    if (hour >= 9 && hour <= 17) {\n        printf(\"The office is open\\n\");\n    }\n    return 0;\n}",
+  "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int hour = 15;\n    if (hour < 12) {\n        cout << \"Good morning\" << endl;\n    } else if (hour < 18) {\n        cout << \"Good afternoon\" << endl;\n    } else {\n        cout << \"Good evening\" << endl;\n    }\n    if (hour >= 9 && hour <= 17) {\n        cout << \"The office is open\" << endl;\n    }\n    return 0;\n}",
+  "csharp": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int hour = 15;\n        if (hour < 12)\n        {\n            Console.WriteLine(\"Good morning\");\n        }\n        else if (hour < 18)\n        {\n            Console.WriteLine(\"Good afternoon\");\n        }\n        else\n        {\n            Console.WriteLine(\"Good evening\");\n        }\n        if (hour >= 9 && hour <= 17)\n        {\n            Console.WriteLine(\"The office is open\");\n        }\n    }\n}\n",
+  "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\thour := 15\n\tif hour < 12 {\n\t\tfmt.Println(\"Good morning\")\n\t} else if hour < 18 {\n\t\tfmt.Println(\"Good afternoon\")\n\t} else {\n\t\tfmt.Println(\"Good evening\")\n\t}\n\tif hour >= 9 && hour <= 17 {\n\t\tfmt.Println(\"The office is open\")\n\t}\n}\n",
+  "php": "<?php\n$hour = 15;\nif ($hour < 12) {\n    echo \"Good morning\\n\";\n} elseif ($hour < 18) {\n    echo \"Good afternoon\\n\";\n} else {\n    echo \"Good evening\\n\";\n}\nif ($hour >= 9 && $hour <= 17) {\n    echo \"The office is open\\n\";\n}\n",
+  "ruby": "hour = 15\nif hour < 12\n  puts \"Good morning\"\nelsif hour < 18\n  puts \"Good afternoon\"\nelse\n  puts \"Good evening\"\nend\nif hour >= 9 && hour <= 17\n  puts \"The office is open\"\nend\n",
+  "rust": "fn main() {\n    let hour = 15;\n    if hour < 12 {\n        println!(\"Good morning\");\n    } else if hour < 18 {\n        println!(\"Good afternoon\");\n    } else {\n        println!(\"Good evening\");\n    }\n    if hour >= 9 && hour <= 17 {\n        println!(\"The office is open\");\n    }\n}\n",
+  "swift": "let hour = 15\nif hour < 12 {\n    print(\"Good morning\")\n} else if hour < 18 {\n    print(\"Good afternoon\")\n} else {\n    print(\"Good evening\")\n}\nif hour >= 9 && hour <= 17 {\n    print(\"The office is open\")\n}\n",
+  "typescript": "const hour: number = 15;\nif (hour < 12) {\n    console.log(\"Good morning\");\n} else if (hour < 18) {\n    console.log(\"Good afternoon\");\n} else {\n    console.log(\"Good evening\");\n}\nif (hour >= 9 && hour <= 17) {\n    console.log(\"The office is open\");\n}\n"
+ },
+ "prints": "Good afternoon\nThe office is open",
+ "demo": [
+  {
+   "say": "A child of 10 years wants to go to the cinema.",
+   "python": "age = 10",
+   "javascript": "let age = 10;",
+   "java": "int age = 10;",
+   "c": "int age = 10;",
+   "cpp": "int age = 10;"
+  },
+  {
+   "say": "We don't know the price yet.",
+   "python": "price = 0",
+   "javascript": "let price = 0;",
+   "java": "int price = 0;",
+   "c": "int price = 0;",
+   "cpp": "int price = 0;"
+  },
+  {
+   "say": "First question: 60 or older? 10 is not, so we skip the line inside.",
+   "python": "if age >= 60:",
+   "javascript": "if (age >= 60) {",
+   "java": "if (age >= 60) {",
+   "c": "if (age >= 60) {",
+   "cpp": "if (age >= 60) {"
+  },
+  {
+   "say": "This line is only for people of 60 or older.",
+   "python": "    price = 120",
+   "javascript": "    price = 120;",
+   "java": "    price = 120;",
+   "c": "    price = 120;",
+   "cpp": "    price = 120;"
+  },
+  {
+   "say": "Second question: younger than 18? Yes, 10 is less than 18. Go inside.",
+   "python": "elif age < 18:",
+   "javascript": "} else if (age < 18) {",
+   "java": "} else if (age < 18) {",
+   "c": "} else if (age < 18) {",
+   "cpp": "} else if (age < 18) {"
+  },
+  {
+   "say": "The ticket for a child costs 100.",
+   "python": "    price = 100",
+   "javascript": "    price = 100;",
+   "java": "    price = 100;",
+   "c": "    price = 100;",
+   "cpp": "    price = 100;"
+  },
+  {
+   "say": "Everybody else pays 200. This part is skipped, because one question was already answered with yes.",
+   "python": "else:\n    price = 200",
+   "javascript": "} else {\n    price = 200;\n}",
+   "java": "} else {\n    price = 200;\n}",
+   "c": "} else {\n    price = 200;\n}",
+   "cpp": "} else {\n    price = 200;\n}"
+  },
+  {
+   "say": "The child also wants popcorn for 60.",
+   "python": "total = price + 60",
+   "javascript": "let total = price + 60;",
+   "java": "int total = price + 60;",
+   "c": "int total = price + 60;",
+   "cpp": "int total = price + 60;"
+  },
+  {
+   "say": "A new question with two parts: a child, and the total is more than 150? Both are yes.",
+   "python": "if age < 18 and total > 150:",
+   "javascript": "if (age < 18 && total > 150) {",
+   "java": "if (age < 18 && total > 150) {",
+   "c": "if (age < 18 && total > 150) {",
+   "cpp": "if (age < 18 && total > 150) {"
+  },
+  {
+   "say": "So the cinema takes 20 rupees off.",
+   "python": "    total = total - 20",
+   "javascript": "    total = total - 20;\n}",
+   "java": "    total = total - 20;\n}",
+   "c": "    total = total - 20;\n}",
+   "cpp": "    total = total - 20;\n}"
+  },
+  {
+   "say": "This line is outside of every question, so it always runs.",
+   "python": "print(total)",
+   "javascript": "console.log(total);",
+   "java": "System.out.println(total);",
+   "c": "printf(\"%d\\n\", total);",
+   "cpp": "cout << total << endl;"
+  }
+ ],
+ "view": {
+  "draw": [],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "age": 10
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "age": 10,
+     "price": 0
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "age": 10,
+     "price": 0
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "age": 10,
+     "price": 0
+    },
+    [],
+    0
+   ],
+   [
+    7,
+    {
+     "age": 10,
+     "price": 100
+    },
+    [],
+    0
+   ],
+   [
+    8,
+    {
+     "age": 10,
+     "price": 100,
+     "total": 160
+    },
+    [],
+    0
+   ],
+   [
+    9,
+    {
+     "age": 10,
+     "price": 100,
+     "total": 160
+    },
+    [],
+    0
+   ],
+   [
+    10,
+    {
+     "age": 10,
+     "price": 100,
+     "total": 140
+    },
+    [],
+    0
+   ],
+   [
+    -1,
+    {
+     "age": 10,
+     "price": 100,
+     "total": 140
+    },
+    [],
+    4
+   ]
+  ],
+  "printed": "140\n"
+ },
+ "problems": [
+  {
+   "slug": "free-delivery",
+   "level": "easy",
+   "name": "Free delivery",
+   "teaches": "An if without an else: something extra happens only for yes.",
+   "story": "A shop brings things to your house. `total` is the price of your order. Always print the total. If it is 500 rupees or more, print one more line: `Free delivery`",
+   "because": "650 is more than 500, so the second line is printed too.",
+   "think": "Which of the two lines must be inside the `if`, and which one outside?",
+   "hints": [
+    "Print `total` first, before any question.",
+    "Then ask: is `total` bigger than or equal to 500?",
+    "Use `total >= 500` as the question and put only the print of `Free delivery` inside."
+   ],
+   "plan": [
+    "Print the total.",
+    "Ask if the total is at least 500.",
+    "If yes, print Free delivery."
+   ],
+   "why": "The first print is outside, so it always runs. The second one waits behind the question.",
+   "tests": [
+    [
+     "650",
+     "650\nFree delivery"
+    ],
+    [
+     "300",
+     "300"
+    ],
+    [
+     "500",
+     "500\nFree delivery"
+    ],
+    [
+     "499",
+     "499"
+    ]
+   ],
+   "answer": {
+    "python": "total = int(input())\nprint(total)\nif total >= 500:\n    print(\"Free delivery\")",
+    "javascript": "let total = Number(prompt());\nconsole.log(total);\nif (total >= 500) {\n    console.log(\"Free delivery\");\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int total = in.nextInt();\n        System.out.println(total);\n        if (total >= 500) {\n            System.out.println(\"Free delivery\");\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int total;\n    scanf(\"%d\", &total);\n    printf(\"%d\\n\", total);\n    if (total >= 500) {\n        printf(\"Free delivery\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int total;\n    cin >> total;\n    cout << total << endl;\n    if (total >= 500) {\n        cout << \"Free delivery\" << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "total = int(input())\n# Write your code here\n",
+    "javascript": "let total = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int total = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int total;\n    scanf(\"%d\", &total);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int total;\n    cin >> total;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "An order of exactly 500 gets no free delivery in your program. \"500 or more\" includes 500, so you need `>=`.",
+     [
+      "650\nFree delivery",
+      "300",
+      "500",
+      "499"
+     ]
+    ],
+    [
+     "Your question is the wrong way round. The small orders get the free delivery now.",
+     [
+      "650",
+      "300\nFree delivery",
+      "500",
+      "499\nFree delivery"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "can-you-vote",
+   "level": "easy",
+   "name": "Can you vote?",
+   "teaches": "if and else: one way for yes, another way for no.",
+   "story": "In India you can vote when you are 18 or older. `age` is the age of a person. If the person can vote, print `Can vote`. If not, print how many years are missing, like this: `Years to wait: 3`",
+   "because": "15 is less than 18. From 15 to 18 it takes 3 years.",
+   "think": "Can it ever happen that both lines are printed for the same person?",
+   "hints": [
+    "You need one question with two ways: `if` and `else`.",
+    "The question is: is `age` at least 18?",
+    "In the `else` part print the label and then 18 minus `age`."
+   ],
+   "plan": [
+    "Ask if `age` is at least 18.",
+    "If yes, print Can vote.",
+    "If no, work out 18 minus the age and print it with the label."
+   ],
+   "why": "`if` and `else` are two doors, and every person goes through exactly one of them. In the `else` part you know for sure that the age is below 18.",
+   "tests": [
+    [
+     "15",
+     "Years to wait: 3"
+    ],
+    [
+     "40",
+     "Can vote"
+    ],
+    [
+     "18",
+     "Can vote"
+    ],
+    [
+     "17",
+     "Years to wait: 1"
+    ]
+   ],
+   "answer": {
+    "python": "age = int(input())\nif age >= 18:\n    print(\"Can vote\")\nelse:\n    years = 18 - age\n    print(f\"Years to wait: {years}\")",
+    "javascript": "let age = Number(prompt());\nif (age >= 18) {\n    console.log(\"Can vote\");\n} else {\n    let years = 18 - age;\n    console.log(\"Years to wait: \" + years);\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int age = in.nextInt();\n        if (age >= 18) {\n            System.out.println(\"Can vote\");\n        } else {\n            int years = 18 - age;\n            System.out.println(\"Years to wait: \" + years);\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int age;\n    scanf(\"%d\", &age);\n    if (age >= 18) {\n        printf(\"Can vote\\n\");\n    } else {\n        int years = 18 - age;\n        printf(\"Years to wait: %d\\n\", years);\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int age;\n    cin >> age;\n    if (age >= 18) {\n        cout << \"Can vote\" << endl;\n    } else {\n        int years = 18 - age;\n        cout << \"Years to wait: \" << years << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "age = int(input())\n# Write your code here\n",
+    "javascript": "let age = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int age = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int age;\n    scanf(\"%d\", &age);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int age;\n    cin >> age;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "A person of exactly 18 has to wait 0 years in your program. 18 is already old enough, so use `>=`.",
+     [
+      "Years to wait: 3",
+      "Can vote",
+      "Years to wait: 0",
+      "Years to wait: 1"
+     ]
+    ],
+    [
+     "The number is below 0. Start with the bigger number: 18 minus the age.",
+     [
+      "Years to wait: -3",
+      "Can vote",
+      "Can vote",
+      "Years to wait: -1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "side-of-the-street",
+   "level": "easy",
+   "name": "Which side of the street?",
+   "teaches": "Even or odd: compare the remainder with 0.",
+   "story": "In a street, houses with an even number (2, 4, 6 and so on) are on the right side. Houses with an odd number (1, 3, 5 and so on) are on the left side. `house` is the number of a house. Print `Right side` or `Left side`.",
+   "because": "14 is even: 7 pairs, and nothing stays over. So it is on the right side.",
+   "think": "What is the remainder when you divide an even number by 2? And an odd number?",
+   "hints": [
+    "An even number can be shared by two without a rest.",
+    "The sign for the remainder is `%`.",
+    "Ask if `house % 2` is the same as 0. Remember the two signs `==`."
+   ],
+   "plan": [
+    "Take the remainder of `house` divided by 2.",
+    "If it is 0, print Right side.",
+    "Otherwise print Left side."
+   ],
+   "why": "Divided by 2, every whole number from 0 up leaves either 0 or 1. So one question is enough.",
+   "tests": [
+    [
+     "14",
+     "Right side"
+    ],
+    [
+     "7",
+     "Left side"
+    ],
+    [
+     "1",
+     "Left side"
+    ],
+    [
+     "100",
+     "Right side"
+    ]
+   ],
+   "answer": {
+    "python": "house = int(input())\nif house % 2 == 0:\n    print(\"Right side\")\nelse:\n    print(\"Left side\")",
+    "javascript": "let house = Number(prompt());\nif (house % 2 === 0) {\n    console.log(\"Right side\");\n} else {\n    console.log(\"Left side\");\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int house = in.nextInt();\n        if (house % 2 == 0) {\n            System.out.println(\"Right side\");\n        } else {\n            System.out.println(\"Left side\");\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int house;\n    scanf(\"%d\", &house);\n    if (house % 2 == 0) {\n        printf(\"Right side\\n\");\n    } else {\n        printf(\"Left side\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int house;\n    cin >> house;\n    if (house % 2 == 0) {\n        cout << \"Right side\" << endl;\n    } else {\n        cout << \"Left side\" << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "house = int(input())\n# Write your code here\n",
+    "javascript": "let house = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int house = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int house;\n    scanf(\"%d\", &house);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int house;\n    cin >> house;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The sides are swapped. The remainder 1 means odd, and the remainder 0 means even.",
+     [
+      "Left side",
+      "Right side",
+      "Right side",
+      "Left side"
+     ]
+    ],
+    [
+     "You divided, but the question needs the remainder. Use `%` and compare it with 0.",
+     [
+      "Left side",
+      "Left side",
+      "Right side",
+      "Left side"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "better-of-two-tries",
+   "level": "easy",
+   "name": "The better of two tries",
+   "teaches": "Comparing two variables with each other.",
+   "story": "In a long jump contest you can jump two times, and only the better jump counts. `first` and `second` are the two jumps in centimetres. Print the bigger number. If both are the same, print this number once.",
+   "because": "325 is bigger than 310, so the second jump counts.",
+   "think": "If both jumps are the same, does it matter which one you print?",
+   "hints": [
+    "A question can compare two variables. No fixed number is needed.",
+    "Ask if `first` is bigger than `second`.",
+    "If yes, print `first`. In the `else` part print `second`."
+   ],
+   "plan": [
+    "Compare the two jumps.",
+    "Print the first one if it is bigger.",
+    "Otherwise print the second one."
+   ],
+   "why": "If the first jump is not bigger, the second one is bigger or the same. In both cases it is right to print the second.",
+   "tests": [
+    [
+     "310 325",
+     "325"
+    ],
+    [
+     "280 190",
+     "280"
+    ],
+    [
+     "250 250",
+     "250"
+    ]
+   ],
+   "answer": {
+    "python": "first, second = map(int, input().split())\nif first > second:\n    print(first)\nelse:\n    print(second)",
+    "javascript": "let [a, b] = prompt().split(\" \");\nlet first = Number(a);\nlet second = Number(b);\nif (first > second) {\n    console.log(first);\n} else {\n    console.log(second);\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int first = in.nextInt();\n        int second = in.nextInt();\n        if (first > second) {\n            System.out.println(first);\n        } else {\n            System.out.println(second);\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int first, second;\n    scanf(\"%d %d\", &first, &second);\n    if (first > second) {\n        printf(\"%d\\n\", first);\n    } else {\n        printf(\"%d\\n\", second);\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int first, second;\n    cin >> first >> second;\n    if (first > second) {\n        cout << first << endl;\n    } else {\n        cout << second << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "first, second = map(int, input().split())\n# Write your code here\n",
+    "javascript": "let [a, b] = prompt().split(\" \");\nlet first = Number(a);\nlet second = Number(b);\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int first = in.nextInt();\n        int second = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int first, second;\n    scanf(\"%d %d\", &first, &second);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int first, second;\n    cin >> first >> second;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You print the smaller jump. Turn the sign around, or swap the two prints.",
+     [
+      "310",
+      "190",
+      "250"
+     ]
+    ],
+    [
+     "You always print the first jump. The `else` part must print the other one.",
+     [
+      "310",
+      "280",
+      "250"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "order-or-cancel",
+   "level": "easy",
+   "name": "Order or cancel",
+   "teaches": "Comparing two texts.",
+   "story": "An app asks if you really want to order. Your answer is in the variable `answer`. Only if it is exactly `yes`, in small letters, print `Order placed`. For every other answer print `Order cancelled`.",
+   "because": "The answer is exactly `yes`, so the order is placed.",
+   "think": "How many different answers can a person type? How many of them place the order?",
+   "hints": [
+    "You need only one question, because all other answers are treated the same.",
+    "The notes show how your language compares two texts. In some languages it is not `==`.",
+    "Ask if `answer` is the same text as `\"yes\"`, and use `else` for everything else."
+   ],
+   "plan": [
+    "Compare `answer` with the text yes.",
+    "If they are the same, print Order placed.",
+    "Otherwise print Order cancelled."
+   ],
+   "why": "`else` catches everything that is not exactly yes. You don't have to know all the other answers.",
+   "tests": [
+    [
+     "yes",
+     "Order placed"
+    ],
+    [
+     "no",
+     "Order cancelled"
+    ],
+    [
+     "maybe",
+     "Order cancelled"
+    ],
+    [
+     "Yes",
+     "Order cancelled"
+    ]
+   ],
+   "answer": {
+    "python": "answer = input()\nif answer == \"yes\":\n    print(\"Order placed\")\nelse:\n    print(\"Order cancelled\")",
+    "javascript": "let answer = prompt();\nif (answer === \"yes\") {\n    console.log(\"Order placed\");\n} else {\n    console.log(\"Order cancelled\");\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String answer = in.nextLine();\n        if (answer.equals(\"yes\")) {\n            System.out.println(\"Order placed\");\n        } else {\n            System.out.println(\"Order cancelled\");\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char answer[100];\n    scanf(\" %99[^\\n]\", answer);\n    if (strcmp(answer, \"yes\") == 0) {\n        printf(\"Order placed\\n\");\n    } else {\n        printf(\"Order cancelled\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string answer;\n    getline(cin, answer);\n    if (answer == \"yes\") {\n        cout << \"Order placed\" << endl;\n    } else {\n        cout << \"Order cancelled\" << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "answer = input()\n# Write your code here\n",
+    "javascript": "let answer = prompt();\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String answer = in.nextLine();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char answer[100];\n    scanf(\" %99[^\\n]\", answer);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string answer;\n    getline(cin, answer);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You compared with a capital Y. The word in the story has only small letters, and for the computer this is a different text.",
+     [
+      "Order cancelled",
+      "Order cancelled",
+      "Order cancelled",
+      "Order placed"
+     ]
+    ],
+    [
+     "You asked if the answer is not no. Then maybe places an order too. Ask for the one answer that counts: yes.",
+     [
+      "Order placed",
+      "Order cancelled",
+      "Order placed",
+      "Order placed"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "marks-to-grade",
+   "level": "medium",
+   "name": "From marks to a grade",
+   "teaches": "Several questions in a row with else-if. The first yes wins.",
+   "story": "A school gives grades for marks from 0 to 100. From 80 marks it is `Grade A`. From 60 marks it is `Grade B`. From 33 marks it is `Grade C`. Below 33 it is `Grade D`. `marks` holds the marks of a student. Print the best grade that fits.",
+   "because": "72 is less than 80, so it is not A. It is at least 60, so it is B.",
+   "think": "A student with 85 marks also has more than 60. Why does he not get a B?",
+   "hints": [
+    "Ask for the best grade first.",
+    "If the answer is no, ask for the next grade with else-if.",
+    "The order is: at least 80, at least 60, at least 33. The last `else` is for D and needs no question."
+   ],
+   "plan": [
+    "Ask if the marks are at least 80.",
+    "If not, ask for 60.",
+    "If not, ask for 33.",
+    "Everything else is grade D."
+   ],
+   "why": "When the second question is asked, you already know that the marks are below 80. So `marks >= 60` is enough for a B.",
+   "tests": [
+    [
+     "72",
+     "Grade B"
+    ],
+    [
+     "85",
+     "Grade A"
+    ],
+    [
+     "80",
+     "Grade A"
+    ],
+    [
+     "33",
+     "Grade C"
+    ],
+    [
+     "32",
+     "Grade D"
+    ]
+   ],
+   "answer": {
+    "python": "marks = int(input())\nif marks >= 80:\n    print(\"Grade A\")\nelif marks >= 60:\n    print(\"Grade B\")\nelif marks >= 33:\n    print(\"Grade C\")\nelse:\n    print(\"Grade D\")",
+    "javascript": "let marks = Number(prompt());\nif (marks >= 80) {\n    console.log(\"Grade A\");\n} else if (marks >= 60) {\n    console.log(\"Grade B\");\n} else if (marks >= 33) {\n    console.log(\"Grade C\");\n} else {\n    console.log(\"Grade D\");\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int marks = in.nextInt();\n        if (marks >= 80) {\n            System.out.println(\"Grade A\");\n        } else if (marks >= 60) {\n            System.out.println(\"Grade B\");\n        } else if (marks >= 33) {\n            System.out.println(\"Grade C\");\n        } else {\n            System.out.println(\"Grade D\");\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int marks;\n    scanf(\"%d\", &marks);\n    if (marks >= 80) {\n        printf(\"Grade A\\n\");\n    } else if (marks >= 60) {\n        printf(\"Grade B\\n\");\n    } else if (marks >= 33) {\n        printf(\"Grade C\\n\");\n    } else {\n        printf(\"Grade D\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int marks;\n    cin >> marks;\n    if (marks >= 80) {\n        cout << \"Grade A\" << endl;\n    } else if (marks >= 60) {\n        cout << \"Grade B\" << endl;\n    } else if (marks >= 33) {\n        cout << \"Grade C\" << endl;\n    } else {\n        cout << \"Grade D\" << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "marks = int(input())\n# Write your code here\n",
+    "javascript": "let marks = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int marks = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int marks;\n    scanf(\"%d\", &marks);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int marks;\n    cin >> marks;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "A good student gets two grades. Your questions stand alone, so each one is asked. Connect them with else-if.",
+     [
+      "Grade B",
+      "Grade A\nGrade B",
+      "Grade A\nGrade B",
+      "Grade C",
+      "Grade D"
+     ]
+    ],
+    [
+     "With exactly 80 marks the grade is wrong. \"From 80\" includes 80, so use `>=`.",
+     [
+      "Grade B",
+      "Grade A",
+      "Grade B",
+      "Grade C",
+      "Grade D"
+     ]
+    ],
+    [
+     "Very different marks get the same grade. You asked for the small number too early. Start with the highest number.",
+     [
+      "Grade A",
+      "Grade A",
+      "Grade A",
+      "Grade A",
+      "Grade D"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "half-ticket",
+   "level": "medium",
+   "name": "The half ticket",
+   "teaches": "\"and\": both questions must be answered with yes.",
+   "story": "On a bus, children from 5 to 12 years pay half. Both 5 and 12 belong to it. `age` is the age of a person. Print `Half ticket` if this rule fits. For everybody else print `Other ticket`.",
+   "because": "8 is at least 5 and it is also at most 12. Both are true, so it is a half ticket.",
+   "think": "How many comparisons do you need to check that a number lies between two others?",
+   "hints": [
+    "You need two comparisons: one for the lower end and one for the upper end.",
+    "Both must be true at the same time, so join them with \"and\".",
+    "The parts are `age >= 5` and `age <= 12`. Look in the notes how your language writes \"and\"."
+   ],
+   "plan": [
+    "Check that `age` is at least 5 and at most 12, in one question.",
+    "If yes, print Half ticket.",
+    "Otherwise print Other ticket."
+   ],
+   "why": "The first comparison keeps out the small children, the second one keeps out the older people. Only the ages between pass both.",
+   "tests": [
+    [
+     "8",
+     "Half ticket"
+    ],
+    [
+     "30",
+     "Other ticket"
+    ],
+    [
+     "5",
+     "Half ticket"
+    ],
+    [
+     "12",
+     "Half ticket"
+    ],
+    [
+     "3",
+     "Other ticket"
+    ]
+   ],
+   "answer": {
+    "python": "age = int(input())\nif age >= 5 and age <= 12:\n    print(\"Half ticket\")\nelse:\n    print(\"Other ticket\")",
+    "javascript": "let age = Number(prompt());\nif (age >= 5 && age <= 12) {\n    console.log(\"Half ticket\");\n} else {\n    console.log(\"Other ticket\");\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int age = in.nextInt();\n        if (age >= 5 && age <= 12) {\n            System.out.println(\"Half ticket\");\n        } else {\n            System.out.println(\"Other ticket\");\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int age;\n    scanf(\"%d\", &age);\n    if (age >= 5 && age <= 12) {\n        printf(\"Half ticket\\n\");\n    } else {\n        printf(\"Other ticket\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int age;\n    cin >> age;\n    if (age >= 5 && age <= 12) {\n        cout << \"Half ticket\" << endl;\n    } else {\n        cout << \"Other ticket\" << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "age = int(input())\n# Write your code here\n",
+    "javascript": "let age = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int age = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int age;\n    scanf(\"%d\", &age);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int age;\n    cin >> age;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Everybody gets a half ticket. Every number is at least 5 or at most 12. With \"and\" both parts must be true.",
+     [
+      "Half ticket",
+      "Half ticket",
+      "Half ticket",
+      "Half ticket",
+      "Half ticket"
+     ]
+    ],
+    [
+     "Children of exactly 5 or 12 years pay too much. Both ends belong to the rule, so use `>=` and `<=`.",
+     [
+      "Half ticket",
+      "Other ticket",
+      "Other ticket",
+      "Other ticket",
+      "Other ticket"
+     ]
+    ],
+    [
+     "A child under 5 gets the half ticket too. You checked only the upper end. Check the lower end as well.",
+     [
+      "Half ticket",
+      "Other ticket",
+      "Half ticket",
+      "Half ticket",
+      "Half ticket"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "school-or-holiday",
+   "level": "medium",
+   "name": "School or holiday?",
+   "teaches": "\"or\": one yes is enough. Each side must be a full question.",
+   "story": "A school is closed on Saturday and on Sunday. The variable `day` holds the name of a day, such as `Monday`, with a capital letter at the start. Print `Holiday` if the school is closed on this day. Otherwise print `School day`.",
+   "because": "Sunday is one of the two days when the school is closed.",
+   "think": "Can a day be Saturday and Sunday at the same time?",
+   "hints": [
+    "There are two days to check, and one match is enough.",
+    "Join two comparisons with \"or\". Look in the notes how your language writes it.",
+    "Write the variable `day` on both sides: compare `day` with Saturday, or compare `day` with Sunday."
+   ],
+   "plan": [
+    "Compare `day` with Saturday and with Sunday, joined with \"or\".",
+    "If one of them fits, print Holiday.",
+    "Otherwise print School day."
+   ],
+   "why": "With \"or\" the whole question is yes as soon as one side is yes. Two days lead to the same line, and you write this line only once.",
+   "tests": [
+    [
+     "Sunday",
+     "Holiday"
+    ],
+    [
+     "Wednesday",
+     "School day"
+    ],
+    [
+     "Saturday",
+     "Holiday"
+    ],
+    [
+     "Monday",
+     "School day"
+    ]
+   ],
+   "answer": {
+    "python": "day = input()\nif day == \"Saturday\" or day == \"Sunday\":\n    print(\"Holiday\")\nelse:\n    print(\"School day\")",
+    "javascript": "let day = prompt();\nif (day === \"Saturday\" || day === \"Sunday\") {\n    console.log(\"Holiday\");\n} else {\n    console.log(\"School day\");\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String day = in.nextLine();\n        if (day.equals(\"Saturday\") || day.equals(\"Sunday\")) {\n            System.out.println(\"Holiday\");\n        } else {\n            System.out.println(\"School day\");\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char day[100];\n    scanf(\" %99[^\\n]\", day);\n    if (strcmp(day, \"Saturday\") == 0 || strcmp(day, \"Sunday\") == 0) {\n        printf(\"Holiday\\n\");\n    } else {\n        printf(\"School day\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string day;\n    getline(cin, day);\n    if (day == \"Saturday\" || day == \"Sunday\") {\n        cout << \"Holiday\" << endl;\n    } else {\n        cout << \"School day\" << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "day = input()\n# Write your code here\n",
+    "javascript": "let day = prompt();\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String day = in.nextLine();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char day[100];\n    scanf(\" %99[^\\n]\", day);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string day;\n    getline(cin, day);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "There is never a holiday. No day is Saturday and Sunday together. You need \"or\" here.",
+     [
+      "School day",
+      "School day",
+      "School day",
+      "School day"
+     ]
+    ],
+    [
+     "Every day is a holiday. The second side is not a full question. Compare `day` on both sides.",
+     [
+      "Holiday",
+      "Holiday",
+      "Holiday",
+      "Holiday"
+     ]
+    ],
+    [
+     "One of the two free days is missing. Ask for Saturday and for Sunday.",
+     [
+      "Holiday",
+      "School day",
+      "School day",
+      "School day"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "tallest-of-three",
+   "level": "medium",
+   "name": "The tallest of three",
+   "teaches": "Remember the best value so far and change it when a better one comes.",
+   "story": "Three friends compare how tall they are. `first`, `second` and `third` are their heights in centimetres. Print the biggest of the three numbers. Some of them can be the same.",
+   "because": "162 is bigger than 150, and 158 is not bigger than 162.",
+   "think": "The friends come into the room one after the other. What do you have to remember?",
+   "hints": [
+    "Make a variable `tallest` and put the first height into it.",
+    "Compare the second height with `tallest`. If it is bigger, store it in `tallest`.",
+    "Do the same with the third height. Use two separate ifs, because both questions must always be asked."
+   ],
+   "plan": [
+    "Start with `tallest` = the first height.",
+    "If the second is bigger than `tallest`, take it.",
+    "If the third is bigger than `tallest`, take it.",
+    "Print `tallest`."
+   ],
+   "why": "After each question `tallest` is the biggest height seen so far. After the last question it is the biggest of all.",
+   "tests": [
+    [
+     "150\n162\n158",
+     "162"
+    ],
+    [
+     "170\n140\n155",
+     "170"
+    ],
+    [
+     "120\n130\n145",
+     "145"
+    ],
+    [
+     "160\n160\n160",
+     "160"
+    ]
+   ],
+   "answer": {
+    "python": "first = int(input())\nsecond = int(input())\nthird = int(input())\ntallest = first\nif second > tallest:\n    tallest = second\nif third > tallest:\n    tallest = third\nprint(tallest)",
+    "javascript": "let first = Number(prompt());\nlet second = Number(prompt());\nlet third = Number(prompt());\nlet tallest = first;\nif (second > tallest) {\n    tallest = second;\n}\nif (third > tallest) {\n    tallest = third;\n}\nconsole.log(tallest);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int first = in.nextInt();\n        int second = in.nextInt();\n        int third = in.nextInt();\n        int tallest = first;\n        if (second > tallest) {\n            tallest = second;\n        }\n        if (third > tallest) {\n            tallest = third;\n        }\n        System.out.println(tallest);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int first, second, third;\n    scanf(\"%d\", &first);\n    scanf(\"%d\", &second);\n    scanf(\"%d\", &third);\n    int tallest = first;\n    if (second > tallest) {\n        tallest = second;\n    }\n    if (third > tallest) {\n        tallest = third;\n    }\n    printf(\"%d\\n\", tallest);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int first, second, third;\n    cin >> first;\n    cin >> second;\n    cin >> third;\n    int tallest = first;\n    if (second > tallest) {\n        tallest = second;\n    }\n    if (third > tallest) {\n        tallest = third;\n    }\n    cout << tallest << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "first = int(input())\nsecond = int(input())\nthird = int(input())\n# Write your code here\n",
+    "javascript": "let first = Number(prompt());\nlet second = Number(prompt());\nlet third = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int first = in.nextInt();\n        int second = in.nextInt();\n        int third = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int first, second, third;\n    scanf(\"%d\", &first);\n    scanf(\"%d\", &second);\n    scanf(\"%d\", &third);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int first, second, third;\n    cin >> first;\n    cin >> second;\n    cin >> third;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The third friend was not compared when the second one was bigger than the first. Use a new `if`, not an else-if.",
+     [
+      "162",
+      "170",
+      "130",
+      "160"
+     ]
+    ],
+    [
+     "You compared the third with the second. Compare it with the tallest so far, that could still be the first friend.",
+     [
+      "162",
+      "155",
+      "145",
+      "160"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "is-the-shop-open",
+   "level": "medium",
+   "name": "Is the shop open?",
+   "teaches": "Store a yes or no in a variable, and turn it around with \"not\".",
+   "story": "A shop opens at 9 and closes at 20. At hour 20 it is already closed. On a holiday it stays closed all day. `hour` is a full hour from 0 to 23. `answer` is `yes` if today is a holiday, otherwise it is `no`. Print `Open` or `Closed`.",
+   "because": "10 lies between 9 and 20, and today is not a holiday. So the shop is open.",
+   "think": "Three things must be right so that the shop is open. Which three?",
+   "hints": [
+    "First make a variable that says if it is a holiday: store the result of comparing `answer` with `\"yes\"`.",
+    "The shop is open when `hour` is at least 9, and `hour` is less than 20, and it is not a holiday.",
+    "Join the three parts with \"and\". In front of the holiday variable write \"not\" in the way of your language."
+   ],
+   "plan": [
+    "Store in a variable if today is a holiday.",
+    "Ask for the hour from 9 and before 20, and for no holiday.",
+    "Print Open for yes and Closed for no."
+   ],
+   "why": "\"not\" turns no into yes. So all three parts say yes on a normal day, and one wrong part is enough to close the shop.",
+   "tests": [
+    [
+     "10\nno",
+     "Open"
+    ],
+    [
+     "10\nyes",
+     "Closed"
+    ],
+    [
+     "20\nno",
+     "Closed"
+    ],
+    [
+     "9\nno",
+     "Open"
+    ],
+    [
+     "3\nyes",
+     "Closed"
+    ]
+   ],
+   "answer": {
+    "python": "hour = int(input())\nanswer = input()\nis_holiday = answer == \"yes\"\nif hour >= 9 and hour < 20 and not is_holiday:\n    print(\"Open\")\nelse:\n    print(\"Closed\")",
+    "javascript": "let hour = Number(prompt());\nlet answer = prompt();\nlet isHoliday = answer === \"yes\";\nif (hour >= 9 && hour < 20 && !isHoliday) {\n    console.log(\"Open\");\n} else {\n    console.log(\"Closed\");\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int hour = Integer.parseInt(in.nextLine());\n        String answer = in.nextLine();\n        boolean isHoliday = answer.equals(\"yes\");\n        if (hour >= 9 && hour < 20 && !isHoliday) {\n            System.out.println(\"Open\");\n        } else {\n            System.out.println(\"Closed\");\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    int hour;\n    char answer[100];\n    scanf(\"%d\", &hour);\n    scanf(\" %99[^\\n]\", answer);\n    int is_holiday = strcmp(answer, \"yes\") == 0;\n    if (hour >= 9 && hour < 20 && !is_holiday) {\n        printf(\"Open\\n\");\n    } else {\n        printf(\"Closed\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    int hour;\n    string answer;\n    cin >> hour;\n    getline(cin >> ws, answer);\n    bool is_holiday = answer == \"yes\";\n    if (hour >= 9 && hour < 20 && !is_holiday) {\n        cout << \"Open\" << endl;\n    } else {\n        cout << \"Closed\" << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "hour = int(input())\nanswer = input()\n# Write your code here\n",
+    "javascript": "let hour = Number(prompt());\nlet answer = prompt();\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int hour = Integer.parseInt(in.nextLine());\n        String answer = in.nextLine();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    int hour;\n    char answer[100];\n    scanf(\"%d\", &hour);\n    scanf(\" %99[^\\n]\", answer);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    int hour;\n    string answer;\n    cin >> hour;\n    getline(cin >> ws, answer);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The shop is open only on holidays. Turn the answer around with \"not\".",
+     [
+      "Closed",
+      "Open",
+      "Closed",
+      "Closed",
+      "Closed"
+     ]
+    ],
+    [
+     "At hour 20 your shop is still open. It closes at 20, so this hour does not belong to the open time.",
+     [
+      "Open",
+      "Closed",
+      "Open",
+      "Open",
+      "Closed"
+     ]
+    ],
+    [
+     "The holiday does not change anything in your program. Add the third part to the question.",
+     [
+      "Open",
+      "Open",
+      "Closed",
+      "Open",
+      "Closed"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "name-and-pin",
+   "level": "hard",
+   "name": "Name and PIN",
+   "teaches": "A question inside another question.",
+   "story": "A small app knows one user: the name is `asha` and the PIN is 4321. A PIN is a secret number. Somebody types `name` and `pin`. If the name is not known, print `Unknown name` and don't look at the PIN. If the name is right but the PIN is wrong, print `Wrong PIN`. If both are right, print `Welcome`.",
+   "because": "The name asha is known, and 4321 is the right PIN.",
+   "think": "When does it make sense to look at the PIN at all?",
+   "hints": [
+    "Ask for the name first. This is the outer question.",
+    "Put the question about the PIN inside the yes part of the first question.",
+    "The inner question has its own `else` for `Wrong PIN`. The outer `else` is for `Unknown name`."
+   ],
+   "plan": [
+    "Ask if the name is asha.",
+    "If yes, ask if the PIN is 4321 and print Welcome or Wrong PIN.",
+    "If the name is not asha, print Unknown name."
+   ],
+   "why": "The inner question is like a second door behind the first one. Whoever doesn't pass the first door never sees the second.",
+   "tests": [
+    [
+     "asha\n4321",
+     "Welcome"
+    ],
+    [
+     "asha\n1111",
+     "Wrong PIN"
+    ],
+    [
+     "ravi\n4321",
+     "Unknown name"
+    ],
+    [
+     "ravi\n1111",
+     "Unknown name"
+    ]
+   ],
+   "answer": {
+    "python": "name = input()\npin = int(input())\nif name == \"asha\":\n    if pin == 4321:\n        print(\"Welcome\")\n    else:\n        print(\"Wrong PIN\")\nelse:\n    print(\"Unknown name\")",
+    "javascript": "let name = prompt();\nlet pin = Number(prompt());\nif (name === \"asha\") {\n    if (pin === 4321) {\n        console.log(\"Welcome\");\n    } else {\n        console.log(\"Wrong PIN\");\n    }\n} else {\n    console.log(\"Unknown name\");\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String name = in.nextLine();\n        int pin = in.nextInt();\n        if (name.equals(\"asha\")) {\n            if (pin == 4321) {\n                System.out.println(\"Welcome\");\n            } else {\n                System.out.println(\"Wrong PIN\");\n            }\n        } else {\n            System.out.println(\"Unknown name\");\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char name[100];\n    int pin;\n    scanf(\" %99[^\\n]\", name);\n    scanf(\"%d\", &pin);\n    if (strcmp(name, \"asha\") == 0) {\n        if (pin == 4321) {\n            printf(\"Welcome\\n\");\n        } else {\n            printf(\"Wrong PIN\\n\");\n        }\n    } else {\n        printf(\"Unknown name\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string name;\n    int pin;\n    getline(cin, name);\n    cin >> pin;\n    if (name == \"asha\") {\n        if (pin == 4321) {\n            cout << \"Welcome\" << endl;\n        } else {\n            cout << \"Wrong PIN\" << endl;\n        }\n    } else {\n        cout << \"Unknown name\" << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "name = input()\npin = int(input())\n# Write your code here\n",
+    "javascript": "let name = prompt();\nlet pin = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String name = in.nextLine();\n        int pin = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char name[100];\n    int pin;\n    scanf(\" %99[^\\n]\", name);\n    scanf(\"%d\", &pin);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string name;\n    int pin;\n    getline(cin, name);\n    cin >> pin;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "A stranger got in with the right PIN. One right answer is not enough, the name must be right first.",
+     [
+      "Welcome",
+      "Wrong PIN",
+      "Welcome",
+      "Unknown name"
+     ]
+    ],
+    [
+     "A wrong PIN and a wrong name give the same message. The `else` of the inner question needs its own text.",
+     [
+      "Welcome",
+      "Unknown name",
+      "Unknown name",
+      "Unknown name"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "electricity-bill",
+   "level": "hard",
+   "name": "The electricity bill",
+   "teaches": "Two prices: a different calculation for the part above a limit.",
+   "story": "Electricity is counted in units. The first 100 units cost 5 rupees each. Every unit after the first 100 costs 8 rupees. `units` says how many units a family used. Print how much they pay, only the number.",
+   "because": "The first 100 units cost 500 rupees. The other 20 units cost 8 rupees each, that is 160. Together 660.",
+   "think": "A family used 120 units. How many of them have the low price, and how many have the high price?",
+   "hints": [
+    "Ask first: did the family use 100 units or less? Then there is only one price.",
+    "Otherwise there are two parts: 100 cheap units, and the units above 100.",
+    "The units above the limit are `units - 100`. They cost 8 each, and you add the 500 rupees for the first 100."
+   ],
+   "plan": [
+    "If `units` is at most 100, the bill is units times 5.",
+    "Otherwise take 100 times 5.",
+    "Add the units above 100, times 8.",
+    "Print the bill."
+   ],
+   "why": "The high price starts only after unit 100. So you cut the units into two parts and give each part its own price.",
+   "tests": [
+    [
+     "120",
+     "660"
+    ],
+    [
+     "40",
+     "200"
+    ],
+    [
+     "100",
+     "500"
+    ],
+    [
+     "101",
+     "508"
+    ],
+    [
+     "0",
+     "0"
+    ]
+   ],
+   "answer": {
+    "python": "units = int(input())\nif units <= 100:\n    bill = units * 5\nelse:\n    bill = 100 * 5 + (units - 100) * 8\nprint(bill)",
+    "javascript": "let units = Number(prompt());\nlet bill = 0;\nif (units <= 100) {\n    bill = units * 5;\n} else {\n    bill = 100 * 5 + (units - 100) * 8;\n}\nconsole.log(bill);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int units = in.nextInt();\n        int bill = 0;\n        if (units <= 100) {\n            bill = units * 5;\n        } else {\n            bill = 100 * 5 + (units - 100) * 8;\n        }\n        System.out.println(bill);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int units;\n    scanf(\"%d\", &units);\n    int bill = 0;\n    if (units <= 100) {\n        bill = units * 5;\n    } else {\n        bill = 100 * 5 + (units - 100) * 8;\n    }\n    printf(\"%d\\n\", bill);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int units;\n    cin >> units;\n    int bill = 0;\n    if (units <= 100) {\n        bill = units * 5;\n    } else {\n        bill = 100 * 5 + (units - 100) * 8;\n    }\n    cout << bill << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "units = int(input())\n# Write your code here\n",
+    "javascript": "let units = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int units = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int units;\n    scanf(\"%d\", &units);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int units;\n    cin >> units;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The bill is too high. You used the high price for all units. The first 100 units keep the low price.",
+     [
+      "960",
+      "200",
+      "500",
+      "808",
+      "0"
+     ]
+    ],
+    [
+     "The bill is too low. You forgot the first 100 units. They cost 100 times 5.",
+     [
+      "160",
+      "200",
+      "500",
+      "8",
+      "0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "366-days",
+   "level": "hard",
+   "name": "A year with 366 days",
+   "teaches": "\"and\" and \"or\" in one question, with brackets.",
+   "story": "Some years have 366 days. They are called leap years. The rule: the year can be divided by 4 without a rest, but not by 100. There is one exception: a year that can be divided by 400 is always a leap year. `year` is a year. Print `366` or `365`, the number of days.",
+   "because": "2024 divided by 4 is exactly 506, and 2024 can't be divided by 100 without a rest. So it is a leap year.",
+   "think": "How do you ask the computer if one number can be divided by another without a rest?",
+   "hints": [
+    "\"Without a rest\" means that the remainder is 0. \"Not\" here means that the remainder is different from 0: `!=`.",
+    "The first part has two questions joined with \"and\": by 4 yes, by 100 no.",
+    "Put the first part in brackets. Then add \"or\" and the question if `year % 400` is 0."
+   ],
+   "plan": [
+    "Check the normal rule: by 4, and not by 100.",
+    "Join it with \"or\" to the exception: by 400.",
+    "Print 366 for yes and 365 for no."
+   ],
+   "why": "There are two ways to be a leap year, so they are joined with \"or\". The first way has two parts that must both be true, so they are joined with \"and\".",
+   "tests": [
+    [
+     "2024",
+     "366"
+    ],
+    [
+     "2023",
+     "365"
+    ],
+    [
+     "1900",
+     "365"
+    ],
+    [
+     "2000",
+     "366"
+    ]
+   ],
+   "answer": {
+    "python": "year = int(input())\nif (year % 4 == 0 and year % 100 != 0) or year % 400 == 0:\n    print(366)\nelse:\n    print(365)",
+    "javascript": "let year = Number(prompt());\nif ((year % 4 === 0 && year % 100 !== 0) || year % 400 === 0) {\n    console.log(366);\n} else {\n    console.log(365);\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int year = in.nextInt();\n        if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0) {\n            System.out.println(366);\n        } else {\n            System.out.println(365);\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int year;\n    scanf(\"%d\", &year);\n    if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0) {\n        printf(\"366\\n\");\n    } else {\n        printf(\"365\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int year;\n    cin >> year;\n    if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0) {\n        cout << 366 << endl;\n    } else {\n        cout << 365 << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "year = int(input())\n# Write your code here\n",
+    "javascript": "let year = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int year = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int year;\n    scanf(\"%d\", &year);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int year;\n    cin >> year;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Most years are right, but 1900 is wrong. Years that can be divided by 100 are normal years, if 400 does not fit too.",
+     [
+      "366",
+      "365",
+      "366",
+      "366"
+     ]
+    ],
+    [
+     "The year 2000 is wrong. You forgot the exception: a year that can be divided by 400 has 366 days.",
+     [
+      "366",
+      "365",
+      "365",
+      "365"
+     ]
+    ],
+    [
+     "Normal years get 366 days. By 4 and not by 100 must both be true, so join these two with \"and\".",
+     [
+      "366",
+      "366",
+      "366",
+      "366"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "three-in-order",
+   "level": "hard",
+   "name": "Three numbers in order",
+   "teaches": "Swapping neighbours until everything is in order.",
+   "story": "Three children stand in a row. `first`, `second` and `third` are their ages. Change the values so that the youngest age is in `first` and the oldest is in `third`. Then print the three ages, one per line.",
+   "because": "3 is the smallest, then comes 5, and 8 is the biggest.",
+   "think": "You may only ask two children who stand side by side to change places. How do you bring all three into order?",
+   "hints": [
+    "If `first` is bigger than `second`, swap them. You know how to swap from the two glasses: with a third variable.",
+    "Then compare `second` and `third` in the same way. Now the oldest is at the end.",
+    "The first two can be in the wrong order again. So compare `first` and `second` one more time."
+   ],
+   "plan": [
+    "If the first two are in the wrong order, swap them.",
+    "If the last two are in the wrong order, swap them.",
+    "Check the first two again.",
+    "Print the three values."
+   ],
+   "why": "After two checks the biggest number is at the end for sure. Then only the first two can still be wrong, and the last check puts them right.",
+   "tests": [
+    [
+     "8\n3\n5",
+     "3\n5\n8"
+    ],
+    [
+     "9\n5\n2",
+     "2\n5\n9"
+    ],
+    [
+     "1\n2\n3",
+     "1\n2\n3"
+    ],
+    [
+     "4\n4\n1",
+     "1\n4\n4"
+    ]
+   ],
+   "answer": {
+    "python": "first = int(input())\nsecond = int(input())\nthird = int(input())\nif first > second:\n    keep = first\n    first = second\n    second = keep\nif second > third:\n    keep = second\n    second = third\n    third = keep\nif first > second:\n    keep = first\n    first = second\n    second = keep\nprint(first)\nprint(second)\nprint(third)",
+    "javascript": "let first = Number(prompt());\nlet second = Number(prompt());\nlet third = Number(prompt());\nlet keep = 0;\nif (first > second) {\n    keep = first;\n    first = second;\n    second = keep;\n}\nif (second > third) {\n    keep = second;\n    second = third;\n    third = keep;\n}\nif (first > second) {\n    keep = first;\n    first = second;\n    second = keep;\n}\nconsole.log(first);\nconsole.log(second);\nconsole.log(third);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int first = in.nextInt();\n        int second = in.nextInt();\n        int third = in.nextInt();\n        int keep = 0;\n        if (first > second) {\n            keep = first;\n            first = second;\n            second = keep;\n        }\n        if (second > third) {\n            keep = second;\n            second = third;\n            third = keep;\n        }\n        if (first > second) {\n            keep = first;\n            first = second;\n            second = keep;\n        }\n        System.out.println(first);\n        System.out.println(second);\n        System.out.println(third);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int first, second, third;\n    scanf(\"%d\", &first);\n    scanf(\"%d\", &second);\n    scanf(\"%d\", &third);\n    int keep = 0;\n    if (first > second) {\n        keep = first;\n        first = second;\n        second = keep;\n    }\n    if (second > third) {\n        keep = second;\n        second = third;\n        third = keep;\n    }\n    if (first > second) {\n        keep = first;\n        first = second;\n        second = keep;\n    }\n    printf(\"%d\\n\", first);\n    printf(\"%d\\n\", second);\n    printf(\"%d\\n\", third);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int first, second, third;\n    cin >> first;\n    cin >> second;\n    cin >> third;\n    int keep = 0;\n    if (first > second) {\n        keep = first;\n        first = second;\n        second = keep;\n    }\n    if (second > third) {\n        keep = second;\n        second = third;\n        third = keep;\n    }\n    if (first > second) {\n        keep = first;\n        first = second;\n        second = keep;\n    }\n    cout << first << endl;\n    cout << second << endl;\n    cout << third << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "first = int(input())\nsecond = int(input())\nthird = int(input())\n# Write your code here\n",
+    "javascript": "let first = Number(prompt());\nlet second = Number(prompt());\nlet third = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int first = in.nextInt();\n        int second = in.nextInt();\n        int third = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int first, second, third;\n    scanf(\"%d\", &first);\n    scanf(\"%d\", &second);\n    scanf(\"%d\", &third);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int first, second, third;\n    cin >> first;\n    cin >> second;\n    cin >> third;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Sometimes the first two are still in the wrong order. After the second swap a small number can stand in the middle. Check the first two once more.",
+     [
+      "3\n5\n8",
+      "5\n2\n9",
+      "1\n2\n3",
+      "4\n1\n4"
+     ]
+    ],
+    [
+     "One age is there two times and another one is lost. Save the old value in a third variable before you change it.",
+     [
+      "3\n5\n5",
+      "2\n5\n2",
+      "1\n2\n3",
+      "1\n4\n1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "small-calculator",
+   "level": "hard",
+   "name": "A small calculator",
+   "teaches": "Choosing what to calculate, and stopping a division by 0.",
+   "story": "Build a calculator. `first` and `second` are whole numbers, 0 or bigger. `sign` is one of the four signs `+`, `-`, `*` or `/`. Print the result of `first`, `sign`, `second`. For `/` use whole division, without the rest. If somebody wants to divide by 0, print `Cannot divide by zero`.",
+   "because": "The sign is `+`, so the two numbers are added: 12 + 5 is 17.",
+   "think": "With which of the four signs is a 0 as the second number a problem?",
+   "hints": [
+    "Ask for the signs one after the other, with else-if.",
+    "After `+`, `-` and `*` only the division is left. Now check if `second` is 0.",
+    "The order is: `+`, `-`, `*`, then the question if `second` is 0, and the whole division in the last `else`."
+   ],
+   "plan": [
+    "If the sign is `+`, `-` or `*`, print that result.",
+    "Otherwise it is a division: if `second` is 0, print the message.",
+    "If not, print the whole division."
+   ],
+   "why": "Every question removes one case. When the program comes to the check for 0, it can only be a division, so the other signs still work with 0.",
+   "tests": [
+    [
+     "12\n+\n5",
+     "17"
+    ],
+    [
+     "17\n/\n5",
+     "3"
+    ],
+    [
+     "8\n/\n0",
+     "Cannot divide by zero"
+    ],
+    [
+     "3\n-\n0",
+     "3"
+    ],
+    [
+     "6\n*\n7",
+     "42"
+    ]
+   ],
+   "answer": {
+    "python": "first = int(input())\nsign = input()\nsecond = int(input())\nif sign == \"+\":\n    print(first + second)\nelif sign == \"-\":\n    print(first - second)\nelif sign == \"*\":\n    print(first * second)\nelif second == 0:\n    print(\"Cannot divide by zero\")\nelse:\n    print(first // second)",
+    "javascript": "let first = Number(prompt());\nlet sign = prompt();\nlet second = Number(prompt());\nif (sign === \"+\") {\n    console.log(first + second);\n} else if (sign === \"-\") {\n    console.log(first - second);\n} else if (sign === \"*\") {\n    console.log(first * second);\n} else if (second === 0) {\n    console.log(\"Cannot divide by zero\");\n} else {\n    console.log(Math.floor(first / second));\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int first = Integer.parseInt(in.nextLine());\n        String sign = in.nextLine();\n        int second = Integer.parseInt(in.nextLine());\n        if (sign.equals(\"+\")) {\n            System.out.println(first + second);\n        } else if (sign.equals(\"-\")) {\n            System.out.println(first - second);\n        } else if (sign.equals(\"*\")) {\n            System.out.println(first * second);\n        } else if (second == 0) {\n            System.out.println(\"Cannot divide by zero\");\n        } else {\n            System.out.println(first / second);\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int first, second;\n    char sign;\n    scanf(\"%d\", &first);\n    scanf(\" %c\", &sign);\n    scanf(\"%d\", &second);\n    if (sign == '+') {\n        printf(\"%d\\n\", first + second);\n    } else if (sign == '-') {\n        printf(\"%d\\n\", first - second);\n    } else if (sign == '*') {\n        printf(\"%d\\n\", first * second);\n    } else if (second == 0) {\n        printf(\"Cannot divide by zero\\n\");\n    } else {\n        printf(\"%d\\n\", first / second);\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int first, second;\n    char sign;\n    cin >> first;\n    cin >> sign;\n    cin >> second;\n    if (sign == '+') {\n        cout << first + second << endl;\n    } else if (sign == '-') {\n        cout << first - second << endl;\n    } else if (sign == '*') {\n        cout << first * second << endl;\n    } else if (second == 0) {\n        cout << \"Cannot divide by zero\" << endl;\n    } else {\n        cout << first / second << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "first = int(input())\nsign = input()\nsecond = int(input())\n# Write your code here\n",
+    "javascript": "let first = Number(prompt());\nlet sign = prompt();\nlet second = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int first = Integer.parseInt(in.nextLine());\n        String sign = in.nextLine();\n        int second = Integer.parseInt(in.nextLine());\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int first, second;\n    char sign;\n    scanf(\"%d\", &first);\n    scanf(\" %c\", &sign);\n    scanf(\"%d\", &second);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int first, second;\n    char sign;\n    cin >> first;\n    cin >> sign;\n    cin >> second;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Your program stops for every 0, even for minus. Only dividing by 0 is a problem. Check it after the other three signs.",
+     [
+      "17",
+      "3",
+      "Cannot divide by zero",
+      "Cannot divide by zero",
+      "42"
+     ]
+    ],
+    [
+     "You printed what stays over. The calculator must tell how often the second number fits into the first. Use whole division.",
+     [
+      "17",
+      "2",
+      "Cannot divide by zero",
+      "3",
+      "42"
+     ]
+    ],
+    [
+     "One sign does the wrong calculation. Did you copy the line for plus and forget to change it?",
+     [
+      "17",
+      "3",
+      "Cannot divide by zero",
+      "3",
+      "13"
+     ]
+    ]
+   ]
+  }
+ ]
+}

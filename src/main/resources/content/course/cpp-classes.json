@@ -1,0 +1,1437 @@
+{
+ "slug": "classes",
+ "langs": [
+  "cpp"
+ ],
+ "name": "Classes and objects",
+ "group": "Going deeper",
+ "words": "class object constructor private public method operator overload this oop vector of objects class kaise banaye",
+ "line": "A class is an empty form that you design. An object is one filled form, with its own values and its own actions.",
+ "picture": "A school office has an empty admission form: name, class, fees paid. The form is not a student. Each new student gets one filled copy. When Ravi pays his fees, only his copy changes, not the copy of Asha. In C++, the empty form is a `class` and each filled copy is an object. A class can do more than paper: it also brings its own functions, such as \"pay the fees\".",
+ "idea": [
+  "A `class` puts values that belong together into one box. These values are called fields.",
+  "An object is made from the class: `Wallet asha(\"Asha\", 100);`. Each object has its own fields.",
+  "A constructor is a function with the same name as the class. It fills the fields of a new object.",
+  "A method is a function inside the class. `asha.add(50)` changes only the object `asha`.",
+  "`private` fields can be changed only by the methods of the class. Everything after `public:` can be used from outside."
+ ],
+ "mistakes": [
+  [
+   "Forgetting the semicolon after the class.",
+   "The compiler then complains about the next line. Look for `};` at the end of the class."
+  ],
+  [
+   "Using a private field from `main`, such as `student.marks`.",
+   "Call a public method that returns it, such as `student.getMarks()`."
+  ],
+  [
+   "Writing the constructor the wrong way round: `newName = name;`.",
+   "The value goes from right to left. The field stands on the left: `name = newName;`."
+  ],
+  [
+   "Leaving a number field without a start value.",
+   "It can then hold any number. Give every field a value in the constructor."
+  ]
+ ],
+ "doubts": [
+  [
+   "What is the difference between a class and an object?",
+   "The class is the plan, and you write it once. Objects are made from the plan, and you can make as many as you want."
+  ],
+  [
+   "Why should fields be private?",
+   "Then nobody can put a wrong value in by accident. Every change goes through your methods, and they can check it."
+  ],
+  [
+   "What does the constructor return?",
+   "Nothing, and you don't write a type in front of it. Its job is to fill the new object."
+  ],
+  [
+   "What is the difference between struct and class?",
+   "In a `struct` everything is public at the start, in a `class` everything is private at the start. The rest is the same."
+  ],
+  [
+   "Can a method see the private fields of another object?",
+   "Yes, if the other object is of the same class. So `marks > other.marks` is allowed inside `Student`."
+  ],
+  [
+   "When do I need my own operator?",
+   "When a sign such as `==`, `+` or `<` has a clear meaning for your objects. For example, `sort` uses `<` to put objects in order."
+  ]
+ ],
+ "notes": {
+  "cpp": [
+   "A class ends with a semicolon after the last bracket: `};`.",
+   "Without `public:`, everything in a class is private.",
+   "`const` after the brackets of a method, as in `int getMarks() const`, promises that the method does not change the object.",
+   "An operator is a method with a special name. `a == b` calls `a.operator==(b)`: the left object is the one that is called, the right one is the parameter.",
+   "`friend` in front of a function inside the class lets it read the private fields. `operator<<` for printing is written like this."
+  ]
+ },
+ "code": {
+  "cpp": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nclass Student {\nprivate:\n    int marks;\n\npublic:\n    string name;\n\n    Student(string newName, int newMarks) {\n        name = newName;\n        marks = newMarks;\n    }\n\n    void addMarks(int more) {\n        marks += more;\n    }\n\n    int getMarks() const {\n        return marks;\n    }\n\n    bool operator==(const Student &other) const {\n        return name == other.name;\n    }\n};\n\nint main() {\n    vector<Student> group;\n    group.push_back(Student(\"Asha\", 60));\n    group.push_back(Student(\"Om\", 45));\n    group[1].addMarks(10);\n    for (const Student &student : group) {\n        cout << student.name << \" \" << student.getMarks() << endl;\n    }\n    if (group[0] == group[1]) {\n        cout << \"same name\" << endl;\n    } else {\n        cout << \"different names\" << endl;\n    }\n    return 0;\n}"
+ },
+ "prints": "Asha 60\nOm 55\ndifferent names",
+ "demo": [
+  {
+   "say": "The class is the empty form: an owner and some money. The constructor fills a new form.",
+   "cpp": "class Wallet {\npublic:\n    string owner;\n    int money;\n    Wallet(string newOwner, int start) {\n        owner = newOwner;\n        money = start;\n    }"
+  },
+  {
+   "say": "A method belongs to the class. Every wallet can do this.",
+   "cpp": "    void add(int amount) {"
+  },
+  {
+   "say": "Change the money of the wallet that was called, and of no other wallet.",
+   "cpp": "        money += amount;\n    }\n};"
+  },
+  {
+   "say": "Make the first object. Asha starts with 100 rupees.",
+   "cpp": "Wallet asha(\"Asha\", 100);"
+  },
+  {
+   "say": "Make a second object from the same class.",
+   "cpp": "Wallet ravi(\"Ravi\", 20);"
+  },
+  {
+   "say": "Asha gets 50 rupees. Look: Ravi's wallet stays the same.",
+   "cpp": "asha.add(50);"
+  },
+  {
+   "say": "Ravi gets 5 rupees.",
+   "cpp": "ravi.add(5);"
+  },
+  {
+   "say": "The dot takes one field out of an object.",
+   "cpp": "cout << asha.money << \" \" << ravi.money << endl;"
+  }
+ ],
+ "view": {
+  "draw": [
+   "asha",
+   "ravi"
+  ],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    1,
+    {},
+    [],
+    0
+   ],
+   [
+    3,
+    {},
+    [],
+    0
+   ],
+   [
+    0,
+    {
+     "owner": "Asha",
+     "start": 100
+    },
+    [
+     "Wallet(Asha, 100)"
+    ],
+    0
+   ],
+   [
+    4,
+    {
+     "asha": {
+      "$d": [
+       [
+        "owner",
+        "Asha"
+       ],
+       [
+        "money",
+        100
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    0,
+    {
+     "asha": {
+      "$d": [
+       [
+        "owner",
+        "Asha"
+       ],
+       [
+        "money",
+        100
+       ]
+      ]
+     },
+     "owner": "Ravi",
+     "start": 20
+    },
+    [
+     "Wallet(Ravi, 20)"
+    ],
+    0
+   ],
+   [
+    5,
+    {
+     "asha": {
+      "$d": [
+       [
+        "owner",
+        "Asha"
+       ],
+       [
+        "money",
+        100
+       ]
+      ]
+     },
+     "ravi": {
+      "$d": [
+       [
+        "owner",
+        "Ravi"
+       ],
+       [
+        "money",
+        20
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "asha": {
+      "$d": [
+       [
+        "owner",
+        "Asha"
+       ],
+       [
+        "money",
+        100
+       ]
+      ]
+     },
+     "ravi": {
+      "$d": [
+       [
+        "owner",
+        "Ravi"
+       ],
+       [
+        "money",
+        20
+       ]
+      ]
+     },
+     "wallet": {
+      "$d": [
+       [
+        "owner",
+        "Asha"
+       ],
+       [
+        "money",
+        100
+       ]
+      ]
+     },
+     "amount": 50
+    },
+    [
+     "add(wallet, 50)"
+    ],
+    0
+   ],
+   [
+    6,
+    {
+     "asha": {
+      "$d": [
+       [
+        "owner",
+        "Asha"
+       ],
+       [
+        "money",
+        150
+       ]
+      ]
+     },
+     "ravi": {
+      "$d": [
+       [
+        "owner",
+        "Ravi"
+       ],
+       [
+        "money",
+        20
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "asha": {
+      "$d": [
+       [
+        "owner",
+        "Asha"
+       ],
+       [
+        "money",
+        150
+       ]
+      ]
+     },
+     "ravi": {
+      "$d": [
+       [
+        "owner",
+        "Ravi"
+       ],
+       [
+        "money",
+        20
+       ]
+      ]
+     },
+     "wallet": {
+      "$d": [
+       [
+        "owner",
+        "Ravi"
+       ],
+       [
+        "money",
+        20
+       ]
+      ]
+     },
+     "amount": 5
+    },
+    [
+     "add(wallet, 5)"
+    ],
+    0
+   ],
+   [
+    7,
+    {
+     "asha": {
+      "$d": [
+       [
+        "owner",
+        "Asha"
+       ],
+       [
+        "money",
+        150
+       ]
+      ]
+     },
+     "ravi": {
+      "$d": [
+       [
+        "owner",
+        "Ravi"
+       ],
+       [
+        "money",
+        25
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    -1,
+    {
+     "asha": {
+      "$d": [
+       [
+        "owner",
+        "Asha"
+       ],
+       [
+        "money",
+        150
+       ]
+      ]
+     },
+     "ravi": {
+      "$d": [
+       [
+        "owner",
+        "Ravi"
+       ],
+       [
+        "money",
+        25
+       ]
+      ]
+     }
+    },
+    [],
+    7
+   ]
+  ],
+  "printed": "150 25\n"
+ },
+ "problems": [
+  {
+   "slug": "first-book-object",
+   "level": "easy",
+   "name": "Your first object",
+   "teaches": "Make an object and fill its fields with the dot.",
+   "story": "The class `Book` is ready. It has the public fields `title` and `pages`. You get a title (one word) and a number of pages. Make an object of the class `Book`, fill both fields, and print a sentence from the object, such as `Panchatantra has 120 pages`.",
+   "because": "The title is Panchatantra and the number of pages is 120. Both go into the sentence.",
+   "think": "The class is only the empty form. What do you need before you can fill in a title?",
+   "hints": [
+    "Make an object like a normal variable: first the class, then a name. `Book book;`",
+    "Reach a field with a dot: `book.title = title;`",
+    "Fill `book.pages` in the same way. Then print `book.title`, the text `\" has \"`, `book.pages` and the text `\" pages\"`."
+   ],
+   "plan": [
+    "Make an object of the class `Book`.",
+    "Put the title and the pages into its fields.",
+    "Print the sentence with the fields of the object."
+   ],
+   "why": "The two values now live together in one object. Wherever `book` goes, its title and its pages go with it.",
+   "tests": [
+    [
+     "Panchatantra 120",
+     "Panchatantra has 120 pages"
+    ],
+    [
+     "Atlas 64",
+     "Atlas has 64 pages"
+    ],
+    [
+     "Diary 365",
+     "Diary has 365 pages"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Book {\npublic:\n    string title;\n    int pages;\n};\n\nint main() {\n    string title;\n    int pages;\n    cin >> title >> pages;\n    Book book;\n    book.title = title;\n    book.pages = pages;\n    cout << book.title << \" has \" << book.pages << \" pages\" << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Book {\npublic:\n    string title;\n    int pages;\n};\n\nint main() {\n    string title;\n    int pages;\n    cin >> title >> pages;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The sentence has no title. A new object has an empty text there until you fill the field.",
+     [
+      " has 120 pages",
+      " has 64 pages",
+      " has 365 pages"
+     ]
+    ],
+    [
+     "Title and pages have changed places in the sentence. Print the field `title` first.",
+     [
+      "120 has Panchatantra pages",
+      "64 has Atlas pages",
+      "365 has Diary pages"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "room-area",
+   "level": "easy",
+   "name": "A room knows its area",
+   "teaches": "A method is a function inside the class that uses its fields.",
+   "story": "The class `Room` has the fields `length` and `width` in metres. Write a method `area` in the class. It has no parameters and returns how many square metres the floor has: length times width. `main` makes a room and prints `room.area()`.",
+   "because": "A floor of 4 metres times 3 metres has 12 square metres.",
+   "think": "Where does the method find the length and the width, if it has no parameters?",
+   "hints": [
+    "The method stands inside the class, so it can use the fields directly.",
+    "It returns a whole number: `int area()`.",
+    "The only line inside is `return length * width;`"
+   ],
+   "plan": [
+    "Write a method with the type `int` and no parameters.",
+    "Return length times width."
+   ],
+   "why": "When `main` writes `room.area()`, the names `length` and `width` mean the fields of this one room. So you don't need to pass them.",
+   "tests": [
+    [
+     "4 3",
+     "12"
+    ],
+    [
+     "5 5",
+     "25"
+    ],
+    [
+     "2 10",
+     "20"
+    ],
+    [
+     "1 1",
+     "1"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\nusing namespace std;\n\nclass Room {\npublic:\n    int length;\n    int width;\n\n    int area() {\n        return length * width;\n    }\n};\n\nint main() {\n    Room room;\n    cin >> room.length >> room.width;\n    cout << room.area() << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\nusing namespace std;\n\nclass Room {\npublic:\n    int length;\n    int width;\n\n    // Write your code here\n\n};\n\nint main() {\n    Room room;\n    cin >> room.length >> room.width;\n    cout << room.area() << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You added the two sides. The area is length times width.",
+     [
+      "7",
+      "10",
+      "12",
+      "2"
+     ]
+    ],
+    [
+     "You used the length twice. The second side is `width`.",
+     [
+      "16",
+      "25",
+      "4",
+      "1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "new-sim-card",
+   "level": "easy",
+   "name": "A new SIM card",
+   "teaches": "The constructor gives a new object its first values.",
+   "story": "Every new SIM card has an owner and 50 rupees of free balance. The class `SimCard` has the fields `owner` and `balance`. Write its constructor. It gets only the name of the owner. `main` makes a card with `SimCard card(name);` and prints the owner and the balance.",
+   "because": "The card belongs to Neha, and each new card starts with 50 rupees.",
+   "think": "Which value comes from outside, and which one is the same for every new card?",
+   "hints": [
+    "The constructor has the same name as the class and no type in front.",
+    "It starts with `SimCard(string newOwner) {`.",
+    "Inside: `owner = newOwner;` and `balance = 50;`"
+   ],
+   "plan": [
+    "Write a constructor with one text parameter.",
+    "Put the parameter into the field `owner`.",
+    "Set the field `balance` to 50."
+   ],
+   "why": "C++ calls the constructor by itself when the object is made. So no card can exist without an owner and without its 50 rupees.",
+   "tests": [
+    [
+     "Neha",
+     "Neha 50"
+    ],
+    [
+     "Om",
+     "Om 50"
+    ],
+    [
+     "Farhan",
+     "Farhan 50"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass SimCard {\npublic:\n    string owner;\n    int balance;\n\n    SimCard(string newOwner) {\n        owner = newOwner;\n        balance = 50;\n    }\n};\n\nint main() {\n    string name;\n    cin >> name;\n    SimCard card(name);\n    cout << card.owner << \" \" << card.balance << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass SimCard {\npublic:\n    string owner;\n    int balance;\n\n    // Write your code here\n\n};\n\nint main() {\n    string name;\n    cin >> name;\n    SimCard card(name);\n    cout << card.owner << \" \" << card.balance << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The card is empty. Every new card starts with 50 rupees.",
+     [
+      "Neha 0",
+      "Om 0",
+      "Farhan 0"
+     ]
+    ],
+    [
+     "The card has no name. The value goes from right to left, so the field `owner` must stand on the left.",
+     [
+      " 50",
+      " 50",
+      " 50"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "lamp-button",
+   "level": "easy",
+   "name": "One button for the lamp",
+   "teaches": "A method can change the state of its object.",
+   "story": "A lamp has one button. If the lamp is off, a press turns it on. If it is on, a press turns it off. A new lamp is off. Write the whole class `Lamp` with a public field `on` (a `bool`), a constructor without parameters, and a method `press`. `main` presses the button `n` times and prints `on` or `off`.",
+   "because": "The lamp starts off. After three presses: on, off, on.",
+   "think": "What does the new state depend on, when the button is pressed?",
+   "hints": [
+    "The constructor is `Lamp()` and sets `on = false;`.",
+    "`!on` means the opposite of `on`.",
+    "The method is `void press() { on = !on; }`. Don't forget `public:` and the semicolon after the class."
+   ],
+   "plan": [
+    "Write the class with a public field `on`.",
+    "Turn the lamp off in the constructor.",
+    "In `press`, change `on` to its opposite."
+   ],
+   "why": "The lamp remembers its state in the field between two presses. Each press turns it into the opposite, so `main` only has to press.",
+   "tests": [
+    [
+     "3",
+     "on"
+    ],
+    [
+     "0",
+     "off"
+    ],
+    [
+     "4",
+     "off"
+    ],
+    [
+     "1",
+     "on"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\nusing namespace std;\n\nclass Lamp {\npublic:\n    bool on;\n\n    Lamp() {\n        on = false;\n    }\n\n    void press() {\n        on = !on;\n    }\n};\n\nint main() {\n    int n;\n    cin >> n;\n    Lamp lamp;\n    for (int i = 0; i < n; i++) {\n        lamp.press();\n    }\n    if (lamp.on) {\n        cout << \"on\" << endl;\n    } else {\n        cout << \"off\" << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int n;\n    cin >> n;\n    Lamp lamp;\n    for (int i = 0; i < n; i++) {\n        lamp.press();\n    }\n    if (lamp.on) {\n        cout << \"on\" << endl;\n    } else {\n        cout << \"off\" << endl;\n    }\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "A new lamp must be off. Set `on` to `false` in the constructor.",
+     [
+      "off",
+      "on",
+      "on",
+      "off"
+     ]
+    ],
+    [
+     "Your button can only turn the lamp on. A press must change it to the opposite.",
+     [
+      "on",
+      "off",
+      "on",
+      "on"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "piggy-bank",
+   "level": "easy",
+   "name": "A piggy bank with a rule",
+   "teaches": "A private field is safe, because every change goes through a method.",
+   "story": "You can put money into a piggy bank, but nobody can take money out. Write the class `PiggyBank` with a private field `money` that starts at 0. The method `add` gets an amount and adds it only if it is more than 0. The method `total` returns the money. `main` tries `n` amounts and prints the total.",
+   "because": "10, 5 and 3 go in and make 18. The amount -20 would take money out, so it is ignored.",
+   "think": "Who checks the amount: `main` or the piggy bank itself?",
+   "hints": [
+    "Write `private:` and `int money;` first, then `public:` and the constructor with `money = 0;`.",
+    "`add` needs an `if`: only amounts bigger than 0 count.",
+    "`main` can't read `money`, so give it `int total() { return money; }`."
+   ],
+   "plan": [
+    "Write the class with the private field `money`.",
+    "Set it to 0 in the constructor.",
+    "In `add`, check the amount and add it.",
+    "In `total`, return the money."
+   ],
+   "why": "`main` can't touch `money`, so the only way in is `add`, and `add` always checks. The rule can't be forgotten.",
+   "tests": [
+    [
+     "4\n10 5 -20 3",
+     "18"
+    ],
+    [
+     "2\n-5 -1",
+     "0"
+    ],
+    [
+     "1\n7",
+     "7"
+    ],
+    [
+     "3\n0 100 50",
+     "150"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\nusing namespace std;\n\nclass PiggyBank {\nprivate:\n    int money;\n\npublic:\n    PiggyBank() {\n        money = 0;\n    }\n\n    void add(int amount) {\n        if (amount > 0) {\n            money += amount;\n        }\n    }\n\n    int total() {\n        return money;\n    }\n};\n\nint main() {\n    int n;\n    cin >> n;\n    PiggyBank bank;\n    for (int i = 0; i < n; i++) {\n        int amount;\n        cin >> amount;\n        bank.add(amount);\n    }\n    cout << bank.total() << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int n;\n    cin >> n;\n    PiggyBank bank;\n    for (int i = 0; i < n; i++) {\n        int amount;\n        cin >> amount;\n        bank.add(amount);\n    }\n    cout << bank.total() << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Money was taken out. The method `add` must ignore every amount that is not more than 0.",
+     [
+      "-2",
+      "-6",
+      "7",
+      "150"
+     ]
+    ],
+    [
+     "Only the last amount is in the piggy bank. Use `+=`, so the old money stays.",
+     [
+      "3",
+      "0",
+      "7",
+      "50"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "phone-battery",
+   "level": "medium",
+   "name": "The phone battery",
+   "teaches": "Methods keep a field between two limits.",
+   "story": "A battery has a level from 0 to 100. Write the class `Battery` with a private field `level`. The constructor gets the first level. `charge(amount)` raises the level, but never above 100. `use(amount)` lowers it, but never below 0. `getLevel()` returns it. `main` runs `n` commands and prints the level after each one.",
+   "because": "40 + 80 would be 120, but the battery stops at 100. Then 100 - 30 = 70. Then 90 is more than 70, so the level is 0.",
+   "think": "What can go wrong with the level after you add, and what after you subtract?",
+   "hints": [
+    "Change the level first and repair it after that.",
+    "In `charge`: add the amount. If the level is above 100, set it to 100.",
+    "In `use`: subtract the amount. `if (level < 0) { level = 0; }`"
+   ],
+   "plan": [
+    "Write the class with a private `level` and a constructor.",
+    "In `charge`, add and stop at 100.",
+    "In `use`, subtract and stop at 0.",
+    "In `getLevel`, return the level."
+   ],
+   "why": "Each method leaves the level between 0 and 100. So the next method can always trust it.",
+   "tests": [
+    [
+     "40\n3\ncharge 80\nuse 30\nuse 90",
+     "100\n70\n0"
+    ],
+    [
+     "50\n2\ncharge 50\nuse 100",
+     "100\n0"
+    ],
+    [
+     "0\n2\nuse 5\ncharge 7",
+     "0\n7"
+    ],
+    [
+     "99\n1\ncharge 0",
+     "99"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Battery {\nprivate:\n    int level;\n\npublic:\n    Battery(int start) {\n        level = start;\n    }\n\n    void charge(int amount) {\n        level += amount;\n        if (level > 100) {\n            level = 100;\n        }\n    }\n\n    void use(int amount) {\n        level -= amount;\n        if (level < 0) {\n            level = 0;\n        }\n    }\n\n    int getLevel() {\n        return level;\n    }\n};\n\nint main() {\n    int start, n;\n    cin >> start >> n;\n    Battery battery(start);\n    for (int i = 0; i < n; i++) {\n        string command;\n        int amount;\n        cin >> command >> amount;\n        if (command == \"charge\") {\n            battery.charge(amount);\n        } else {\n            battery.use(amount);\n        }\n        cout << battery.getLevel() << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int start, n;\n    cin >> start >> n;\n    Battery battery(start);\n    for (int i = 0; i < n; i++) {\n        string command;\n        int amount;\n        cin >> command >> amount;\n        if (command == \"charge\") {\n            battery.charge(amount);\n        } else {\n            battery.use(amount);\n        }\n        cout << battery.getLevel() << endl;\n    }\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The battery has more than 100. After you add, set a level that is too high back to 100.",
+     [
+      "120\n90\n0",
+      "100\n0",
+      "0\n7",
+      "99"
+     ]
+    ],
+    [
+     "The battery went below 0. After you subtract, set a level that is too low to 0.",
+     [
+      "100\n70\n-20",
+      "100\n0",
+      "-5\n2",
+      "99"
+     ]
+    ],
+    [
+     "Charging forgets the old level. Add the amount to what is already in the battery.",
+     [
+      "80\n50\n0",
+      "50\n0",
+      "0\n7",
+      "0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "list-of-students",
+   "level": "medium",
+   "name": "A list of students",
+   "teaches": "A vector can hold objects of your own class.",
+   "story": "The class `Student` is ready: a constructor with name and marks, and a method `passed`. You get `n` names and marks in two vectors. Put one object for each student into a `vector<Student>`. Then walk through the objects and print the name of each student who passed. At the end, print `passed: ` and how many.",
+   "because": "Asha has 70 and Om has 33, and 33 is enough. Ravi has only 20.",
+   "think": "How do you make a new object and put it at the end of a vector in one line?",
+   "hints": [
+    "Start with `vector<Student> students;`",
+    "In a loop: `students.push_back(Student(names[i], marks[i]));`",
+    "Then `for (Student student : students)` and ask `if (student.passed())`. Print `student.name` and count."
+   ],
+   "plan": [
+    "Make an empty vector of students.",
+    "Make one object for each student and add it.",
+    "Walk through the vector and ask each object if it passed.",
+    "Print the names, then the counter."
+   ],
+   "why": "Name and marks travel together in one object, so they can't get mixed up. And `main` does not need to know the pass mark, because the object answers the question.",
+   "tests": [
+    [
+     "3\nAsha 70\nRavi 20\nOm 33",
+     "Asha\nOm\npassed: 2"
+    ],
+    [
+     "1\nTina 10",
+     "passed: 0"
+    ],
+    [
+     "2\nSonu 100\nMonu 0",
+     "Sonu\npassed: 1"
+    ],
+    [
+     "2\nRia 50\nZoya 60",
+     "Ria\nZoya\npassed: 2"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nclass Student {\npublic:\n    string name;\n    int marks;\n\n    Student(string newName, int newMarks) {\n        name = newName;\n        marks = newMarks;\n    }\n\n    bool passed() {\n        return marks >= 33;\n    }\n};\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> names(n);\n    vector<int> marks(n);\n    for (int i = 0; i < n; i++) {\n        cin >> names[i] >> marks[i];\n    }\n    vector<Student> students;\n    for (int i = 0; i < n; i++) {\n        students.push_back(Student(names[i], marks[i]));\n    }\n    int count = 0;\n    for (Student student : students) {\n        if (student.passed()) {\n            cout << student.name << endl;\n            count++;\n        }\n    }\n    cout << \"passed: \" << count << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nclass Student {\npublic:\n    string name;\n    int marks;\n\n    Student(string newName, int newMarks) {\n        name = newName;\n        marks = newMarks;\n    }\n\n    bool passed() {\n        return marks >= 33;\n    }\n};\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> names(n);\n    vector<int> marks(n);\n    for (int i = 0; i < n; i++) {\n        cin >> names[i] >> marks[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You print the students who failed. Ask for `passed()` without the `!`.",
+     [
+      "Ravi\npassed: 1",
+      "Tina\npassed: 1",
+      "Monu\npassed: 1",
+      "passed: 0"
+     ]
+    ],
+    [
+     "You print the marks. The story asks for the name of each student who passed.",
+     [
+      "70\n33\npassed: 2",
+      "passed: 0",
+      "100\npassed: 1",
+      "50\n60\npassed: 2"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "cheapest-mobile",
+   "level": "medium",
+   "name": "Which mobile is cheaper?",
+   "teaches": "A method can get another object of the same class.",
+   "story": "You compare `n` mobiles. Write the class `Mobile` with a public field `name`, a private field `price`, a constructor with both, and a method `isCheaperThan` that gets another mobile and returns a `bool`. `main` uses the method to find the cheapest mobile and prints its name. If two cost the same, the first one wins.",
+   "because": "Pixo costs 7000 rupees. That is less than 9000 and less than 12000.",
+   "think": "In `a.isCheaperThan(b)`, whose price is `price`, and how do you get the price of `b`?",
+   "hints": [
+    "The parameter is the other mobile: `const Mobile &other`. So nothing is copied.",
+    "`price` is the price of the object before the dot. `other.price` is the price of the parameter.",
+    "`bool isCheaperThan(const Mobile &other) { return price < other.price; }`"
+   ],
+   "plan": [
+    "Write the class with its two fields and the constructor.",
+    "Write the method with the other mobile as a `const` reference.",
+    "Return if the own price is lower than the other price."
+   ],
+   "why": "Both objects are of the class `Mobile`, so the method may read the private price of both. `main` gets only the answer yes or no.",
+   "tests": [
+    [
+     "3\nZap 9000\nPixo 7000\nMoti 12000",
+     "Pixo"
+    ],
+    [
+     "1\nNova 5000",
+     "Nova"
+    ],
+    [
+     "3\nLite 8000\nMax 6000\nMini 6000",
+     "Max"
+    ],
+    [
+     "2\nAce 100\nBee 99",
+     "Bee"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nclass Mobile {\nprivate:\n    int price;\n\npublic:\n    string name;\n\n    Mobile(string newName, int newPrice) {\n        name = newName;\n        price = newPrice;\n    }\n\n    bool isCheaperThan(const Mobile &other) {\n        return price < other.price;\n    }\n};\n\nint main() {\n    int n;\n    cin >> n;\n    vector<Mobile> mobiles;\n    for (int i = 0; i < n; i++) {\n        string name;\n        int price;\n        cin >> name >> price;\n        mobiles.push_back(Mobile(name, price));\n    }\n    Mobile best = mobiles[0];\n    for (Mobile mobile : mobiles) {\n        if (mobile.isCheaperThan(best)) {\n            best = mobile;\n        }\n    }\n    cout << best.name << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int n;\n    cin >> n;\n    vector<Mobile> mobiles;\n    for (int i = 0; i < n; i++) {\n        string name;\n        int price;\n        cin >> name >> price;\n        mobiles.push_back(Mobile(name, price));\n    }\n    Mobile best = mobiles[0];\n    for (Mobile mobile : mobiles) {\n        if (mobile.isCheaperThan(best)) {\n            best = mobile;\n        }\n    }\n    cout << best.name << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "With equal prices you take the later mobile. Equal is not cheaper, so use `<`.",
+     [
+      "Pixo",
+      "Nova",
+      "Mini",
+      "Bee"
+     ]
+    ],
+    [
+     "You found the most expensive mobile. Cheaper means that the own price is smaller.",
+     [
+      "Moti",
+      "Nova",
+      "Lite",
+      "Ace"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "same-birthday",
+   "level": "medium",
+   "name": "The same birthday",
+   "teaches": "operator== decides when two objects are equal.",
+   "story": "You get a date (day and month) and then the birthdays of `n` friends. How many friends have their birthday on this date? The class `Date` has a day and a month. Write its `operator==`, so that `main` can compare two dates with `birthday == today`. Two dates are equal when day and month are both equal.",
+   "because": "Two friends have 15 8. One has only the same day, and one has only the same month.",
+   "think": "C++ can compare two numbers. What does it need from you to compare two dates?",
+   "hints": [
+    "The method has a special name: `bool operator==(const Date &other) const`.",
+    "`day` belongs to the date on the left, `other.day` to the date on the right.",
+    "Both must be equal: `return day == other.day && month == other.month;`"
+   ],
+   "plan": [
+    "Write `operator==` with the other date as a `const` reference.",
+    "Compare the days and the months.",
+    "Return true only if both are equal."
+   ],
+   "why": "For C++, `birthday == today` is a call of your method. With `&&` the answer is yes only when no part is different.",
+   "tests": [
+    [
+     "15 8\n4\n15 8\n15 3\n2 8\n15 8",
+     "2"
+    ],
+    [
+     "1 1\n2\n1 2\n2 1",
+     "0"
+    ],
+    [
+     "29 2\n1\n29 2",
+     "1"
+    ],
+    [
+     "7 7\n3\n7 7\n7 7\n7 8",
+     "2"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\nusing namespace std;\n\nclass Date {\nprivate:\n    int day;\n    int month;\n\npublic:\n    Date(int newDay, int newMonth) {\n        day = newDay;\n        month = newMonth;\n    }\n\n    bool operator==(const Date &other) const {\n        return day == other.day && month == other.month;\n    }\n};\n\nDate readDate() {\n    int day, month;\n    cin >> day >> month;\n    return Date(day, month);\n}\n\nint main() {\n    Date today = readDate();\n    int n;\n    cin >> n;\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        Date birthday = readDate();\n        if (birthday == today) {\n            count++;\n        }\n    }\n    cout << count << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\nusing namespace std;\n\nclass Date {\nprivate:\n    int day;\n    int month;\n\npublic:\n    Date(int newDay, int newMonth) {\n        day = newDay;\n        month = newMonth;\n    }\n\n    // Write your code here\n\n};\n\nDate readDate() {\n    int day, month;\n    cin >> day >> month;\n    return Date(day, month);\n}\n\nint main() {\n    Date today = readDate();\n    int n;\n    cin >> n;\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        Date birthday = readDate();\n        if (birthday == today) {\n            count++;\n        }\n    }\n    cout << count << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Here one equal part is enough for you. Both the day and the month must be equal, so use `&&`.",
+     [
+      "4",
+      "2",
+      "1",
+      "3"
+     ]
+    ],
+    [
+     "You compare only the day. The 15th comes in every month, so compare the month too.",
+     [
+      "3",
+      "1",
+      "1",
+      "3"
+     ]
+    ],
+    [
+     "You compare only the month. Friends with another day in the same month are counted too.",
+     [
+      "3",
+      "1",
+      "1",
+      "2"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "add-cricket-scores",
+   "level": "medium",
+   "name": "Add cricket scores",
+   "teaches": "operator+ makes a new object from two others.",
+   "story": "A batting team plays `n` matches. Each score has runs and wickets. The class `Score` is there, but C++ does not know how to add two scores. Write `operator+`. It returns a new `Score` with the runs of both and the wickets of both. `main` adds all scores and prints the total as `runs/wickets`.",
+   "because": "120 + 95 + 30 = 245 runs, and 3 + 4 + 0 = 7 wickets.",
+   "think": "What type of thing comes out when you add two scores?",
+   "hints": [
+    "The result is a score again: `Score operator+(const Score &other) const`.",
+    "Add runs to runs and wickets to wickets.",
+    "Make the new object in the return line: `return Score(runs + other.runs, wickets + other.wickets);`"
+   ],
+   "plan": [
+    "Write `operator+` with the other score as a `const` reference.",
+    "Add both runs and both wickets.",
+    "Return a new `Score` with these two sums."
+   ],
+   "why": "`total + next` calls your method and gives back one new score. The two old scores stay the same, as with `3 + 4`.",
+   "tests": [
+    [
+     "3\n120 3\n95 4\n30 0",
+     "245/7"
+    ],
+    [
+     "1\n180 10",
+     "180/10"
+    ],
+    [
+     "2\n0 0\n50 2",
+     "50/2"
+    ],
+    [
+     "2\n200 5\n199 6",
+     "399/11"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\nusing namespace std;\n\nclass Score {\npublic:\n    int runs;\n    int wickets;\n\n    Score(int newRuns, int newWickets) {\n        runs = newRuns;\n        wickets = newWickets;\n    }\n\n    Score operator+(const Score &other) const {\n        return Score(runs + other.runs, wickets + other.wickets);\n    }\n};\n\nint main() {\n    int n;\n    cin >> n;\n    Score total(0, 0);\n    for (int i = 0; i < n; i++) {\n        int matchRuns, matchWickets;\n        cin >> matchRuns >> matchWickets;\n        total = total + Score(matchRuns, matchWickets);\n    }\n    cout << total.runs << \"/\" << total.wickets << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\nusing namespace std;\n\nclass Score {\npublic:\n    int runs;\n    int wickets;\n\n    Score(int newRuns, int newWickets) {\n        runs = newRuns;\n        wickets = newWickets;\n    }\n\n    // Write your code here\n\n};\n\nint main() {\n    int n;\n    cin >> n;\n    Score total(0, 0);\n    for (int i = 0; i < n; i++) {\n        int matchRuns, matchWickets;\n        cin >> matchRuns >> matchWickets;\n        total = total + Score(matchRuns, matchWickets);\n    }\n    cout << total.runs << \"/\" << total.wickets << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The wickets never grow. Add the wickets of both scores.",
+     [
+      "245/0",
+      "180/0",
+      "50/0",
+      "399/0"
+     ]
+    ],
+    [
+     "You have only the runs of the last match. Add the own runs and the runs of the other score.",
+     [
+      "30/7",
+      "180/10",
+      "50/2",
+      "199/11"
+     ]
+    ],
+    [
+     "You have only the wickets of the last match. Add the wickets of both scores.",
+     [
+      "245/0",
+      "180/10",
+      "50/2",
+      "399/6"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "rank-list",
+   "level": "hard",
+   "name": "The rank list",
+   "teaches": "With operator< your objects can be sorted.",
+   "story": "The school prints a rank list. The student with the highest marks is first. Students with the same marks are listed in ABC order. Write the class `Student` with public fields `name` and `marks`, a constructor with both, and `operator<`, which says if the own student stands before the other one. `main` calls `sort` and prints place, name and marks.",
+   "because": "90 is the best result, then 80, then 70.",
+   "think": "`sort` asks again and again: does this student come before that one? Which two cases does your answer have?",
+   "hints": [
+    "The method is `bool operator<(const Student &other) const`. The `const` at the end is needed for `sort`.",
+    "First case: the marks are different. Then the student with more marks comes before.",
+    "`if (marks != other.marks) { return marks > other.marks; }` and after it `return name < other.name;`"
+   ],
+   "plan": [
+    "Write the class with two fields and the constructor.",
+    "In `operator<`, compare the marks if they are different. More marks come first.",
+    "If the marks are equal, compare the names."
+   ],
+   "why": "`sort` knows nothing about students. It only asks your `operator<` who comes first. So you can choose any order you need.",
+   "tests": [
+    [
+     "3\nRavi 70\nAsha 90\nOm 80",
+     "1 Asha 90\n2 Om 80\n3 Ravi 70"
+    ],
+    [
+     "3\nSonu 50\nMonu 50\nTina 60",
+     "1 Tina 60\n2 Monu 50\n3 Sonu 50"
+    ],
+    [
+     "1\nRia 0",
+     "1 Ria 0"
+    ],
+    [
+     "4\nZoya 88\nAmit 40\nNeha 88\nBina 40",
+     "1 Neha 88\n2 Zoya 88\n3 Amit 40\n4 Bina 40"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nclass Student {\npublic:\n    string name;\n    int marks;\n\n    Student(string newName, int newMarks) {\n        name = newName;\n        marks = newMarks;\n    }\n\n    bool operator<(const Student &other) const {\n        if (marks != other.marks) {\n            return marks > other.marks;\n        }\n        return name < other.name;\n    }\n};\n\nint main() {\n    int n;\n    cin >> n;\n    vector<Student> students;\n    for (int i = 0; i < n; i++) {\n        string studentName;\n        int studentMarks;\n        cin >> studentName >> studentMarks;\n        students.push_back(Student(studentName, studentMarks));\n    }\n    sort(students.begin(), students.end());\n    for (int i = 0; i < n; i++) {\n        cout << i + 1 << \" \" << students[i].name << \" \" << students[i].marks << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int n;\n    cin >> n;\n    vector<Student> students;\n    for (int i = 0; i < n; i++) {\n        string studentName;\n        int studentMarks;\n        cin >> studentName >> studentMarks;\n        students.push_back(Student(studentName, studentMarks));\n    }\n    sort(students.begin(), students.end());\n    for (int i = 0; i < n; i++) {\n        cout << i + 1 << \" \" << students[i].name << \" \" << students[i].marks << endl;\n    }\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The lowest marks come first. In a rank list, a student with more marks stands before the other one.",
+     [
+      "1 Ravi 70\n2 Om 80\n3 Asha 90",
+      "1 Monu 50\n2 Sonu 50\n3 Tina 60",
+      "1 Ria 0",
+      "1 Amit 40\n2 Bina 40\n3 Neha 88\n4 Zoya 88"
+     ]
+    ],
+    [
+     "Students with equal marks stand in the wrong order. A name that comes earlier in the ABC is the smaller one.",
+     [
+      "1 Asha 90\n2 Om 80\n3 Ravi 70",
+      "1 Tina 60\n2 Sonu 50\n3 Monu 50",
+      "1 Ria 0",
+      "1 Zoya 88\n2 Neha 88\n3 Bina 40\n4 Amit 40"
+     ]
+    ],
+    [
+     "You sort only by name. Compare the marks first, and use the names only when the marks are equal.",
+     [
+      "1 Asha 90\n2 Om 80\n3 Ravi 70",
+      "1 Monu 50\n2 Sonu 50\n3 Tina 60",
+      "1 Ria 0",
+      "1 Amit 40\n2 Bina 40\n3 Neha 88\n4 Zoya 88"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "song-playlist",
+   "level": "hard",
+   "name": "A playlist that goes round",
+   "teaches": "An object can own a whole list and remember a place in it.",
+   "story": "Write the class `Playlist`. `add(song)` puts a song at the end. `next()` goes to the next song, and after the last song it goes back to the first one. `playing()` returns the name of the current song, or `no songs` if the list is empty. At the start, the first song is the current one. On an empty list, `next()` changes nothing. `main` runs `n` commands: `add`, `next` and `play`, which prints `playing()`.",
+   "because": "First Dhoop is the current song. `next` goes to Barish. After Barish the list starts again with Dhoop.",
+   "think": "Which two things must the playlist remember between two commands?",
+   "hints": [
+    "The private fields are `vector<string> songs;` and `int current;`. The constructor sets `current = 0;`.",
+    "In `next`: `current++;`. If `current` is now as big as the number of songs, there is no such song.",
+    "`if (current >= (int)songs.size()) { current = 0; }`. In `playing`, ask `songs.empty()` first."
+   ],
+   "plan": [
+    "Keep the songs and the current place as private fields.",
+    "In `add`, put the song at the end.",
+    "In `next`, go one place further, and back to 0 after the last song.",
+    "In `playing`, return `no songs` for an empty list, else the current song."
+   ],
+   "why": "`current` is always a place that exists, or 0 when the list is empty. `main` never sees the vector, so it can't break this rule.",
+   "tests": [
+    [
+     "7\nadd Dhoop\nadd Barish\nplay\nnext\nplay\nnext\nplay",
+     "Dhoop\nBarish\nDhoop"
+    ],
+    [
+     "3\nplay\nadd Hawa\nplay",
+     "no songs\nHawa"
+    ],
+    [
+     "5\nnext\nadd Megh\nadd Tara\nnext\nplay",
+     "Tara"
+    ],
+    [
+     "4\nadd Nadi\nnext\nnext\nplay",
+     "Nadi"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nclass Playlist {\nprivate:\n    vector<string> songs;\n    int current;\n\npublic:\n    Playlist() {\n        current = 0;\n    }\n\n    void add(string song) {\n        songs.push_back(song);\n    }\n\n    void next() {\n        current++;\n        if (current >= (int)songs.size()) {\n            current = 0;\n        }\n    }\n\n    string playing() {\n        if (songs.empty()) {\n            return \"no songs\";\n        }\n        return songs[current];\n    }\n};\n\nint main() {\n    int n;\n    cin >> n;\n    Playlist playlist;\n    for (int i = 0; i < n; i++) {\n        string command;\n        cin >> command;\n        if (command == \"add\") {\n            string song;\n            cin >> song;\n            playlist.add(song);\n        } else if (command == \"next\") {\n            playlist.next();\n        } else {\n            cout << playlist.playing() << endl;\n        }\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int n;\n    cin >> n;\n    Playlist playlist;\n    for (int i = 0; i < n; i++) {\n        string command;\n        cin >> command;\n        if (command == \"add\") {\n            string song;\n            cin >> song;\n            playlist.add(song);\n        } else if (command == \"next\") {\n            playlist.next();\n        } else {\n            cout << playlist.playing() << endl;\n        }\n    }\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The song never changes. `next` must go one place further.",
+     [
+      "Dhoop\nDhoop\nDhoop",
+      "no songs\nHawa",
+      "Megh",
+      "Nadi"
+     ]
+    ],
+    [
+     "A new song starts at once. `add` only puts it at the end, the current song stays the same.",
+     [
+      "Barish\nDhoop\nBarish",
+      "no songs\nHawa",
+      "Megh",
+      "Nadi"
+     ]
+    ],
+    [
+     "The playlist stops at the last song. After the last one it must go back to place 0.",
+     [
+      "Dhoop\nBarish\nBarish",
+      "no songs\nHawa",
+      "Tara",
+      "Nadi"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "school-library",
+   "level": "hard",
+   "name": "Who has the book?",
+   "teaches": "A class can hide a map and give clear answers.",
+   "story": "The school library has one copy of each book. Write the class `Library`. `take(book, person)` returns `ok` if the book is free, and now this person has it. If somebody already has it, nothing changes and it returns `taken by` and the name, such as `taken by Ravi`. `back(book)` makes the book free again. `main` runs `n` commands and prints the answer of each `take`.",
+   "because": "Ravi takes the maths book, so Asha can't have it. When it is back, Asha can take it.",
+   "think": "You look things up by the name of the book. What is the key of your map, and what is the value?",
+   "hints": [
+    "The private field is a map from book to person: `map<string, string> readers;`. Only books that somebody has are inside.",
+    "In `take`, first ask `readers.count(book) == 1`. If so, return `\"taken by \" + readers[book]`.",
+    "Else `readers[book] = person;` and return `\"ok\"`. In `back`: `readers.erase(book);`"
+   ],
+   "plan": [
+    "Keep a private map from book to person.",
+    "In `take`, return the name if the book is in the map.",
+    "Else write the person into the map and return `ok`.",
+    "In `back`, erase the book from the map."
+   ],
+   "why": "A book is in the map exactly while somebody has it. So one question to the map tells you if the book is free.",
+   "tests": [
+    [
+     "4\ntake maths Ravi\ntake maths Asha\nback maths\ntake maths Asha",
+     "ok\ntaken by Ravi\nok"
+    ],
+    [
+     "1\ntake hindi Om",
+     "ok"
+    ],
+    [
+     "4\ntake hindi Om\ntake hindi Om\nback hindi\ntake atlas Om",
+     "ok\ntaken by Om\nok"
+    ],
+    [
+     "3\nback story\ntake story Tina\ntake story Ravi",
+     "ok\ntaken by Tina"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nclass Library {\nprivate:\n    map<string, string> readers;\n\npublic:\n    string take(string book, string person) {\n        if (readers.count(book) == 1) {\n            return \"taken by \" + readers[book];\n        }\n        readers[book] = person;\n        return \"ok\";\n    }\n\n    void back(string book) {\n        readers.erase(book);\n    }\n};\n\nint main() {\n    int n;\n    cin >> n;\n    Library library;\n    for (int i = 0; i < n; i++) {\n        string command, book;\n        cin >> command >> book;\n        if (command == \"take\") {\n            string person;\n            cin >> person;\n            cout << library.take(book, person) << endl;\n        } else {\n            library.back(book);\n        }\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int n;\n    cin >> n;\n    Library library;\n    for (int i = 0; i < n; i++) {\n        string command, book;\n        cin >> command >> book;\n        if (command == \"take\") {\n            string person;\n            cin >> person;\n            cout << library.take(book, person) << endl;\n        } else {\n            library.back(book);\n        }\n    }\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You give the same book to two people. Ask first if the book is already in the map. The book is the key, the person is the value.",
+     [
+      "ok\nok\nok",
+      "ok",
+      "ok\nok\nok",
+      "ok\nok"
+     ]
+    ],
+    [
+     "A book that came back is still taken. Erase it from the map in `back`.",
+     [
+      "ok\ntaken by Ravi\ntaken by Ravi",
+      "ok",
+      "ok\ntaken by Om\nok",
+      "ok\ntaken by Tina"
+     ]
+    ],
+    [
+     "You print the person who asks. Print the person who has the book: the value in the map.",
+     [
+      "ok\ntaken by Asha\nok",
+      "ok",
+      "ok\ntaken by Om\nok",
+      "ok\ntaken by Ravi"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "bill-with-items",
+   "level": "hard",
+   "name": "A bill made of items",
+   "teaches": "One class can hold objects of another class.",
+   "story": "The class `Item` is ready. Its method `cost` returns price times pieces. Write the class `Bill` with a private vector of items. `add(item)` adds an item. `total()` adds the costs of all items. If the sum is 500 rupees or more, the customer pays a tenth less: `sum - sum / 10`. `print()` prints each item with its cost, and then `total` with the total.",
+   "because": "Rice costs 50 times 3 = 150, and oil costs 150. Together that is 300. This is less than 500, so nothing is taken off.",
+   "think": "Who should know the cost of one line, the item or the bill? And who should know the total?",
+   "hints": [
+    "The field is `vector<Item> items;`, and `add` uses `push_back`.",
+    "In `total`, add `item.cost()` for each item. Look at the sum only after the loop.",
+    "In `print`, walk through the items and print `item.name` and `item.cost()`. Then print `\"total \"` and `total()`."
+   ],
+   "plan": [
+    "Keep a private vector of items and fill it in `add`.",
+    "In `total`, add up the costs of all items.",
+    "Take off a tenth if the sum is 500 or more.",
+    "In `print`, print a line for each item and then the total."
+   ],
+   "why": "Each class does its own small job. The item multiplies, the bill adds. A method can call another method of the same object, so `print` uses `total()`.",
+   "tests": [
+    [
+     "2\nrice 50 3\noil 150 1",
+     "rice 150\noil 150\ntotal 300"
+    ],
+    [
+     "1\nfan 250 2",
+     "fan 500\ntotal 450"
+    ],
+    [
+     "2\nbag 600 1\npen 10 5",
+     "bag 600\npen 50\ntotal 585"
+    ],
+    [
+     "1\nsaree 499 1",
+     "saree 499\ntotal 499"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nclass Item {\npublic:\n    string name;\n    int price;\n    int pieces;\n\n    Item(string newName, int newPrice, int newPieces) {\n        name = newName;\n        price = newPrice;\n        pieces = newPieces;\n    }\n\n    int cost() {\n        return price * pieces;\n    }\n};\n\nclass Bill {\nprivate:\n    vector<Item> items;\n\npublic:\n    void add(Item item) {\n        items.push_back(item);\n    }\n\n    int total() {\n        int sum = 0;\n        for (Item item : items) {\n            sum += item.cost();\n        }\n        if (sum >= 500) {\n            return sum - sum / 10;\n        }\n        return sum;\n    }\n\n    void print() {\n        for (Item item : items) {\n            cout << item.name << \" \" << item.cost() << endl;\n        }\n        cout << \"total \" << total() << endl;\n    }\n};\n\nint main() {\n    int n;\n    cin >> n;\n    Bill bill;\n    for (int i = 0; i < n; i++) {\n        string name;\n        int price, pieces;\n        cin >> name >> price >> pieces;\n        bill.add(Item(name, price, pieces));\n    }\n    bill.print();\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nclass Item {\npublic:\n    string name;\n    int price;\n    int pieces;\n\n    Item(string newName, int newPrice, int newPieces) {\n        name = newName;\n        price = newPrice;\n        pieces = newPieces;\n    }\n\n    int cost() {\n        return price * pieces;\n    }\n};\n\n// Write your code here\n\n\nint main() {\n    int n;\n    cin >> n;\n    Bill bill;\n    for (int i = 0; i < n; i++) {\n        string name;\n        int price, pieces;\n        cin >> name >> price >> pieces;\n        bill.add(Item(name, price, pieces));\n    }\n    bill.print();\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "A bill of exactly 500 gets the discount too. Use `>=`.",
+     [
+      "rice 150\noil 150\ntotal 300",
+      "fan 500\ntotal 500",
+      "bag 600\npen 50\ntotal 585",
+      "saree 499\ntotal 499"
+     ]
+    ],
+    [
+     "The total has only one piece of each item. Ask the item for its `cost()`, which includes the pieces.",
+     [
+      "rice 150\noil 150\ntotal 200",
+      "fan 500\ntotal 250",
+      "bag 600\npen 50\ntotal 549",
+      "saree 499\ntotal 499"
+     ]
+    ],
+    [
+     "You print the discount, not what the customer pays. Take the tenth away from the sum.",
+     [
+      "rice 150\noil 150\ntotal 300",
+      "fan 500\ntotal 50",
+      "bag 600\npen 50\ntotal 65",
+      "saree 499\ntotal 499"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "station-clock",
+   "level": "hard",
+   "name": "The station clock",
+   "teaches": "operator<< teaches cout to print your object.",
+   "story": "Write the class `Clock` for a railway station. The constructor gets an hour (0 to 23) and a minute (0 to 59). `add(more)` moves the clock forward by some minutes. After 23:59 comes 00:00. Write `operator<<` too, so that `cout << clock` prints the time with two digits for each part, such as `09:05`. `main` adds `n` times and prints the clock after each.",
+   "because": "15 minutes after 9:50 it is 10:05. 60 minutes later it is 11:05.",
+   "think": "Two fields, hour and minute, or only one number of minutes since midnight: which one makes adding easy?",
+   "hints": [
+    "Keep one private field: `minutes = hour * 60 + minute;`. A day has 1440 minutes, so `% 1440` starts the new day.",
+    "To print, get the parts back: the hour is `clock.minutes / 60`, the minute is `clock.minutes % 60`. Print `0` before a part that is less than 10.",
+    "`friend ostream &operator<<(ostream &out, const Clock &clock)` stands in the class. Write to `out` as you write to `cout`, and end with `return out;`."
+   ],
+   "plan": [
+    "Store the time as minutes since midnight.",
+    "In `add`, add the minutes and keep the rest after dividing by 1440.",
+    "In `operator<<`, work out hour and minute.",
+    "Print both with two digits and return `out`."
+   ],
+   "why": "With one number, adding is one line and the new day comes from `%`. `operator<<` returns `out`, so you can go on with `<< endl` after the clock.",
+   "tests": [
+    [
+     "9 50\n2\n15 60",
+     "10:05\n11:05"
+    ],
+    [
+     "23 30\n1\n45",
+     "00:15"
+    ],
+    [
+     "0 0\n2\n9 1440",
+     "00:09\n00:09"
+    ],
+    [
+     "8 0\n1\n5",
+     "08:05"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\nusing namespace std;\n\nclass Clock {\nprivate:\n    int minutes;\n\npublic:\n    Clock(int hour, int minute) {\n        minutes = hour * 60 + minute;\n    }\n\n    void add(int more) {\n        minutes = (minutes + more) % 1440;\n    }\n\n    friend ostream &operator<<(ostream &out, const Clock &clock) {\n        int hour = clock.minutes / 60;\n        int minute = clock.minutes % 60;\n        if (hour < 10) {\n            out << \"0\";\n        }\n        out << hour << \":\";\n        if (minute < 10) {\n            out << \"0\";\n        }\n        out << minute;\n        return out;\n    }\n};\n\nint main() {\n    int hour, minute, n;\n    cin >> hour >> minute >> n;\n    Clock clock(hour, minute);\n    for (int i = 0; i < n; i++) {\n        int more;\n        cin >> more;\n        clock.add(more);\n        cout << clock << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int hour, minute, n;\n    cin >> hour >> minute >> n;\n    Clock clock(hour, minute);\n    for (int i = 0; i < n; i++) {\n        int more;\n        cin >> more;\n        clock.add(more);\n        cout << clock << endl;\n    }\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The clock shows 24 or more hours. After midnight it must start at 0 again, so use `% 1440`.",
+     [
+      "10:05\n11:05",
+      "24:15",
+      "00:09\n24:09",
+      "08:05"
+     ]
+    ],
+    [
+     "A 0 is missing in the minutes. 5 minutes are printed as `05`.",
+     [
+      "10:5\n11:5",
+      "00:15",
+      "00:9\n00:9",
+      "08:5"
+     ]
+    ],
+    [
+     "A 0 is missing in the hours. 8 hours are printed as `08`.",
+     [
+      "10:05\n11:05",
+      "0:15",
+      "0:09\n0:09",
+      "8:05"
+     ]
+    ]
+   ]
+  }
+ ]
+}

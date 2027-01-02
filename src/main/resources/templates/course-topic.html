@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${ {'/js/coder.js','/js/explain.js','/js/helper.js','/js/topic.js'} })}"></head>
+<body>
+<th:block th:replace="~{layout :: header}"></th:block>
+<main id="main" class="dsa" th:attr="data-course=${guide.slug},data-topic=${topic.slug}" th:with="base=${'/learn/' + guide.slug + '/'}">
+    <section class="wrap intro short">
+        <nav class="crumbs" aria-label="You are here"><a href="/learn">Learn to code</a> <a th:href="${'/learn/' + guide.slug}" th:text="${guide.name}">Python</a> <span th:text="${'Topic ' + number + ' of ' + count}">Topic 1 of 13</span></nav>
+        <h1 th:text="${topic.name}">Loops</h1>
+        <p class="lead" th:text="${topic.line}">line</p>
+    </section>
+
+    <section class="wrap dsa-picture">
+        <div class="bubble mentor"><p th:text="${topic.picture}">picture</p></div>
+        <div><h2>How it works</h2><ol class="plain-steps"><li th:each="s : ${topic.idea}" th:text="${s}">step</li></ol></div>
+    </section>
+
+    <section class="wrap demo" id="demo">
+        <h2>Watch it move</h2>
+        <p>Press Next step. Before each press, guess what changes.</p>
+        <p class="help" th:if="${demoIn != guide.slug}">The moving program is written in Python, because it reads almost like English. Your own language comes right below.</p>
+        <div class="demo-view">
+            <div id="stage" class="stage"></div>
+            <pre class="code-block" tabindex="0"><span class="line" th:each="d : ${topic.demo}" th:text="${d.get(demoIn)}">code</span></pre>
+        </div>
+        <p id="demoSay" class="demo-say" role="status"></p>
+        <div th:replace="~{dsa-topic :: player}"></div>
+        <ol hidden id="demoWords"><li th:each="d : ${topic.demo}" th:text="${d['say']}">meaning</li></ol>
+        <script type="application/json" id="view" th:utext="${view}"></script>
+    </section>
+
+    <section class="wrap remember" id="pattern">
+        <div><h2>The code to remember</h2>
+            <pre class="code-block" tabindex="0" th:attr="data-code=${guide.slug}" th:text="${topic.code[guide.slug]}">code</pre>
+            <th:block th:if="${topic.prints}"><p class="prints">It prints:</p><pre class="printed" th:text="${topic.prints}">3</pre></th:block></div>
+        <div><h2 th:text="${'Good to know in ' + guide.name}">Good to know in Java</h2>
+            <ul class="ticks"><li th:each="n : ${topic.notes[guide.slug]}" th:text="${n}">note</li></ul></div>
+    </section>
+
+    <section class="wrap mistakes">
+        <h2>Mistakes almost everyone makes</h2>
+        <dl><div th:each="m : ${topic.mistakes}"><dt th:text="${m[0]}">mistake</dt><dd th:text="${m[1]}">fix</dd></div></dl>
+    </section>
+
+    <section class="wrap dsa-gap" id="practice">
+        <h2>Now you: 15 problems</h2>
+        <p class="lead">Go in order. Each one uses what the one before taught you.</p>
+        <div class="levels">
+            <div th:each="level : ${ {'easy','medium','hard'} }">
+                <h3 th:text="${level == 'easy' ? 'Easy' : level == 'medium' ? 'Medium' : 'Hard'}">Easy</h3>
+                <ol th:start="${level == 'easy' ? 1 : level == 'medium' ? 6 : 11}"><li th:each="p : ${topic.problems}" th:if="${p.level == level}"><a th:href="${base + topic.slug + '/' + p.slug}" th:attr="data-problem=${guide.slug + '/' + topic.slug + '/' + p.slug}">
+                    <strong th:text="${p.name}">name</strong><span th:text="${p.teaches}">teaches</span></a></li></ol>
+            </div>
+        </div>
+    </section>
+
+    <section class="wrap dsa-gap" th:insert="~{dsa-topic :: askbox}"></section>
+
+    <th:block th:replace="~{layout :: faq}"></th:block>
+
+    <nav class="wrap dsa-pager" aria-label="Topics">
+        <a th:if="${before}" th:href="${base + before.slug}"><span>Topic before</span><strong th:text="${before.name}">before</strong></a>
+        <a th:if="${after}" th:href="${base + after.slug}"><span>Next topic</span><strong th:text="${after.name}">after</strong></a>
+        <a th:unless="${after}" href="/dsa"><span>Next topic</span><strong>DSA</strong></a>
+    </nav>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

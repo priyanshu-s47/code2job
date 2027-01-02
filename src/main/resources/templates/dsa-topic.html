@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${ {'/js/coder.js','/js/explain.js','/js/helper.js','/js/topic.js'} })}"></head>
+<body>
+<th:block th:replace="~{layout :: header}"></th:block>
+<main id="main" class="dsa" th:attr="data-topic=${topic.slug}">
+    <section class="wrap intro short">
+        <nav class="crumbs" aria-label="You are here"><a href="/dsa">DSA</a> <span th:text="${'Topic ' + number + ' of ' + dsa.size()}">Topic 1 of 27</span></nav>
+        <h1 th:text="${topic.name}">Arrays</h1>
+        <p class="lead" th:text="${topic.line}">line</p>
+    </section>
+
+    <section class="wrap dsa-picture">
+        <div class="bubble mentor"><p th:text="${topic.picture}">picture</p></div>
+        <div><h2>How it works</h2><ol class="plain-steps"><li th:each="s : ${topic.idea}" th:text="${s}">step</li></ol></div>
+    </section>
+
+    <section class="wrap demo" id="demo">
+        <h2>Watch it move</h2>
+        <p>Press Next step. Before each press, guess what changes.</p>
+        <div class="demo-view">
+            <div id="stage" class="stage"></div>
+            <pre class="code-block" tabindex="0"><span class="line" th:each="d : ${topic.demo}" th:text="${d[0]}">code</span></pre>
+        </div>
+        <p id="demoSay" class="demo-say" role="status"></p>
+        <div class="watch-bar" th:fragment="player">
+            <button class="button quiet small" type="button" id="demoBack">Back</button>
+            <button class="button small" type="button" id="demoNext">Next step</button>
+            <button class="button quiet small" type="button" id="demoPlay">Play</button>
+            <input type="range" id="demoAt" min="0" value="0" aria-label="Step">
+        </div>
+        <ol hidden id="demoWords"><li th:each="d : ${topic.demo}" th:text="${d[1]}">meaning</li></ol>
+        <script type="application/json" id="view" th:utext="${view}"></script>
+    </section>
+
+    <section class="wrap split-list dsa-gap">
+        <div><h2>When to use it</h2><ul class="ticks"><li th:each="c : ${topic.clues}" th:text="${c}">clue</li></ul></div>
+        <div><h2>How fast is it?</h2>
+            <table class="speed"><tr th:each="c : ${topic.cost}"><th th:text="${c[0]}">Time</th><td><strong translate="no" th:text="${c[1]}">O(n)</strong> <span th:text="${c[2]}">why</span></td></tr></table>
+            <p class="help" th:if="${number > 1}">What does O(n) mean? <a href="/dsa/big-o">See topic 1</a></p></div>
+    </section>
+
+    <section class="wrap dsa-gap" id="pattern">
+        <h2>The code to remember</h2>
+        <div class="choices" role="tablist" aria-label="Choose a language">
+            <button type="button" role="tab" data-tab="python" aria-selected="true">Python</button>
+            <button type="button" role="tab" data-tab="java" aria-selected="false">Java</button>
+        </div>
+        <pre class="code-block" tabindex="0" data-code="python" th:text="${topic.code()}">code</pre>
+        <pre class="code-block" tabindex="0" data-code="java" hidden th:text="${topic.java}">code</pre>
+    </section>
+
+    <section class="wrap mistakes">
+        <h2>Mistakes almost everyone makes</h2>
+        <dl><div th:each="m : ${topic.mistakes}"><dt th:text="${m[0]}">mistake</dt><dd th:text="${m[1]}">fix</dd></div></dl>
+    </section>
+
+    <section class="wrap dsa-gap" id="practice">
+        <h2>Now you: 15 problems</h2>
+        <p class="lead">Go in order. Each one uses what the one before taught you.</p>
+        <div class="levels">
+            <div th:each="level : ${ {'easy','medium','hard'} }">
+                <h3 th:text="${level == 'easy' ? 'Easy' : level == 'medium' ? 'Medium' : 'Hard'}">Easy</h3>
+                <ol th:start="${level == 'easy' ? 1 : level == 'medium' ? 6 : 11}"><li th:each="p : ${topic.problems}" th:if="${p.level == level}"><a th:href="${'/dsa/' + topic.slug + '/' + p.slug}" th:attr="data-problem=${topic.slug + '/' + p.slug}">
+                    <strong th:text="${p.name}">name</strong><span th:text="${p.teaches}">teaches</span></a></li></ol>
+            </div>
+        </div>
+    </section>
+
+    <section class="wrap dsa-gap" th:insert="~{:: askbox}"></section>
+
+    <th:block th:replace="~{layout :: faq}"></th:block>
+
+    <nav class="wrap dsa-pager" aria-label="Topics">
+        <a th:if="${before}" th:href="${'/dsa/' + before.slug}"><span>Topic before</span><strong th:text="${before.name}">before</strong></a>
+        <a th:if="${after}" th:href="${'/dsa/' + after.slug}"><span>Next topic</span><strong th:text="${after.name}">after</strong></a>
+    </nav>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+
+<form th:fragment="askbox" id="topicAsk" class="ask-tutor">
+    <label for="topicQuestion">Not clear? Ask in your own words</label>
+    <div class="ask-line"><input id="topicQuestion" maxlength="600" placeholder="Why do we start at 0? Yeh kaise kaam karta hai?"><button class="button" type="submit">Ask</button></div>
+    <div class="ask-more" th:if="${ai}"><button class="link" type="button" id="topicExplain">Explain this page in my language</button>
+        <label class="inline-field"><span>Answer in</span> <select th:replace="~{layout :: languages('explainIn')}"></select></label></div>
+    <p class="error" role="alert"></p>
+    <div id="topicAnswers" class="answers" aria-live="polite"></div>
+</form>
+</body>
+</html>

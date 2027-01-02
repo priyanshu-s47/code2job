@@ -1,0 +1,4293 @@
+{
+ "slug": "change",
+ "langs": [
+  "sql"
+ ],
+ "name": "Change the data",
+ "group": "Going deeper",
+ "words": "insert update delete create table new row change remove data badalna jodna hatana default primary key",
+ "line": "INSERT adds rows, UPDATE changes them, DELETE removes them, and CREATE TABLE makes a new table.",
+ "picture": "Think of the attendance register in a school. A new child comes, so the teacher writes a new line. That is `INSERT`. A family moves, so the teacher corrects the address in one line. That is `UPDATE`. A child leaves the school, so the line is crossed out. That is `DELETE`. And when the year begins, the teacher takes an empty register and writes the headings on top. That is `CREATE TABLE`.",
+ "idea": [
+  "New row: `INSERT INTO table (columns) VALUES (values)`.",
+  "Change rows: `UPDATE table SET column = value WHERE ...`.",
+  "Remove rows: `DELETE FROM table WHERE ...`.",
+  "`WHERE` decides which rows are touched. Without `WHERE`, all rows are touched.",
+  "New table: `CREATE TABLE name (column TYPE, column TYPE)`."
+ ],
+ "mistakes": [
+  [
+   "Forgetting `WHERE` in `UPDATE` or `DELETE`. Then every row is changed or removed.",
+   "Write a `SELECT` with the same `WHERE` first and look at the rows."
+  ],
+  [
+   "Writing the values in another order than the columns.",
+   "The first value goes into the first column of your list, the second into the second."
+  ],
+  [
+   "Writing `AND` between two changes in `SET`.",
+   "Use a comma: `SET city = 'Pune', name = 'Asha'`."
+  ],
+  [
+   "Writing `= NULL` in a condition.",
+   "Use `IS NULL`. Nothing is ever equal to NULL."
+  ]
+ ],
+ "doubts": [
+  [
+   "Can I undo a DELETE?",
+   "Normally not. In a real database you can write `BEGIN` before your changes. Then `ROLLBACK` takes them back and `COMMIT` keeps them."
+  ],
+  [
+   "Do I break something when I delete rows here?",
+   "No. Each run starts with a fresh shop, so try everything."
+  ],
+  [
+   "Must I write the column names in an INSERT?",
+   "No, but do it. Then your command still works when somebody adds a column, and everybody can read it."
+  ],
+  [
+   "What is the difference between DELETE and DROP TABLE?",
+   "`DELETE` removes rows, the empty table stays. `DROP TABLE` removes the whole table."
+  ],
+  [
+   "Why is a phone number TEXT?",
+   "You don't calculate with it, and a number would lose the 0 at the beginning."
+  ],
+  [
+   "What happens if the id is already used?",
+   "The database refuses the new row and shows an error. The table stays as it was."
+  ]
+ ],
+ "notes": {
+  "sql": [
+   "These commands show no rows. After your program we run a `SELECT` that shows the changed table.",
+   "Put a semicolon `;` after each command when you write more than one.",
+   "`INTEGER` is for whole numbers and `TEXT` is for text. Text stands in single quotes: `'Pune'`.",
+   "`INTEGER PRIMARY KEY` is the number of the row. No two rows can have the same one. If you leave it out in an `INSERT`, SQLite takes the next free number.",
+   "`DEFAULT 0` after a column means: if nobody gives a value, write 0."
+  ]
+ },
+ "code": {
+  "sql": "CREATE TABLE visitors (id INTEGER PRIMARY KEY, name TEXT, visits INTEGER);\n\nINSERT INTO visitors (id, name, visits)\nVALUES (1, 'Gita', 1), (2, 'Salim', 4);\n\nUPDATE visitors SET visits = visits + 1 WHERE id = 1;\n\nDELETE FROM visitors WHERE id = 2;\n\nSELECT id, name, visits FROM visitors;"
+ },
+ "prints": "",
+ "demo": [
+  {
+   "say": "Look at the table before you touch it.",
+   "sql": "SELECT id, name, price, stock FROM products"
+  },
+  {
+   "say": "Which row do you want to change? Test the WHERE with a SELECT first.",
+   "sql": "SELECT id, name, price, stock FROM products\nWHERE id = 4"
+  },
+  {
+   "say": "Now use the same WHERE in an UPDATE. The last line, RETURNING, only shows us the changed rows.",
+   "sql": "UPDATE products\nSET stock = 30\nWHERE id = 4\nRETURNING id, name, price, stock"
+  },
+  {
+   "say": "The new value may use the old one. Here two products match, so two rows change.",
+   "sql": "UPDATE products\nSET stock = stock + 30\nWHERE category = 'Kitchen'\nRETURNING id, name, price, stock"
+  },
+  {
+   "say": "INSERT adds a new row. Nothing was said about the stock, so it is NULL.",
+   "sql": "INSERT INTO products (id, name, price)\nVALUES (7, 'Ruler', 15)\nRETURNING id, name, price, stock"
+  },
+  {
+   "say": "DELETE removes the rows that match. You see the row that was removed. (Each step starts again with the first table.)",
+   "sql": "DELETE FROM products\nWHERE stock = 0\nRETURNING id, name, price, stock"
+  }
+ ],
+ "view": {
+  "draw": [],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   {
+    "columns": [
+     "id",
+     "name",
+     "price",
+     "stock"
+    ],
+    "rows": [
+     [
+      1,
+      "Pen",
+      10,
+      200
+     ],
+     [
+      2,
+      "Notebook",
+      45,
+      80
+     ],
+     [
+      3,
+      "Bag",
+      650,
+      12
+     ],
+     [
+      4,
+      "Bottle",
+      220,
+      0
+     ],
+     [
+      5,
+      "Lunch box",
+      350,
+      15
+     ],
+     [
+      6,
+      "Umbrella",
+      350,
+      5
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "id",
+     "name",
+     "price",
+     "stock"
+    ],
+    "rows": [
+     [
+      4,
+      "Bottle",
+      220,
+      0
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "id",
+     "name",
+     "price",
+     "stock"
+    ],
+    "rows": [
+     [
+      4,
+      "Bottle",
+      220,
+      30
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "id",
+     "name",
+     "price",
+     "stock"
+    ],
+    "rows": [
+     [
+      4,
+      "Bottle",
+      220,
+      30
+     ],
+     [
+      5,
+      "Lunch box",
+      350,
+      45
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "id",
+     "name",
+     "price",
+     "stock"
+    ],
+    "rows": [
+     [
+      7,
+      "Ruler",
+      15,
+      null
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "id",
+     "name",
+     "price",
+     "stock"
+    ],
+    "rows": [
+     [
+      4,
+      "Bottle",
+      220,
+      0
+     ]
+    ]
+   }
+  ],
+  "printed": ""
+ },
+ "problems": [
+  {
+   "slug": "new-customer",
+   "level": "easy",
+   "name": "A new customer",
+   "teaches": "Add one row with INSERT.",
+   "story": "A new customer comes to the shop. Add a row to `customers` with the id 50, the name `Nila`, the city `Kochi` and the joined date `2025-07-05`.",
+   "because": "The old customers stay as they are. Nila is the new row at the end.",
+   "think": "Which columns does the table have, and which value belongs to which column?",
+   "hints": [
+    "Start with `INSERT INTO customers` and the column names in brackets.",
+    "Then write `VALUES` and the values in the same order.",
+    "Text and dates need single quotes, the id does not: `(50, 'Nila', ...)`."
+   ],
+   "plan": [
+    "Name the table and its columns.",
+    "Write the values in the same order."
+   ],
+   "why": "The values are put into the columns one by one, in the order of your list.",
+   "tests": [
+    [
+     [
+      1,
+      "Asha",
+      "Pune",
+      "2025-01-10"
+     ],
+     [
+      2,
+      "Ravi",
+      "Delhi",
+      "2025-02-03"
+     ],
+     [
+      3,
+      "Meera",
+      "Pune",
+      "2025-02-20"
+     ],
+     [
+      4,
+      "John",
+      "Chennai",
+      "2025-03-15"
+     ],
+     [
+      5,
+      "Zoya",
+      null,
+      "2025-04-01"
+     ],
+     [
+      6,
+      "Kabir",
+      "Delhi",
+      "2025-05-09"
+     ],
+     [
+      50,
+      "Nila",
+      "Kochi",
+      "2025-07-05"
+     ]
+    ],
+    [
+     [
+      1,
+      "Sunil",
+      "Mumbai",
+      "2025-01-05"
+     ],
+     [
+      2,
+      "Priya",
+      "Delhi",
+      "2025-01-25"
+     ],
+     [
+      3,
+      "Omar",
+      null,
+      "2025-03-02"
+     ],
+     [
+      4,
+      "Divya",
+      "Mumbai",
+      "2025-03-30"
+     ],
+     [
+      5,
+      "Rahul",
+      "Pune",
+      "2025-04-18"
+     ],
+     [
+      6,
+      "Tara",
+      "Pune",
+      "2025-06-11"
+     ],
+     [
+      7,
+      "Bela",
+      "Delhi",
+      "2025-06-12"
+     ],
+     [
+      50,
+      "Nila",
+      "Kochi",
+      "2025-07-05"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "SELECT id, name, city, joined FROM customers ORDER BY id",
+   "answer": {
+    "sql": "INSERT INTO customers (id, name, city, joined)\nVALUES (50, 'Nila', 'Kochi', '2025-07-05');"
+   },
+   "start": {},
+   "slips": [
+    [
+     "Name and city are mixed up. The values must have the same order as the column names.",
+     [
+      [
+       [
+        1,
+        "Asha",
+        "Pune",
+        "2025-01-10"
+       ],
+       [
+        2,
+        "Ravi",
+        "Delhi",
+        "2025-02-03"
+       ],
+       [
+        3,
+        "Meera",
+        "Pune",
+        "2025-02-20"
+       ],
+       [
+        4,
+        "John",
+        "Chennai",
+        "2025-03-15"
+       ],
+       [
+        5,
+        "Zoya",
+        null,
+        "2025-04-01"
+       ],
+       [
+        6,
+        "Kabir",
+        "Delhi",
+        "2025-05-09"
+       ],
+       [
+        50,
+        "Kochi",
+        "Nila",
+        "2025-07-05"
+       ]
+      ],
+      [
+       [
+        1,
+        "Sunil",
+        "Mumbai",
+        "2025-01-05"
+       ],
+       [
+        2,
+        "Priya",
+        "Delhi",
+        "2025-01-25"
+       ],
+       [
+        3,
+        "Omar",
+        null,
+        "2025-03-02"
+       ],
+       [
+        4,
+        "Divya",
+        "Mumbai",
+        "2025-03-30"
+       ],
+       [
+        5,
+        "Rahul",
+        "Pune",
+        "2025-04-18"
+       ],
+       [
+        6,
+        "Tara",
+        "Pune",
+        "2025-06-11"
+       ],
+       [
+        7,
+        "Bela",
+        "Delhi",
+        "2025-06-12"
+       ],
+       [
+        50,
+        "Kochi",
+        "Nila",
+        "2025-07-05"
+       ]
+      ]
+     ]
+    ],
+    [
+     "The date is written another way than the others. This shop writes the year first: `2025-07-05`.",
+     [
+      [
+       [
+        1,
+        "Asha",
+        "Pune",
+        "2025-01-10"
+       ],
+       [
+        2,
+        "Ravi",
+        "Delhi",
+        "2025-02-03"
+       ],
+       [
+        3,
+        "Meera",
+        "Pune",
+        "2025-02-20"
+       ],
+       [
+        4,
+        "John",
+        "Chennai",
+        "2025-03-15"
+       ],
+       [
+        5,
+        "Zoya",
+        null,
+        "2025-04-01"
+       ],
+       [
+        6,
+        "Kabir",
+        "Delhi",
+        "2025-05-09"
+       ],
+       [
+        50,
+        "Nila",
+        "Kochi",
+        "05-07-2025"
+       ]
+      ],
+      [
+       [
+        1,
+        "Sunil",
+        "Mumbai",
+        "2025-01-05"
+       ],
+       [
+        2,
+        "Priya",
+        "Delhi",
+        "2025-01-25"
+       ],
+       [
+        3,
+        "Omar",
+        null,
+        "2025-03-02"
+       ],
+       [
+        4,
+        "Divya",
+        "Mumbai",
+        "2025-03-30"
+       ],
+       [
+        5,
+        "Rahul",
+        "Pune",
+        "2025-04-18"
+       ],
+       [
+        6,
+        "Tara",
+        "Pune",
+        "2025-06-11"
+       ],
+       [
+        7,
+        "Bela",
+        "Delhi",
+        "2025-06-12"
+       ],
+       [
+        50,
+        "Nila",
+        "Kochi",
+        "05-07-2025"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "two-new-products",
+   "level": "easy",
+   "name": "Two products, not everything known",
+   "teaches": "Add two rows, and leave columns out.",
+   "story": "Two new products come next week. Add them to `products`: id 50, `Scissors`, price 60, and id 51, `Glue`, price 35. Category and stock are not known yet, so leave them out.",
+   "because": "Both new rows have an id, a name and a price. Category and stock are NULL, which means: not known.",
+   "think": "Which three columns do you have values for?",
+   "hints": [
+    "Name only the three columns you know: `(id, name, price)`.",
+    "After `VALUES` you may write more than one pair of brackets.",
+    "Put a comma between them: `(50, 'Scissors', 60), (51, 'Glue', 35)`."
+   ],
+   "plan": [
+    "Name the table and the three columns.",
+    "Write the first row.",
+    "Write a comma and the second row."
+   ],
+   "why": "A column that you don't name gets NULL.",
+   "tests": [
+    [
+     [
+      1,
+      "Pen",
+      "Stationery",
+      10,
+      200
+     ],
+     [
+      2,
+      "Notebook",
+      "Stationery",
+      45,
+      80
+     ],
+     [
+      3,
+      "Bag",
+      "Travel",
+      650,
+      12
+     ],
+     [
+      4,
+      "Bottle",
+      "Kitchen",
+      220,
+      0
+     ],
+     [
+      5,
+      "Lunch box",
+      "Kitchen",
+      350,
+      15
+     ],
+     [
+      6,
+      "Umbrella",
+      "Travel",
+      350,
+      5
+     ],
+     [
+      50,
+      "Scissors",
+      null,
+      60,
+      null
+     ],
+     [
+      51,
+      "Glue",
+      null,
+      35,
+      null
+     ]
+    ],
+    [
+     [
+      1,
+      "Pencil",
+      "Stationery",
+      5,
+      0
+     ],
+     [
+      2,
+      "Marker",
+      "Stationery",
+      30,
+      60
+     ],
+     [
+      3,
+      "Suitcase",
+      "Travel",
+      2400,
+      4
+     ],
+     [
+      4,
+      "Plate",
+      "Kitchen",
+      120,
+      40
+     ],
+     [
+      5,
+      "Pan",
+      "Kitchen",
+      900,
+      7
+     ],
+     [
+      6,
+      "Map",
+      "Travel",
+      80,
+      25
+     ],
+     [
+      7,
+      "Eraser",
+      "Stationery",
+      5,
+      300
+     ],
+     [
+      50,
+      "Scissors",
+      null,
+      60,
+      null
+     ],
+     [
+      51,
+      "Glue",
+      null,
+      35,
+      null
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "SELECT id, name, category, price, stock FROM products ORDER BY id",
+   "answer": {
+    "sql": "INSERT INTO products (id, name, price)\nVALUES\n    (50, 'Scissors', 60),\n    (51, 'Glue', 35);"
+   },
+   "start": {},
+   "slips": [
+    [
+     "60 and 35 landed in the stock. They are prices, so name the column `price`.",
+     [
+      [
+       [
+        1,
+        "Pen",
+        "Stationery",
+        10,
+        200
+       ],
+       [
+        2,
+        "Notebook",
+        "Stationery",
+        45,
+        80
+       ],
+       [
+        3,
+        "Bag",
+        "Travel",
+        650,
+        12
+       ],
+       [
+        4,
+        "Bottle",
+        "Kitchen",
+        220,
+        0
+       ],
+       [
+        5,
+        "Lunch box",
+        "Kitchen",
+        350,
+        15
+       ],
+       [
+        6,
+        "Umbrella",
+        "Travel",
+        350,
+        5
+       ],
+       [
+        50,
+        "Scissors",
+        null,
+        null,
+        60
+       ],
+       [
+        51,
+        "Glue",
+        null,
+        null,
+        35
+       ]
+      ],
+      [
+       [
+        1,
+        "Pencil",
+        "Stationery",
+        5,
+        0
+       ],
+       [
+        2,
+        "Marker",
+        "Stationery",
+        30,
+        60
+       ],
+       [
+        3,
+        "Suitcase",
+        "Travel",
+        2400,
+        4
+       ],
+       [
+        4,
+        "Plate",
+        "Kitchen",
+        120,
+        40
+       ],
+       [
+        5,
+        "Pan",
+        "Kitchen",
+        900,
+        7
+       ],
+       [
+        6,
+        "Map",
+        "Travel",
+        80,
+        25
+       ],
+       [
+        7,
+        "Eraser",
+        "Stationery",
+        5,
+        300
+       ],
+       [
+        50,
+        "Scissors",
+        null,
+        null,
+        60
+       ],
+       [
+        51,
+        "Glue",
+        null,
+        null,
+        35
+       ]
+      ]
+     ]
+    ],
+    [
+     "The glue is missing. Add a comma and a second pair of brackets.",
+     [
+      [
+       [
+        1,
+        "Pen",
+        "Stationery",
+        10,
+        200
+       ],
+       [
+        2,
+        "Notebook",
+        "Stationery",
+        45,
+        80
+       ],
+       [
+        3,
+        "Bag",
+        "Travel",
+        650,
+        12
+       ],
+       [
+        4,
+        "Bottle",
+        "Kitchen",
+        220,
+        0
+       ],
+       [
+        5,
+        "Lunch box",
+        "Kitchen",
+        350,
+        15
+       ],
+       [
+        6,
+        "Umbrella",
+        "Travel",
+        350,
+        5
+       ],
+       [
+        50,
+        "Scissors",
+        null,
+        60,
+        null
+       ]
+      ],
+      [
+       [
+        1,
+        "Pencil",
+        "Stationery",
+        5,
+        0
+       ],
+       [
+        2,
+        "Marker",
+        "Stationery",
+        30,
+        60
+       ],
+       [
+        3,
+        "Suitcase",
+        "Travel",
+        2400,
+        4
+       ],
+       [
+        4,
+        "Plate",
+        "Kitchen",
+        120,
+        40
+       ],
+       [
+        5,
+        "Pan",
+        "Kitchen",
+        900,
+        7
+       ],
+       [
+        6,
+        "Map",
+        "Travel",
+        80,
+        25
+       ],
+       [
+        7,
+        "Eraser",
+        "Stationery",
+        5,
+        300
+       ],
+       [
+        50,
+        "Scissors",
+        null,
+        60,
+        null
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "correct-the-stock",
+   "level": "easy",
+   "name": "Correct the stock",
+   "teaches": "Change one value in one row with UPDATE.",
+   "story": "Somebody counted the product with the id 4 again. There are exactly 30 pieces. Correct its stock. All other products stay as they are.",
+   "because": "Product 4 is the bottle. Its stock was 0 and is 30 now. Nothing else changes.",
+   "think": "How do you tell the database that only one row may change?",
+   "hints": [
+    "Start with `UPDATE products`.",
+    "Give the new value with `SET stock = 30`.",
+    "Choose the row with `WHERE id = 4`."
+   ],
+   "plan": [
+    "Name the table.",
+    "Say what the new value is.",
+    "Say which row you mean."
+   ],
+   "why": "The id belongs to one product only, so exactly one row changes.",
+   "tests": [
+    [
+     [
+      1,
+      "Pen",
+      200
+     ],
+     [
+      2,
+      "Notebook",
+      80
+     ],
+     [
+      3,
+      "Bag",
+      12
+     ],
+     [
+      4,
+      "Bottle",
+      30
+     ],
+     [
+      5,
+      "Lunch box",
+      15
+     ],
+     [
+      6,
+      "Umbrella",
+      5
+     ]
+    ],
+    [
+     [
+      1,
+      "Pencil",
+      0
+     ],
+     [
+      2,
+      "Marker",
+      60
+     ],
+     [
+      3,
+      "Suitcase",
+      4
+     ],
+     [
+      4,
+      "Plate",
+      30
+     ],
+     [
+      5,
+      "Pan",
+      7
+     ],
+     [
+      6,
+      "Map",
+      25
+     ],
+     [
+      7,
+      "Eraser",
+      300
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "SELECT id, name, stock FROM products ORDER BY id",
+   "answer": {
+    "sql": "UPDATE products\nSET stock = 30\nWHERE id = 4;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "Now every product has 30 pieces. Without `WHERE`, all rows are changed.",
+     [
+      [
+       [
+        1,
+        "Pen",
+        30
+       ],
+       [
+        2,
+        "Notebook",
+        30
+       ],
+       [
+        3,
+        "Bag",
+        30
+       ],
+       [
+        4,
+        "Bottle",
+        30
+       ],
+       [
+        5,
+        "Lunch box",
+        30
+       ],
+       [
+        6,
+        "Umbrella",
+        30
+       ]
+      ],
+      [
+       [
+        1,
+        "Pencil",
+        30
+       ],
+       [
+        2,
+        "Marker",
+        30
+       ],
+       [
+        3,
+        "Suitcase",
+        30
+       ],
+       [
+        4,
+        "Plate",
+        30
+       ],
+       [
+        5,
+        "Pan",
+        30
+       ],
+       [
+        6,
+        "Map",
+        30
+       ],
+       [
+        7,
+        "Eraser",
+        30
+       ]
+      ]
+     ]
+    ],
+    [
+     "You added 30 to the old stock. 30 is the full number, so the old one doesn't matter.",
+     [
+      [
+       [
+        1,
+        "Pen",
+        200
+       ],
+       [
+        2,
+        "Notebook",
+        80
+       ],
+       [
+        3,
+        "Bag",
+        12
+       ],
+       [
+        4,
+        "Bottle",
+        30
+       ],
+       [
+        5,
+        "Lunch box",
+        15
+       ],
+       [
+        6,
+        "Umbrella",
+        5
+       ]
+      ],
+      [
+       [
+        1,
+        "Pencil",
+        0
+       ],
+       [
+        2,
+        "Marker",
+        60
+       ],
+       [
+        3,
+        "Suitcase",
+        4
+       ],
+       [
+        4,
+        "Plate",
+        70
+       ],
+       [
+        5,
+        "Pan",
+        7
+       ],
+       [
+        6,
+        "Map",
+        25
+       ],
+       [
+        7,
+        "Eraser",
+        300
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "stationery-plus-five",
+   "level": "easy",
+   "name": "Five rupees more",
+   "teaches": "Calculate the new value from the old one.",
+   "story": "Paper and ink have become dearer. Raise the price of all products in the category `Stationery` by 5 rupees.",
+   "because": "The pen goes from 10 to 15 and the notebook from 45 to 50. The others are not stationery.",
+   "think": "The new price is different for each product. How can you write it in one way for all?",
+   "hints": [
+    "The new price is the old price plus 5.",
+    "Write `SET price = price + 5`.",
+    "Choose the rows with `WHERE category = 'Stationery'`."
+   ],
+   "plan": [
+    "Name the table.",
+    "Say how to get the new price from the old one.",
+    "Choose the category."
+   ],
+   "why": "The right side is worked out first, with the old price of the row. Then the result is stored.",
+   "tests": [
+    [
+     [
+      1,
+      "Pen",
+      15
+     ],
+     [
+      2,
+      "Notebook",
+      50
+     ],
+     [
+      3,
+      "Bag",
+      650
+     ],
+     [
+      4,
+      "Bottle",
+      220
+     ],
+     [
+      5,
+      "Lunch box",
+      350
+     ],
+     [
+      6,
+      "Umbrella",
+      350
+     ]
+    ],
+    [
+     [
+      1,
+      "Pencil",
+      10
+     ],
+     [
+      2,
+      "Marker",
+      35
+     ],
+     [
+      3,
+      "Suitcase",
+      2400
+     ],
+     [
+      4,
+      "Plate",
+      120
+     ],
+     [
+      5,
+      "Pan",
+      900
+     ],
+     [
+      6,
+      "Map",
+      80
+     ],
+     [
+      7,
+      "Eraser",
+      10
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "SELECT id, name, price FROM products ORDER BY id",
+   "answer": {
+    "sql": "UPDATE products\nSET price = price + 5\nWHERE category = 'Stationery';"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You raised all prices. Only stationery becomes dearer.",
+     [
+      [
+       [
+        1,
+        "Pen",
+        15
+       ],
+       [
+        2,
+        "Notebook",
+        50
+       ],
+       [
+        3,
+        "Bag",
+        655
+       ],
+       [
+        4,
+        "Bottle",
+        225
+       ],
+       [
+        5,
+        "Lunch box",
+        355
+       ],
+       [
+        6,
+        "Umbrella",
+        355
+       ]
+      ],
+      [
+       [
+        1,
+        "Pencil",
+        10
+       ],
+       [
+        2,
+        "Marker",
+        35
+       ],
+       [
+        3,
+        "Suitcase",
+        2405
+       ],
+       [
+        4,
+        "Plate",
+        125
+       ],
+       [
+        5,
+        "Pan",
+        905
+       ],
+       [
+        6,
+        "Map",
+        85
+       ],
+       [
+        7,
+        "Eraser",
+        10
+       ]
+      ]
+     ]
+    ],
+    [
+     "Everything in stationery costs 5 now. Add 5 to the old price: `price + 5`.",
+     [
+      [
+       [
+        1,
+        "Pen",
+        5
+       ],
+       [
+        2,
+        "Notebook",
+        5
+       ],
+       [
+        3,
+        "Bag",
+        650
+       ],
+       [
+        4,
+        "Bottle",
+        220
+       ],
+       [
+        5,
+        "Lunch box",
+        350
+       ],
+       [
+        6,
+        "Umbrella",
+        350
+       ]
+      ],
+      [
+       [
+        1,
+        "Pencil",
+        5
+       ],
+       [
+        2,
+        "Marker",
+        5
+       ],
+       [
+        3,
+        "Suitcase",
+        2400
+       ],
+       [
+        4,
+        "Plate",
+        120
+       ],
+       [
+        5,
+        "Pan",
+        900
+       ],
+       [
+        6,
+        "Map",
+        80
+       ],
+       [
+        7,
+        "Eraser",
+        5
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "delete-old-orders",
+   "level": "easy",
+   "name": "Remove the oldest orders",
+   "teaches": "Remove rows with DELETE and a condition.",
+   "story": "Delete all orders from before `2025-05-03`. An order from that day itself must stay.",
+   "because": "The orders 1, 2 and 3 are from 1 and 2 May, so they go. All others are later.",
+   "think": "Do you need `<` or `<=` if the day itself must stay?",
+   "hints": [
+    "Start with `DELETE FROM orders`.",
+    "Dates in this form can be compared like text in quotes.",
+    "The condition is `order_date < '2025-05-03'`."
+   ],
+   "plan": [
+    "Name the table.",
+    "Choose the orders that are older than the date."
+   ],
+   "why": "`DELETE` removes exactly the rows that match the condition. The rest is not touched.",
+   "tests": [
+    [
+     [
+      4,
+      "2025-05-10"
+     ],
+     [
+      5,
+      "2025-06-01"
+     ],
+     [
+      6,
+      "2025-06-03"
+     ],
+     [
+      7,
+      "2025-06-15"
+     ],
+     [
+      8,
+      "2025-06-20"
+     ]
+    ],
+    [
+     [
+      2,
+      "2025-05-03"
+     ],
+     [
+      3,
+      "2025-05-03"
+     ],
+     [
+      4,
+      "2025-05-21"
+     ],
+     [
+      5,
+      "2025-06-02"
+     ],
+     [
+      6,
+      "2025-06-02"
+     ],
+     [
+      7,
+      "2025-06-09"
+     ],
+     [
+      8,
+      "2025-06-30"
+     ],
+     [
+      9,
+      "2025-07-01"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "SELECT id, order_date FROM orders ORDER BY id",
+   "answer": {
+    "sql": "DELETE FROM orders\nWHERE order_date < '2025-05-03';"
+   },
+   "start": {},
+   "slips": [
+    [
+     "It works for this shop, but in another shop an order from 3 May is lost. That day must stay, so use `<`.",
+     [
+      [
+       [
+        4,
+        "2025-05-10"
+       ],
+       [
+        5,
+        "2025-06-01"
+       ],
+       [
+        6,
+        "2025-06-03"
+       ],
+       [
+        7,
+        "2025-06-15"
+       ],
+       [
+        8,
+        "2025-06-20"
+       ]
+      ],
+      [
+       [
+        4,
+        "2025-05-21"
+       ],
+       [
+        5,
+        "2025-06-02"
+       ],
+       [
+        6,
+        "2025-06-02"
+       ],
+       [
+        7,
+        "2025-06-09"
+       ],
+       [
+        8,
+        "2025-06-30"
+       ],
+       [
+        9,
+        "2025-07-01"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You deleted the new orders and kept the old ones. The condition describes the rows that go away.",
+     [
+      [
+       [
+        1,
+        "2025-05-01"
+       ],
+       [
+        2,
+        "2025-05-02"
+       ],
+       [
+        3,
+        "2025-05-02"
+       ]
+      ],
+      [
+       [
+        1,
+        "2025-04-28"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "supplier-table",
+   "level": "medium",
+   "name": "A table for suppliers",
+   "teaches": "Make a new table and choose the right types.",
+   "story": "The shop buys from suppliers and wants a list of them. Make a table `suppliers` with the columns `id`, `name` and `phone`. Then add two rows: 1, `Mohan Traders`, phone `0205550101`, and 2, `City Paper`, phone `0115550102`. The phone numbers must keep their 0 at the beginning.",
+   "because": "The new table has two rows, and both phone numbers still begin with 0.",
+   "think": "Is a phone number really a number that you calculate with?",
+   "hints": [
+    "Write `CREATE TABLE suppliers ( ... );` with a type after each column name.",
+    "Use `INTEGER PRIMARY KEY` for the id and `TEXT` for the name and the phone.",
+    "Then write one `INSERT INTO suppliers (id, name, phone)` with two pairs of brackets."
+   ],
+   "plan": [
+    "Make the table with three columns.",
+    "Choose text for the phone.",
+    "Add the two rows."
+   ],
+   "why": "A column of the type `TEXT` keeps every character. A number has no 0 in front.",
+   "tests": [
+    [
+     [
+      1,
+      "Mohan Traders",
+      "0205550101"
+     ],
+     [
+      2,
+      "City Paper",
+      "0115550102"
+     ]
+    ],
+    [
+     [
+      1,
+      "Mohan Traders",
+      "0205550101"
+     ],
+     [
+      2,
+      "City Paper",
+      "0115550102"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "SELECT id, name, phone FROM suppliers ORDER BY id",
+   "answer": {
+    "sql": "CREATE TABLE suppliers (\n    id INTEGER PRIMARY KEY,\n    name TEXT,\n    phone TEXT\n);\n\nINSERT INTO suppliers (id, name, phone)\nVALUES\n    (1, 'Mohan Traders', '0205550101'),\n    (2, 'City Paper', '0115550102');"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The 0 at the beginning is gone. The phone was stored as a number. Use `TEXT`.",
+     [
+      [
+       [
+        1,
+        "Mohan Traders",
+        205550101
+       ],
+       [
+        2,
+        "City Paper",
+        115550102
+       ]
+      ],
+      [
+       [
+        1,
+        "Mohan Traders",
+        205550101
+       ],
+       [
+        2,
+        "City Paper",
+        115550102
+       ]
+      ]
+     ]
+    ],
+    [
+     "Name and phone are mixed up. Write the values in the same order as the columns.",
+     [
+      [
+       [
+        1,
+        "0205550101",
+        "Mohan Traders"
+       ],
+       [
+        2,
+        "0115550102",
+        "City Paper"
+       ]
+      ],
+      [
+       [
+        1,
+        "0205550101",
+        "Mohan Traders"
+       ],
+       [
+        2,
+        "0115550102",
+        "City Paper"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "new-job",
+   "level": "medium",
+   "name": "A new job in the store",
+   "teaches": "Change two columns in one UPDATE.",
+   "story": "The person with the id 2 in `staff` gets a new job. The department is now `Store` and the salary is 40000. Change both with one command.",
+   "because": "Person 2 is Arjun. He moves from Sales to Store and earns 40000 in place of 35000.",
+   "think": "What stands between two changes in the same `SET`?",
+   "hints": [
+    "You need only one `UPDATE` and one `SET`.",
+    "Put a comma between the two changes.",
+    "Write `SET department = 'Store', salary = 40000` and choose the row with `WHERE`."
+   ],
+   "plan": [
+    "Name the table.",
+    "Write both changes with a comma between them.",
+    "Choose the person by id."
+   ],
+   "why": "`SET` takes a list of changes. They all happen to the same row.",
+   "tests": [
+    [
+     [
+      1,
+      "Neha",
+      "Office",
+      60000
+     ],
+     [
+      2,
+      "Arjun",
+      "Store",
+      40000
+     ],
+     [
+      3,
+      "Fatima",
+      "Sales",
+      42000
+     ],
+     [
+      4,
+      "David",
+      "Store",
+      28000
+     ],
+     [
+      5,
+      "Lata",
+      "Store",
+      28000
+     ],
+     [
+      6,
+      "Imran",
+      "Sales",
+      35000
+     ]
+    ],
+    [
+     [
+      1,
+      "Anil",
+      "Office",
+      75000
+     ],
+     [
+      2,
+      "Sana",
+      "Store",
+      40000
+     ],
+     [
+      3,
+      "Vijay",
+      "Store",
+      30000
+     ],
+     [
+      4,
+      "Rosy",
+      "Store",
+      33000
+     ],
+     [
+      5,
+      "Karan",
+      "Sales",
+      52000
+     ],
+     [
+      6,
+      "Mina",
+      "Sales",
+      39000
+     ],
+     [
+      7,
+      "Dev",
+      "Store",
+      33000
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "SELECT id, name, department, salary FROM staff ORDER BY id",
+   "answer": {
+    "sql": "UPDATE staff\nSET department = 'Store', salary = 40000\nWHERE id = 2;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The department is strange and the salary is the old one. `AND` belongs into conditions. Put a comma between two changes.",
+     [
+      [
+       [
+        1,
+        "Neha",
+        "Office",
+        60000
+       ],
+       [
+        2,
+        "Arjun",
+        "0",
+        35000
+       ],
+       [
+        3,
+        "Fatima",
+        "Sales",
+        42000
+       ],
+       [
+        4,
+        "David",
+        "Store",
+        28000
+       ],
+       [
+        5,
+        "Lata",
+        "Store",
+        28000
+       ],
+       [
+        6,
+        "Imran",
+        "Sales",
+        35000
+       ]
+      ],
+      [
+       [
+        1,
+        "Anil",
+        "Office",
+        75000
+       ],
+       [
+        2,
+        "Sana",
+        "0",
+        52000
+       ],
+       [
+        3,
+        "Vijay",
+        "Store",
+        30000
+       ],
+       [
+        4,
+        "Rosy",
+        "Store",
+        33000
+       ],
+       [
+        5,
+        "Karan",
+        "Sales",
+        52000
+       ],
+       [
+        6,
+        "Mina",
+        "Sales",
+        39000
+       ],
+       [
+        7,
+        "Dev",
+        "Store",
+        33000
+       ]
+      ]
+     ]
+    ],
+    [
+     "The salary is right, but the department is still the old one. Change both.",
+     [
+      [
+       [
+        1,
+        "Neha",
+        "Office",
+        60000
+       ],
+       [
+        2,
+        "Arjun",
+        "Sales",
+        40000
+       ],
+       [
+        3,
+        "Fatima",
+        "Sales",
+        42000
+       ],
+       [
+        4,
+        "David",
+        "Store",
+        28000
+       ],
+       [
+        5,
+        "Lata",
+        "Store",
+        28000
+       ],
+       [
+        6,
+        "Imran",
+        "Sales",
+        35000
+       ]
+      ],
+      [
+       [
+        1,
+        "Anil",
+        "Office",
+        75000
+       ],
+       [
+        2,
+        "Sana",
+        "Office",
+        40000
+       ],
+       [
+        3,
+        "Vijay",
+        "Store",
+        30000
+       ],
+       [
+        4,
+        "Rosy",
+        "Store",
+        33000
+       ],
+       [
+        5,
+        "Karan",
+        "Sales",
+        52000
+       ],
+       [
+        6,
+        "Mina",
+        "Sales",
+        39000
+       ],
+       [
+        7,
+        "Dev",
+        "Store",
+        33000
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "fill-the-gaps",
+   "level": "medium",
+   "name": "Fill the gaps",
+   "teaches": "Find the empty values with IS NULL and fill them.",
+   "story": "Some customers have no city, the value is NULL. Write the text `Unknown` there. All other cities stay as they are.",
+   "because": "Only Zoya has no city, so only her row changes.",
+   "think": "How do you ask for NULL in a condition?",
+   "hints": [
+    "Use `UPDATE customers` and set the city.",
+    "`= NULL` never matches anything.",
+    "The condition is `city IS NULL`."
+   ],
+   "plan": [
+    "Name the table.",
+    "Set the city to the new text.",
+    "Choose the rows without a city."
+   ],
+   "why": "NULL means: not known. It isn't equal to anything, so there is a special question for it, `IS NULL`.",
+   "tests": [
+    [
+     [
+      1,
+      "Asha",
+      "Pune"
+     ],
+     [
+      2,
+      "Ravi",
+      "Delhi"
+     ],
+     [
+      3,
+      "Meera",
+      "Pune"
+     ],
+     [
+      4,
+      "John",
+      "Chennai"
+     ],
+     [
+      5,
+      "Zoya",
+      "Unknown"
+     ],
+     [
+      6,
+      "Kabir",
+      "Delhi"
+     ]
+    ],
+    [
+     [
+      1,
+      "Sunil",
+      "Mumbai"
+     ],
+     [
+      2,
+      "Priya",
+      "Delhi"
+     ],
+     [
+      3,
+      "Omar",
+      "Unknown"
+     ],
+     [
+      4,
+      "Divya",
+      "Mumbai"
+     ],
+     [
+      5,
+      "Rahul",
+      "Pune"
+     ],
+     [
+      6,
+      "Tara",
+      "Pune"
+     ],
+     [
+      7,
+      "Bela",
+      "Delhi"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "SELECT id, name, city FROM customers ORDER BY id",
+   "answer": {
+    "sql": "UPDATE customers\nSET city = 'Unknown'\nWHERE city IS NULL;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "Nothing has changed. `= NULL` is never true. Use `IS NULL`.",
+     [
+      [
+       [
+        1,
+        "Asha",
+        "Pune"
+       ],
+       [
+        2,
+        "Ravi",
+        "Delhi"
+       ],
+       [
+        3,
+        "Meera",
+        "Pune"
+       ],
+       [
+        4,
+        "John",
+        "Chennai"
+       ],
+       [
+        5,
+        "Zoya",
+        null
+       ],
+       [
+        6,
+        "Kabir",
+        "Delhi"
+       ]
+      ],
+      [
+       [
+        1,
+        "Sunil",
+        "Mumbai"
+       ],
+       [
+        2,
+        "Priya",
+        "Delhi"
+       ],
+       [
+        3,
+        "Omar",
+        null
+       ],
+       [
+        4,
+        "Divya",
+        "Mumbai"
+       ],
+       [
+        5,
+        "Rahul",
+        "Pune"
+       ],
+       [
+        6,
+        "Tara",
+        "Pune"
+       ],
+       [
+        7,
+        "Bela",
+        "Delhi"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Now all cities are `Unknown`. Choose only the rows without a city.",
+     [
+      [
+       [
+        1,
+        "Asha",
+        "Unknown"
+       ],
+       [
+        2,
+        "Ravi",
+        "Unknown"
+       ],
+       [
+        3,
+        "Meera",
+        "Unknown"
+       ],
+       [
+        4,
+        "John",
+        "Unknown"
+       ],
+       [
+        5,
+        "Zoya",
+        "Unknown"
+       ],
+       [
+        6,
+        "Kabir",
+        "Unknown"
+       ]
+      ],
+      [
+       [
+        1,
+        "Sunil",
+        "Unknown"
+       ],
+       [
+        2,
+        "Priya",
+        "Unknown"
+       ],
+       [
+        3,
+        "Omar",
+        "Unknown"
+       ],
+       [
+        4,
+        "Divya",
+        "Unknown"
+       ],
+       [
+        5,
+        "Rahul",
+        "Unknown"
+       ],
+       [
+        6,
+        "Tara",
+        "Unknown"
+       ],
+       [
+        7,
+        "Bela",
+        "Unknown"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "shopping-list",
+   "level": "medium",
+   "name": "A list for the market",
+   "teaches": "Fill a table with the result of a SELECT.",
+   "story": "The owner goes to the market. The empty table `to_buy` is already there. Fill it with all products that have fewer than 20 pieces in stock: the name goes into `product` and the stock into `pieces_left`.",
+   "because": "There are 200 pens and 80 notebooks, that is enough. The other four products have fewer than 20 pieces.",
+   "think": "You don't know the rows beforehand. Which query would show them?",
+   "hints": [
+    "In place of `VALUES` you can write a whole `SELECT`.",
+    "The query is `SELECT name, stock FROM products WHERE stock < 20`.",
+    "Put `INSERT INTO to_buy (product, pieces_left)` in front of it."
+   ],
+   "plan": [
+    "Name the new table and its columns.",
+    "Write a query that finds the products.",
+    "Give the columns in the same order."
+   ],
+   "why": "Each row that the `SELECT` finds is written into the new table.",
+   "tests": [
+    [
+     [
+      "Bag",
+      12
+     ],
+     [
+      "Bottle",
+      0
+     ],
+     [
+      "Lunch box",
+      15
+     ],
+     [
+      "Umbrella",
+      5
+     ]
+    ],
+    [
+     [
+      "Pan",
+      7
+     ],
+     [
+      "Pencil",
+      0
+     ],
+     [
+      "Suitcase",
+      4
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "SELECT product, pieces_left FROM to_buy ORDER BY product",
+   "answer": {
+    "sql": "CREATE TABLE to_buy (product TEXT, pieces_left INTEGER);\n\nINSERT INTO to_buy (product, pieces_left)\nSELECT name, stock\nFROM products\nWHERE stock < 20;"
+   },
+   "start": {
+    "sql": "CREATE TABLE to_buy (product TEXT, pieces_left INTEGER);\n\n-- Write your code here\n"
+   },
+   "slips": [
+    [
+     "The numbers are prices. The list needs the pieces that are left, `stock`.",
+     [
+      [
+       [
+        "Bag",
+        650
+       ],
+       [
+        "Bottle",
+        220
+       ],
+       [
+        "Lunch box",
+        350
+       ],
+       [
+        "Umbrella",
+        350
+       ]
+      ],
+      [
+       [
+        "Pan",
+        900
+       ],
+       [
+        "Pencil",
+        5
+       ],
+       [
+        "Suitcase",
+        2400
+       ]
+      ]
+     ]
+    ],
+    [
+     "You only took products that are sold out. Everything below 20 belongs on the list.",
+     [
+      [
+       [
+        "Bottle",
+        0
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        0
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "different-raises",
+   "level": "medium",
+   "name": "Different raises",
+   "teaches": "CASE inside an UPDATE.",
+   "story": "Everybody in the department `Store` gets 3000 more salary. Everybody in `Sales` gets 2000 more. All others keep their salary. Do it with one `UPDATE`.",
+   "because": "David is in the store: 28000 and 3000 make 31000. Neha is in the office and keeps her 60000.",
+   "think": "Which new salary must the `CASE` give for somebody in the office?",
+   "hints": [
+    "Write `SET salary = CASE ... END`.",
+    "Inside, use one `WHEN department = ...` line for each of the two departments.",
+    "Finish with `ELSE salary`, so that the others keep their value."
+   ],
+   "plan": [
+    "Check the department of each row.",
+    "Give the new salary for Store and Sales.",
+    "Give the old salary for all others."
+   ],
+   "why": "The `UPDATE` touches every row, so the `CASE` needs an answer for every row, also for those who get nothing.",
+   "tests": [
+    [
+     [
+      1,
+      "Neha",
+      "Office",
+      60000
+     ],
+     [
+      2,
+      "Arjun",
+      "Sales",
+      37000
+     ],
+     [
+      3,
+      "Fatima",
+      "Sales",
+      44000
+     ],
+     [
+      4,
+      "David",
+      "Store",
+      31000
+     ],
+     [
+      5,
+      "Lata",
+      "Store",
+      31000
+     ],
+     [
+      6,
+      "Imran",
+      "Sales",
+      37000
+     ]
+    ],
+    [
+     [
+      1,
+      "Anil",
+      "Office",
+      75000
+     ],
+     [
+      2,
+      "Sana",
+      "Office",
+      52000
+     ],
+     [
+      3,
+      "Vijay",
+      "Store",
+      33000
+     ],
+     [
+      4,
+      "Rosy",
+      "Store",
+      36000
+     ],
+     [
+      5,
+      "Karan",
+      "Sales",
+      54000
+     ],
+     [
+      6,
+      "Mina",
+      "Sales",
+      41000
+     ],
+     [
+      7,
+      "Dev",
+      "Store",
+      36000
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "SELECT id, name, department, salary FROM staff ORDER BY id",
+   "answer": {
+    "sql": "UPDATE staff\nSET salary = CASE\n    WHEN department = 'Store' THEN salary + 3000\n    WHEN department = 'Sales' THEN salary + 2000\n    ELSE salary\nEND;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The salary of the office is gone. Without `ELSE`, `CASE` gives NULL. Write `ELSE salary`.",
+     [
+      [
+       [
+        1,
+        "Neha",
+        "Office",
+        null
+       ],
+       [
+        2,
+        "Arjun",
+        "Sales",
+        37000
+       ],
+       [
+        3,
+        "Fatima",
+        "Sales",
+        44000
+       ],
+       [
+        4,
+        "David",
+        "Store",
+        31000
+       ],
+       [
+        5,
+        "Lata",
+        "Store",
+        31000
+       ],
+       [
+        6,
+        "Imran",
+        "Sales",
+        37000
+       ]
+      ],
+      [
+       [
+        1,
+        "Anil",
+        "Office",
+        null
+       ],
+       [
+        2,
+        "Sana",
+        "Office",
+        null
+       ],
+       [
+        3,
+        "Vijay",
+        "Store",
+        33000
+       ],
+       [
+        4,
+        "Rosy",
+        "Store",
+        36000
+       ],
+       [
+        5,
+        "Karan",
+        "Sales",
+        54000
+       ],
+       [
+        6,
+        "Mina",
+        "Sales",
+        41000
+       ],
+       [
+        7,
+        "Dev",
+        "Store",
+        36000
+       ]
+      ]
+     ]
+    ],
+    [
+     "The office works for 0 rupees now. `ELSE` must give the old salary.",
+     [
+      [
+       [
+        1,
+        "Neha",
+        "Office",
+        0
+       ],
+       [
+        2,
+        "Arjun",
+        "Sales",
+        37000
+       ],
+       [
+        3,
+        "Fatima",
+        "Sales",
+        44000
+       ],
+       [
+        4,
+        "David",
+        "Store",
+        31000
+       ],
+       [
+        5,
+        "Lata",
+        "Store",
+        31000
+       ],
+       [
+        6,
+        "Imran",
+        "Sales",
+        37000
+       ]
+      ],
+      [
+       [
+        1,
+        "Anil",
+        "Office",
+        0
+       ],
+       [
+        2,
+        "Sana",
+        "Office",
+        0
+       ],
+       [
+        3,
+        "Vijay",
+        "Store",
+        33000
+       ],
+       [
+        4,
+        "Rosy",
+        "Store",
+        36000
+       ],
+       [
+        5,
+        "Karan",
+        "Sales",
+        54000
+       ],
+       [
+        6,
+        "Mina",
+        "Sales",
+        41000
+       ],
+       [
+        7,
+        "Dev",
+        "Store",
+        36000
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "coupon-codes",
+   "level": "hard",
+   "name": "Let the table do the work",
+   "teaches": "Automatic ids and a default value.",
+   "story": "Make a table `coupons` with the columns `id`, `code` and `used`. The id must be given by the database, and `used` must be 0 if nobody says anything else. Then add the codes `RAIN10`, `EXAM20` and `FEST30` in this order, and give only the code in your `INSERT`.",
+   "because": "You only give the codes. The database adds the ids 1, 2, 3 and writes 0 into `used`.",
+   "think": "Which two things can a table fill in by itself?",
+   "hints": [
+    "A column `id INTEGER PRIMARY KEY` gets the next free number by itself.",
+    "Write `used INTEGER DEFAULT 0` for the last column.",
+    "The second command is `INSERT INTO coupons (code) VALUES ('RAIN10'), ...`."
+   ],
+   "plan": [
+    "Make the table with a primary key.",
+    "Give `used` a default value.",
+    "Add three codes and nothing else."
+   ],
+   "why": "Columns that you don't name in an `INSERT` get their default. For the primary key this is the next number.",
+   "tests": [
+    [
+     [
+      1,
+      "RAIN10",
+      0
+     ],
+     [
+      2,
+      "EXAM20",
+      0
+     ],
+     [
+      3,
+      "FEST30",
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      "RAIN10",
+      0
+     ],
+     [
+      2,
+      "EXAM20",
+      0
+     ],
+     [
+      3,
+      "FEST30",
+      0
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "SELECT id, code, used FROM coupons ORDER BY id",
+   "answer": {
+    "sql": "CREATE TABLE coupons (\n    id INTEGER PRIMARY KEY,\n    code TEXT,\n    used INTEGER DEFAULT 0\n);\n\nINSERT INTO coupons (code)\nVALUES ('RAIN10'), ('EXAM20'), ('FEST30');"
+   },
+   "start": {},
+   "slips": [
+    [
+     "`used` is NULL. The column needs a default value: `DEFAULT 0`.",
+     [
+      [
+       [
+        1,
+        "RAIN10",
+        null
+       ],
+       [
+        2,
+        "EXAM20",
+        null
+       ],
+       [
+        3,
+        "FEST30",
+        null
+       ]
+      ],
+      [
+       [
+        1,
+        "RAIN10",
+        null
+       ],
+       [
+        2,
+        "EXAM20",
+        null
+       ],
+       [
+        3,
+        "FEST30",
+        null
+       ]
+      ]
+     ]
+    ],
+    [
+     "The ids are NULL. Only an `INTEGER PRIMARY KEY` is filled by the database.",
+     [
+      [
+       [
+        null,
+        "RAIN10",
+        0
+       ],
+       [
+        null,
+        "EXAM20",
+        0
+       ],
+       [
+        null,
+        "FEST30",
+        0
+       ]
+      ],
+      [
+       [
+        null,
+        "RAIN10",
+        0
+       ],
+       [
+        null,
+        "EXAM20",
+        0
+       ],
+       [
+        null,
+        "FEST30",
+        0
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "one-sale",
+   "level": "hard",
+   "name": "One sale, two tables",
+   "teaches": "Two changes that belong together.",
+   "story": "Customer 4 buys 2 pieces of product 5 on `2025-07-05`. Add this order to `orders` with the id 50. Then take the 2 pieces out of the stock of product 5.",
+   "because": "The result shows every order together with the stock of its product. Product 5 is the lunch box. There were 15, and 13 are left.",
+   "think": "Which two tables know something about this sale?",
+   "hints": [
+    "You need two commands, each with a semicolon at the end.",
+    "First `INSERT INTO orders (id, customer_id, product_id, quantity, order_date)` with the five values.",
+    "Then `UPDATE products SET stock = stock - 2 WHERE id = 5`."
+   ],
+   "plan": [
+    "Write the new order.",
+    "Lower the stock of this product.",
+    "Leave all other products alone."
+   ],
+   "why": "A sale is a new order and also fewer pieces on the shelf. If you forget one, the two tables don't fit together.",
+   "tests": [
+    [
+     [
+      1,
+      1,
+      "Pen",
+      5,
+      200
+     ],
+     [
+      2,
+      1,
+      "Bag",
+      1,
+      12
+     ],
+     [
+      3,
+      2,
+      "Notebook",
+      3,
+      80
+     ],
+     [
+      4,
+      3,
+      "Notebook",
+      2,
+      80
+     ],
+     [
+      5,
+      3,
+      "Lunch box",
+      1,
+      13
+     ],
+     [
+      6,
+      4,
+      "Pen",
+      10,
+      200
+     ],
+     [
+      7,
+      2,
+      "Lunch box",
+      2,
+      13
+     ],
+     [
+      8,
+      6,
+      "Bag",
+      1,
+      12
+     ],
+     [
+      50,
+      4,
+      "Lunch box",
+      2,
+      13
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      "Suitcase",
+      1,
+      4
+     ],
+     [
+      2,
+      2,
+      "Marker",
+      4,
+      60
+     ],
+     [
+      3,
+      1,
+      "Pan",
+      1,
+      5
+     ],
+     [
+      4,
+      4,
+      "Plate",
+      6,
+      40
+     ],
+     [
+      5,
+      5,
+      "Marker",
+      10,
+      60
+     ],
+     [
+      6,
+      5,
+      "Map",
+      1,
+      25
+     ],
+     [
+      7,
+      1,
+      "Plate",
+      2,
+      40
+     ],
+     [
+      8,
+      7,
+      "Suitcase",
+      2,
+      4
+     ],
+     [
+      9,
+      2,
+      "Plate",
+      1,
+      40
+     ],
+     [
+      50,
+      4,
+      "Pan",
+      2,
+      5
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "SELECT orders.id, orders.customer_id, products.name, orders.quantity, products.stock FROM orders JOIN products ON products.id = orders.product_id ORDER BY orders.id",
+   "answer": {
+    "sql": "INSERT INTO orders (id, customer_id, product_id, quantity, order_date)\nVALUES (50, 4, 5, 2, '2025-07-05');\n\nUPDATE products\nSET stock = stock - 2\nWHERE id = 5;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "Customer and product are mixed up. The values must follow the order of the columns.",
+     [
+      [
+       [
+        1,
+        1,
+        "Pen",
+        5,
+        200
+       ],
+       [
+        2,
+        1,
+        "Bag",
+        1,
+        12
+       ],
+       [
+        3,
+        2,
+        "Notebook",
+        3,
+        80
+       ],
+       [
+        4,
+        3,
+        "Notebook",
+        2,
+        80
+       ],
+       [
+        5,
+        3,
+        "Lunch box",
+        1,
+        13
+       ],
+       [
+        6,
+        4,
+        "Pen",
+        10,
+        200
+       ],
+       [
+        7,
+        2,
+        "Lunch box",
+        2,
+        13
+       ],
+       [
+        8,
+        6,
+        "Bag",
+        1,
+        12
+       ],
+       [
+        50,
+        5,
+        "Bottle",
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        2,
+        "Suitcase",
+        1,
+        4
+       ],
+       [
+        2,
+        2,
+        "Marker",
+        4,
+        60
+       ],
+       [
+        3,
+        1,
+        "Pan",
+        1,
+        5
+       ],
+       [
+        4,
+        4,
+        "Plate",
+        6,
+        40
+       ],
+       [
+        5,
+        5,
+        "Marker",
+        10,
+        60
+       ],
+       [
+        6,
+        5,
+        "Map",
+        1,
+        25
+       ],
+       [
+        7,
+        1,
+        "Plate",
+        2,
+        40
+       ],
+       [
+        8,
+        7,
+        "Suitcase",
+        2,
+        4
+       ],
+       [
+        9,
+        2,
+        "Plate",
+        1,
+        40
+       ],
+       [
+        50,
+        5,
+        "Plate",
+        2,
+        40
+       ]
+      ]
+     ]
+    ],
+    [
+     "The stock of all products went down. Only product 5 was sold.",
+     [
+      [
+       [
+        1,
+        1,
+        "Pen",
+        5,
+        198
+       ],
+       [
+        2,
+        1,
+        "Bag",
+        1,
+        10
+       ],
+       [
+        3,
+        2,
+        "Notebook",
+        3,
+        78
+       ],
+       [
+        4,
+        3,
+        "Notebook",
+        2,
+        78
+       ],
+       [
+        5,
+        3,
+        "Lunch box",
+        1,
+        13
+       ],
+       [
+        6,
+        4,
+        "Pen",
+        10,
+        198
+       ],
+       [
+        7,
+        2,
+        "Lunch box",
+        2,
+        13
+       ],
+       [
+        8,
+        6,
+        "Bag",
+        1,
+        10
+       ],
+       [
+        50,
+        4,
+        "Lunch box",
+        2,
+        13
+       ]
+      ],
+      [
+       [
+        1,
+        2,
+        "Suitcase",
+        1,
+        2
+       ],
+       [
+        2,
+        2,
+        "Marker",
+        4,
+        58
+       ],
+       [
+        3,
+        1,
+        "Pan",
+        1,
+        5
+       ],
+       [
+        4,
+        4,
+        "Plate",
+        6,
+        38
+       ],
+       [
+        5,
+        5,
+        "Marker",
+        10,
+        58
+       ],
+       [
+        6,
+        5,
+        "Map",
+        1,
+        23
+       ],
+       [
+        7,
+        1,
+        "Plate",
+        2,
+        38
+       ],
+       [
+        8,
+        7,
+        "Suitcase",
+        2,
+        2
+       ],
+       [
+        9,
+        2,
+        "Plate",
+        1,
+        38
+       ],
+       [
+        50,
+        4,
+        "Pan",
+        2,
+        5
+       ]
+      ]
+     ]
+    ],
+    [
+     "The stock went up. A sale takes pieces away.",
+     [
+      [
+       [
+        1,
+        1,
+        "Pen",
+        5,
+        200
+       ],
+       [
+        2,
+        1,
+        "Bag",
+        1,
+        12
+       ],
+       [
+        3,
+        2,
+        "Notebook",
+        3,
+        80
+       ],
+       [
+        4,
+        3,
+        "Notebook",
+        2,
+        80
+       ],
+       [
+        5,
+        3,
+        "Lunch box",
+        1,
+        17
+       ],
+       [
+        6,
+        4,
+        "Pen",
+        10,
+        200
+       ],
+       [
+        7,
+        2,
+        "Lunch box",
+        2,
+        17
+       ],
+       [
+        8,
+        6,
+        "Bag",
+        1,
+        12
+       ],
+       [
+        50,
+        4,
+        "Lunch box",
+        2,
+        17
+       ]
+      ],
+      [
+       [
+        1,
+        2,
+        "Suitcase",
+        1,
+        4
+       ],
+       [
+        2,
+        2,
+        "Marker",
+        4,
+        60
+       ],
+       [
+        3,
+        1,
+        "Pan",
+        1,
+        9
+       ],
+       [
+        4,
+        4,
+        "Plate",
+        6,
+        40
+       ],
+       [
+        5,
+        5,
+        "Marker",
+        10,
+        60
+       ],
+       [
+        6,
+        5,
+        "Map",
+        1,
+        25
+       ],
+       [
+        7,
+        1,
+        "Plate",
+        2,
+        40
+       ],
+       [
+        8,
+        7,
+        "Suitcase",
+        2,
+        4
+       ],
+       [
+        9,
+        2,
+        "Plate",
+        1,
+        40
+       ],
+       [
+        50,
+        4,
+        "Pan",
+        2,
+        9
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "remove-quiet-customers",
+   "level": "hard",
+   "name": "Customers who never came back",
+   "teaches": "DELETE with a small query in the condition.",
+   "story": "Clean up the customer list. Delete all customers who have no order.",
+   "because": "Number 5, Zoya, is the only customer without an order. Her row is removed.",
+   "think": "Which `SELECT` would show you exactly the customers that must go?",
+   "hints": [
+    "Write the `SELECT` first and look at the names.",
+    "A customer without an order is not in the list `SELECT customer_id FROM orders`.",
+    "Use `DELETE FROM customers WHERE id NOT IN ( ... )` with this list."
+   ],
+   "plan": [
+    "Get the customer numbers from the orders.",
+    "Delete customers whose id is not among them."
+   ],
+   "why": "The condition of a `DELETE` can look into another table, exactly as in a `SELECT`.",
+   "tests": [
+    [
+     [
+      1,
+      "Asha"
+     ],
+     [
+      2,
+      "Ravi"
+     ],
+     [
+      3,
+      "Meera"
+     ],
+     [
+      4,
+      "John"
+     ],
+     [
+      6,
+      "Kabir"
+     ]
+    ],
+    [
+     [
+      1,
+      "Sunil"
+     ],
+     [
+      2,
+      "Priya"
+     ],
+     [
+      4,
+      "Divya"
+     ],
+     [
+      5,
+      "Rahul"
+     ],
+     [
+      7,
+      "Bela"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "SELECT id, name FROM customers ORDER BY id",
+   "answer": {
+    "sql": "DELETE FROM customers\nWHERE id NOT IN (SELECT customer_id FROM orders);"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You deleted the good customers and kept the others. Use `NOT IN`.",
+     [
+      [
+       [
+        5,
+        "Zoya"
+       ]
+      ],
+      [
+       [
+        3,
+        "Omar"
+       ],
+       [
+        6,
+        "Tara"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Nobody was deleted. You compared with the order numbers. Use `customer_id`.",
+     [
+      [
+       [
+        1,
+        "Asha"
+       ],
+       [
+        2,
+        "Ravi"
+       ],
+       [
+        3,
+        "Meera"
+       ],
+       [
+        4,
+        "John"
+       ],
+       [
+        5,
+        "Zoya"
+       ],
+       [
+        6,
+        "Kabir"
+       ]
+      ],
+      [
+       [
+        1,
+        "Sunil"
+       ],
+       [
+        2,
+        "Priya"
+       ],
+       [
+        3,
+        "Omar"
+       ],
+       [
+        4,
+        "Divya"
+       ],
+       [
+        5,
+        "Rahul"
+       ],
+       [
+        6,
+        "Tara"
+       ],
+       [
+        7,
+        "Bela"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "take-sold-from-stock",
+   "level": "hard",
+   "name": "Take the sold pieces away",
+   "teaches": "An UPDATE that looks up its value in another table.",
+   "story": "The stock was never lowered after a sale. Repair it: take all pieces that were ordered of a product away from its stock. A product without an order keeps its stock.",
+   "because": "5 and 10 pens were ordered, so 200 becomes 185. The umbrella was never ordered and stays at 5.",
+   "think": "What is the sum of the orders for a product that has no orders?",
+   "hints": [
+    "The pieces of one product are `SELECT SUM(orders.quantity) FROM orders WHERE orders.product_id = products.id`.",
+    "Write `SET stock = stock - ( ... )` with this query in the brackets.",
+    "Without orders the sum is NULL. Touch only products that were ordered: `WHERE id IN (SELECT product_id FROM orders)`."
+   ],
+   "plan": [
+    "Find the sold pieces of the current product.",
+    "Take them away from the stock.",
+    "Leave products without orders alone."
+   ],
+   "why": "The small query looks at the current product, so each row gets its own number. The `WHERE` protects the products without a sum.",
+   "tests": [
+    [
+     [
+      1,
+      "Pen",
+      185
+     ],
+     [
+      2,
+      "Notebook",
+      75
+     ],
+     [
+      3,
+      "Bag",
+      10
+     ],
+     [
+      4,
+      "Bottle",
+      0
+     ],
+     [
+      5,
+      "Lunch box",
+      12
+     ],
+     [
+      6,
+      "Umbrella",
+      5
+     ]
+    ],
+    [
+     [
+      1,
+      "Pencil",
+      0
+     ],
+     [
+      2,
+      "Marker",
+      46
+     ],
+     [
+      3,
+      "Suitcase",
+      1
+     ],
+     [
+      4,
+      "Plate",
+      31
+     ],
+     [
+      5,
+      "Pan",
+      6
+     ],
+     [
+      6,
+      "Map",
+      24
+     ],
+     [
+      7,
+      "Eraser",
+      300
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "SELECT id, name, stock FROM products ORDER BY id",
+   "answer": {
+    "sql": "UPDATE products\nSET stock = stock - (\n    SELECT SUM(orders.quantity)\n    FROM orders\n    WHERE orders.product_id = products.id\n)\nWHERE id IN (SELECT product_id FROM orders);"
+   },
+   "start": {},
+   "slips": [
+    [
+     "Products without an order have lost their stock. Their sum is NULL, and a number minus NULL is NULL. Update only products with orders.",
+     [
+      [
+       [
+        1,
+        "Pen",
+        185
+       ],
+       [
+        2,
+        "Notebook",
+        75
+       ],
+       [
+        3,
+        "Bag",
+        10
+       ],
+       [
+        4,
+        "Bottle",
+        null
+       ],
+       [
+        5,
+        "Lunch box",
+        12
+       ],
+       [
+        6,
+        "Umbrella",
+        null
+       ]
+      ],
+      [
+       [
+        1,
+        "Pencil",
+        null
+       ],
+       [
+        2,
+        "Marker",
+        46
+       ],
+       [
+        3,
+        "Suitcase",
+        1
+       ],
+       [
+        4,
+        "Plate",
+        31
+       ],
+       [
+        5,
+        "Pan",
+        6
+       ],
+       [
+        6,
+        "Map",
+        24
+       ],
+       [
+        7,
+        "Eraser",
+        null
+       ]
+      ]
+     ]
+    ],
+    [
+     "You took 1 away for each order. One order can have many pieces, so add up the quantity.",
+     [
+      [
+       [
+        1,
+        "Pen",
+        198
+       ],
+       [
+        2,
+        "Notebook",
+        78
+       ],
+       [
+        3,
+        "Bag",
+        10
+       ],
+       [
+        4,
+        "Bottle",
+        0
+       ],
+       [
+        5,
+        "Lunch box",
+        13
+       ],
+       [
+        6,
+        "Umbrella",
+        5
+       ]
+      ],
+      [
+       [
+        1,
+        "Pencil",
+        0
+       ],
+       [
+        2,
+        "Marker",
+        58
+       ],
+       [
+        3,
+        "Suitcase",
+        2
+       ],
+       [
+        4,
+        "Plate",
+        37
+       ],
+       [
+        5,
+        "Pan",
+        6
+       ],
+       [
+        6,
+        "Map",
+        24
+       ],
+       [
+        7,
+        "Eraser",
+        300
+       ]
+      ]
+     ]
+    ],
+    [
+     "You took the pieces of all orders away from each product. The small query must look at one product only.",
+     [
+      [
+       [
+        1,
+        "Pen",
+        175
+       ],
+       [
+        2,
+        "Notebook",
+        55
+       ],
+       [
+        3,
+        "Bag",
+        -13
+       ],
+       [
+        4,
+        "Bottle",
+        0
+       ],
+       [
+        5,
+        "Lunch box",
+        -10
+       ],
+       [
+        6,
+        "Umbrella",
+        5
+       ]
+      ],
+      [
+       [
+        1,
+        "Pencil",
+        0
+       ],
+       [
+        2,
+        "Marker",
+        32
+       ],
+       [
+        3,
+        "Suitcase",
+        -24
+       ],
+       [
+        4,
+        "Plate",
+        12
+       ],
+       [
+        5,
+        "Pan",
+        -21
+       ],
+       [
+        6,
+        "Map",
+        -3
+       ],
+       [
+        7,
+        "Eraser",
+        300
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "move-to-archive",
+   "level": "hard",
+   "name": "Move old orders",
+   "teaches": "Create, copy and delete in the right order.",
+   "story": "Orders from before `2025-06-01` must move to a new table. Make the table `old_orders` with the columns `id`, `order_date` and `quantity`. Copy the old orders into it. Then delete them from `orders`.",
+   "because": "The result shows both tables, one below the other. The orders 1 to 4 are from May and have moved. The others stay.",
+   "think": "What happens if you delete first and copy afterwards?",
+   "hints": [
+    "You need three commands: `CREATE TABLE`, `INSERT INTO ... SELECT` and `DELETE`.",
+    "Both the copy and the delete use `WHERE order_date < '2025-06-01'`.",
+    "Copy with `INSERT INTO old_orders (id, order_date, quantity) SELECT id, order_date, quantity FROM orders WHERE ...`, and delete only after that."
+   ],
+   "plan": [
+    "Make the new table.",
+    "Copy the old orders.",
+    "Delete the same orders from the first table."
+   ],
+   "why": "Moving means copying and then removing. The same condition in both commands makes sure that nothing is lost and nothing is there twice.",
+   "tests": [
+    [
+     [
+      "old_orders",
+      1,
+      "2025-05-01",
+      5
+     ],
+     [
+      "old_orders",
+      2,
+      "2025-05-02",
+      1
+     ],
+     [
+      "old_orders",
+      3,
+      "2025-05-02",
+      3
+     ],
+     [
+      "old_orders",
+      4,
+      "2025-05-10",
+      2
+     ],
+     [
+      "orders",
+      5,
+      "2025-06-01",
+      1
+     ],
+     [
+      "orders",
+      6,
+      "2025-06-03",
+      10
+     ],
+     [
+      "orders",
+      7,
+      "2025-06-15",
+      2
+     ],
+     [
+      "orders",
+      8,
+      "2025-06-20",
+      1
+     ]
+    ],
+    [
+     [
+      "old_orders",
+      1,
+      "2025-04-28",
+      1
+     ],
+     [
+      "old_orders",
+      2,
+      "2025-05-03",
+      4
+     ],
+     [
+      "old_orders",
+      3,
+      "2025-05-03",
+      1
+     ],
+     [
+      "old_orders",
+      4,
+      "2025-05-21",
+      6
+     ],
+     [
+      "orders",
+      5,
+      "2025-06-02",
+      10
+     ],
+     [
+      "orders",
+      6,
+      "2025-06-02",
+      1
+     ],
+     [
+      "orders",
+      7,
+      "2025-06-09",
+      2
+     ],
+     [
+      "orders",
+      8,
+      "2025-06-30",
+      2
+     ],
+     [
+      "orders",
+      9,
+      "2025-07-01",
+      1
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "SELECT 'old_orders' AS found_in, id, order_date, quantity FROM old_orders UNION ALL SELECT 'orders', id, order_date, quantity FROM orders ORDER BY found_in, id",
+   "answer": {
+    "sql": "CREATE TABLE old_orders (\n    id INTEGER PRIMARY KEY,\n    order_date TEXT,\n    quantity INTEGER\n);\n\nINSERT INTO old_orders (id, order_date, quantity)\nSELECT id, order_date, quantity\nFROM orders\nWHERE order_date < '2025-06-01';\n\nDELETE FROM orders\nWHERE order_date < '2025-06-01';"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The old orders are in both tables now. After the copy, delete them from `orders`.",
+     [
+      [
+       [
+        "old_orders",
+        1,
+        "2025-05-01",
+        5
+       ],
+       [
+        "old_orders",
+        2,
+        "2025-05-02",
+        1
+       ],
+       [
+        "old_orders",
+        3,
+        "2025-05-02",
+        3
+       ],
+       [
+        "old_orders",
+        4,
+        "2025-05-10",
+        2
+       ],
+       [
+        "orders",
+        1,
+        "2025-05-01",
+        5
+       ],
+       [
+        "orders",
+        2,
+        "2025-05-02",
+        1
+       ],
+       [
+        "orders",
+        3,
+        "2025-05-02",
+        3
+       ],
+       [
+        "orders",
+        4,
+        "2025-05-10",
+        2
+       ],
+       [
+        "orders",
+        5,
+        "2025-06-01",
+        1
+       ],
+       [
+        "orders",
+        6,
+        "2025-06-03",
+        10
+       ],
+       [
+        "orders",
+        7,
+        "2025-06-15",
+        2
+       ],
+       [
+        "orders",
+        8,
+        "2025-06-20",
+        1
+       ]
+      ],
+      [
+       [
+        "old_orders",
+        1,
+        "2025-04-28",
+        1
+       ],
+       [
+        "old_orders",
+        2,
+        "2025-05-03",
+        4
+       ],
+       [
+        "old_orders",
+        3,
+        "2025-05-03",
+        1
+       ],
+       [
+        "old_orders",
+        4,
+        "2025-05-21",
+        6
+       ],
+       [
+        "orders",
+        1,
+        "2025-04-28",
+        1
+       ],
+       [
+        "orders",
+        2,
+        "2025-05-03",
+        4
+       ],
+       [
+        "orders",
+        3,
+        "2025-05-03",
+        1
+       ],
+       [
+        "orders",
+        4,
+        "2025-05-21",
+        6
+       ],
+       [
+        "orders",
+        5,
+        "2025-06-02",
+        10
+       ],
+       [
+        "orders",
+        6,
+        "2025-06-02",
+        1
+       ],
+       [
+        "orders",
+        7,
+        "2025-06-09",
+        2
+       ],
+       [
+        "orders",
+        8,
+        "2025-06-30",
+        2
+       ],
+       [
+        "orders",
+        9,
+        "2025-07-01",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "The old orders are lost. You deleted them before you copied them. Copy first.",
+     [
+      [
+       [
+        "orders",
+        5,
+        "2025-06-01",
+        1
+       ],
+       [
+        "orders",
+        6,
+        "2025-06-03",
+        10
+       ],
+       [
+        "orders",
+        7,
+        "2025-06-15",
+        2
+       ],
+       [
+        "orders",
+        8,
+        "2025-06-20",
+        1
+       ]
+      ],
+      [
+       [
+        "orders",
+        5,
+        "2025-06-02",
+        10
+       ],
+       [
+        "orders",
+        6,
+        "2025-06-02",
+        1
+       ],
+       [
+        "orders",
+        7,
+        "2025-06-09",
+        2
+       ],
+       [
+        "orders",
+        8,
+        "2025-06-30",
+        2
+       ],
+       [
+        "orders",
+        9,
+        "2025-07-01",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "You emptied the whole table `orders`. Use the same `WHERE` as in the copy.",
+     [
+      [
+       [
+        "old_orders",
+        1,
+        "2025-05-01",
+        5
+       ],
+       [
+        "old_orders",
+        2,
+        "2025-05-02",
+        1
+       ],
+       [
+        "old_orders",
+        3,
+        "2025-05-02",
+        3
+       ],
+       [
+        "old_orders",
+        4,
+        "2025-05-10",
+        2
+       ]
+      ],
+      [
+       [
+        "old_orders",
+        1,
+        "2025-04-28",
+        1
+       ],
+       [
+        "old_orders",
+        2,
+        "2025-05-03",
+        4
+       ],
+       [
+        "old_orders",
+        3,
+        "2025-05-03",
+        1
+       ],
+       [
+        "old_orders",
+        4,
+        "2025-05-21",
+        6
+       ]
+      ]
+     ]
+    ]
+   ]
+  }
+ ]
+}

@@ -28,6 +28,7 @@ This guide explains your own website to you. You know some Spring already, so we
 | 15 | Ask anything about code, and watch it run |
 | 16 | Docker, from zero |
 | 17 | Going live |
+| 18 | DSA: pictures that move, and code that is checked |
 
 Start the site first. Open a terminal in the project folder:
 
@@ -172,9 +173,10 @@ public MentorAnswer ask(@Valid @RequestBody MentorRequest r) {
 - The return type is `MentorAnswer`. Spring turns it back into JSON.
 
 ```java
-public LearnController(AiClient ai, Content content) {
+public LearnController(AiClient ai, Content content, KnownAnswers known, Words words) {
     this.ai = ai;
     this.content = content;
+    ...
 }
 ```
 
@@ -386,7 +388,7 @@ mvn test
 
 Open `learn/RunControllerTest.java` in `src/test`. The last test starts a pretend compiler that answers once and then says "I am tired". The test then checks two things: the same program is sent only once, and the next program is handed to the browser.
 
-`SiteTest` uses a fake AI, so tests need no key and cost nothing. It also checks that contact details never reach the AI, that every page opens in all nine languages, and that every address in the search box works. `WordsTest` checks the translations, and `ContentTest` the questions, programs and letters.
+`SiteTest` uses a fake AI, so tests need no key and cost nothing. It also checks that contact details never reach the AI, that every page opens in all nine languages, and that every address in the search box works. `WordsTest` checks the translations, and `ContentTest` the questions, programs, letters and the topics of both courses. Part 19 shows how the fake AI works.
 
 **Habit to learn:** when you find a bug, first write a test that fails because of it. Then fix it. The bug can never come back quietly. We did this with the icons: in an early version every small icon in the PDF stood on its own line. The test is `iconsStayOnTheLineOfTheirText`.
 
@@ -543,7 +545,7 @@ The other files:
 - **`compose.yaml`**: starts the app with your settings, so you don't type a long command. With `--profile https` it also starts **Caddy**, a small program that gets a free HTTPS certificate for your domain.
 - **`.env.example`**: a form. Copy it to `.env` and write your key there. Git ignores `.env`.
 - **`render.yaml`**: the same information for the hosting company Render.
-- **`.github/workflows/check.yml`**: after every push, GitHub runs all tests, builds the image, starts it and opens six pages.
+- **`.github/workflows/check.yml`**: after every push, GitHub runs all tests, builds the image, starts it and opens a few pages.
 
 With Docker on your computer, two commands are enough:
 
@@ -631,6 +633,227 @@ AWS can cost money. Set the budget alert from lab 1, and stop what you don't use
 
 ---
 
+## Part 18. DSA: pictures that move, and code that is checked
+
+Open `/dsa`. Every topic is one file in `content/dsa`, for example `stack.json`. Both kinds of pages, the topic and its 15 problems, are made from that file.
+
+**The moving picture.** You could think that the page runs Python. It doesn't. The small program in `demo` was run once, when the topic was written, and every step was saved in `view.steps`:
+
+```text
+[6, {"nums": [1, 3, 4], "left": 0, "right": 2}, [], 0]
+ |   |                                          |   how much was printed
+ |   the variables at this moment               functions that wait
+ line number, counted from 0
+```
+
+`demo()` in `static/js/topic.js` shows these steps one by one. `draw()` looks at a value and chooses the picture: a list becomes boxes, a list of lists a table, a tree and a graph become circles and lines. `marks` says which variables are fingers that point into a list. So the picture needs no download and works on a slow phone.
+
+**How your code is checked.** A learner writes only a function:
+
+```python
+def findPair(prices, target):
+```
+
+Somebody must call it. `static/js/dsa-code.js` adds a hidden part **after** the learner's code. It builds the lists and trees, calls the function once for every test and prints lines that start with `@@C2J`. Then `read()` takes these lines apart and compares them with the right answers. The hidden part stands at the end, so the line numbers in error messages stay right. In Java and C++ the part that must come first is put on the same line as the first line of the learner, or `#line 1` resets the counting.
+
+**When something is not clear.** The question box goes three steps, cheap first:
+
+1. `KnownAnswers` also knows the doubts of every topic. "Stack kya hai" costs nothing.
+2. "Explain this page in my language" asks the AI once and keeps the answer for everybody.
+3. Only then does the AI get your question. Your browser sends the name of the problem and your code. The server adds the story itself, so nobody can send a false one.
+
+**Are the answers right?** Nobody can read 405 solutions and be sure. So a program runs them all, in Python and in Java:
+
+```powershell
+node src/test/dsa/check.js
+```
+
+One topic only: `node src/test/dsa/check.js stack`.
+
+**Try it.** Open `content/dsa/arrays.json` and add a test to the first problem, with a wrong answer on purpose. Run the check and read what it says. Then write the right answer and run it again.
+
+---
+
+## Part 19. The fake AI, and a tutor that needs no AI
+
+These are two different things, and people mix them up.
+
+### The fake AI: only for tests
+
+Visitors never meet it. It lives in `src/test/java/.../web/SiteTest.java`:
+
+```java
+@MockitoBean
+ChatModel model;
+```
+
+- `ChatModel` is the part of Spring AI that sends a question to the AI company.
+- `@MockitoBean` says: "In this test, take the real one out and put an empty copy in its place."
+- The copy can do nothing until we teach it one sentence:
+
+```java
+when(model.call(any(Prompt.class))).thenReturn(reply(text));
+```
+
+Read it aloud: *when* somebody calls the model with *any* question, *then return* this prepared text.
+
+Why do we do this?
+
+| With the real AI | With the fake one |
+|---|---|
+| Needs a key, costs money | No key, free |
+| 5 to 20 seconds for each answer | No waiting |
+| Another answer every time, so a test cannot compare | Always the same answer |
+| You cannot order an error | You can: `thenThrow(refused(429))`, and see what the visitor would see |
+
+It has a second use. Afterwards the copy can tell us **what it was asked**. So a test reads the question and makes sure that no phone number is in it:
+
+```java
+verify(model).call(sent.capture());
+assertFalse(prompt.contains("9876543210"));
+```
+
+What a fake AI cannot tell you: whether the real answers are good. For that you must ask the real one, by hand.
+
+### A tutor without any model
+
+Start the site like this and open `/learn/java/loops`:
+
+```powershell
+$env:AI_PROVIDER = "none"; mvn spring-boot:run
+```
+
+Everything on that page works: free, without a limit, and fast. The idea behind it: **do the thinking once, when you write the content, and not again for every visitor.** Here is who does what:
+
+| What an AI tutor would do | What we do instead | Where |
+|---|---|---|
+| Explain a topic | It is written once, with a picture, mistakes and questions | `content/course/loops.json` |
+| Say what the code prints | Really run the code. That is even better, an AI only guesses | `runner.js`, `RunController` |
+| Find the mistake | Compare with typical mistakes, see below | `slip()` in `helper.js` |
+| Describe a wrong output | Rules: one too many, other order, only a space is different | `differ()` in `helper.js` |
+| Explain a line | About 100 patterns: "`for i in range(n):` repeats the lines below n times" | `explain.js` |
+| Give a hint | Three hints and a plan for each problem | the same JSON |
+| Answer a question | Look for the closest answer that we already have | `near()` in `KnownAnswers.java` |
+
+**The best trick: slips.** Take the problem "How many passed?". Many beginners write `marks > 33` and forget the student with exactly 33. When the problem was written, this wrong program was run too, and its outputs were saved:
+
+```json
+"slips": [["You forget the students with exactly 33 marks...", ["2", "0", "1", "1"]]]
+```
+
+If your program prints 2, 0, 1, 1, we know what you did. We don't read your code at all. So it works for every way to write it, and in all languages with the same outputs.
+
+**How a question finds its answer.** `near()` gives points for every word that is in the question and in an answer. A rare word gives more points than a common one: "infinite" says more than "loop". Words from the page you are on count more. It also knows the Hindi and Hinglish text, so "loop kabhi khatam nahi ho raha" finds "A `while` loop that never ends".
+
+**Be honest about the limit.** Without a model nobody understands a completely new question, such as "Why did my friend's project use Kafka?". Then the page shows the Wikipedia article, the closest lessons and a Google button (Part 21). The cover letter, the mock interview and the roadmap need a model too. For those you have two free ways:
+
+1. **Google Gemini**, free tier. Fast, but with a daily limit.
+2. **Ollama**: a small open model on your own computer. Free and without a limit.
+
+```powershell
+ollama pull gemma3:4b
+$env:AI_PROVIDER = "ollama"; mvn spring-boot:run
+```
+
+With 8 GB of memory this is slow, and close other programs first. It is good for you alone, not for a website with many visitors: a rented server with enough memory for a model costs money every month. So "free, for everybody, without a limit" is only possible with prepared content. That is why most of this site is built that way.
+
+**Where do the other languages come from?** `content/course/loops.json` has the example in 12 languages (`code`) and what is special in each (`notes`). The problems are the same for all. Topics of one language, such as pointers in C, have their own file. `Content.course("java")` picks the topics that have Java code.
+
+**Are the answers right?**
+
+```powershell
+node src/test/course/check.js loops
+```
+
+**Try it.** Open `content/course/loops.json`, find the problem `how-many-passed` and change the sentence of the first slip. Restart, write the program with `> 33`, and press *Check my code*. You have just taught the tutor something.
+
+---
+
+## Part 20. How Google finds the pages
+
+Nobody can promise place 1 on Google. What you can do is make every page easy to find, easy to understand and worth opening. Google works in three steps, and for each step we do something:
+
+| Step | What Google does | What we do | Where |
+|---|---|---|---|
+| Crawl | Finds the address | `sitemap.xml` lists the addresses, `robots.txt` says "come in", every page has a link from another page | `sitemap()` and `robots()` in `PageController` |
+| Index | Reads the page and stores it | The text is in the HTML, not only in JavaScript. One `<h1>`, a title and a description for each page | `layout.html`, `SitePage` |
+| Rank | Decides who comes first | A useful page that answers the question: a working calculator, the formula, a table, questions | `content/calculators.json` |
+
+Some words you will meet:
+
+- **Canonical**: "this is the real address of this page". The Rust page of a practice problem has the same story as the Python page, and no Rust answer. So it names the Python page as the original. Otherwise Google sees hundreds of copies.
+- **hreflang**: "the same page in Hindi is here". So a Hindi reader gets the Hindi page. `x-default` is for everybody else.
+- **Structured data**: the facts of the page as JSON for machines, such as "this is a free web application". Look for `application/ld+json` in the page source.
+- **Thin page**: a page with too little on it. Our calculators had only a form. Now they also show how the number is counted and a table to look it up.
+
+**When the site is live:**
+
+1. Set `SITE_URL` to your real address. Without it, Google is sent to the wrong site.
+2. Open Google Search Console, add your address and choose "HTML tag". Put the code into `GOOGLE_SITE_VERIFICATION` and restart.
+3. Submit `sitemap.xml` there.
+4. Wait. New sites need weeks or months. Look at "Performance" once a week: which questions bring people, and which pages get no clicks? Make those pages better.
+5. Ask real people to link to you: your college, your GitHub profile, a post that helps somebody. Never buy links.
+
+**Try it.** Open `/calculators/gratuity`, press `Ctrl+U` and find the title, the canonical, the nine languages and the JSON. Then add a row to its table in `content/calculators.json` and look again.
+
+---
+
+## Part 21. Any question, any language, and the blackboard
+
+### The way of a question
+
+Somebody writes "భూకంపం ఎందుకు వస్తుంది?" on the board. This happens, in this order:
+
+| Step | Who | Why here |
+|---|---|---|
+| 1. Is it a sum? | `Sums.java` | "17% of 2450" has one right answer. A computer calculates it. An AI guesses it, and is sometimes wrong |
+| 2. Is it exactly a question of ours? | `KnownAnswers.same()` | Free and instant. It must be the same question, not one with similar words |
+| 3. What does Wikipedia say? | `Wikipedia.notes()` | An AI learned its facts long ago. Wikipedia is from today. We send the AI a few lines to read first |
+| 4. The AI answers | `LearnController.ask()` | It understands every question |
+| 5. Are the letters right? | `Words.writtenIn()` | A Tamil question needs Tamil letters. If not, we ask once more |
+| 6. No AI? | `/api/known/near` | The Wikipedia article, our closest lessons, and a Google button |
+
+**The mistake we made before.** Step 2 used to accept answers that shared *most* words with the question. So you asked one thing and got the answer to another. Now an AI goes first, unless the question is exactly the same. Learn this: a wrong answer is worse than a slow one.
+
+### Which language is it?
+
+`Words.languageOf()` looks at the letters. Tamil letters can only be Tamil. For "kya hota hai" the letters are English, so it counts small words: *hai, kya, kaise* mean Hinglish. Hindi and Marathi share their letters, but *आहे* is only Marathi.
+
+### Several AI services, one after the other
+
+Open `application.properties` and read the lines `code2job.ai.services[0]` to `[3]`. `AiClient` tries them in order. When one says 429 ("too many requests"), it rests for a minute and the next one answers. The visitor notices nothing.
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+```
+
+Write your key after `GOOGLE_API_KEY=` and start again. This line in `application.properties` reads the file:
+
+```properties
+spring.config.import=optional:file:.env[.properties]
+```
+
+`optional:` means: no file, no problem.
+
+**Is there an AI without a key?** We looked. The ones we found allow almost nothing, or they may keep what your visitors write. A free key from Google or Groq is the honest way.
+
+### The blackboard
+
+Look for these in `app.css`:
+
+- `.slate` is the board. Its wood is only a `border` with four different browns, so light seems to fall on it. No picture is loaded.
+- `--mine` is the colour of your chalk. Press the pink one, and JavaScript changes one attribute: `data-chalk="pink"`. CSS does the rest.
+- `.stroke` is one sentence. Each one starts a little later than the one before (`animation-delay`), so the answer seems to be written.
+- `@keyframes rub` moves the duster. `@keyframes wiped` cuts the text away behind it with `clip-path`.
+- `prefers-reduced-motion` switches all of that off for people who get dizzy.
+
+The microphone and the voice are part of the browser (`SpeechRecognition` and `speechSynthesis`). They cost nothing. If a browser doesn't have one of them, `ask.js` doesn't show its button. In Chrome, the microphone sends your voice to Google to turn it into text.
+
+**Try it.** Add a green chalk: one word in `CHALKS` in `ask.js`, and two lines in `app.css`. Then write its name in every file in `i18n/`. If you forget one, that language shows the English name.
+
+---
+
 ## A plan for your next three weeks
 
 | Day | Do this |
@@ -655,6 +878,10 @@ AWS can cost money. Set the budget alert from lab 1, and stop what you don't use
 | 18 | Part 16. Write the Dockerfile again without looking |
 | 19 | Part 17. Way 1 |
 | 20 | Part 17. Way 2 |
-| 21 | Build something new: a page `/typing` or your own idea, from `SitePage` to the test |
+| 21 | Part 18. Solve one DSA problem, then add a test to it |
+| 22 | Part 19. Start the site with `AI_PROVIDER=none` and learn one topic |
+| 23 | Part 20. Read the source of one page as Google sees it |
+| 24 | Part 21. Ask the board in three languages, then add the green chalk |
+| 25 | Build something new: a page `/typing` or your own idea, from `SitePage` to the test |
 
-Day 21 matters most. When you can add a page alone, this is no longer a project somebody made for you. It is yours, and you can explain it in an interview.
+Day 25 matters most. When you can add a page alone, this is no longer a project somebody made for you. It is yours, and you can explain it in an interview.

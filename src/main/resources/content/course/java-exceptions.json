@@ -1,0 +1,1450 @@
+{
+ "slug": "exceptions",
+ "langs": [
+  "java"
+ ],
+ "name": "Exceptions: when something goes wrong",
+ "group": "Going deeper",
+ "words": "exceptions try catch finally throw throws error message own exception NumberFormatException galti pakadna crash",
+ "line": "An exception is Java's way to say: I cannot do this line. You decide what happens next.",
+ "picture": "You send your brother to the shop for milk. You also tell him: \"If there is no milk, buy curd.\" So he does not stand in the shop and wait forever when something goes wrong. `try` is the first plan. `catch` is the second plan for the bad case. And \"lock the door when you leave\" is true in both cases. That is `finally`. The bad news that he brings back, such as \"no milk today\", is the exception.",
+ "idea": [
+  "Put the lines that can go wrong inside `try { ... }`.",
+  "When a line fails, Java throws an exception. The rest of the `try` block is skipped.",
+  "Java jumps to the `catch` block that fits the kind of exception. After it, the program goes on as usual.",
+  "`finally { ... }` runs in every case, with an exception or without.",
+  "You can send bad news yourself: `throw new IllegalArgumentException(\"no milk\")`. The one who catches it reads the text with `getMessage()`."
+ ],
+ "mistakes": [
+  [
+   "The `catch` block is empty, so the error disappears and nobody sees it.",
+   "Always do something there: print a message, count it, or use another value."
+  ],
+  [
+   "You catch `Exception` for everything.",
+   "Name the exact kind you expect. Then a real mistake in your program is not hidden."
+  ],
+  [
+   "You write the success message after the `try` block, and it also comes after an error.",
+   "Put it inside `try`, behind the line that can fail. It is skipped when that line fails."
+  ],
+  [
+   "You write `new IllegalArgumentException(\"...\")` without `throw`.",
+   "`new` only makes the object. `throw` sends it, and only then the method stops."
+  ]
+ ],
+ "doubts": [
+  [
+   "What happens if nobody catches the exception?",
+   "The program stops, and Java prints the kind of exception, its message and the line number. Read the first line of this text, it tells you a lot."
+  ],
+  [
+   "What is the difference between `throw` and `throws`?",
+   "`throw` sends an exception now. `throws` stands in the first line of a method and only warns: this method can send that exception."
+  ],
+  [
+   "Can I use `if` and not an exception?",
+   "Yes. If you can check easily before, such as `children == 0`, an `if` is fine. Exceptions are good when a method finds a problem and the caller must decide what to do."
+  ],
+  [
+   "Why must I catch some exceptions and others not?",
+   "Kinds like `IllegalArgumentException` belong to the group `RuntimeException`. Java does not force you to catch these. For all others that extend `Exception`, you must catch them or write `throws`."
+  ],
+  [
+   "Does the program go back into `try` after `catch`?",
+   "No. It goes on behind the whole block. If you want to try again, put a loop around it."
+  ],
+  [
+   "When do I need `finally`?",
+   "When something must be done in every case, such as closing a file. It runs even when `try` has a `return`."
+  ]
+ ],
+ "notes": {
+  "java": [
+   "Names to know: `NumberFormatException` (text is not a number), `ArithmeticException` (divided by 0), `ArrayIndexOutOfBoundsException` (no such place in the array), `IllegalArgumentException` (a value that is not allowed).",
+   "One `try` can have several `catch` blocks. Java takes the first one that fits. `NumberFormatException` is a kind of `IllegalArgumentException`, so it must stand first.",
+   "Your own exception is a small class: `class NoMilkException extends Exception { NoMilkException(String message) { super(message); } }`. `super(message)` stores the text for `getMessage()`.",
+   "If a method throws an exception that extends `Exception`, write it in its first line: `static void buy() throws NoMilkException`. Then the caller must catch it or pass it on.",
+   "A variable made inside `try { }` is not known after the block. Make it before `try` if you need it later."
+  ]
+ },
+ "code": {
+  "java": "class Main {\n    static int readAge(String text) {\n        int age = Integer.parseInt(text);\n        if (age < 0) {\n            throw new IllegalArgumentException(\"age is below 0\");\n        }\n        return age;\n    }\n\n    public static void main(String[] args) {\n        String[] answers = {\"12\", \"abc\", \"-4\"};\n        for (String answer : answers) {\n            try {\n                System.out.println(\"age \" + readAge(answer));\n            } catch (NumberFormatException error) {\n                System.out.println(\"not a number\");\n            } catch (IllegalArgumentException error) {\n                System.out.println(error.getMessage());\n            }\n        }\n    }\n}"
+ },
+ "prints": "age 12\nnot a number\nage is below 0",
+ "demo": [
+  {
+   "say": "Three answers were typed in. One of them is not a number.",
+   "java": "String[] answers = {\"40\", \"4x\", \"35\"};"
+  },
+  {
+   "say": "The sum starts at 0.",
+   "java": "int total = 0;"
+  },
+  {
+   "say": "No bad answer and no checked answer yet.",
+   "java": "int bad = 0;\nint checked = 0;"
+  },
+  {
+   "say": "Take the next answer.",
+   "java": "for (String text : answers) {"
+  },
+  {
+   "say": "The next line can go wrong, so it stands inside `try`.",
+   "java": "    try {"
+  },
+  {
+   "say": "Turn the text into a number and add it. With `4x` this fails, and `total` stays as it is.",
+   "java": "        total += Integer.parseInt(text);"
+  },
+  {
+   "say": "Java comes here only when the text was not a number. Count it.",
+   "java": "    } catch (NumberFormatException error) {\n        bad++;"
+  },
+  {
+   "say": "`finally` runs every time, after a good answer and after a bad one.",
+   "java": "    } finally {\n        checked++;\n    }\n}"
+  },
+  {
+   "say": "The program did not stop at `4x`. It prints the sum of the good answers.",
+   "java": "System.out.println(total);"
+  },
+  {
+   "say": "And it knows how many were bad.",
+   "java": "System.out.println(bad + \" of \" + checked);"
+  }
+ ],
+ "view": {
+  "draw": [
+   "answers"
+  ],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "answers": [
+      "40",
+      "4x",
+      "35"
+     ]
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "answers": [
+      "40",
+      "4x",
+      "35"
+     ],
+     "total": 0
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "answers": [
+      "40",
+      "4x",
+      "35"
+     ],
+     "total": 0,
+     "bad": 0
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "answers": [
+      "40",
+      "4x",
+      "35"
+     ],
+     "total": 0,
+     "bad": 0,
+     "checked": 0
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "answers": [
+      "40",
+      "4x",
+      "35"
+     ],
+     "total": 0,
+     "bad": 0,
+     "checked": 0,
+     "text": "40"
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "answers": [
+      "40",
+      "4x",
+      "35"
+     ],
+     "total": 0,
+     "bad": 0,
+     "checked": 0,
+     "text": "40"
+    },
+    [],
+    0
+   ],
+   [
+    7,
+    {
+     "answers": [
+      "40",
+      "4x",
+      "35"
+     ],
+     "total": 40,
+     "bad": 0,
+     "checked": 0,
+     "text": "40"
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "answers": [
+      "40",
+      "4x",
+      "35"
+     ],
+     "total": 40,
+     "bad": 0,
+     "checked": 1,
+     "text": "40"
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "answers": [
+      "40",
+      "4x",
+      "35"
+     ],
+     "total": 40,
+     "bad": 0,
+     "checked": 1,
+     "text": "4x"
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "answers": [
+      "40",
+      "4x",
+      "35"
+     ],
+     "total": 40,
+     "bad": 0,
+     "checked": 1,
+     "text": "4x"
+    },
+    [],
+    0
+   ],
+   [
+    6,
+    {
+     "answers": [
+      "40",
+      "4x",
+      "35"
+     ],
+     "total": 40,
+     "bad": 0,
+     "checked": 1,
+     "text": "4x"
+    },
+    [],
+    0
+   ],
+   [
+    6,
+    {
+     "answers": [
+      "40",
+      "4x",
+      "35"
+     ],
+     "total": 40,
+     "bad": 0,
+     "checked": 1,
+     "text": "4x"
+    },
+    [],
+    0
+   ],
+   [
+    7,
+    {
+     "answers": [
+      "40",
+      "4x",
+      "35"
+     ],
+     "total": 40,
+     "bad": 1,
+     "checked": 1,
+     "text": "4x"
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "answers": [
+      "40",
+      "4x",
+      "35"
+     ],
+     "total": 40,
+     "bad": 1,
+     "checked": 2,
+     "text": "4x"
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "answers": [
+      "40",
+      "4x",
+      "35"
+     ],
+     "total": 40,
+     "bad": 1,
+     "checked": 2,
+     "text": "35"
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "answers": [
+      "40",
+      "4x",
+      "35"
+     ],
+     "total": 40,
+     "bad": 1,
+     "checked": 2,
+     "text": "35"
+    },
+    [],
+    0
+   ],
+   [
+    7,
+    {
+     "answers": [
+      "40",
+      "4x",
+      "35"
+     ],
+     "total": 75,
+     "bad": 1,
+     "checked": 2,
+     "text": "35"
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "answers": [
+      "40",
+      "4x",
+      "35"
+     ],
+     "total": 75,
+     "bad": 1,
+     "checked": 3,
+     "text": "35"
+    },
+    [],
+    0
+   ],
+   [
+    8,
+    {
+     "answers": [
+      "40",
+      "4x",
+      "35"
+     ],
+     "total": 75,
+     "bad": 1,
+     "checked": 3,
+     "text": "35"
+    },
+    [],
+    0
+   ],
+   [
+    9,
+    {
+     "answers": [
+      "40",
+      "4x",
+      "35"
+     ],
+     "total": 75,
+     "bad": 1,
+     "checked": 3,
+     "text": "35"
+    },
+    [],
+    3
+   ],
+   [
+    -1,
+    {
+     "answers": [
+      "40",
+      "4x",
+      "35"
+     ],
+     "total": 75,
+     "bad": 1,
+     "checked": 3,
+     "text": "35"
+    },
+    [],
+    10
+   ]
+  ],
+  "printed": "75\n1 of 3\n"
+ },
+ "problems": [
+  {
+   "slug": "double-it-or-say-sorry",
+   "level": "easy",
+   "name": "Double it, or say sorry",
+   "teaches": "Your first try and catch.",
+   "story": "Somebody types one word into your program. It should be a whole number, but people make mistakes. The given part reads it into `text`. If it is a whole number, print the number times 2. If not, print `not a number`.",
+   "because": "`21` can be turned into the number 21. Two times 21 is 42.",
+   "think": "Which line can go wrong? Everything that needs its result must stand behind it in the same block.",
+   "hints": [
+    "`Integer.parseInt(text)` turns the text into a number. It throws a `NumberFormatException` when that is not possible.",
+    "Put this line and the line that prints into `try { }`.",
+    "Behind it write `catch (NumberFormatException error) { }` and print `not a number` in there."
+   ],
+   "plan": [
+    "Try to turn the text into a number.",
+    "Print the number times 2.",
+    "In `catch`, print `not a number`."
+   ],
+   "why": "When `parseInt` fails, the line that prints the double is skipped and Java goes to `catch`. So exactly one of the two outputs comes.",
+   "tests": [
+    [
+     "21",
+     "42"
+    ],
+    [
+     "hello",
+     "not a number"
+    ],
+    [
+     "-5",
+     "-10"
+    ],
+    [
+     "12a",
+     "not a number"
+    ],
+    [
+     "0",
+     "0"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String text = in.nextLine();\n        try {\n            int number = Integer.parseInt(text);\n            System.out.println(number * 2);\n        } catch (NumberFormatException error) {\n            System.out.println(\"not a number\");\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String text = in.nextLine();\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "You put the same text side by side. Use the number that `parseInt` gave you.",
+     [
+      "2121",
+      "not a number",
+      "-5-5",
+      "not a number",
+      "00"
+     ]
+    ],
+    [
+     "For bad input nothing is printed. An empty `catch` hides the error. Tell the person what is wrong.",
+     [
+      "42",
+      "",
+      "-10",
+      "",
+      "0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "no-such-seat",
+   "level": "easy",
+   "name": "No such seat",
+   "teaches": "Catch a place that is not in the array.",
+   "story": "Students sit on seats with the numbers 1, 2, 3 and so on. The given part reads their names into the array `names`, and then a seat number `seat`. Print the name of the student on this seat. If there is no such seat, print `no such seat`. Do it with `try` and `catch`.",
+   "because": "Ravi is on seat 1 and Sita is on seat 2.",
+   "think": "Seat numbers start at 1. Where does an array start?",
+   "hints": [
+    "Seat 1 is at place 0 of the array, seat 2 is at place 1.",
+    "`names[seat - 1]` throws an `ArrayIndexOutOfBoundsException` when there is no such place.",
+    "Print `names[seat - 1]` inside `try`, and print `no such seat` inside `catch`."
+   ],
+   "plan": [
+    "Try to print the name at place `seat - 1`.",
+    "In `catch`, print `no such seat`."
+   ],
+   "why": "Java checks every place before it reads from an array. A number that is too big and a number that is too small end in the same exception, so one `catch` is enough for both.",
+   "tests": [
+    [
+     "3\nRavi Sita Om\n2",
+     "Sita"
+    ],
+    [
+     "3\nRavi Sita Om\n7",
+     "no such seat"
+    ],
+    [
+     "2\nAnu Jia\n0",
+     "no such seat"
+    ],
+    [
+     "1\nTara\n1",
+     "Tara"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] names = new String[n];\n        for (int i = 0; i < n; i++) {\n            names[i] = in.next();\n        }\n        int seat = in.nextInt();\n        try {\n            System.out.println(names[seat - 1]);\n        } catch (ArrayIndexOutOfBoundsException error) {\n            System.out.println(\"no such seat\");\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] names = new String[n];\n        for (int i = 0; i < n; i++) {\n            names[i] = in.next();\n        }\n        int seat = in.nextInt();\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "You are one seat too far. Seat 1 is stored at place 0.",
+     [
+      "Om",
+      "no such seat",
+      "Anu",
+      "no such seat"
+     ]
+    ],
+    [
+     "This is Java's own message. It helps a programmer. Here, print the words from the task.",
+     [
+      "Sita",
+      "Index 6 out of bounds for length 3",
+      "Index -1 out of bounds for length 2",
+      "Tara"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "share-the-sweets",
+   "level": "easy",
+   "name": "Share the sweets",
+   "teaches": "After an error, the rest of the try block is skipped.",
+   "story": "You share `sweets` sweets between `children` children. Every child gets the same whole number of sweets. Print how many each child gets. On the next line print how many are left over. If there are 0 children, print only `no children`. Use `try` and `catch`: dividing a whole number by 0 throws an `ArithmeticException`.",
+   "because": "5 children get 3 sweets each. That makes 15, and 2 of the 17 are left.",
+   "think": "You want no output from the good plan when the division fails. Which line must come first inside `try`?",
+   "hints": [
+    "`sweets / children` is the share, and `sweets % children` is what is left.",
+    "Calculate the share first. If this line fails, both prints behind it are skipped.",
+    "Catch `ArithmeticException` and print `no children` there."
+   ],
+   "plan": [
+    "Try to divide.",
+    "Print the share and the rest.",
+    "In `catch`, print `no children`."
+   ],
+   "why": "The division is the first line of the `try` block. When it fails, nothing of the good plan was printed yet, so the output is clean.",
+   "tests": [
+    [
+     "17\n5",
+     "3\n2"
+    ],
+    [
+     "10\n0",
+     "no children"
+    ],
+    [
+     "4\n9",
+     "0\n4"
+    ],
+    [
+     "12\n4",
+     "3\n0"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int sweets = in.nextInt();\n        int children = in.nextInt();\n        try {\n            int each = sweets / children;\n            System.out.println(each);\n            System.out.println(sweets % children);\n        } catch (ArithmeticException error) {\n            System.out.println(\"no children\");\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int sweets = in.nextInt();\n        int children = in.nextInt();\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "You took away the sweets of only one child. The rest after sharing with all children is `sweets % children`.",
+     [
+      "3\n14",
+      "no children",
+      "0\n4",
+      "3\n9"
+     ]
+    ],
+    [
+     "0 would mean that every child gets nothing. But there is no child at all, so say that in words.",
+     [
+      "3\n2",
+      "0",
+      "0\n4",
+      "3\n0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "the-shop-always-closes",
+   "level": "easy",
+   "name": "The shop always closes",
+   "teaches": "`finally` runs in every case.",
+   "story": "A tea shop opens, takes one order and closes. The order is a text and should be the number of glasses. One glass costs 10 rupees. The given part reads it into `order`. First print `open`. Then print the price, or `bad order` if the text is not a whole number. At the end always print `closed`. Write the line for `closed` only once, in a `finally` block.",
+   "because": "3 glasses cost 30 rupees. The shop opens before the order and closes after it.",
+   "think": "Which of the three outputs comes in every case, and which two depend on the order?",
+   "hints": [
+    "Print `open` before the `try` block.",
+    "`try` prints the price, `catch` prints `bad order`.",
+    "Behind the `catch` block write `finally { System.out.println(\"closed\"); }`."
+   ],
+   "plan": [
+    "Print `open`.",
+    "Try to read the number and print the price.",
+    "In `catch`, print `bad order`.",
+    "In `finally`, print `closed`."
+   ],
+   "why": "Java goes through `finally` after the good plan and also after `catch`. So you write the closing line once, and it cannot be forgotten in one of the cases.",
+   "tests": [
+    [
+     "3",
+     "open\n30\nclosed"
+    ],
+    [
+     "three",
+     "open\nbad order\nclosed"
+    ],
+    [
+     "0",
+     "open\n0\nclosed"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String order = in.nextLine();\n        System.out.println(\"open\");\n        try {\n            int glasses = Integer.parseInt(order);\n            System.out.println(glasses * 10);\n        } catch (NumberFormatException error) {\n            System.out.println(\"bad order\");\n        } finally {\n            System.out.println(\"closed\");\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String order = in.nextLine();\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "`closed` comes only after a bad order. It stands inside `catch`. Give it its own `finally` block.",
+     [
+      "open\n30",
+      "open\nbad order\nclosed",
+      "open\n0"
+     ]
+    ],
+    [
+     "`closed` comes twice after a good order. You wrote it in `try` and in `finally`. `finally` alone is enough.",
+     [
+      "open\n30\nclosed\nclosed",
+      "open\nbad order\nclosed",
+      "open\n0\nclosed\nclosed"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "read-the-message",
+   "level": "easy",
+   "name": "Read the message",
+   "teaches": "An exception carries a text for you.",
+   "story": "The method `checkAge` is given. It does nothing when the age is fine. When the age is not fine, it throws an `IllegalArgumentException` with a message that tells why. Call the method with `age`. If all is fine, print `welcome`. If it throws, print `stopped: ` and then the message of the exception.",
+   "because": "For 15 the method throws an exception with the message `wait 3 more years`. You print it behind `stopped: `.",
+   "think": "You must not calculate the 3 years yourself. Who already knows this text?",
+   "hints": [
+    "Call `checkAge(age)` inside `try`. Print `welcome` in the next line of the same block.",
+    "In `catch (IllegalArgumentException error)` the variable `error` is the exception.",
+    "`error.getMessage()` gives you the text. Print `\"stopped: \" + error.getMessage()`."
+   ],
+   "plan": [
+    "Try to call `checkAge`.",
+    "Print `welcome` right behind it.",
+    "In `catch`, print `stopped: ` and the message."
+   ],
+   "why": "The method knows what is wrong, and the caller knows what to do with it. The message is the letter between them.",
+   "tests": [
+    [
+     "15",
+     "stopped: wait 3 more years"
+    ],
+    [
+     "20",
+     "welcome"
+    ],
+    [
+     "-2",
+     "stopped: age is below 0"
+    ],
+    [
+     "18",
+     "welcome"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    static void checkAge(int age) {\n        if (age < 0) {\n            throw new IllegalArgumentException(\"age is below 0\");\n        }\n        if (age < 18) {\n            throw new IllegalArgumentException(\"wait \" + (18 - age) + \" more years\");\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int age = in.nextInt();\n        try {\n            checkAge(age);\n            System.out.println(\"welcome\");\n        } catch (IllegalArgumentException error) {\n            System.out.println(\"stopped: \" + error.getMessage());\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    static void checkAge(int age) {\n        if (age < 0) {\n            throw new IllegalArgumentException(\"age is below 0\");\n        }\n        if (age < 18) {\n            throw new IllegalArgumentException(\"wait \" + (18 - age) + \" more years\");\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int age = in.nextInt();\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "You printed the whole exception with the name of its class. `getMessage()` gives only the text.",
+     [
+      "stopped: java.lang.IllegalArgumentException: wait 3 more years",
+      "welcome",
+      "stopped: java.lang.IllegalArgumentException: age is below 0",
+      "welcome"
+     ]
+    ],
+    [
+     "`welcome` comes even after `stopped`. Print it inside `try`, behind the call. Then an exception skips it.",
+     [
+      "stopped: wait 3 more years\nwelcome",
+      "welcome",
+      "stopped: age is below 0\nwelcome",
+      "welcome"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "the-strict-mark-checker",
+   "level": "medium",
+   "name": "The strict mark checker",
+   "teaches": "Throw an exception yourself.",
+   "story": "A mark must be from 0 to 100. Write the method `static int checkMark(int mark)`. It returns the mark when it is allowed. When it is below 0, throw an `IllegalArgumentException` with the message `too small: ` and the mark. When it is above 100, use the message `too big: ` and the mark. The given `main` calls your method for each mark and prints `saved` with the mark, or your message.",
+   "because": "45 and 100 are allowed. 120 is above 100, and -3 is below 0.",
+   "think": "Your method prints nothing. How does `main` learn what was wrong?",
+   "hints": [
+    "Check the two bad cases first, each with its own `if`.",
+    "Inside the `if` write `throw new IllegalArgumentException(\"too small: \" + mark);`.",
+    "`throw` leaves the method at once. So the last line can be `return mark;`, and only good marks reach it."
+   ],
+   "plan": [
+    "If the mark is below 0, throw with the first message.",
+    "If the mark is above 100, throw with the second message.",
+    "Return the mark."
+   ],
+   "why": "`throw` stops the method, like `return` does, but it goes to the nearest `catch`. So a bad mark can never be saved by mistake.",
+   "tests": [
+    [
+     "4\n45 120 -3 100",
+     "saved 45\ntoo big: 120\ntoo small: -3\nsaved 100"
+    ],
+    [
+     "1\n0",
+     "saved 0"
+    ],
+    [
+     "3\n101 -1 99",
+     "too big: 101\ntoo small: -1\nsaved 99"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    static int checkMark(int mark) {\n        if (mark < 0) {\n            throw new IllegalArgumentException(\"too small: \" + mark);\n        }\n        if (mark > 100) {\n            throw new IllegalArgumentException(\"too big: \" + mark);\n        }\n        return mark;\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            int mark = in.nextInt();\n            try {\n                System.out.println(\"saved \" + checkMark(mark));\n            } catch (IllegalArgumentException error) {\n                System.out.println(error.getMessage());\n            }\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    // Write your code here\n\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            int mark = in.nextInt();\n            try {\n                System.out.println(\"saved \" + checkMark(mark));\n            } catch (IllegalArgumentException error) {\n                System.out.println(error.getMessage());\n            }\n        }\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "100 is allowed, but you refuse it. Only marks above 100 are too big.",
+     [
+      "saved 45\ntoo big: 120\ntoo small: -3\ntoo big: 100",
+      "saved 0",
+      "too big: 101\ntoo small: -1\nsaved 99"
+     ]
+    ],
+    [
+     "0 is an allowed mark, but you refuse it. Only marks below 0 are too small.",
+     [
+      "saved 45\ntoo big: 120\ntoo small: -3\nsaved 100",
+      "too small: 0",
+      "too big: 101\ntoo small: -1\nsaved 99"
+     ]
+    ],
+    [
+     "The message does not say which mark was bad. Put the mark behind the text, so the reader can find it.",
+     [
+      "saved 45\ntoo big\ntoo small: -3\nsaved 100",
+      "saved 0",
+      "too big\ntoo small: -1\nsaved 99"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "the-messy-bill",
+   "level": "medium",
+   "name": "The messy bill",
+   "teaches": "Put try inside the loop to go on after an error.",
+   "story": "A shopkeeper wrote his prices in a hurry. Some are not numbers. The given part reads them as texts into the array `prices`. Add all prices that are whole numbers. Leave out the others, but count them. Print the sum, and on the next line the number of bad prices.",
+   "because": "40, 25 and 10 make 75. `1o0` has the letter o in it, and `free` is a word. That makes 2 bad prices.",
+   "think": "After a bad price you want to go on with the next one. Should the loop be inside `try`, or `try` inside the loop?",
+   "hints": [
+    "Write the loop first, and put `try` and `catch` inside it.",
+    "In `try`, add `Integer.parseInt(price)` to the sum.",
+    "In `catch`, add 1 to the counter of bad prices. Print both numbers after the loop."
+   ],
+   "plan": [
+    "Start the sum and the counter at 0.",
+    "For each price, try to add it.",
+    "In `catch`, count it as bad.",
+    "Print the sum and the counter."
+   ],
+   "why": "Each round of the loop has its own `try`. An error ends only this round, and the loop goes on with the next price.",
+   "tests": [
+    [
+     "5\n40 1o0 25 free 10",
+     "75\n2"
+    ],
+    [
+     "2\n7 8",
+     "15\n0"
+    ],
+    [
+     "3\nx y z",
+     "0\n3"
+    ],
+    [
+     "4\n?? 5 ?? 6",
+     "11\n2"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] prices = new String[n];\n        for (int i = 0; i < n; i++) {\n            prices[i] = in.next();\n        }\n        int total = 0;\n        int bad = 0;\n        for (String price : prices) {\n            try {\n                total += Integer.parseInt(price);\n            } catch (NumberFormatException error) {\n                bad++;\n            }\n        }\n        System.out.println(total);\n        System.out.println(bad);\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] prices = new String[n];\n        for (int i = 0; i < n; i++) {\n            prices[i] = in.next();\n        }\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "You only keep the last good price. Add to the sum with `+=`.",
+     [
+      "10\n2",
+      "8\n0",
+      "0\n3",
+      "6\n2"
+     ]
+    ],
+    [
+     "You stop at the first bad price. Count it and go on with the next one.",
+     [
+      "40\n1",
+      "15\n0",
+      "0\n1",
+      "0\n1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "three-kinds-of-trouble",
+   "level": "medium",
+   "name": "Three kinds of trouble",
+   "teaches": "One try with several catch blocks.",
+   "story": "A hotel gives 100 rupees of fruit to one room, and the guests in it share the money. The array `guests` has the number of guests: room 1 is at place 0. The text `wanted` should be a room number. Print how many whole rupees each guest gets. Three things can go wrong. Print `write a number` if the text is not a whole number, `no such room` if the hotel does not have this room, and `room is empty` if nobody is in it.",
+   "because": "Room 3 has 4 guests. 100 rupees for 4 guests are 25 for each.",
+   "think": "You can write the good plan as if nothing could go wrong. Which exception comes from which line?",
+   "hints": [
+    "The good plan has two steps: turn `wanted` into `room`, then calculate `100 / guests[room - 1]`.",
+    "The three exceptions are `NumberFormatException`, `ArrayIndexOutOfBoundsException` and `ArithmeticException`.",
+    "Write three `catch` blocks, one behind the other, each with its own message."
+   ],
+   "plan": [
+    "Try to read the room number.",
+    "Calculate the share and print it.",
+    "Write one `catch` for each of the three problems."
+   ],
+   "why": "Java looks at the kind of the exception and goes into the one block that fits. The good plan stays short and easy to read, and each problem has its own answer.",
+   "tests": [
+    [
+     "3\n2 0 4\n3",
+     "25"
+    ],
+    [
+     "3\n2 0 4\n2",
+     "room is empty"
+    ],
+    [
+     "3\n2 0 4\n9",
+     "no such room"
+    ],
+    [
+     "3\n2 0 4\ntwo",
+     "write a number"
+    ],
+    [
+     "1\n3\n1",
+     "33"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] guests = new int[n];\n        for (int i = 0; i < n; i++) {\n            guests[i] = in.nextInt();\n        }\n        String wanted = in.next();\n        try {\n            int room = Integer.parseInt(wanted);\n            System.out.println(100 / guests[room - 1]);\n        } catch (NumberFormatException error) {\n            System.out.println(\"write a number\");\n        } catch (ArrayIndexOutOfBoundsException error) {\n            System.out.println(\"no such room\");\n        } catch (ArithmeticException error) {\n            System.out.println(\"room is empty\");\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] guests = new int[n];\n        for (int i = 0; i < n; i++) {\n            guests[i] = in.nextInt();\n        }\n        String wanted = in.next();\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "You looked at the next room. Room 1 is at place 0, so take 1 away.",
+     [
+      "no such room",
+      "25",
+      "no such room",
+      "write a number",
+      "no such room"
+     ]
+    ],
+    [
+     "Every problem gets the same answer. One `catch` for all kinds cannot tell them apart. Write one block for each kind.",
+     [
+      "25",
+      "write a number",
+      "write a number",
+      "write a number",
+      "33"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "not-enough-money",
+   "level": "medium",
+   "name": "Not enough money",
+   "teaches": "Make your own kind of exception.",
+   "story": "You go shopping with some money. Write two classes. The first is your own exception `NotEnoughMoneyException`. It extends `Exception` and takes a message. The second is `Shop` with the method `static int pay(int money, int price)`. It returns the money that is left. If the price is higher than the money, it throws your exception with a message such as `20 rupees missing` (always write `rupees`, also for 1). The given `main` tries to buy `n` things one after the other. If something is too expensive, you don't buy it and go on.",
+   "because": "After the first thing 40 rupees are left. The second costs 60, so 20 are missing. The third costs 40, and then nothing is left.",
+   "think": "The name of an exception already says what happened. What else does the caller want to know?",
+   "hints": [
+    "Your exception needs only a constructor that passes the message on: `super(message);`.",
+    "The first line of the method is `static int pay(int money, int price) throws NotEnoughMoneyException`.",
+    "If `money < price`, throw a new `NotEnoughMoneyException` with `(price - money) + \" rupees missing\"`. Otherwise return `money - price`."
+   ],
+   "plan": [
+    "Write the exception class with a constructor.",
+    "Write the class `Shop` with the method `pay`.",
+    "If the money is not enough, throw your exception.",
+    "Otherwise return the rest."
+   ],
+   "why": "With your own class, `main` catches exactly this problem and no other. Because it extends `Exception`, Java reminds every caller to think about this case.",
+   "tests": [
+    [
+     "100\n3\n60 60 40",
+     "paid 60\n20 rupees missing\npaid 40\nleft 0"
+    ],
+    [
+     "50\n1\n30",
+     "paid 30\nleft 20"
+    ],
+    [
+     "5\n2\n6 5",
+     "1 rupees missing\npaid 5\nleft 0"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass NotEnoughMoneyException extends Exception {\n    NotEnoughMoneyException(String message) {\n        super(message);\n    }\n}\n\nclass Shop {\n    static int pay(int money, int price) throws NotEnoughMoneyException {\n        if (money < price) {\n            throw new NotEnoughMoneyException((price - money) + \" rupees missing\");\n        }\n        return money - price;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int money = in.nextInt();\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            int price = in.nextInt();\n            try {\n                money = Shop.pay(money, price);\n                System.out.println(\"paid \" + price);\n            } catch (NotEnoughMoneyException error) {\n                System.out.println(error.getMessage());\n            }\n        }\n        System.out.println(\"left \" + money);\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\n// Write your code here\n\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int money = in.nextInt();\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            int price = in.nextInt();\n            try {\n                money = Shop.pay(money, price);\n                System.out.println(\"paid \" + price);\n            } catch (NotEnoughMoneyException error) {\n                System.out.println(error.getMessage());\n            }\n        }\n        System.out.println(\"left \" + money);\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "The missing money is below 0. Take the small number away from the big one: price minus money.",
+     [
+      "paid 60\n-20 rupees missing\npaid 40\nleft 0",
+      "paid 30\nleft 20",
+      "-1 rupees missing\npaid 5\nleft 0"
+     ]
+    ],
+    [
+     "When the money is exactly enough, you can still buy. Throw only when the price is higher.",
+     [
+      "paid 60\n20 rupees missing\n0 rupees missing\nleft 40",
+      "paid 30\nleft 20",
+      "1 rupees missing\n0 rupees missing\nleft 5"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "stop-at-the-first-bad-line",
+   "level": "medium",
+   "name": "Stop at the first bad line",
+   "teaches": "Put try around the loop to stop it with an error.",
+   "story": "A bank reads a file with one amount per line. If one line is broken, the bank does not trust the rest. The given part reads the lines into the array `lines`. Add the amounts from the top. At the first line that is not a whole number, stop and print `line`, its number and `is bad`, as in `line 3 is bad`. The first line has the number 1. If every line is fine, print `all lines are good`. After that, in both cases, print the sum of the lines you added.",
+   "because": "10 and 20 are added. Line 3 is `3x`, so the bank stops. The 40 is not added any more.",
+   "think": "An exception leaves everything up to the matching `catch`. Where must `try` begin, so that the loop ends too?",
+   "hints": [
+    "Put the whole loop inside one `try` block.",
+    "Make `total` and `line` before `try`, because you need them after it.",
+    "In the loop, first add 1 to `line`, then add the amount. So `line` is right when the error comes."
+   ],
+   "plan": [
+    "Make the sum and the line number before `try`.",
+    "In `try`, walk through all lines: count the line, then add it.",
+    "Behind the loop, print that all lines are good.",
+    "In `catch`, print the number of the bad line.",
+    "At the end, print the sum."
+   ],
+   "why": "The `catch` stands outside the loop. So the jump to `catch` also leaves the loop. The line for success stands behind the loop, and Java reaches it only when no line was bad.",
+   "tests": [
+    [
+     "4\n10 20 3x 40",
+     "line 3 is bad\n30"
+    ],
+    [
+     "3\n5 5 5",
+     "all lines are good\n15"
+    ],
+    [
+     "2\nabc 9",
+     "line 1 is bad\n0"
+    ],
+    [
+     "3\n1 a b",
+     "line 2 is bad\n1"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] lines = new String[n];\n        for (int i = 0; i < n; i++) {\n            lines[i] = in.next();\n        }\n        int total = 0;\n        int line = 0;\n        try {\n            for (String text : lines) {\n                line++;\n                total += Integer.parseInt(text);\n            }\n            System.out.println(\"all lines are good\");\n        } catch (NumberFormatException error) {\n            System.out.println(\"line \" + line + \" is bad\");\n        }\n        System.out.println(total);\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] lines = new String[n];\n        for (int i = 0; i < n; i++) {\n            lines[i] = in.next();\n        }\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "The number of the bad line is one too small. Count the line first, then try to read it.",
+     [
+      "line 2 is bad\n30",
+      "all lines are good\n15",
+      "line 0 is bad\n0",
+      "line 1 is bad\n1"
+     ]
+    ],
+    [
+     "You went on after the bad line. `try` is inside the loop. Put it around the loop, then an error ends the loop.",
+     [
+      "line 3 is bad\nall lines are good\n70",
+      "all lines are good\n15",
+      "line 1 is bad\nall lines are good\n9",
+      "line 2 is bad\nline 3 is bad\nall lines are good\n1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "the-full-bus",
+   "level": "hard",
+   "name": "The full bus",
+   "teaches": "An exception that carries a number for the caller.",
+   "story": "Groups book seats in a bus. A group books only if all of them get a seat. Write two classes. `SeatsFullException` extends `Exception`. It is made with the number of missing seats, has a message such as `2 seats missing` (always write `seats`, also for 1), and a method `getMissing()` that returns the number. `Bus` is made with its number of seats. Its method `book(int group)` takes the seats, or throws your exception and takes none. The given `main` books all groups and adds up the missing seats.",
+   "because": "After 4 and 5 people, 1 seat is free. A group of 3 needs 2 more. The last group has 1 person and takes the last seat.",
+   "think": "`main` wants to calculate with the missing seats. Is a text good enough for that?",
+   "hints": [
+    "The exception is a normal class. It can have a private field `missing` and a method that returns it.",
+    "Its constructor first calls `super(missing + \" seats missing\");` and then stores the number in the field.",
+    "In `book`: if `group > free`, throw `new SeatsFullException(group - free)`. Behind the `if`, take the seats away from `free`."
+   ],
+   "plan": [
+    "Write the exception with a field, a constructor and `getMissing`.",
+    "Write `Bus` with a private field for the free seats.",
+    "In `book`, check first and throw if the group is too big.",
+    "Then take the seats."
+   ],
+   "why": "The message is for people, the field is for the program. The check comes before the change, so the bus is untouched when a booking fails.",
+   "tests": [
+    [
+     "10\n4\n4 5 3 1",
+     "booked 4\nbooked 5\n2 seats missing\nbooked 1\nmissing in all: 2"
+    ],
+    [
+     "3\n2\n5 4",
+     "2 seats missing\n1 seats missing\nmissing in all: 3"
+    ],
+    [
+     "6\n1\n6",
+     "booked 6\nmissing in all: 0"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass SeatsFullException extends Exception {\n    private int missing;\n\n    SeatsFullException(int missing) {\n        super(missing + \" seats missing\");\n        this.missing = missing;\n    }\n\n    int getMissing() {\n        return missing;\n    }\n}\n\nclass Bus {\n    private int free;\n\n    Bus(int seats) {\n        free = seats;\n    }\n\n    void book(int group) throws SeatsFullException {\n        if (group > free) {\n            throw new SeatsFullException(group - free);\n        }\n        free -= group;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        Bus bus = new Bus(in.nextInt());\n        int n = in.nextInt();\n        int missing = 0;\n        for (int i = 0; i < n; i++) {\n            int group = in.nextInt();\n            try {\n                bus.book(group);\n                System.out.println(\"booked \" + group);\n            } catch (SeatsFullException error) {\n                System.out.println(error.getMessage());\n                missing += error.getMissing();\n            }\n        }\n        System.out.println(\"missing in all: \" + missing);\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\n// Write your code here\n\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        Bus bus = new Bus(in.nextInt());\n        int n = in.nextInt();\n        int missing = 0;\n        for (int i = 0; i < n; i++) {\n            int group = in.nextInt();\n            try {\n                bus.book(group);\n                System.out.println(\"booked \" + group);\n            } catch (SeatsFullException error) {\n                System.out.println(error.getMessage());\n                missing += error.getMissing();\n            }\n        }\n        System.out.println(\"missing in all: \" + missing);\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "A group that fits exactly is refused. Throw only when the group is bigger than the free seats.",
+     [
+      "booked 4\nbooked 5\n2 seats missing\n0 seats missing\nmissing in all: 2",
+      "2 seats missing\n1 seats missing\nmissing in all: 3",
+      "0 seats missing\nmissing in all: 0"
+     ]
+    ],
+    [
+     "You reported the whole group. Some seats are still free, so only the difference is missing.",
+     [
+      "booked 4\nbooked 5\n3 seats missing\nbooked 1\nmissing in all: 3",
+      "5 seats missing\n4 seats missing\nmissing in all: 9",
+      "booked 6\nmissing in all: 0"
+     ]
+    ],
+    [
+     "The bus never gets full. After a good booking, take the seats away from the free ones.",
+     [
+      "booked 4\nbooked 5\nbooked 3\nbooked 1\nmissing in all: 0",
+      "2 seats missing\n1 seats missing\nmissing in all: 3",
+      "booked 6\nmissing in all: 0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "the-careful-bank",
+   "level": "hard",
+   "name": "The careful bank",
+   "teaches": "A whole program that no bad input can stop.",
+   "story": "Write the whole program. The account starts with 0 rupees. First comes `n`, then `n` lines. Each line has a command and an amount, such as `put 500` or `take 200`. After a good command print `balance` and the new balance. After a bad one print what is wrong and go on. The balance stays the same then. Check in this order: `not a number` if the amount is not a whole number, `wrong amount` if it is 0 or less, `not enough money` if somebody takes more than there is, and `unknown command` if the command is not `put` or `take`.",
+   "because": "500 come in and 200 go out, so 300 are left. 400 is too much and `abc` is no number. Then 300 go out, which is exactly all.",
+   "think": "Which part finds the problems, and which part prints them? Can one method do the finding?",
+   "hints": [
+    "Write a method `change(balance, command, text)` that returns the new balance or throws an `IllegalArgumentException` with the right message.",
+    "In `main`, write `balance = change(balance, command, text);` inside `try`. If it throws, `balance` keeps its old value.",
+    "`parseInt` throws a `NumberFormatException` with its own message. Catch it first and print `not a number`. Then catch `IllegalArgumentException` and print `getMessage()`."
+   ],
+   "plan": [
+    "Write a method that calculates the new balance and throws for every problem.",
+    "Read `n` and start with balance 0.",
+    "For each line, read the command and the amount as text.",
+    "Try to change the balance and print it.",
+    "Catch the two kinds of exceptions and print what is wrong."
+   ],
+   "why": "When the method throws, the `=` in `main` never happens. So a failed command cannot change the balance. All checks are in one place, and `main` stays short.",
+   "tests": [
+    [
+     "5\nput 500\ntake 200\ntake 400\nput abc\ntake 300",
+     "balance 500\nbalance 300\nnot enough money\nnot a number\nbalance 0"
+    ],
+    [
+     "3\nput 0\nput -5\njump 10",
+     "wrong amount\nwrong amount\nunknown command"
+    ],
+    [
+     "3\ntake 1\njump x\nput 1",
+     "not enough money\nnot a number\nbalance 1"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    static int change(int balance, String command, String text) {\n        int amount = Integer.parseInt(text);\n        if (amount <= 0) {\n            throw new IllegalArgumentException(\"wrong amount\");\n        }\n        if (command.equals(\"put\")) {\n            return balance + amount;\n        }\n        if (command.equals(\"take\")) {\n            if (amount > balance) {\n                throw new IllegalArgumentException(\"not enough money\");\n            }\n            return balance - amount;\n        }\n        throw new IllegalArgumentException(\"unknown command\");\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int balance = 0;\n        for (int i = 0; i < n; i++) {\n            String command = in.next();\n            String text = in.next();\n            try {\n                balance = change(balance, command, text);\n                System.out.println(\"balance \" + balance);\n            } catch (NumberFormatException error) {\n                System.out.println(\"not a number\");\n            } catch (IllegalArgumentException error) {\n                System.out.println(error.getMessage());\n            }\n        }\n    }\n}"
+   },
+   "start": {},
+   "slips": [
+    [
+     "Somebody may take all the money. Refuse only when the amount is bigger than the balance.",
+     [
+      "balance 500\nbalance 300\nnot enough money\nnot a number\nnot enough money",
+      "wrong amount\nwrong amount\nunknown command",
+      "not enough money\nnot a number\nbalance 1"
+     ]
+    ],
+    [
+     "An amount of 0 is wrong too. The check must include 0.",
+     [
+      "balance 500\nbalance 300\nnot enough money\nnot a number\nbalance 0",
+      "balance 0\nwrong amount\nunknown command",
+      "not enough money\nnot a number\nbalance 1"
+     ]
+    ],
+    [
+     "You printed Java's own message for a bad number. `NumberFormatException` needs its own `catch` block, and it must stand first.",
+     [
+      "balance 500\nbalance 300\nnot enough money\nFor input string: \"abc\"\nbalance 0",
+      "wrong amount\nwrong amount\nunknown command",
+      "not enough money\nFor input string: \"x\"\nbalance 1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "three-chances",
+   "level": "hard",
+   "name": "Three chances",
+   "teaches": "Try again after an error, but not forever.",
+   "story": "At a cash machine you have three chances to type a PIN with the right form. The method `checkPin` is given. It throws an `IllegalArgumentException` with a message when the form is wrong. The array `pins` has the three texts that somebody would type. Check them one after the other. For a wrong one print `try`, its number, a colon and the message, as in `try 1: only digits please`. Stop at the first good one and print `welcome after try 2` with the right number. If all three are wrong, print `card blocked` at the end.",
+   "because": "`12a4` has a letter in it. `4821` is fine, so the machine stops there. The third text is never looked at.",
+   "think": "How does the program know after the loop if one PIN was good or if all were bad?",
+   "hints": [
+    "Put `try` inside the loop, so that an error leads to the next round.",
+    "Behind `checkPin(pin)` inside `try` you know that the PIN is good. Remember this in a `boolean` and leave the loop with `break`.",
+    "After the loop ask the `boolean`: print `welcome after try` with the counter, or print `card blocked`."
+   ],
+   "plan": [
+    "Start a counter at 0 and a `boolean` at `false`.",
+    "For each PIN, count the try and check it.",
+    "If the check is fine, remember it and leave the loop.",
+    "If not, print the message.",
+    "After the loop, print how it ended."
+   ],
+   "why": "The line behind `checkPin(pin)` is reached only when nothing was thrown. So `break` ends the loop after a good PIN, and after a bad one the loop goes on by itself.",
+   "tests": [
+    [
+     "12a4\n4821\n99",
+     "try 1: only digits please\nwelcome after try 2"
+    ],
+    [
+     "0042\n1111\n2222",
+     "welcome after try 1"
+    ],
+    [
+     "1\n22\n333",
+     "try 1: needs 4 digits\ntry 2: needs 4 digits\ntry 3: needs 4 digits\ncard blocked"
+    ],
+    [
+     "abcd\n12345\n9000",
+     "try 1: only digits please\ntry 2: needs 4 digits\nwelcome after try 3"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    static void checkPin(String pin) {\n        if (pin.length() != 4) {\n            throw new IllegalArgumentException(\"needs 4 digits\");\n        }\n        for (int i = 0; i < pin.length(); i++) {\n            if (pin.charAt(i) < '0' || pin.charAt(i) > '9') {\n                throw new IllegalArgumentException(\"only digits please\");\n            }\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String[] pins = {in.nextLine(), in.nextLine(), in.nextLine()};\n        int count = 0;\n        boolean good = false;\n        for (String pin : pins) {\n            count++;\n            try {\n                checkPin(pin);\n                good = true;\n                break;\n            } catch (IllegalArgumentException error) {\n                System.out.println(\"try \" + count + \": \" + error.getMessage());\n            }\n        }\n        if (good) {\n            System.out.println(\"welcome after try \" + count);\n        } else {\n            System.out.println(\"card blocked\");\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    static void checkPin(String pin) {\n        if (pin.length() != 4) {\n            throw new IllegalArgumentException(\"needs 4 digits\");\n        }\n        for (int i = 0; i < pin.length(); i++) {\n            if (pin.charAt(i) < '0' || pin.charAt(i) > '9') {\n                throw new IllegalArgumentException(\"only digits please\");\n            }\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String[] pins = {in.nextLine(), in.nextLine(), in.nextLine()};\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "You went on after a good PIN. Leave the loop with `break` when the check is fine.",
+     [
+      "try 1: only digits please\ntry 3: needs 4 digits\nwelcome after try 3",
+      "welcome after try 3",
+      "try 1: needs 4 digits\ntry 2: needs 4 digits\ntry 3: needs 4 digits\ncard blocked",
+      "try 1: only digits please\ntry 2: needs 4 digits\nwelcome after try 3"
+     ]
+    ],
+    [
+     "The card is always blocked. Remember in a variable that one PIN was good, and ask it after the loop.",
+     [
+      "try 1: only digits please\ncard blocked",
+      "card blocked",
+      "try 1: needs 4 digits\ntry 2: needs 4 digits\ntry 3: needs 4 digits\ncard blocked",
+      "try 1: only digits please\ntry 2: needs 4 digits\ncard blocked"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "say-where-it-happened",
+   "level": "hard",
+   "name": "Say where it happened",
+   "teaches": "Catch an exception, add what you know, and throw it on.",
+   "story": "You add the marks of a class. Write two methods. `readMark(String text)` returns the mark as a number. It throws an `IllegalArgumentException` with `not a number: 4x` or `out of range: 130`. A mark is from 0 to 100. This method does not know whose mark it is. `addMarks(String[] names, String[] marks)` returns the sum of all marks and uses the first method. If a mark is bad, it throws an `IllegalArgumentException` whose message starts with the name, as in `Sita: not a number: 4x`. The given `main` prints the sum or the message.",
+   "because": "Ravi's mark is fine. Sita's mark `4x` is the first bad one. Om's mark is never read, because the method has already stopped.",
+   "think": "One method knows what is wrong. Another one knows the name. How do both facts get into one message?",
+   "hints": [
+    "In `readMark`, catch the `NumberFormatException` and throw a new `IllegalArgumentException` with your own text.",
+    "In `addMarks`, call `readMark(marks[i])` inside `try`.",
+    "In its `catch`, write `throw new IllegalArgumentException(names[i] + \": \" + error.getMessage());`."
+   ],
+   "plan": [
+    "Write `readMark` and turn Java's message into your own.",
+    "Check that the mark is from 0 to 100.",
+    "In `addMarks`, add the marks one by one inside `try`.",
+    "In `catch`, throw a new exception with the name in front."
+   ],
+   "why": "An exception travels up from method to method. Each one can catch it, add what it knows and throw it on. At the top, the message tells the whole story.",
+   "tests": [
+    [
+     "3\nRavi 50\nSita 4x\nOm 300",
+     "Sita: not a number: 4x"
+    ],
+    [
+     "2\nRavi 100\nAnu 0",
+     "100"
+    ],
+    [
+     "2\nTara 60\nJia 130",
+     "Jia: out of range: 130"
+    ],
+    [
+     "1\nDev -1",
+     "Dev: out of range: -1"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    static int readMark(String text) {\n        int mark;\n        try {\n            mark = Integer.parseInt(text);\n        } catch (NumberFormatException error) {\n            throw new IllegalArgumentException(\"not a number: \" + text);\n        }\n        if (mark < 0 || mark > 100) {\n            throw new IllegalArgumentException(\"out of range: \" + mark);\n        }\n        return mark;\n    }\n\n    static int addMarks(String[] names, String[] marks) {\n        int total = 0;\n        for (int i = 0; i < names.length; i++) {\n            try {\n                total += readMark(marks[i]);\n            } catch (IllegalArgumentException error) {\n                throw new IllegalArgumentException(names[i] + \": \" + error.getMessage());\n            }\n        }\n        return total;\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] names = new String[n];\n        String[] marks = new String[n];\n        for (int i = 0; i < n; i++) {\n            names[i] = in.next();\n            marks[i] = in.next();\n        }\n        try {\n            System.out.println(addMarks(names, marks));\n        } catch (IllegalArgumentException error) {\n            System.out.println(error.getMessage());\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Main {\n    // Write your code here\n\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] names = new String[n];\n        String[] marks = new String[n];\n        for (int i = 0; i < n; i++) {\n            names[i] = in.next();\n            marks[i] = in.next();\n        }\n        try {\n            System.out.println(addMarks(names, marks));\n        } catch (IllegalArgumentException error) {\n            System.out.println(error.getMessage());\n        }\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "The name is missing. You threw the old exception again. Make a new one with the name in front of the old message.",
+     [
+      "not a number: 4x",
+      "100",
+      "out of range: 130",
+      "out of range: -1"
+     ]
+    ],
+    [
+     "This is Java's own message for a bad number. Throw a new exception with your own words.",
+     [
+      "Sita: For input string: \"4x\"",
+      "100",
+      "Jia: out of range: 130",
+      "Dev: out of range: -1"
+     ]
+    ],
+    [
+     "100 is an allowed mark, but you refuse it. Only marks above 100 are out of range.",
+     [
+      "Sita: not a number: 4x",
+      "Ravi: out of range: 100",
+      "Jia: out of range: 130",
+      "Dev: out of range: -1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "all-or-nothing",
+   "level": "hard",
+   "name": "All or nothing",
+   "teaches": "Undo half-finished work when something fails.",
+   "story": "A shop sells an order only if it has everything in it. Write `static void sell(HashMap<String, Integer> stock, String[] items, int[] amounts)`. Go through the order and take each item out of `stock`. If there is too little of an item, or the shop does not have it, throw an `IllegalArgumentException` with `not enough ` and the item. In that case `stock` must be exactly as it was before the order. The same item can come twice in one order. The given `main` reads the stock and several orders. It prints `sold` or your message for each order, and at the end the stock.",
+   "because": "The first order takes 3 pens, but there are only 2 books. So the 3 pens go back. The second order fits: 1 pen and 1 book are left.",
+   "think": "Before you change something that may fail in the middle, what should you keep?",
+   "hints": [
+    "Make a copy first: `new HashMap<>(stock)`.",
+    "Put the loop inside `try`. For each item get the number with `getOrDefault(item, 0)`, check it, and store the new number.",
+    "In `catch`, call `stock.clear()` and `stock.putAll(before)`. Then write `throw error;` so that `main` hears about it too."
+   ],
+   "plan": [
+    "Copy the stock.",
+    "In `try`, take the items out one by one.",
+    "Throw when there is not enough.",
+    "In `catch`, bring the old stock back.",
+    "Throw the same exception on."
+   ],
+   "why": "The copy is your way back. `catch` repairs the stock, and `throw error;` passes the news on to `main`. Banks work like this too: a payment happens fully or not at all.",
+   "tests": [
+    [
+     "2\npen 5\nbook 2\n2\n2 pen 3 book 4\n2 pen 4 book 1",
+     "not enough book\nsold\nbook 1\npen 1"
+    ],
+    [
+     "1\npen 3\n2\n2 pen 2 pen 2\n1 pen 3",
+     "not enough pen\nsold\npen 0"
+    ],
+    [
+     "1\ncup 1\n1\n2 cup 1 fan 1",
+     "not enough fan\ncup 1"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.*;\n\nclass Main {\n    static void sell(HashMap<String, Integer> stock, String[] items, int[] amounts) {\n        HashMap<String, Integer> before = new HashMap<>(stock);\n        try {\n            for (int i = 0; i < items.length; i++) {\n                int have = stock.getOrDefault(items[i], 0);\n                if (have < amounts[i]) {\n                    throw new IllegalArgumentException(\"not enough \" + items[i]);\n                }\n                stock.put(items[i], have - amounts[i]);\n            }\n        } catch (IllegalArgumentException error) {\n            stock.clear();\n            stock.putAll(before);\n            throw error;\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        HashMap<String, Integer> stock = new HashMap<>();\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            stock.put(in.next(), in.nextInt());\n        }\n        int orders = in.nextInt();\n        for (int k = 0; k < orders; k++) {\n            int size = in.nextInt();\n            String[] items = new String[size];\n            int[] amounts = new int[size];\n            for (int i = 0; i < size; i++) {\n                items[i] = in.next();\n                amounts[i] = in.nextInt();\n            }\n            try {\n                sell(stock, items, amounts);\n                System.out.println(\"sold\");\n            } catch (IllegalArgumentException error) {\n                System.out.println(error.getMessage());\n            }\n        }\n        ArrayList<String> names = new ArrayList<>(stock.keySet());\n        Collections.sort(names);\n        for (String name : names) {\n            System.out.println(name + \" \" + stock.get(name));\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.*;\n\nclass Main {\n    // Write your code here\n\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        HashMap<String, Integer> stock = new HashMap<>();\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            stock.put(in.next(), in.nextInt());\n        }\n        int orders = in.nextInt();\n        for (int k = 0; k < orders; k++) {\n            int size = in.nextInt();\n            String[] items = new String[size];\n            int[] amounts = new int[size];\n            for (int i = 0; i < size; i++) {\n                items[i] = in.next();\n                amounts[i] = in.nextInt();\n            }\n            try {\n                sell(stock, items, amounts);\n                System.out.println(\"sold\");\n            } catch (IllegalArgumentException error) {\n                System.out.println(error.getMessage());\n            }\n        }\n        ArrayList<String> names = new ArrayList<>(stock.keySet());\n        Collections.sort(names);\n        for (String name : names) {\n            System.out.println(name + \" \" + stock.get(name));\n        }\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "Items of a failed order are gone. Before you throw the error on, put the old stock back.",
+     [
+      "not enough book\nnot enough pen\nbook 2\npen 2",
+      "not enough pen\nnot enough pen\npen 1",
+      "not enough fan\ncup 0"
+     ]
+    ],
+    [
+     "A failed order is called sold. You caught the exception and kept quiet. Throw it on, so that `main` knows.",
+     [
+      "sold\nsold\nbook 1\npen 1",
+      "sold\nsold\npen 0",
+      "sold\ncup 1"
+     ]
+    ],
+    [
+     "An order for all that is there should be sold. Throw only when the shop has less than the order needs.",
+     [
+      "not enough book\nsold\nbook 1\npen 1",
+      "not enough pen\nnot enough pen\npen 3",
+      "not enough cup\ncup 1"
+     ]
+    ]
+   ]
+  }
+ ]
+}

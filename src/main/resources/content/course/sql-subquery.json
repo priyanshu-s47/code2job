@@ -1,0 +1,2017 @@
+{
+ "slug": "subquery",
+ "langs": [
+  "sql"
+ ],
+ "name": "A query inside a query",
+ "group": "Going deeper",
+ "words": "subquery nested query in exists scalar with cte case when then else query ke andar query",
+ "line": "A subquery answers a small question first, so that the big query can use the answer.",
+ "picture": "You want to know who scored more than the class average. You can't answer that at once. First you work out the average and write it on a small paper, say 62. Then you go through the list and look for marks over 62. A subquery is this small paper. It stands in round brackets inside the big query, and the database works it out first.",
+ "idea": [
+  "Find the small question hidden in the big one, such as: what is the average price?",
+  "Write a query for the small question and test it alone.",
+  "Put it in round brackets where you need its answer: `WHERE price > (SELECT AVG(price) FROM products)`.",
+  "If the answer is a whole list, use `IN` in place of `=`.",
+  "If the brackets get hard to read, give the small query a name with `WITH`."
+ ],
+ "mistakes": [
+  [
+   "Using `=` when the subquery gives a list.",
+   "Use `IN` for a list. `=` can only compare with one value."
+  ],
+  [
+   "Using `NOT IN` with a list that contains NULL. The result is empty.",
+   "Use `NOT EXISTS`, or remove NULL from the list with `WHERE ... IS NOT NULL`."
+  ],
+  [
+   "Writing `WHERE price > AVG(price)`.",
+   "`WHERE` looks at one row at a time and knows no average. Put the average into a subquery."
+  ],
+  [
+   "Putting the `WHEN` lines in the wrong order.",
+   "The first true line wins, so the strictest condition must come first."
+  ]
+ ],
+ "doubts": [
+  [
+   "JOIN or subquery, which one is better?",
+   "Use `JOIN` when you want to show columns of both tables. Use a subquery when you only need the other table to decide which rows to keep."
+  ],
+  [
+   "What is a correlated subquery?",
+   "A small query that looks at the current row of the big query, such as `orders.customer_id = customers.id`. You can imagine that it runs again for each row."
+  ],
+  [
+   "IN or EXISTS?",
+   "Both work most of the time. `IN` is easy to read for a list. `EXISTS` is safer when NULL may be in the list."
+  ],
+  [
+   "Does a named query with WITH stay in the database?",
+   "No. It lives only until the query is finished."
+  ],
+  [
+   "What happens without ELSE in a CASE?",
+   "If no `WHEN` is true, the answer is NULL."
+  ],
+  [
+   "How do I find a mistake in a long query?",
+   "Run the query in the innermost brackets alone. If its result is right, go one step further out."
+  ]
+ ],
+ "notes": {
+  "sql": [
+   "A subquery with one value is called a scalar subquery. You can use it like a number.",
+   "`EXISTS (...)` is true when the query in the brackets finds at least one row. It doesn't matter which columns you select there.",
+   "`CASE WHEN ... THEN ... ELSE ... END` takes the first `WHEN` that is true. Don't forget `END`.",
+   "A query with a name, written with `WITH`, is called a CTE. That is short for common table expression.",
+   "For more than one named query, write `WITH` once and put a comma between them."
+  ]
+ },
+ "code": {
+  "sql": "SELECT name, price,\n    CASE WHEN price > (SELECT AVG(price) FROM products) THEN 'dear' ELSE 'cheap' END AS label\nFROM products\nWHERE id IN (SELECT product_id FROM orders);"
+ },
+ "prints": "",
+ "demo": [
+  {
+   "say": "The small question first: what is the average price?",
+   "sql": "SELECT AVG(price) FROM products"
+  },
+  {
+   "say": "Put this query in brackets. Now the big query can compare with the answer.",
+   "sql": "SELECT name, price FROM products\nWHERE price > (SELECT AVG(price) FROM products)"
+  },
+  {
+   "say": "Another small question: which product numbers were ordered? The answer is a list.",
+   "sql": "SELECT product_id FROM orders"
+  },
+  {
+   "say": "IN asks: is this id somewhere in the list?",
+   "sql": "SELECT name FROM products\nWHERE id IN (SELECT product_id FROM orders)"
+  },
+  {
+   "say": "WITH gives the small query a name. You can use the name like a table.",
+   "sql": "WITH sold AS (\n    SELECT product_id, SUM(quantity) AS pieces\n    FROM orders\n    GROUP BY product_id\n)\nSELECT product_id, pieces FROM sold"
+  },
+  {
+   "say": "Now the big query is short: join the named table with the products.",
+   "sql": "WITH sold AS (\n    SELECT product_id, SUM(quantity) AS pieces\n    FROM orders\n    GROUP BY product_id\n)\nSELECT products.name, sold.pieces\nFROM sold\nJOIN products ON products.id = sold.product_id"
+  },
+  {
+   "say": "CASE chooses a word for each row, like if and else.",
+   "sql": "WITH sold AS (\n    SELECT product_id, SUM(quantity) AS pieces\n    FROM orders\n    GROUP BY product_id\n)\nSELECT products.name, sold.pieces,\n    CASE WHEN sold.pieces >= 5 THEN 'sells well' ELSE 'sells slowly' END AS opinion\nFROM sold\nJOIN products ON products.id = sold.product_id"
+  }
+ ],
+ "view": {
+  "draw": [],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   {
+    "columns": [
+     "AVG(price)"
+    ],
+    "rows": [
+     [
+      270.8333333333333
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "price"
+    ],
+    "rows": [
+     [
+      "Bag",
+      650
+     ],
+     [
+      "Lunch box",
+      350
+     ],
+     [
+      "Umbrella",
+      350
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "product_id"
+    ],
+    "rows": [
+     [
+      1
+     ],
+     [
+      3
+     ],
+     [
+      2
+     ],
+     [
+      2
+     ],
+     [
+      5
+     ],
+     [
+      1
+     ],
+     [
+      5
+     ],
+     [
+      3
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name"
+    ],
+    "rows": [
+     [
+      "Pen"
+     ],
+     [
+      "Notebook"
+     ],
+     [
+      "Bag"
+     ],
+     [
+      "Lunch box"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "product_id",
+     "pieces"
+    ],
+    "rows": [
+     [
+      1,
+      15
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "pieces"
+    ],
+    "rows": [
+     [
+      "Pen",
+      15
+     ],
+     [
+      "Notebook",
+      5
+     ],
+     [
+      "Bag",
+      2
+     ],
+     [
+      "Lunch box",
+      3
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "pieces",
+     "opinion"
+    ],
+    "rows": [
+     [
+      "Pen",
+      15,
+      "sells well"
+     ],
+     [
+      "Notebook",
+      5,
+      "sells well"
+     ],
+     [
+      "Bag",
+      2,
+      "sells slowly"
+     ],
+     [
+      "Lunch box",
+      3,
+      "sells slowly"
+     ]
+    ]
+   }
+  ],
+  "printed": ""
+ },
+ "problems": [
+  {
+   "slug": "dearer-than-average",
+   "level": "easy",
+   "name": "Dearer than the average",
+   "teaches": "Compare with the answer of a small query.",
+   "story": "Show the name and the price of all products that cost more than the average price of all products.",
+   "because": "All prices together are 1625. Divided by 6 products, the average is about 271. Three products cost more.",
+   "think": "Which number must you know before you can choose the products?",
+   "hints": [
+    "The small question is `SELECT AVG(price) FROM products`.",
+    "Put it into round brackets.",
+    "The condition is `price > (` and then the small query and `)`."
+   ],
+   "plan": [
+    "Work out the average price.",
+    "Compare each price with it.",
+    "Show name and price."
+   ],
+   "why": "The query in the brackets gives one number. The big query compares every price with this number.",
+   "tests": [
+    [
+     [
+      "Bag",
+      650
+     ],
+     [
+      "Lunch box",
+      350
+     ],
+     [
+      "Umbrella",
+      350
+     ]
+    ],
+    [
+     [
+      "Suitcase",
+      2400
+     ],
+     [
+      "Pan",
+      900
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, price\nFROM products\nWHERE price > (SELECT AVG(price) FROM products);"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You show the products below the average. Turn the sign around.",
+     [
+      [
+       [
+        "Pen",
+        10
+       ],
+       [
+        "Notebook",
+        45
+       ],
+       [
+        "Bottle",
+        220
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        5
+       ],
+       [
+        "Marker",
+        30
+       ],
+       [
+        "Plate",
+        120
+       ],
+       [
+        "Map",
+        80
+       ],
+       [
+        "Eraser",
+        5
+       ]
+      ]
+     ]
+    ],
+    [
+     "You compare with the cheapest price. The story asks for the average, `AVG`.",
+     [
+      [
+       [
+        "Notebook",
+        45
+       ],
+       [
+        "Bag",
+        650
+       ],
+       [
+        "Bottle",
+        220
+       ],
+       [
+        "Lunch box",
+        350
+       ],
+       [
+        "Umbrella",
+        350
+       ]
+      ],
+      [
+       [
+        "Marker",
+        30
+       ],
+       [
+        "Suitcase",
+        2400
+       ],
+       [
+        "Plate",
+        120
+       ],
+       [
+        "Pan",
+        900
+       ],
+       [
+        "Map",
+        80
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "lowest-salary",
+   "level": "easy",
+   "name": "Everybody with the lowest salary",
+   "teaches": "Find all rows that share the smallest value.",
+   "story": "The people with the lowest salary get a bonus. Show the name and the salary of everybody who earns the lowest salary. It can be more than one person.",
+   "because": "The lowest salary is 28000. David and Lata both earn it.",
+   "think": "Why is sorting and `LIMIT 1` not enough here?",
+   "hints": [
+    "First find the lowest salary with `MIN`.",
+    "Then look for everybody who earns exactly this.",
+    "The condition is `salary = (SELECT MIN(salary) FROM staff)`."
+   ],
+   "plan": [
+    "Find the lowest salary.",
+    "Keep the people who earn exactly this.",
+    "Show name and salary."
+   ],
+   "why": "The small query finds the number. The big query finds everybody with this number, no matter how many they are.",
+   "tests": [
+    [
+     [
+      "David",
+      28000
+     ],
+     [
+      "Lata",
+      28000
+     ]
+    ],
+    [
+     [
+      "Vijay",
+      30000
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, salary\nFROM staff\nWHERE salary = (SELECT MIN(salary) FROM staff);"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You show only one person, but two people can share the lowest salary. Compare with the smallest value.",
+     [
+      [
+       [
+        "David",
+        28000
+       ]
+      ],
+      [
+       [
+        "Vijay",
+        30000
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show who earns the most. The smallest value is `MIN`.",
+     [
+      [
+       [
+        "Neha",
+        60000
+       ]
+      ],
+      [
+       [
+        "Anil",
+        75000
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "customers-with-orders",
+   "level": "easy",
+   "name": "Customers who ordered",
+   "teaches": "Check if a value is in a list with IN.",
+   "story": "Show the names of all customers who have placed at least one order. Each name comes once. Use `IN` with a small query.",
+   "because": "In `orders` you find the customer numbers 1, 2, 3, 4 and 6. Number 5, Zoya, is not there.",
+   "think": "Which list of numbers do you need to check each customer?",
+   "hints": [
+    "The list is the column `customer_id` in `orders`.",
+    "`IN` checks if a value is somewhere in a list.",
+    "The condition is `id IN (SELECT customer_id FROM orders)`."
+   ],
+   "plan": [
+    "Get the customer numbers from the orders.",
+    "Keep a customer if the id is in this list.",
+    "Show the name."
+   ],
+   "why": "A number may stand in the list many times. `IN` only asks if it is there, so each customer comes once.",
+   "tests": [
+    [
+     [
+      "Asha"
+     ],
+     [
+      "Ravi"
+     ],
+     [
+      "Meera"
+     ],
+     [
+      "John"
+     ],
+     [
+      "Kabir"
+     ]
+    ],
+    [
+     [
+      "Sunil"
+     ],
+     [
+      "Priya"
+     ],
+     [
+      "Divya"
+     ],
+     [
+      "Rahul"
+     ],
+     [
+      "Bela"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name\nFROM customers\nWHERE id IN (SELECT customer_id FROM orders);"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You show the customers without an order. Leave out `NOT`.",
+     [
+      [
+       [
+        "Zoya"
+       ]
+      ],
+      [
+       [
+        "Omar"
+       ],
+       [
+        "Tara"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You made a list of order numbers. You need the customer numbers: `customer_id`.",
+     [
+      [
+       [
+        "Asha"
+       ],
+       [
+        "Ravi"
+       ],
+       [
+        "Meera"
+       ],
+       [
+        "John"
+       ],
+       [
+        "Zoya"
+       ],
+       [
+        "Kabir"
+       ]
+      ],
+      [
+       [
+        "Sunil"
+       ],
+       [
+        "Priya"
+       ],
+       [
+        "Omar"
+       ],
+       [
+        "Divya"
+       ],
+       [
+        "Rahul"
+       ],
+       [
+        "Tara"
+       ],
+       [
+        "Bela"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "stock-words",
+   "level": "easy",
+   "name": "Words for the stock",
+   "teaches": "Choose a word for each row with CASE.",
+   "story": "Turn the stock into a word. If the stock is 0, write `sold out`. If it is less than 20, write `few`. In all other cases write `enough`. Show the name of the product and the word.",
+   "because": "There are 200 pens, so that is enough. There are 12 bags, that is few. There is no bottle left.",
+   "think": "0 is also less than 20. Which question must you ask first?",
+   "hints": [
+    "`CASE` checks its lines from top to bottom and takes the first one that is true.",
+    "Ask for `stock = 0` first, then for `stock < 20`.",
+    "Finish with `ELSE 'enough' END`."
+   ],
+   "plan": [
+    "Check for 0.",
+    "Then check for less than 20.",
+    "Everything else is enough."
+   ],
+   "why": "The first true line wins. That is why the strictest question stands on top.",
+   "tests": [
+    [
+     [
+      "Pen",
+      "enough"
+     ],
+     [
+      "Notebook",
+      "enough"
+     ],
+     [
+      "Bag",
+      "few"
+     ],
+     [
+      "Bottle",
+      "sold out"
+     ],
+     [
+      "Lunch box",
+      "few"
+     ],
+     [
+      "Umbrella",
+      "few"
+     ]
+    ],
+    [
+     [
+      "Pencil",
+      "sold out"
+     ],
+     [
+      "Marker",
+      "enough"
+     ],
+     [
+      "Suitcase",
+      "few"
+     ],
+     [
+      "Plate",
+      "enough"
+     ],
+     [
+      "Pan",
+      "few"
+     ],
+     [
+      "Map",
+      "enough"
+     ],
+     [
+      "Eraser",
+      "enough"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, CASE\n    WHEN stock = 0 THEN 'sold out'\n    WHEN stock < 20 THEN 'few'\n    ELSE 'enough'\nEND\nFROM products;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You never get `sold out`. 0 is less than 20, so `few` wins. Ask for 0 first.",
+     [
+      [
+       [
+        "Pen",
+        "enough"
+       ],
+       [
+        "Notebook",
+        "enough"
+       ],
+       [
+        "Bag",
+        "few"
+       ],
+       [
+        "Bottle",
+        "few"
+       ],
+       [
+        "Lunch box",
+        "few"
+       ],
+       [
+        "Umbrella",
+        "few"
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        "few"
+       ],
+       [
+        "Marker",
+        "enough"
+       ],
+       [
+        "Suitcase",
+        "few"
+       ],
+       [
+        "Plate",
+        "enough"
+       ],
+       [
+        "Pan",
+        "few"
+       ],
+       [
+        "Map",
+        "enough"
+       ],
+       [
+        "Eraser",
+        "enough"
+       ]
+      ]
+     ]
+    ],
+    [
+     "12 bags are still few. The border is 20.",
+     [
+      [
+       [
+        "Pen",
+        "enough"
+       ],
+       [
+        "Notebook",
+        "enough"
+       ],
+       [
+        "Bag",
+        "enough"
+       ],
+       [
+        "Bottle",
+        "sold out"
+       ],
+       [
+        "Lunch box",
+        "enough"
+       ],
+       [
+        "Umbrella",
+        "few"
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        "sold out"
+       ],
+       [
+        "Marker",
+        "enough"
+       ],
+       [
+        "Suitcase",
+        "few"
+       ],
+       [
+        "Plate",
+        "enough"
+       ],
+       [
+        "Pan",
+        "few"
+       ],
+       [
+        "Map",
+        "enough"
+       ],
+       [
+        "Eraser",
+        "enough"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "never-sold",
+   "level": "easy",
+   "name": "Products nobody bought",
+   "teaches": "NOT IN finds what is missing in a list.",
+   "story": "Some products only collect dust. Show the name and the price of all products that were never ordered.",
+   "because": "The orders hold the product numbers 1, 2, 3 and 5. The products 4 and 6, bottle and umbrella, are not there.",
+   "think": "How do you ask that something is not in a list?",
+   "hints": [
+    "Make the list of product numbers that were ordered.",
+    "`NOT IN` is true when the value is not in the list.",
+    "The condition is `id NOT IN (SELECT product_id FROM orders)`."
+   ],
+   "plan": [
+    "Get the product numbers from the orders.",
+    "Keep a product if its id is not in the list.",
+    "Show name and price."
+   ],
+   "why": "The list holds everything that was sold. What is not in the list was never sold.",
+   "tests": [
+    [
+     [
+      "Bottle",
+      220
+     ],
+     [
+      "Umbrella",
+      350
+     ]
+    ],
+    [
+     [
+      "Pencil",
+      5
+     ],
+     [
+      "Eraser",
+      5
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, price\nFROM products\nWHERE id NOT IN (SELECT product_id FROM orders);"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You show the products that were sold. Add `NOT`.",
+     [
+      [
+       [
+        "Pen",
+        10
+       ],
+       [
+        "Notebook",
+        45
+       ],
+       [
+        "Bag",
+        650
+       ],
+       [
+        "Lunch box",
+        350
+       ]
+      ],
+      [
+       [
+        "Marker",
+        30
+       ],
+       [
+        "Suitcase",
+        2400
+       ],
+       [
+        "Plate",
+        120
+       ],
+       [
+        "Pan",
+        900
+       ],
+       [
+        "Map",
+        80
+       ]
+      ]
+     ]
+    ],
+    [
+     "You made a list of order numbers. You need the numbers of the products: `product_id`.",
+     [
+      [],
+      []
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "gap-to-the-dearest",
+   "level": "medium",
+   "name": "How far from the top?",
+   "teaches": "Use a small query as a number in SELECT.",
+   "story": "Show for each product how many rupees it is cheaper than the dearest product. The dearest product itself gets 0. The columns are: the name, the difference.",
+   "because": "The bag is the dearest product with 650. The pen costs 10, so it is 640 cheaper.",
+   "think": "Every row needs the same number. Which one?",
+   "hints": [
+    "A small query can also stand between `SELECT` and `FROM`.",
+    "The number you need is `(SELECT MAX(price) FROM products)`.",
+    "Take the price of the row away from it: `(...) - price`."
+   ],
+   "plan": [
+    "Find the highest price.",
+    "Take the price of each product away from it.",
+    "Show the name and the difference."
+   ],
+   "why": "The small query gives one number, and you can calculate with it as with any other number.",
+   "tests": [
+    [
+     [
+      "Pen",
+      640
+     ],
+     [
+      "Notebook",
+      605
+     ],
+     [
+      "Bag",
+      0
+     ],
+     [
+      "Bottle",
+      430
+     ],
+     [
+      "Lunch box",
+      300
+     ],
+     [
+      "Umbrella",
+      300
+     ]
+    ],
+    [
+     [
+      "Pencil",
+      2395
+     ],
+     [
+      "Marker",
+      2370
+     ],
+     [
+      "Suitcase",
+      0
+     ],
+     [
+      "Plate",
+      2280
+     ],
+     [
+      "Pan",
+      1500
+     ],
+     [
+      "Map",
+      2320
+     ],
+     [
+      "Eraser",
+      2395
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, (SELECT MAX(price) FROM products) - price\nFROM products;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "Your numbers are negative. Start with the highest price and take the price of the product away.",
+     [
+      [
+       [
+        "Pen",
+        -640
+       ],
+       [
+        "Notebook",
+        -605
+       ],
+       [
+        "Bag",
+        0
+       ],
+       [
+        "Bottle",
+        -430
+       ],
+       [
+        "Lunch box",
+        -300
+       ],
+       [
+        "Umbrella",
+        -300
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        -2395
+       ],
+       [
+        "Marker",
+        -2370
+       ],
+       [
+        "Suitcase",
+        0
+       ],
+       [
+        "Plate",
+        -2280
+       ],
+       [
+        "Pan",
+        -1500
+       ],
+       [
+        "Map",
+        -2320
+       ],
+       [
+        "Eraser",
+        -2395
+       ]
+      ]
+     ]
+    ],
+    [
+     "You see only one row. `MAX` alone presses the whole table into one row. Put it into its own query in brackets.",
+     [
+      [
+       [
+        "Bag",
+        0
+       ]
+      ],
+      [
+       [
+        "Suitcase",
+        0
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "travel-buyers",
+   "level": "medium",
+   "name": "Ready for a trip",
+   "teaches": "A query inside a query inside a query.",
+   "story": "Which customers have bought something from the category `Travel`? Show each name once. Don't use `JOIN` this time, use `IN` twice.",
+   "because": "Bag and umbrella are travel products. Only the bag was ordered, by Asha and by Kabir.",
+   "think": "Start at the end: how do you get the numbers of the travel products?",
+   "hints": [
+    "The innermost query finds the ids of the travel products.",
+    "The middle query finds the `customer_id` of orders with one of these products.",
+    "The outer query shows the customers whose `id` is in that list."
+   ],
+   "plan": [
+    "Find the travel products.",
+    "Find the orders with these products.",
+    "Find the customers of these orders."
+   ],
+   "why": "Each query gives a list to the one outside. You can read it from the inside to the outside.",
+   "tests": [
+    [
+     [
+      "Asha"
+     ],
+     [
+      "Kabir"
+     ]
+    ],
+    [
+     [
+      "Priya"
+     ],
+     [
+      "Rahul"
+     ],
+     [
+      "Bela"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name\nFROM customers\nWHERE id IN (\n    SELECT customer_id\n    FROM orders\n    WHERE product_id IN (\n        SELECT id FROM products WHERE category = 'Travel'\n    )\n);"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You gave a list of product numbers to the customers. The middle query must return `customer_id`.",
+     [
+      [
+       [
+        "Meera"
+       ]
+      ],
+      [
+       [
+        "Omar"
+       ],
+       [
+        "Tara"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show who bought other things. Leave out `NOT`.",
+     [
+      [
+       [
+        "Asha"
+       ],
+       [
+        "Ravi"
+       ],
+       [
+        "Meera"
+       ],
+       [
+        "John"
+       ]
+      ],
+      [
+       [
+        "Sunil"
+       ],
+       [
+        "Priya"
+       ],
+       [
+        "Divya"
+       ],
+       [
+        "Rahul"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "most-pieces",
+   "level": "medium",
+   "name": "The record of one product",
+   "teaches": "Give a small query a name with WITH.",
+   "story": "Add up the sold pieces of each product. What is the highest of these sums? Show only this one number.",
+   "because": "5 and 10 pens make 15. There were 5 notebooks, 3 lunch boxes and 2 bags. 15 is the highest sum.",
+   "think": "You need two steps: first sums, then the highest sum. Which table would make the second step easy?",
+   "hints": [
+    "Build a named table: `WITH sold AS ( ... )`.",
+    "Inside, select `SUM(quantity) AS pieces` with `GROUP BY product_id`.",
+    "After the brackets, write `SELECT MAX(pieces) FROM sold`."
+   ],
+   "plan": [
+    "Add up the pieces of each product.",
+    "Call this result `sold`.",
+    "Take the highest number from it."
+   ],
+   "why": "`WITH` lets you do the work in two steps. The second step reads the result of the first step like a table.",
+   "tests": [
+    [
+     [
+      15
+     ]
+    ],
+    [
+     [
+      14
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "WITH sold AS (\n    SELECT product_id, SUM(quantity) AS pieces\n    FROM orders\n    GROUP BY product_id\n)\nSELECT MAX(pieces)\nFROM sold;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You added everything together. The story asks for the highest sum of one product.",
+     [
+      [
+       [
+        25
+       ]
+      ],
+      [
+       [
+        28
+       ]
+      ]
+     ]
+    ],
+    [
+     "You counted the orders. Somebody can buy 10 pieces in one order, so add up `quantity`.",
+     [
+      [
+       [
+        2
+       ]
+      ],
+      [
+       [
+        3
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "active-in-june",
+   "level": "medium",
+   "name": "Active in June",
+   "teaches": "EXISTS asks if there is at least one row.",
+   "story": "Show the names of all customers who placed at least one order in June 2025 (from `2025-06-01` to `2025-06-30`). Each name comes once. Use `EXISTS`.",
+   "because": "Ravi ordered on 15 June, Meera on 1 June, John on 3 June and Kabir on 20 June. Asha ordered only in May.",
+   "think": "For one customer: which question about the orders can be answered with yes or no?",
+   "hints": [
+    "Write `WHERE EXISTS ( ... )` and a query on `orders` in the brackets.",
+    "The small query must look at the orders of this one customer: `orders.customer_id = customers.id`.",
+    "Add the dates with `AND orders.order_date BETWEEN '2025-06-01' AND '2025-06-30'`."
+   ],
+   "plan": [
+    "Go through the customers.",
+    "Look for an order of this customer in June.",
+    "Keep the customer if there is one."
+   ],
+   "why": "`EXISTS` only says yes or no. Two orders in June still mean one yes, so each name comes once.",
+   "tests": [
+    [
+     [
+      "Ravi"
+     ],
+     [
+      "Meera"
+     ],
+     [
+      "John"
+     ],
+     [
+      "Kabir"
+     ]
+    ],
+    [
+     [
+      "Sunil"
+     ],
+     [
+      "Rahul"
+     ],
+     [
+      "Bela"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name\nFROM customers\nWHERE EXISTS (\n    SELECT *\n    FROM orders\n    WHERE orders.customer_id = customers.id\n    AND orders.order_date BETWEEN '2025-06-01' AND '2025-06-30'\n);"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You show all customers. The small query must look only at the orders of the current customer.",
+     [
+      [
+       [
+        "Asha"
+       ],
+       [
+        "Ravi"
+       ],
+       [
+        "Meera"
+       ],
+       [
+        "John"
+       ],
+       [
+        "Zoya"
+       ],
+       [
+        "Kabir"
+       ]
+      ],
+      [
+       [
+        "Sunil"
+       ],
+       [
+        "Priya"
+       ],
+       [
+        "Omar"
+       ],
+       [
+        "Divya"
+       ],
+       [
+        "Rahul"
+       ],
+       [
+        "Tara"
+       ],
+       [
+        "Bela"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show the customers without an order in June. Leave out `NOT`.",
+     [
+      [
+       [
+        "Asha"
+       ],
+       [
+        "Zoya"
+       ]
+      ],
+      [
+       [
+        "Priya"
+       ],
+       [
+        "Omar"
+       ],
+       [
+        "Divya"
+       ],
+       [
+        "Tara"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "cheap-and-dear",
+   "level": "medium",
+   "name": "Two counters in one row",
+   "teaches": "Count only some rows with SUM and CASE.",
+   "story": "Show for each category: the category, how many products cost less than 300, and how many cost 300 or more.",
+   "because": "In the kitchen category the bottle costs 220 and the lunch box 350. That is one on each side.",
+   "think": "If each cheap product gives a 1 and each other product a 0, what is the sum?",
+   "hints": [
+    "Make one group for each category.",
+    "`CASE WHEN price < 300 THEN 1 ELSE 0 END` gives 1 for a cheap product.",
+    "Put it into `SUM(...)`. The third column is the same with `price >= 300`."
+   ],
+   "plan": [
+    "Make one group for each category.",
+    "Turn each product into 1 or 0.",
+    "Add up the ones, once for cheap and once for dear."
+   ],
+   "why": "Adding ones is the same as counting. The zeros change nothing.",
+   "tests": [
+    [
+     [
+      "Kitchen",
+      1,
+      1
+     ],
+     [
+      "Stationery",
+      2,
+      0
+     ],
+     [
+      "Travel",
+      0,
+      2
+     ]
+    ],
+    [
+     [
+      "Kitchen",
+      1,
+      1
+     ],
+     [
+      "Stationery",
+      3,
+      0
+     ],
+     [
+      "Travel",
+      1,
+      1
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT category,\n    SUM(CASE WHEN price < 300 THEN 1 ELSE 0 END),\n    SUM(CASE WHEN price >= 300 THEN 1 ELSE 0 END)\nFROM products\nGROUP BY category;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You count every product. `COUNT` counts a 0 too, because 0 is a value. Use `SUM`.",
+     [
+      [
+       [
+        "Kitchen",
+        2,
+        1
+       ],
+       [
+        "Stationery",
+        2,
+        0
+       ],
+       [
+        "Travel",
+        2,
+        2
+       ]
+      ],
+      [
+       [
+        "Kitchen",
+        2,
+        1
+       ],
+       [
+        "Stationery",
+        3,
+        0
+       ],
+       [
+        "Travel",
+        2,
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "You see one row for the whole shop. Make a group for each category.",
+     [
+      [
+       [
+        "Stationery",
+        3,
+        3
+       ]
+      ],
+      [
+       [
+        "Stationery",
+        5,
+        2
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "bought-both",
+   "level": "hard",
+   "name": "Both kinds",
+   "teaches": "Two conditions that are true in different rows.",
+   "story": "Show the names of the customers who bought something from `Stationery` and also something from `Kitchen`. These can be two different orders.",
+   "because": "Ravi and Meera both bought notebooks and a lunch box. John bought only pens.",
+   "think": "Can one single product be in two categories? So how many lists do you need?",
+   "hints": [
+    "Make two lists of customer numbers, one for each category.",
+    "Each list joins `orders` and `products` and has one category in `WHERE`.",
+    "Keep a customer with `id IN (first list) AND id IN (second list)`."
+   ],
+   "plan": [
+    "List the customers who bought stationery.",
+    "List the customers who bought kitchen things.",
+    "Keep those who are in both lists."
+   ],
+   "why": "One row has only one category. That is why you need two lists and ask if the customer is in both.",
+   "tests": [
+    [
+     [
+      "Ravi"
+     ],
+     [
+      "Meera"
+     ]
+    ],
+    [
+     [
+      "Priya"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name\nFROM customers\nWHERE id IN (\n    SELECT orders.customer_id\n    FROM orders\n    JOIN products ON products.id = orders.product_id\n    WHERE products.category = 'Stationery'\n)\nAND id IN (\n    SELECT orders.customer_id\n    FROM orders\n    JOIN products ON products.id = orders.product_id\n    WHERE products.category = 'Kitchen'\n);"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You show customers who bought one of the two. They must be in both lists, so use `AND`.",
+     [
+      [
+       [
+        "Asha"
+       ],
+       [
+        "Ravi"
+       ],
+       [
+        "Meera"
+       ],
+       [
+        "John"
+       ]
+      ],
+      [
+       [
+        "Priya"
+       ],
+       [
+        "Rahul"
+       ],
+       [
+        "Sunil"
+       ],
+       [
+        "Divya"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Your result is empty. One product can't have two categories at the same time. Make two separate lists.",
+     [
+      [],
+      []
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "nobody-below",
+   "level": "hard",
+   "name": "People without a team",
+   "teaches": "NOT EXISTS is safe when NULL is around.",
+   "story": "Show the names of all people in `staff` who are nobody's manager. That means: their `id` does not stand in the `manager_id` of any person. Be careful: one `manager_id` is NULL.",
+   "because": "The manager numbers are 1, 3 and 4. So Neha, Fatima and David are managers, and the other three are not.",
+   "think": "For one person: what are you looking for in the table, and what does it mean if you find nothing?",
+   "hints": [
+    "Use the table twice: `staff AS person` outside and `staff AS worker` inside.",
+    "The small query looks for a worker with `worker.manager_id = person.id`.",
+    "Put `NOT EXISTS` in front of the brackets."
+   ],
+   "plan": [
+    "Go through all people.",
+    "Look for somebody who has this person as a manager.",
+    "Keep the person if nobody is found."
+   ],
+   "why": "`NOT EXISTS` only asks if a row was found. A NULL never matches, so it does no harm.",
+   "tests": [
+    [
+     [
+      "Arjun"
+     ],
+     [
+      "Lata"
+     ],
+     [
+      "Imran"
+     ]
+    ],
+    [
+     [
+      "Sana"
+     ],
+     [
+      "Rosy"
+     ],
+     [
+      "Mina"
+     ],
+     [
+      "Dev"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT person.name\nFROM staff AS person\nWHERE NOT EXISTS (\n    SELECT *\n    FROM staff AS worker\n    WHERE worker.manager_id = person.id\n);"
+   },
+   "start": {},
+   "slips": [
+    [
+     "Your result is empty. The list holds a NULL, which means unknown, so `NOT IN` is never sure. Use `NOT EXISTS`.",
+     [
+      [],
+      []
+     ]
+    ],
+    [
+     "You show the managers. Add `NOT`.",
+     [
+      [
+       [
+        "Neha"
+       ],
+       [
+        "Fatima"
+       ],
+       [
+        "David"
+       ]
+      ],
+      [
+       [
+        "Anil"
+       ],
+       [
+        "Vijay"
+       ],
+       [
+        "Karan"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "dearest-in-category",
+   "level": "hard",
+   "name": "The dearest of each category",
+   "teaches": "A small query that looks at the current row.",
+   "story": "Show the dearest product of each category. The columns are: the category, the name, the price. If two products share the highest price, show both.",
+   "because": "In stationery the notebook costs more than the pen. In travel it is the bag, in the kitchen the lunch box.",
+   "think": "For the notebook you need the highest price in stationery. For the bag you need another number. How does the small query know which one?",
+   "hints": [
+    "Inside the brackets, use the same table with a second name: `products AS other`.",
+    "The small query looks only at the category of the current product: `other.category = products.category`.",
+    "Keep a product if `products.price = (SELECT MAX(other.price) ... )`."
+   ],
+   "plan": [
+    "Go through all products.",
+    "Find the highest price in the same category.",
+    "Keep the product if it has this price."
+   ],
+   "why": "The small query uses a value from the current row. So it gives a new answer for each category.",
+   "tests": [
+    [
+     [
+      "Stationery",
+      "Notebook",
+      45
+     ],
+     [
+      "Travel",
+      "Bag",
+      650
+     ],
+     [
+      "Kitchen",
+      "Lunch box",
+      350
+     ]
+    ],
+    [
+     [
+      "Stationery",
+      "Marker",
+      30
+     ],
+     [
+      "Travel",
+      "Suitcase",
+      2400
+     ],
+     [
+      "Kitchen",
+      "Pan",
+      900
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT products.category, products.name, products.price\nFROM products\nWHERE products.price = (\n    SELECT MAX(other.price)\n    FROM products AS other\n    WHERE other.category = products.category\n);"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You show only the dearest product of the whole shop. The small query must look only at the same category.",
+     [
+      [
+       [
+        "Travel",
+        "Bag",
+        650
+       ]
+      ],
+      [
+       [
+        "Travel",
+        "Suitcase",
+        2400
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show the cheapest product of each category. Use `MAX`.",
+     [
+      [
+       [
+        "Stationery",
+        "Pen",
+        10
+       ],
+       [
+        "Kitchen",
+        "Bottle",
+        220
+       ],
+       [
+        "Travel",
+        "Umbrella",
+        350
+       ]
+      ],
+      [
+       [
+        "Stationery",
+        "Pencil",
+        5
+       ],
+       [
+        "Kitchen",
+        "Plate",
+        120
+       ],
+       [
+        "Travel",
+        "Map",
+        80
+       ],
+       [
+        "Stationery",
+        "Eraser",
+        5
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "best-customer",
+   "level": "hard",
+   "name": "The best customer",
+   "teaches": "Use a named query two times.",
+   "story": "Who has spent the most money in total? One order is worth price times quantity. Show the name and the total. If two customers share the highest total, show both.",
+   "because": "Ravi spent 135 for notebooks and 700 for lunch boxes, together 835. Asha comes next with 700.",
+   "think": "First you need the total of each customer. What do you need from these totals?",
+   "hints": [
+    "Build `WITH spent AS ( ... )` with the name and the total of each customer.",
+    "Inside, join three tables and group by customer.",
+    "Outside, keep the row with `total = (SELECT MAX(total) FROM spent)`."
+   ],
+   "plan": [
+    "Work out the total of each customer.",
+    "Call this result `spent`.",
+    "Find the highest total in it.",
+    "Show who has this total."
+   ],
+   "why": "You need the totals twice: once to show them and once to find the highest. With a name you write them only once.",
+   "tests": [
+    [
+     [
+      "Ravi",
+      835
+     ]
+    ],
+    [
+     [
+      "Bela",
+      4800
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "WITH spent AS (\n    SELECT customers.name, SUM(products.price * orders.quantity) AS total\n    FROM orders\n    JOIN customers ON customers.id = orders.customer_id\n    JOIN products ON products.id = orders.product_id\n    GROUP BY customers.id, customers.name\n)\nSELECT name, total\nFROM spent\nWHERE total = (SELECT MAX(total) FROM spent);"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You added the prices, but not times the quantity. Now another customer seems to be the best.",
+     [
+      [
+       [
+        "Asha",
+        660
+       ]
+      ],
+      [
+       [
+        "Priya",
+        2550
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show who spent the least. Use `MAX`.",
+     [
+      [
+       [
+        "John",
+        100
+       ]
+      ],
+      [
+       [
+        "Rahul",
+        380
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "gold-silver-new",
+   "level": "hard",
+   "name": "Gold, silver, new",
+   "teaches": "Two named queries, LEFT JOIN and CASE together.",
+   "story": "Every customer gets a level. Somebody who spent 700 rupees or more in total is `gold`. Somebody who spent less than that is `silver`. Somebody without any order is `new`. Show each level and how many customers have it.",
+   "because": "Ravi spent 835 and Asha exactly 700, so they are gold. Meera, John and Kabir are silver. Zoya has no order, she is new.",
+   "think": "A customer without an order has no total. What stands there after a `LEFT JOIN`?",
+   "hints": [
+    "The first named query gives the total of each `customer_id`.",
+    "The second one takes all customers, uses `LEFT JOIN` with the totals and gives a level with `CASE`.",
+    "NULL is not bigger than any number, so new customers fall into `ELSE 'new'`. At the end group by level and count."
+   ],
+   "plan": [
+    "Work out the total for each customer number.",
+    "Put the totals beside all customers.",
+    "Give each customer a level.",
+    "Count the customers of each level."
+   ],
+   "why": "Each named query solves one small step. The last query only has to count.",
+   "tests": [
+    [
+     [
+      "gold",
+      2
+     ],
+     [
+      "new",
+      1
+     ],
+     [
+      "silver",
+      3
+     ]
+    ],
+    [
+     [
+      "gold",
+      4
+     ],
+     [
+      "new",
+      2
+     ],
+     [
+      "silver",
+      1
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "WITH spent AS (\n    SELECT orders.customer_id, SUM(products.price * orders.quantity) AS total\n    FROM orders\n    JOIN products ON products.id = orders.product_id\n    GROUP BY orders.customer_id\n),\nlevels AS (\n    SELECT customers.name, CASE\n        WHEN spent.total >= 700 THEN 'gold'\n        WHEN spent.total > 0 THEN 'silver'\n        ELSE 'new'\n    END AS level\n    FROM customers\n    LEFT JOIN spent ON spent.customer_id = customers.id\n)\nSELECT level, COUNT(*)\nFROM levels\nGROUP BY level;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The level `new` is missing. `JOIN` drops the customers without an order. Use `LEFT JOIN`.",
+     [
+      [
+       [
+        "gold",
+        2
+       ],
+       [
+        "silver",
+        3
+       ]
+      ],
+      [
+       [
+        "gold",
+        4
+       ],
+       [
+        "silver",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "Somebody who spent exactly 700 is gold too. Use `>=`.",
+     [
+      [
+       [
+        "gold",
+        1
+       ],
+       [
+        "new",
+        1
+       ],
+       [
+        "silver",
+        4
+       ]
+      ],
+      [
+       [
+        "gold",
+        4
+       ],
+       [
+        "new",
+        2
+       ],
+       [
+        "silver",
+        1
+       ]
+      ]
+     ]
+    ]
+   ]
+  }
+ ]
+}

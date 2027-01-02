@@ -8,8 +8,10 @@
     <meta name="description" th:content="${page.description}">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <meta name="theme-color" content="#12382f">
+    <meta name="ai" th:content="${ai}">
     <link rel="canonical" th:href="${url}">
-    <th:block th:if="${#lists.size(translations) > 1}"><link rel="alternate" th:each="l : ${translations}" th:hreflang="${l.tag}" th:href="${siteUrl + l.prefix + (page.path == '/' and l.code != 'en' ? '' : page.path)}"></th:block>
+    <th:block th:if="${#lists.size(translations) > 1}"><link rel="alternate" th:each="l : ${translations}" th:hreflang="${l.tag}" th:href="${siteUrl + l.prefix + (page.path == '/' and l.code != 'en' ? '' : page.path)}"><link rel="alternate" hreflang="x-default" th:href="${siteUrl + page.path}"></th:block>
+    <meta name="google-site-verification" th:if="${!#strings.isEmpty(googleCode)}" th:content="${googleCode}">
     <link rel="icon" type="image/svg+xml" th:href="@{/images/icon.svg}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Code2Job">
@@ -21,7 +23,7 @@
     <link rel="stylesheet" th:href="@{/css/app.css}">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Loaded as "print" first, so the page never waits for fonts. common.js switches it on. -->
-    <link rel="stylesheet" data-fonts media="print" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&amp;family=Laila:wght@600;700&amp;display=swap">
+    <link rel="stylesheet" data-fonts media="print" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&amp;family=Kalam:wght@400;700&amp;family=Kavivanar&amp;family=Laila:wght@600;700&amp;display=swap">
     <script type="application/ld+json" th:utext="${structuredData}"></script>
     <script defer th:if="${lang != 'en'}" th:src="${'/' + lang + '/words.js'}"></script>
     <script defer th:src="@{/js/common.js}"></script>
@@ -55,6 +57,9 @@
             </div>
         </div>
     </header>
+    <p class="wrap no-ai" th:if="${ai == false and page != null and {'/cover-letter','/interview','/roadmap'}.contains(page.path)}" th:with="instead=${page.path == '/cover-letter' ? '/letters' : page.path == '/interview' ? '/questions' : '/learn'}">
+        <span>This page asks an AI, and this site runs without one at the moment. This is ready without it:</span>
+        <a th:each="p : ${T(com.code2job.code2job.web.SitePage).ALL}" th:if="${p.path == instead}" th:href="${p.path}" th:text="${p.menu}">Ready letters</a></p>
     <dialog id="search" class="search" aria-label="Search the site">
         <form method="dialog">
             <input type="search" id="searchText" autocomplete="off" placeholder="Try: salary, palindrome, resignation" aria-label="What are you looking for?">
@@ -62,6 +67,24 @@
         </form>
         <ul id="found" aria-live="polite"></ul>
     </dialog>
+    <button id="askAny" class="button ask-any" type="button" th:if="${here != '/mentor' and here != '/'}">Ask anything</button>
+    <dialog id="ask" class="ask slate" aria-label="Ask anything" th:if="${here != '/mentor' and here != '/'}" th:attr="data-helper=@{/js/helper.js},data-ask=@{/js/ask.js}">
+        <div class="ask-head"><h2>Ask anything</h2><button class="button quiet small" type="button" data-close>Close</button></div>
+        <p class="help">In any language. You get the answer in the same one.</p>
+        <div class="talk" aria-live="polite"></div>
+        <th:block th:replace="~{:: writing('askText', 'What is recursion? Gravity kya hai? ஈர்ப்பு என்றால் என்ன?')}"></th:block>
+    </dialog>
+</th:block>
+
+<!-- Where you write on the blackboard. ask.js adds the microphone, the chalks and the duster, because they need a script. -->
+<th:block th:fragment="writing(id, hint)">
+    <form class="chalk-line" novalidate>
+        <label class="sr" th:for="${id}">Your question</label>
+        <textarea th:id="${id}" rows="1" maxlength="1500" th:placeholder="${hint}"></textarea>
+        <button class="button" type="submit">Ask</button>
+    </form>
+    <p class="error" role="alert"></p>
+    <div class="tray"></div>
 </th:block>
 
 <th:block th:fragment="faq">
@@ -97,7 +120,7 @@
         </div>
         <div th:if="${guides}">
             <h2>Languages</h2>
-            <ul><li th:each="g : ${guides}"><a th:href="${'/learn/' + g.slug}" th:text="${g.name}">Python</a></li></ul>
+            <ul><li th:each="g,i : ${guides}" th:if="${i.index lt 6}"><a th:href="${'/learn/' + g.slug}" th:text="${g.name}">Python</a></li><li th:if="${guides.size() > 6}"><a href="/learn">All languages</a></li></ul>
         </div>
         <nav class="foot-row" aria-label="Interview questions" th:if="${topics}"><strong>Interview questions</strong>
             <a th:each="t : ${topics}" th:href="${'/questions/' + t.slug}" th:text="${t.name}">Java</a></nav>

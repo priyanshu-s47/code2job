@@ -1,0 +1,1557 @@
+{
+ "slug": "stl",
+ "langs": [
+  "cpp"
+ ],
+ "name": "Ready-made boxes: the STL",
+ "group": "Going deeper",
+ "words": "stl vector map set pair sort range for push_back containers standard library dabba list order kaise kare",
+ "line": "C++ brings ready-made boxes for your data: vector, set, map and pair, and a sort that puts things in order.",
+ "picture": "Look into a kitchen. A tiffin carrier holds boxes one after the other, and you can add one more box. A spice rack has one place for each spice, never two for the same. A price list has a name on the left and a price on the right. C++ has all three ready for you: `vector`, `set` and `map`. Together they belong to the STL, the standard template library. You choose the right box, and it does the boring work.",
+ "idea": [
+  "A `vector` is a list that can grow. `push_back` adds one value at the end.",
+  "A `set` keeps every value only once, and always in order.",
+  "A `map` keeps pairs: a key such as a name, and the value that belongs to it.",
+  "`sort(v.begin(), v.end())` puts a vector in order, from small to big.",
+  "`for (int x : v)` walks through any box. In each round, `x` is the next value."
+ ],
+ "mistakes": [
+  [
+   "Asking a map with `prices[\"tea\"]` only to see if tea is there.",
+   "Square brackets add a missing key with an empty value. Ask `prices.count(\"tea\")` first."
+  ],
+  [
+   "Calling `pop_back()` on an empty vector.",
+   "Nothing is there to take away, and the program can crash. Ask `empty()` first."
+  ],
+  [
+   "Writing `v[v.size()]` for the last value.",
+   "Places start at 0, so the last one is `v[v.size() - 1]`. You can also write `v.back()`."
+  ],
+  [
+   "Using `push_back` on a set.",
+   "A set has no end to add to, because it keeps its own order. Use `insert`."
+  ]
+ ],
+ "doubts": [
+  [
+   "What is the difference between an array and a vector?",
+   "An array has a fixed size. A vector can grow with `push_back` and shrink with `pop_back`, and it knows its own `size()`."
+  ],
+  [
+   "What does `vector<int>` mean?",
+   "The word between `<` and `>` says what is inside. `vector<int>` holds whole numbers, `vector<string>` holds texts."
+  ],
+  [
+   "What are begin() and end()?",
+   "They mark where the box starts and where it stops. `sort` needs both, so it knows which part to put in order."
+  ],
+  [
+   "set or vector, which one do I take?",
+   "Take a `set` when each value may be there only once, or when you often ask \"is it inside?\". Take a `vector` when the order of adding matters or values may repeat."
+  ],
+  [
+   "In which order does sort put pairs?",
+   "It compares `.first`. Only when these are equal does it compare `.second`."
+  ],
+  [
+   "Why does my map print in another order than I added?",
+   "A `map` always keeps its keys sorted: numbers from small to big, texts in ABC order."
+  ]
+ ],
+ "notes": {
+  "cpp": [
+   "Each box needs its own line at the top: `#include <vector>`, `<set>`, `<map>`. `sort` needs `#include <algorithm>`.",
+   "A `pair` holds two values: `.first` and `.second`. Walking through a `map` gives you pairs, sorted by the key.",
+   "`box.count(x)` tells you if `x` is in a set or is a key in a map: 1 means yes, 0 means no.",
+   "`sort(v.rbegin(), v.rend())` sorts from big to small.",
+   "`pop_back()` takes the last value out of a vector, `erase(x)` takes `x` out of a set or a map, `empty()` asks if nothing is inside."
+  ]
+ },
+ "code": {
+  "cpp": "#include <algorithm>\n#include <iostream>\n#include <map>\n#include <set>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> marks = {70, 45};\n    marks.push_back(60);\n    sort(marks.begin(), marks.end());\n    for (int mark : marks) {\n        cout << mark << endl;\n    }\n\n    set<int> rolls;\n    rolls.insert(4);\n    rolls.insert(4);\n    cout << rolls.size() << endl;\n\n    map<string, int> price;\n    price[\"tea\"] = 10;\n    price[\"samosa\"] = 15;\n    for (pair<string, int> row : price) {\n        cout << row.first << \" \" << row.second << endl;\n    }\n    return 0;\n}"
+ },
+ "prints": "45\n60\n70\n1\nsamosa 15\ntea 10",
+ "demo": [
+  {
+   "say": "A vector with three sold fruits.",
+   "cpp": "vector<string> sold = {\"mango\", \"kela\", \"mango\"};"
+  },
+  {
+   "say": "One more fruit is sold. It goes to the end.",
+   "cpp": "sold.push_back(\"apple\");"
+  },
+  {
+   "say": "Sort puts the fruits in ABC order.",
+   "cpp": "sort(sold.begin(), sold.end());"
+  },
+  {
+   "say": "An empty map. It will hold a number for each fruit.",
+   "cpp": "map<string, int> times;"
+  },
+  {
+   "say": "Take the next fruit from the vector.",
+   "cpp": "for (string fruit : sold) {"
+  },
+  {
+   "say": "Add 1 to the number of this fruit. A new fruit starts at 0.",
+   "cpp": "    times[fruit]++;\n}"
+  },
+  {
+   "say": "A set made from the same fruits keeps each fruit once.",
+   "cpp": "set<string> kinds(sold.begin(), sold.end());"
+  },
+  {
+   "say": "Print how many different fruits there are.",
+   "cpp": "cout << kinds.size() << endl;"
+  }
+ ],
+ "view": {
+  "draw": [
+   "sold",
+   "times",
+   "kinds"
+  ],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "sold": [
+      "mango",
+      "kela",
+      "mango"
+     ]
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "sold": [
+      "mango",
+      "kela",
+      "mango",
+      "apple"
+     ]
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "sold": [
+      "apple",
+      "kela",
+      "mango",
+      "mango"
+     ]
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "sold": [
+      "apple",
+      "kela",
+      "mango",
+      "mango"
+     ],
+     "times": {
+      "$d": []
+     }
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "sold": [
+      "apple",
+      "kela",
+      "mango",
+      "mango"
+     ],
+     "times": {
+      "$d": []
+     },
+     "fruit": "apple"
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "sold": [
+      "apple",
+      "kela",
+      "mango",
+      "mango"
+     ],
+     "times": {
+      "$d": [
+       [
+        "apple",
+        1
+       ]
+      ]
+     },
+     "fruit": "apple"
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "sold": [
+      "apple",
+      "kela",
+      "mango",
+      "mango"
+     ],
+     "times": {
+      "$d": [
+       [
+        "apple",
+        1
+       ]
+      ]
+     },
+     "fruit": "kela"
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "sold": [
+      "apple",
+      "kela",
+      "mango",
+      "mango"
+     ],
+     "times": {
+      "$d": [
+       [
+        "apple",
+        1
+       ],
+       [
+        "kela",
+        1
+       ]
+      ]
+     },
+     "fruit": "kela"
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "sold": [
+      "apple",
+      "kela",
+      "mango",
+      "mango"
+     ],
+     "times": {
+      "$d": [
+       [
+        "apple",
+        1
+       ],
+       [
+        "kela",
+        1
+       ]
+      ]
+     },
+     "fruit": "mango"
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "sold": [
+      "apple",
+      "kela",
+      "mango",
+      "mango"
+     ],
+     "times": {
+      "$d": [
+       [
+        "apple",
+        1
+       ],
+       [
+        "kela",
+        1
+       ],
+       [
+        "mango",
+        1
+       ]
+      ]
+     },
+     "fruit": "mango"
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "sold": [
+      "apple",
+      "kela",
+      "mango",
+      "mango"
+     ],
+     "times": {
+      "$d": [
+       [
+        "apple",
+        1
+       ],
+       [
+        "kela",
+        1
+       ],
+       [
+        "mango",
+        1
+       ]
+      ]
+     },
+     "fruit": "mango"
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "sold": [
+      "apple",
+      "kela",
+      "mango",
+      "mango"
+     ],
+     "times": {
+      "$d": [
+       [
+        "apple",
+        1
+       ],
+       [
+        "kela",
+        1
+       ],
+       [
+        "mango",
+        2
+       ]
+      ]
+     },
+     "fruit": "mango"
+    },
+    [],
+    0
+   ],
+   [
+    6,
+    {
+     "sold": [
+      "apple",
+      "kela",
+      "mango",
+      "mango"
+     ],
+     "times": {
+      "$d": [
+       [
+        "apple",
+        1
+       ],
+       [
+        "kela",
+        1
+       ],
+       [
+        "mango",
+        2
+       ]
+      ]
+     },
+     "fruit": "mango"
+    },
+    [],
+    0
+   ],
+   [
+    7,
+    {
+     "sold": [
+      "apple",
+      "kela",
+      "mango",
+      "mango"
+     ],
+     "times": {
+      "$d": [
+       [
+        "apple",
+        1
+       ],
+       [
+        "kela",
+        1
+       ],
+       [
+        "mango",
+        2
+       ]
+      ]
+     },
+     "fruit": "mango",
+     "kinds": {
+      "$s": [
+       "apple",
+       "kela",
+       "mango"
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    -1,
+    {
+     "sold": [
+      "apple",
+      "kela",
+      "mango",
+      "mango"
+     ],
+     "times": {
+      "$d": [
+       [
+        "apple",
+        1
+       ],
+       [
+        "kela",
+        1
+       ],
+       [
+        "mango",
+        2
+       ]
+      ]
+     },
+     "fruit": "mango",
+     "kinds": {
+      "$s": [
+       "apple",
+       "kela",
+       "mango"
+      ]
+     }
+    },
+    [],
+    2
+   ]
+  ],
+  "printed": "3\n"
+ },
+ "problems": [
+  {
+   "slug": "keep-passing-marks",
+   "level": "easy",
+   "name": "Keep the passing marks",
+   "teaches": "push_back lets a vector grow.",
+   "story": "You get the exam marks of `n` students. A student passes with 33 marks or more. Put all passing marks into a new vector. Print how many there are. Then print each passing mark on its own line, in the same order as before.",
+   "because": "60, 33 and 75 are 33 or more, so 3 marks stay. 20 is too low.",
+   "think": "You don't know yet how many students pass. Which box can grow?",
+   "hints": [
+    "Start with an empty vector: `vector<int> passed;`",
+    "Walk through `marks` and ask if the mark is high enough.",
+    "If yes: `passed.push_back(mark);`. After the loop, `passed.size()` is the count."
+   ],
+   "plan": [
+    "Make an empty vector for the passing marks.",
+    "Walk through all marks and add the good ones.",
+    "Print the size, then every mark in the new vector."
+   ],
+   "why": "The new vector starts empty and grows by one for each passing mark. So its size is exactly the number of passing marks.",
+   "tests": [
+    [
+     "4\n60 20 33 75",
+     "3\n60\n33\n75"
+    ],
+    [
+     "3\n10 32 5",
+     "0"
+    ],
+    [
+     "1\n33",
+     "1\n33"
+    ],
+    [
+     "5\n100 0 45 12 90",
+     "3\n100\n45\n90"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> marks(n);\n    for (int i = 0; i < n; i++) {\n        cin >> marks[i];\n    }\n    vector<int> passed;\n    for (int mark : marks) {\n        if (mark >= 33) {\n            passed.push_back(mark);\n        }\n    }\n    cout << passed.size() << endl;\n    for (int mark : passed) {\n        cout << mark << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> marks(n);\n    for (int i = 0; i < n; i++) {\n        cin >> marks[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The mark 33 is missing. 33 is a pass too, so the question must be `>=` and not `>`.",
+     [
+      "2\n60\n75",
+      "0",
+      "0",
+      "3\n100\n45\n90"
+     ]
+    ],
+    [
+     "The first number counts all students. Ask the new vector for its size, not the old one.",
+     [
+      "4\n60\n33\n75",
+      "3",
+      "1\n33",
+      "5\n100\n45\n90"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "cheapest-first",
+   "level": "easy",
+   "name": "Cheapest first",
+   "teaches": "sort puts a whole vector in order with one line.",
+   "story": "A shop has `n` items. You get their prices in rupees. Print the prices from the cheapest to the most expensive, one price per line.",
+   "because": "10 is the cheapest, then come 20, 50 and 90.",
+   "think": "Which line tells C++ to put the whole vector in order?",
+   "hints": [
+    "You don't need to compare prices yourself. C++ has `sort`.",
+    "`sort` wants to know where to start and where to stop: `begin()` and `end()`.",
+    "`sort(prices.begin(), prices.end());` and then a loop that prints each price."
+   ],
+   "plan": [
+    "Sort the vector.",
+    "Print each price on its own line."
+   ],
+   "why": "`sort` changes the vector itself. After this line, the smallest price is at place 0 and the biggest at the end.",
+   "tests": [
+    [
+     "4\n50 20 90 10",
+     "10\n20\n50\n90"
+    ],
+    [
+     "1\n35",
+     "35"
+    ],
+    [
+     "3\n5 5 2",
+     "2\n5\n5"
+    ],
+    [
+     "4\n9 8 7 6",
+     "6\n7\n8\n9"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> prices(n);\n    for (int i = 0; i < n; i++) {\n        cin >> prices[i];\n    }\n    sort(prices.begin(), prices.end());\n    for (int price : prices) {\n        cout << price << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> prices(n);\n    for (int i = 0; i < n; i++) {\n        cin >> prices[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The prices still have their old order. Sort the vector before you print it.",
+     [
+      "50\n20\n90\n10",
+      "35",
+      "5\n5\n2",
+      "9\n8\n7\n6"
+     ]
+    ],
+    [
+     "The last price was not sorted. `end()` already means behind the last value, so don't take 1 away.",
+     [
+      "20\n50\n90\n10",
+      "35",
+      "5\n5\n2",
+      "7\n8\n9\n6"
+     ]
+    ],
+    [
+     "The most expensive one comes first. `rbegin` and `rend` sort from big to small. Here you need `begin` and `end`.",
+     [
+      "90\n50\n20\n10",
+      "35",
+      "5\n5\n2",
+      "9\n8\n7\n6"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "longest-name",
+   "level": "easy",
+   "name": "The longest name",
+   "teaches": "A range for walks through a vector of texts.",
+   "story": "A teacher prints name cards and wants to know which name needs the widest card. You get `n` names, each is one word. Print the longest name. If several names are equally long, print the one that comes first.",
+   "because": "Meenakshi has 9 letters. No other name has so many.",
+   "think": "While you walk through the names, what must you remember?",
+   "hints": [
+    "Keep the longest name so far in a variable. At the start it is an empty text.",
+    "`for (string name : names)` gives you one name after the other.",
+    "If `name.size() > longest.size()`, this name is the new longest one."
+   ],
+   "plan": [
+    "Start with an empty text.",
+    "Walk through the names.",
+    "When a name is longer than the one you remember, remember it.",
+    "Print the name."
+   ],
+   "why": "After each round, `longest` is the longest name seen up to now. After the last round, that is true for all names.",
+   "tests": [
+    [
+     "4\nRavi Meenakshi Om Sunita",
+     "Meenakshi"
+    ],
+    [
+     "3\nAsha Ravi Om",
+     "Asha"
+    ],
+    [
+     "1\nJo",
+     "Jo"
+    ],
+    [
+     "3\nOm Tara Priya",
+     "Priya"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> names(n);\n    for (int i = 0; i < n; i++) {\n        cin >> names[i];\n    }\n    string longest = \"\";\n    for (string name : names) {\n        if (name.size() > longest.size()) {\n            longest = name;\n        }\n    }\n    cout << longest << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> names(n);\n    for (int i = 0; i < n; i++) {\n        cin >> names[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "When two names are equally long, you take the later one. Only a name that is really longer may take the place.",
+     [
+      "Meenakshi",
+      "Ravi",
+      "Jo",
+      "Priya"
+     ]
+    ],
+    [
+     "You print how many letters the name has. Print the name itself.",
+     [
+      "9",
+      "4",
+      "2",
+      "5"
+     ]
+    ],
+    [
+     "You always print the first name. Print the variable in which you remember the longest one.",
+     [
+      "Ravi",
+      "Asha",
+      "Jo",
+      "Om"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "different-visitors",
+   "level": "easy",
+   "name": "How many different visitors?",
+   "teaches": "A set keeps every value only once.",
+   "story": "A library writes down a name for each visit. Some people come again and again. You get the names of `n` visits. Print how many different people came. `asha` and `Asha` count as two different names.",
+   "because": "Asha, Ravi and Om came. Asha and Ravi came twice, but each of them is one person.",
+   "think": "Which box throws away a name that is already inside?",
+   "hints": [
+    "Make an empty set: `set<string> people;`",
+    "Put every name in with `insert`. The set ignores a name it already has.",
+    "After the loop, print `people.size()`."
+   ],
+   "plan": [
+    "Make an empty set of texts.",
+    "Insert the name of each visit.",
+    "Print the size of the set."
+   ],
+   "why": "Adding the same name a second time changes nothing in a set. So its size is the number of different names.",
+   "tests": [
+    [
+     "5\nAsha Ravi Asha Om Ravi",
+     "3"
+    ],
+    [
+     "1\nOm",
+     "1"
+    ],
+    [
+     "4\nRavi Ravi Ravi Ravi",
+     "1"
+    ],
+    [
+     "3\nasha Asha Om",
+     "3"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <set>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> visits(n);\n    for (int i = 0; i < n; i++) {\n        cin >> visits[i];\n    }\n    set<string> people;\n    for (string name : visits) {\n        people.insert(name);\n    }\n    cout << people.size() << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <set>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> visits(n);\n    for (int i = 0; i < n; i++) {\n        cin >> visits[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You print the number of all visits. Ask the set for its size, because only the set removes repeated names.",
+     [
+      "5",
+      "1",
+      "4",
+      "3"
+     ]
+    ],
+    [
+     "You print how many visits were repeats. The question asks for the different people, and that is the size of the set.",
+     [
+      "2",
+      "0",
+      "3",
+      "0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "phone-contacts",
+   "level": "easy",
+   "name": "Find a contact",
+   "teaches": "Ask a map if a key is there before you use it.",
+   "story": "Your phone has `n` contacts, each with a name and a number. They are already in the map `contacts`. Then you get one more name, `wanted`. Print the number of this person. If the name is not in the contacts, print `not found`.",
+   "because": "Ravi is in the contacts, and the number 98222 stands next to this name.",
+   "think": "What should happen first: taking the number, or asking if the name is there?",
+   "hints": [
+    "A map can answer the question \"do you have this key?\".",
+    "`contacts.count(wanted)` is 1 when the name is there and 0 when it is not.",
+    "If the count is 0, print `not found`. Else print `contacts[wanted]`."
+   ],
+   "plan": [
+    "Ask the map if it has the wanted name.",
+    "If not, print `not found`.",
+    "If yes, print the number that belongs to the name."
+   ],
+   "why": "`count` only looks and changes nothing. So you use the square brackets only when you know that the name is there.",
+   "tests": [
+    [
+     "3\nAsha 98111\nRavi 98222\nOm 98333\nRavi",
+     "98222"
+    ],
+    [
+     "2\nAsha 98111\nRavi 98222\nTina",
+     "not found"
+    ],
+    [
+     "1\nOm 70001\nOm",
+     "70001"
+    ],
+    [
+     "1\nOm 70001\nom",
+     "not found"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    map<string, string> contacts;\n    for (int i = 0; i < n; i++) {\n        string name, number;\n        cin >> name >> number;\n        contacts[name] = number;\n    }\n    string wanted;\n    cin >> wanted;\n    if (contacts.count(wanted) == 0) {\n        cout << \"not found\" << endl;\n    } else {\n        cout << contacts[wanted] << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    map<string, string> contacts;\n    for (int i = 0; i < n; i++) {\n        string name, number;\n        cin >> name >> number;\n        contacts[name] = number;\n    }\n    string wanted;\n    cin >> wanted;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "For a missing name you print an empty line. Square brackets give an empty value for a new key, so ask with `count` first.",
+     [
+      "98222",
+      "",
+      "70001",
+      ""
+     ]
+    ],
+    [
+     "Your two answers are in the wrong places. `count` is 1 when the name is there.",
+     [
+      "not found",
+      "",
+      "not found",
+      ""
+     ]
+    ],
+    [
+     "You print the name again. The number is the value behind the name: `contacts[wanted]`.",
+     [
+      "Ravi",
+      "not found",
+      "Om",
+      "not found"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "sales-by-item",
+   "level": "medium",
+   "name": "Sales of the day",
+   "teaches": "A map adds up values for each key and prints them in order.",
+   "story": "A small shop writes one line for each sale: the item and how many pieces were sold. The same item can come many times. For each item, print its name and the total number of pieces, with a space between them. Print the items in ABC order.",
+   "because": "Milk was sold twice: 2 + 3 = 5 pieces. Bread comes before milk, and milk before tea.",
+   "think": "What should be the key of the map, and what should be the value?",
+   "hints": [
+    "The item is the key, the total is the value: `map<string, int> totals;`",
+    "A new key starts at 0, so you can add at once: `totals[items[i]] += pieces[i];`",
+    "Walk through the map with `for (pair<string, int> row : totals)`. Print `row.first` and `row.second`."
+   ],
+   "plan": [
+    "Make an empty map from text to number.",
+    "For each sale, add the pieces to the total of this item.",
+    "Walk through the map and print each item with its total."
+   ],
+   "why": "All sales of one item use the same key, so they meet in the same total. A map is always sorted by its keys, so ABC order needs no extra work.",
+   "tests": [
+    [
+     "4\nmilk 2\nbread 1\nmilk 3\ntea 5",
+     "bread 1\nmilk 5\ntea 5"
+    ],
+    [
+     "1\nsalt 7",
+     "salt 7"
+    ],
+    [
+     "3\nrice 1\nrice 1\nrice 1",
+     "rice 3"
+    ],
+    [
+     "3\ntea 4\nsugar 2\ntea 6",
+     "sugar 2\ntea 10"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> items(n);\n    vector<int> pieces(n);\n    for (int i = 0; i < n; i++) {\n        cin >> items[i] >> pieces[i];\n    }\n    map<string, int> totals;\n    for (int i = 0; i < n; i++) {\n        totals[items[i]] += pieces[i];\n    }\n    for (pair<string, int> row : totals) {\n        cout << row.first << \" \" << row.second << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> items(n);\n    vector<int> pieces(n);\n    for (int i = 0; i < n; i++) {\n        cin >> items[i] >> pieces[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Only the last sale of each item is left. `=` throws the old total away, `+=` adds to it.",
+     [
+      "bread 1\nmilk 3\ntea 5",
+      "salt 7",
+      "rice 1",
+      "sugar 2\ntea 6"
+     ]
+    ],
+    [
+     "You count the lines, not the pieces. Add the number of pieces of each sale.",
+     [
+      "bread 1\nmilk 2\ntea 1",
+      "salt 1",
+      "rice 3",
+      "sugar 1\ntea 2"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "who-is-absent",
+   "level": "medium",
+   "name": "Who is absent?",
+   "teaches": "Ask a set again and again if a value is inside.",
+   "story": "A class has `total` students with the roll numbers 1, 2, 3 and so on up to `total`. Then you get `n` roll numbers of students who said \"present\". Some of them shouted twice. Print the roll number of each absent student, one per line, from small to big. If nobody is absent, print `all here`.",
+   "because": "There are 5 students. Only 2 and 5 said present, so 1, 3 and 4 are absent.",
+   "think": "The list tells you who is there. Which numbers must you walk through to find who is not there?",
+   "hints": [
+    "Put the present roll numbers into a set.",
+    "Walk from 1 to `total` and ask the set about each number.",
+    "`present.count(roll) == 0` means absent. A variable of type `bool` remembers if you printed anybody."
+   ],
+   "plan": [
+    "Make a set from the present roll numbers.",
+    "For each roll number from 1 to `total`, ask if it is in the set.",
+    "If it is not, print it and remember that somebody is absent.",
+    "If nobody is absent, print `all here`."
+   ],
+   "why": "You ask about every student of the class exactly once. The set answers fast, and numbers that were shouted twice are inside only once.",
+   "tests": [
+    [
+     "5\n3\n2 5 2",
+     "1\n3\n4"
+    ],
+    [
+     "3\n3\n3 1 2",
+     "all here"
+    ],
+    [
+     "4\n2\n1 2",
+     "3\n4"
+    ],
+    [
+     "3\n1\n1",
+     "2\n3"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <set>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int total, n;\n    cin >> total >> n;\n    vector<int> shouted(n);\n    for (int i = 0; i < n; i++) {\n        cin >> shouted[i];\n    }\n    set<int> present(shouted.begin(), shouted.end());\n    bool allHere = true;\n    for (int roll = 1; roll <= total; roll++) {\n        if (present.count(roll) == 0) {\n            cout << roll << endl;\n            allHere = false;\n        }\n    }\n    if (allHere) {\n        cout << \"all here\" << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <set>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int total, n;\n    cin >> total >> n;\n    vector<int> shouted(n);\n    for (int i = 0; i < n; i++) {\n        cin >> shouted[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The last student is never checked. The numbers go up to `total`, and `total` itself belongs to them.",
+     [
+      "1\n3\n4",
+      "all here",
+      "3",
+      "2"
+     ]
+    ],
+    [
+     "You print a student 0, but the roll numbers start at 1.",
+     [
+      "0\n1\n3\n4",
+      "0",
+      "0\n3\n4",
+      "0\n2\n3"
+     ]
+    ],
+    [
+     "You print the students who are there. Absent means that the set does not have the number.",
+     [
+      "2\n5",
+      "1\n2\n3",
+      "1\n2",
+      "1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "race-result",
+   "level": "medium",
+   "name": "The result of the race",
+   "teaches": "A pair keeps two values together while you sort.",
+   "story": "`n` runners finished a race. For each runner you get the name and the time in seconds. Print the result list, the fastest runner first. Each line has the name, a space and the time. Runners with the same time are printed in ABC order.",
+   "because": "Asha needed 58 seconds and wins. Om and Ravi both needed 64, and Om comes first in ABC order.",
+   "think": "`sort` compares the first part of a pair before the second part. Which part must be the time?",
+   "hints": [
+    "If you sort only the times, the names get lost. Keep both in one `pair`.",
+    "Use `vector<pair<int, string>> results;` with the time first and the name second.",
+    "`results.push_back({times[i], names[i]});`, then sort, then print `.second` before `.first`."
+   ],
+   "plan": [
+    "Make a vector of pairs: time and name.",
+    "Add one pair for each runner.",
+    "Sort the vector.",
+    "Print the name and the time of each pair."
+   ],
+   "why": "Pairs are compared by their first part, here the time. When the times are equal, the second part decides, and that gives ABC order.",
+   "tests": [
+    [
+     "3\nRavi 64\nAsha 58\nOm 64",
+     "Asha 58\nOm 64\nRavi 64"
+    ],
+    [
+     "1\nTina 70",
+     "Tina 70"
+    ],
+    [
+     "3\nZoya 51\nAmit 99\nNeha 60",
+     "Zoya 51\nNeha 60\nAmit 99"
+    ],
+    [
+     "2\nSonu 50\nMonu 50",
+     "Monu 50\nSonu 50"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> names(n);\n    vector<int> times(n);\n    for (int i = 0; i < n; i++) {\n        cin >> names[i] >> times[i];\n    }\n    vector<pair<int, string>> results;\n    for (int i = 0; i < n; i++) {\n        results.push_back({times[i], names[i]});\n    }\n    sort(results.begin(), results.end());\n    for (pair<int, string> result : results) {\n        cout << result.second << \" \" << result.first << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> names(n);\n    vector<int> times(n);\n    for (int i = 0; i < n; i++) {\n        cin >> names[i] >> times[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The runners still have the order of the input. Sort the vector of pairs before you print.",
+     [
+      "Ravi 64\nAsha 58\nOm 64",
+      "Tina 70",
+      "Zoya 51\nAmit 99\nNeha 60",
+      "Sonu 50\nMonu 50"
+     ]
+    ],
+    [
+     "The slowest runner comes first. In a race a small time is good, so sort from small to big.",
+     [
+      "Ravi 64\nOm 64\nAsha 58",
+      "Tina 70",
+      "Amit 99\nNeha 60\nZoya 51",
+      "Sonu 50\nMonu 50"
+     ]
+    ],
+    [
+     "The time stands before the name. The time is the first part for sorting, but the name must be printed first.",
+     [
+      "58 Asha\n64 Om\n64 Ravi",
+      "70 Tina",
+      "51 Zoya\n60 Neha\n99 Amit",
+      "50 Monu\n50 Sonu"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "best-tests-count",
+   "level": "medium",
+   "name": "Only the best tests count",
+   "teaches": "Sort from big to small, then use only the first values.",
+   "story": "A student writes `n` class tests. The teacher is kind: only the best `k` tests count. You get the marks of all tests and then `k`. `k` is at least 1 and never bigger than `n`. Print the sum of the best `k` marks.",
+   "because": "The best 3 marks are 90, 80 and 70. Together they make 240.",
+   "think": "In which order would the best marks stand at the first `k` places?",
+   "hints": [
+    "Put the marks in order, the biggest first.",
+    "`sort(marks.rbegin(), marks.rend());` sorts from big to small.",
+    "Then add `marks[0]` up to `marks[k - 1]` in a loop."
+   ],
+   "plan": [
+    "Sort the marks from big to small.",
+    "Add the first `k` marks.",
+    "Print the sum."
+   ],
+   "why": "After sorting, no mark behind place `k - 1` is bigger than one before it. So the first `k` marks are the best ones.",
+   "tests": [
+    [
+     "5\n40 90 70 20 80\n3",
+     "240"
+    ],
+    [
+     "3\n10 10 10\n2",
+     "20"
+    ],
+    [
+     "1\n55\n1",
+     "55"
+    ],
+    [
+     "4\n5 0 9 7\n4",
+     "21"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n, k;\n    cin >> n;\n    vector<int> marks(n);\n    for (int i = 0; i < n; i++) {\n        cin >> marks[i];\n    }\n    cin >> k;\n    sort(marks.rbegin(), marks.rend());\n    int sum = 0;\n    for (int i = 0; i < k; i++) {\n        sum += marks[i];\n    }\n    cout << sum << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n, k;\n    cin >> n;\n    vector<int> marks(n);\n    for (int i = 0; i < n; i++) {\n        cin >> marks[i];\n    }\n    cin >> k;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You added the lowest marks. Sort from big to small, so the best ones stand in front.",
+     [
+      "130",
+      "20",
+      "55",
+      "21"
+     ]
+    ],
+    [
+     "You added the first tests, not the best ones. The marks must be sorted before you add.",
+     [
+      "200",
+      "20",
+      "55",
+      "21"
+     ]
+    ],
+    [
+     "You print only one mark. `+=` adds to the sum, `=` throws the old sum away.",
+     [
+      "70",
+      "10",
+      "55",
+      "0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "undo-typing",
+   "level": "medium",
+   "name": "Undo the last word",
+   "teaches": "pop_back takes the last value away again.",
+   "story": "You write a message word by word. The special word `undo` takes the last word of the message away. If the message is empty, `undo` does nothing. You get `n` words in `words`. Put the final message into the vector `message`. The given part prints it, or prints `empty`.",
+   "because": "The message is `I like tea`. Then `undo` removes `tea`, and `milk` is added.",
+   "think": "The word to remove is always the newest one. At which end of the vector is it?",
+   "hints": [
+    "A normal word goes to the end with `push_back`.",
+    "`message.pop_back()` removes the last word.",
+    "For `undo`, first ask `!message.empty()`. You may remove a word only if there is one."
+   ],
+   "plan": [
+    "Walk through all words.",
+    "If the word is not `undo`, add it to the end.",
+    "If it is `undo` and the message is not empty, remove the last word."
+   ],
+   "why": "New words go to the end and `undo` takes from the same end. So it always removes the newest word that is still there.",
+   "tests": [
+    [
+     "5\nI like tea undo milk",
+     "I like milk"
+    ],
+    [
+     "3\nundo hello undo",
+     "empty"
+    ],
+    [
+     "4\none two three undo",
+     "one two"
+    ],
+    [
+     "5\ngood night undo undo bye",
+     "bye"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> words(n);\n    for (int i = 0; i < n; i++) {\n        cin >> words[i];\n    }\n    vector<string> message;\n    for (string word : words) {\n        if (word != \"undo\") {\n            message.push_back(word);\n        } else if (!message.empty()) {\n            message.pop_back();\n        }\n    }\n    if (message.empty()) {\n        cout << \"empty\";\n    }\n    string space = \"\";\n    for (string word : message) {\n        cout << space << word;\n        space = \" \";\n    }\n    cout << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> words(n);\n    for (int i = 0; i < n; i++) {\n        cin >> words[i];\n    }\n    vector<string> message;\n    // Write your code here\n\n    if (message.empty()) {\n        cout << \"empty\";\n    }\n    string space = \"\";\n    for (string word : message) {\n        cout << space << word;\n        space = \" \";\n    }\n    cout << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "One `undo` removes the whole message. `clear` empties the vector, `pop_back` takes only the last word.",
+     [
+      "milk",
+      "empty",
+      "empty",
+      "bye"
+     ]
+    ],
+    [
+     "You remove the oldest word. `undo` must take the newest one, and that is at the end.",
+     [
+      "like tea milk",
+      "empty",
+      "two three",
+      "bye"
+     ]
+    ],
+    [
+     "Nothing is removed. When the word is `undo`, take the last word out with `pop_back()`.",
+     [
+      "I like tea milk",
+      "hello",
+      "one two three",
+      "good night bye"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "class-lists",
+   "level": "hard",
+   "name": "One list for each class",
+   "teaches": "The value in a map can be a whole vector.",
+   "story": "A school has `n` new students. For each one you get the name and the class, a number such as 7. Print one line for each class, the lowest class first: the class, a colon, and then the names of its students in ABC order, each with one space before it. Example: `7: Meena Ravi`.",
+   "because": "Asha and Om go to class 6. Meena and Ravi go to class 7, and M comes before R.",
+   "think": "For one class you need many names. What can the value of the map be?",
+   "hints": [
+    "Use `map<int, vector<string>> groups;`. Each class has its own vector of names.",
+    "`groups[classes[i]].push_back(names[i]);` adds a name to the right class.",
+    "Walk through the map. Copy `group.second` into a vector, sort it, and print all its names in one line."
+   ],
+   "plan": [
+    "Make a map from the class to a vector of names.",
+    "Add each name to the vector of its class.",
+    "Walk through the map, class by class.",
+    "Sort the names and print them in one line."
+   ],
+   "why": "The class number leads to the right vector, and the map creates an empty vector for a new class. The map sorts the classes, and you sort the names.",
+   "tests": [
+    [
+     "4\nRavi 7\nAsha 6\nMeena 7\nOm 6",
+     "6: Asha Om\n7: Meena Ravi"
+    ],
+    [
+     "1\nTina 10",
+     "10: Tina"
+    ],
+    [
+     "3\nZoya 5\nKiran 5\nAmit 5",
+     "5: Amit Kiran Zoya"
+    ],
+    [
+     "3\nSonu 9\nRia 8\nAbdul 10",
+     "8: Ria\n9: Sonu\n10: Abdul"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <map>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> names(n);\n    vector<int> classes(n);\n    for (int i = 0; i < n; i++) {\n        cin >> names[i] >> classes[i];\n    }\n    map<int, vector<string>> groups;\n    for (int i = 0; i < n; i++) {\n        groups[classes[i]].push_back(names[i]);\n    }\n    for (pair<int, vector<string>> group : groups) {\n        vector<string> members = group.second;\n        sort(members.begin(), members.end());\n        cout << group.first << \":\";\n        for (string member : members) {\n            cout << \" \" << member;\n        }\n        cout << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <map>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> names(n);\n    vector<int> classes(n);\n    for (int i = 0; i < n; i++) {\n        cin >> names[i] >> classes[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The names are in the order of the input. The map sorts only the classes, so you must sort the names yourself.",
+     [
+      "6: Asha Om\n7: Ravi Meena",
+      "10: Tina",
+      "5: Zoya Kiran Amit",
+      "8: Ria\n9: Sonu\n10: Abdul"
+     ]
+    ],
+    [
+     "Each class has only its last student. `=` replaces the whole vector, `push_back` adds one name.",
+     [
+      "6: Om\n7: Meena",
+      "10: Tina",
+      "5: Amit",
+      "8: Ria\n9: Sonu\n10: Abdul"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "popular-snacks",
+   "level": "hard",
+   "name": "The most popular snacks",
+   "teaches": "Count with a map, then sort by the count with pairs.",
+   "story": "A canteen writes down each snack that was ordered, one word per order. Print each snack with the number of its orders, separated by a space. The snack with the most orders comes first. Snacks with equally many orders are printed in ABC order.",
+   "because": "Samosa was ordered 3 times, vada 2 times and idli once.",
+   "think": "`sort` goes from small to big in both parts of a pair. How can a big count become a small number?",
+   "hints": [
+    "First count all snacks in a `map<string, int>`. A map can't be sorted by its values, so copy it into a vector of pairs.",
+    "Put the count first and the name second. With a minus before the count, 3 becomes -3, and -3 comes before -1.",
+    "`rows.push_back({-entry.second, entry.first});`, then sort. When you print, use `-row.first` to get the real count back."
+   ],
+   "plan": [
+    "Count each snack in a map.",
+    "Copy the map into a vector of pairs: minus count, then name.",
+    "Sort the vector.",
+    "Print the name and the count without the minus."
+   ],
+   "why": "The biggest count has the smallest minus number, so it comes first. Equal counts have equal first parts, and then the names decide in ABC order.",
+   "tests": [
+    [
+     "6\nvada samosa idli samosa vada samosa",
+     "samosa 3\nvada 2\nidli 1"
+    ],
+    [
+     "3\npoha idli dosa",
+     "dosa 1\nidli 1\npoha 1"
+    ],
+    [
+     "2\nchaat chaat",
+     "chaat 2"
+    ],
+    [
+     "5\nbhaji tikki tikki aloo bhaji",
+     "bhaji 2\ntikki 2\naloo 1"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <map>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> orders(n);\n    for (int i = 0; i < n; i++) {\n        cin >> orders[i];\n    }\n    map<string, int> counts;\n    for (string snack : orders) {\n        counts[snack]++;\n    }\n    vector<pair<int, string>> rows;\n    for (pair<string, int> entry : counts) {\n        rows.push_back({-entry.second, entry.first});\n    }\n    sort(rows.begin(), rows.end());\n    for (pair<int, string> row : rows) {\n        cout << row.second << \" \" << -row.first << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <map>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> orders(n);\n    for (int i = 0; i < n; i++) {\n        cin >> orders[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The snacks are in ABC order, as the map had them. Sort the vector of pairs, because there the count stands first.",
+     [
+      "idli 1\nsamosa 3\nvada 2",
+      "dosa 1\nidli 1\npoha 1",
+      "chaat 2",
+      "aloo 1\nbhaji 2\ntikki 2"
+     ]
+    ],
+    [
+     "Your counts have a minus sign. The minus was only a help for sorting, so take it away when you print.",
+     [
+      "samosa -3\nvada -2\nidli -1",
+      "dosa -1\nidli -1\npoha -1",
+      "chaat -2",
+      "bhaji -2\ntikki -2\naloo -1"
+     ]
+    ],
+    [
+     "The snack with the fewest orders comes first. With the minus numbers you already need the normal order, from small to big.",
+     [
+      "idli 1\nvada 2\nsamosa 3",
+      "poha 1\nidli 1\ndosa 1",
+      "chaat 2",
+      "aloo 1\ntikki 2\nbhaji 2"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "common-friends",
+   "level": "hard",
+   "name": "Friends you both know",
+   "teaches": "Two sets show what two lists have in common.",
+   "story": "You and your cousin compare your friends. You get your list of names, then the list of your cousin. A name can stand in one list more than once. Print each name that is in both lists, one per line, in ABC order and only once. If there is no such name, print `none`.",
+   "because": "Asha and Ravi are in both lists. Tina is only in the second one, Om and Neha only in the first one.",
+   "think": "For each friend of your cousin, which question do you ask about your own list?",
+   "hints": [
+    "Put your own friends into a set, so you can ask it fast.",
+    "Walk through the names of your cousin. If your set has the name, it is common.",
+    "Put the common names into a second set. It sorts them and removes repeated names."
+   ],
+   "plan": [
+    "Make a set from your own list.",
+    "Walk through the list of your cousin.",
+    "If a name is in your set, insert it into the set `common`.",
+    "Print `none` if `common` is empty, else print its names."
+   ],
+   "why": "A name goes into `common` only if it was in both lists. And because `common` is a set, it is sorted and has no name twice.",
+   "tests": [
+    [
+     "4\nRavi Asha Om Neha\n3\nRavi Tina Asha",
+     "Asha\nRavi"
+    ],
+    [
+     "2\nOm Raj\n2\nMona Tara",
+     "none"
+    ],
+    [
+     "2\nRiya Riya\n3\nRiya Om Riya",
+     "Riya"
+    ],
+    [
+     "3\nZoya Bina Amit\n4\nBina Zoya Kabir Bina",
+     "Bina\nZoya"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <set>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n, m;\n    cin >> n;\n    vector<string> mine(n);\n    for (int i = 0; i < n; i++) {\n        cin >> mine[i];\n    }\n    cin >> m;\n    vector<string> cousins(m);\n    for (int i = 0; i < m; i++) {\n        cin >> cousins[i];\n    }\n    set<string> known(mine.begin(), mine.end());\n    set<string> common;\n    for (string name : cousins) {\n        if (known.count(name) == 1) {\n            common.insert(name);\n        }\n    }\n    if (common.empty()) {\n        cout << \"none\" << endl;\n    }\n    for (string name : common) {\n        cout << name << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <set>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n, m;\n    cin >> n;\n    vector<string> mine(n);\n    for (int i = 0; i < n; i++) {\n        cin >> mine[i];\n    }\n    cin >> m;\n    vector<string> cousins(m);\n    for (int i = 0; i < m; i++) {\n        cin >> cousins[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You print friends that only your cousin has. Common means that your set has the name too.",
+     [
+      "Tina",
+      "Mona\nTara",
+      "Om",
+      "Kabir"
+     ]
+    ],
+    [
+     "You print all friends of your cousin. Ask for each name if it is in your own set.",
+     [
+      "Asha\nRavi\nTina",
+      "Mona\nTara",
+      "Om\nRiya",
+      "Bina\nKabir\nZoya"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "gift-card",
+   "level": "hard",
+   "name": "Spend the gift card",
+   "teaches": "A set remembers what you have already seen.",
+   "story": "You have a gift card and want to buy two items that cost exactly `amount` rupees together. You walk past the shelf from left to right and see `n` prices. Stop at the first item that fits together with an earlier item. Print the price of the earlier item, a space, and the price of this item. If no two items fit, print `no pair`.",
+   "because": "At the price 70 you need 30 more, and 30 was on the shelf before. There is only one item for 50, so 50 and 50 is not possible.",
+   "think": "You stand in front of an item for 70 and the card has 100. Which price do you hope you have already seen?",
+   "hints": [
+    "For each price, work out the missing part: `int need = amount - price;`",
+    "Keep all earlier prices in a set and ask if `need` is inside.",
+    "Ask first, then insert this price. When you find a pair, print it and `break`."
+   ],
+   "plan": [
+    "Start with an empty set of earlier prices.",
+    "For each price, work out what is missing.",
+    "If the missing price is in the set, print both and stop.",
+    "Else insert this price and go on.",
+    "If you never found a pair, print `no pair`."
+   ],
+   "why": "The set holds only items that stand before the current one. So each item asks about all earlier items at once and can never be paired with itself.",
+   "tests": [
+    [
+     "4\n50 30 70 20\n100",
+     "30 70"
+    ],
+    [
+     "5\n40 60 10 90 50\n100",
+     "40 60"
+    ],
+    [
+     "3\n10 20 30\n100",
+     "no pair"
+    ],
+    [
+     "3\n25 10 25\n50",
+     "25 25"
+    ],
+    [
+     "4\n80 15 5 20\n100",
+     "80 20"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <set>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n, amount;\n    cin >> n;\n    vector<int> prices(n);\n    for (int i = 0; i < n; i++) {\n        cin >> prices[i];\n    }\n    cin >> amount;\n    set<int> earlier;\n    bool found = false;\n    for (int price : prices) {\n        int need = amount - price;\n        if (earlier.count(need) == 1) {\n            cout << need << \" \" << price << endl;\n            found = true;\n            break;\n        }\n        earlier.insert(price);\n    }\n    if (!found) {\n        cout << \"no pair\" << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <set>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n, amount;\n    cin >> n;\n    vector<int> prices(n);\n    for (int i = 0; i < n; i++) {\n        cin >> prices[i];\n    }\n    cin >> amount;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You put all prices into the set at the start. Then an item can be paired with itself or with a later item. Add each price only after you have checked it.",
+     [
+      "50 50",
+      "60 40",
+      "no pair",
+      "25 25",
+      "20 80"
+     ]
+    ],
+    [
+     "The two prices stand in the wrong order. The earlier item has the price `need`, so it comes first.",
+     [
+      "70 30",
+      "60 40",
+      "no pair",
+      "25 25",
+      "20 80"
+     ]
+    ],
+    [
+     "You print more than one pair. After the first pair, leave the loop with `break`.",
+     [
+      "30 70",
+      "40 60\n10 90",
+      "no pair",
+      "25 25",
+      "80 20"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "token-counter",
+   "level": "hard",
+   "name": "The token counter",
+   "teaches": "The first value of a set is always the smallest one.",
+   "story": "People at a bank counter wait with token numbers. You get `n` commands. `add 12`: the person with token 12 starts to wait. `leave 12`: this person goes home, if he is waiting. `call`: the smallest waiting token is called. Print it, and this person does not wait any more. If nobody waits, print `nobody`. The commands are in `commands`, their token numbers in `tokens`. There is at least one `call`.",
+   "because": "12 and 7 wait. 7 is smaller, so it is called first. Then 12 goes home, and nobody is left.",
+   "think": "A set is always sorted. Where is the smallest token?",
+   "hints": [
+    "Keep the waiting tokens in a `set<int>`. Use `insert` for `add` and `erase` for `leave`.",
+    "`waiting.begin()` marks the first place of the set. A star in front gives you the value there: `*waiting.begin()`.",
+    "For `call`, ask `waiting.empty()` first. If somebody waits: `int token = *waiting.begin();`, print it, then `waiting.erase(token);`"
+   ],
+   "plan": [
+    "Start with an empty set.",
+    "For `add`, insert the token. For `leave`, erase it.",
+    "For `call` with an empty set, print `nobody`.",
+    "Else take the first token of the set, print it and erase it."
+   ],
+   "why": "The set keeps the tokens sorted after every command. So the next person is always at the front, and you never have to search.",
+   "tests": [
+    [
+     "5\nadd 12\nadd 7\ncall\nleave 12\ncall",
+     "7\nnobody"
+    ],
+    [
+     "1\ncall",
+     "nobody"
+    ],
+    [
+     "6\nadd 3\nadd 9\nadd 1\ncall\ncall\ncall",
+     "1\n3\n9"
+    ],
+    [
+     "5\nadd 20\nadd 10\nleave 99\ncall\ncall",
+     "10\n20"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <set>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> commands(n);\n    vector<int> tokens(n);\n    for (int i = 0; i < n; i++) {\n        cin >> commands[i];\n        if (commands[i] != \"call\") {\n            cin >> tokens[i];\n        }\n    }\n    set<int> waiting;\n    for (int i = 0; i < n; i++) {\n        if (commands[i] == \"add\") {\n            waiting.insert(tokens[i]);\n        } else if (commands[i] == \"leave\") {\n            waiting.erase(tokens[i]);\n        } else if (waiting.empty()) {\n            cout << \"nobody\" << endl;\n        } else {\n            int token = *waiting.begin();\n            cout << token << endl;\n            waiting.erase(token);\n        }\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <set>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> commands(n);\n    vector<int> tokens(n);\n    for (int i = 0; i < n; i++) {\n        cin >> commands[i];\n        if (commands[i] != \"call\") {\n            cin >> tokens[i];\n        }\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The same token is called again and again. A called person does not wait any more, so erase the token.",
+     [
+      "7\n7",
+      "nobody",
+      "1\n1\n1",
+      "10\n10"
+     ]
+    ],
+    [
+     "You call the biggest token. The smallest one is at the start of the set, at `begin()`.",
+     [
+      "12\n7",
+      "nobody",
+      "9\n3\n1",
+      "20\n10"
+     ]
+    ],
+    [
+     "A person who went home is still called. The command `leave` must erase the token from the set.",
+     [
+      "7\n12",
+      "nobody",
+      "1\n3\n9",
+      "10\n20"
+     ]
+    ]
+   ]
+  }
+ ]
+}

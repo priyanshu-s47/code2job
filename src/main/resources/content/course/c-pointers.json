@@ -1,0 +1,1471 @@
+{
+ "slug": "pointers",
+ "langs": [
+  "c"
+ ],
+ "name": "Pointers",
+ "group": "Going deeper",
+ "words": "pointer address star ampersand pata reference call by reference swap null",
+ "line": "A pointer is a variable that stores the address of another variable.",
+ "picture": "Your friend wants to paint your front door. If you give him a photo of the house, he can only paint the photo. If you give him your address on a slip of paper, he can walk to the real house and paint the real door. Every variable in C also lives at an address in the computer's memory. A pointer is the slip of paper with that address on it.",
+ "idea": [
+  "`&marks` means: the address of `marks`.",
+  "`int *p = &marks;` makes a pointer `p` and writes this address into it. We say `p` points to `marks`.",
+  "`*p` means: go to the address and use the value that lives there.",
+  "Give a function an address, and it can change your real variable, not only a copy.",
+  "The name of an array works as the address of its first box. `p + 1` is the address of the next box."
+ ],
+ "mistakes": [
+  [
+   "Writing `p = 5` when you want to change the value.",
+   "Write `*p = 5`. Without the star you change the address."
+  ],
+  [
+   "Using a pointer before it points to something.",
+   "Give it an address first: `int *p = &marks;`. A pointer without an address points to a random place."
+  ],
+  [
+   "Forgetting the `&` when you call the function.",
+   "If the function wants `int *`, give it an address: `addBonus(&asha, 5)`."
+  ],
+  [
+   "Writing `*p++` to add 1 to the value.",
+   "This moves the pointer. Write `*p = *p + 1` or `(*p)++`."
+  ]
+ ],
+ "doubts": [
+  [
+   "Why do I need pointers at all?",
+   "A function gets copies of your values. With a pointer it can change your real variable, give back more than one answer, and work on a whole array without copying it."
+  ],
+  [
+   "What does a real address look like?",
+   "A long number such as `0x7ffd3a10`. It can be different each time you run the program. You never need to know it, you only pass it on."
+  ],
+  [
+   "Why does a pointer have a type, like `int *` or `char *`?",
+   "The address tells where the value is. The type tells how many bytes to read there and how to understand them."
+  ],
+  [
+   "Is `int* p` different from `int *p`?",
+   "No, both are the same. But in `int *a, b;` only `a` is a pointer, so write the star next to the name."
+  ],
+  [
+   "When do I not need `&`?",
+   "When you already have an address: an array name, a text, or a variable that is a pointer itself."
+  ],
+  [
+   "What is a segmentation fault?",
+   "The program went to an address that does not belong to it. Most often a pointer was `NULL`, was never set, or walked past the end of an array."
+  ]
+ ],
+ "notes": {
+  "c": [
+   "The star has two jobs. In `int *p` it says that `p` is a pointer. In `*p = 5` it says: go to the address.",
+   "`scanf(\"%d\", &n)` needs the `&` because `scanf` must put the number into your real variable. Now you know why.",
+   "`list[i]` and `*(list + i)` mean the same thing.",
+   "`NULL` is a pointer that points to nothing. Never write `*p` when `p` is `NULL`: the program stops with a crash.",
+   "An array given to a function arrives as a pointer. The function does not know the length, so give `n` too."
+  ]
+ },
+ "code": {
+  "c": "#include <stdio.h>\n\nvoid addBonus(int *marks, int bonus) {\n    *marks = *marks + bonus;\n}\n\nint main() {\n    int asha = 40;\n    addBonus(&asha, 5);\n    printf(\"%d\\n\", asha);\n\n    int prices[3] = {10, 20, 30};\n    int total = 0;\n    for (int *p = prices; p < prices + 3; p++) {\n        total = total + *p;\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}"
+ },
+ "prints": "45\n60",
+ "demo": [
+  {
+   "say": "Make a box called `marks` with 40 in it. Let us say its address is 1000. Look at `memory`: address on one side, value on the other.",
+   "c": "int marks = 40;"
+  },
+  {
+   "say": "A second box. An `int` needs 4 places (bytes) in memory, so its address here is 1004.",
+   "c": "int bonus = 5;"
+  },
+  {
+   "say": "`&marks` is the address of `marks`. The pointer `p` now holds 1000, not 40.",
+   "c": "int *p = &marks;"
+  },
+  {
+   "say": "`*p` goes to address 1000, takes the 40, adds the bonus and puts 45 back there.",
+   "c": "*p = *p + bonus;"
+  },
+  {
+   "say": "We never wrote `marks = ...`, but `marks` has changed.",
+   "c": "printf(\"%d\\n\", marks);"
+  },
+  {
+   "say": "Without the star we change the slip of paper. Now `p` points to `bonus`.",
+   "c": "p = &bonus;"
+  },
+  {
+   "say": "With the star we change the value that lives at the address. So `bonus` becomes 9.",
+   "c": "*p = 9;"
+  },
+  {
+   "say": "An array has its boxes next to each other: addresses 2000, 2004 and 2008.",
+   "c": "int numbers[3] = {7, 8, 9};"
+  },
+  {
+   "say": "The array name gives the address of the first box. No `&` is needed.",
+   "c": "p = numbers;"
+  },
+  {
+   "say": "`p++` moves to the next `int`. The address grows by 4, because one `int` has 4 bytes.",
+   "c": "p++;"
+  },
+  {
+   "say": "The pointer stands on the second box, so `numbers[1]` changes.",
+   "c": "*p = 80;"
+  },
+  {
+   "say": "Print what the pointer changed.",
+   "c": "printf(\"%d %d\\n\", bonus, numbers[1]);"
+  }
+ ],
+ "view": {
+  "draw": [
+   "memory",
+   "numbers"
+  ],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "marks": 40,
+     "memory": {
+      "$d": [
+       [
+        1000,
+        40
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "marks": 40,
+     "memory": {
+      "$d": [
+       [
+        1000,
+        40
+       ],
+       [
+        1004,
+        5
+       ]
+      ]
+     },
+     "bonus": 5
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "marks": 40,
+     "memory": {
+      "$d": [
+       [
+        1000,
+        40
+       ],
+       [
+        1004,
+        5
+       ]
+      ]
+     },
+     "bonus": 5,
+     "p": 1000
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "marks": 45,
+     "memory": {
+      "$d": [
+       [
+        1000,
+        45
+       ],
+       [
+        1004,
+        5
+       ]
+      ]
+     },
+     "bonus": 5,
+     "p": 1000
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "marks": 45,
+     "memory": {
+      "$d": [
+       [
+        1000,
+        45
+       ],
+       [
+        1004,
+        5
+       ]
+      ]
+     },
+     "bonus": 5,
+     "p": 1000
+    },
+    [],
+    3
+   ],
+   [
+    6,
+    {
+     "marks": 45,
+     "memory": {
+      "$d": [
+       [
+        1000,
+        45
+       ],
+       [
+        1004,
+        5
+       ]
+      ]
+     },
+     "bonus": 5,
+     "p": 1004
+    },
+    [],
+    3
+   ],
+   [
+    7,
+    {
+     "marks": 45,
+     "memory": {
+      "$d": [
+       [
+        1000,
+        45
+       ],
+       [
+        1004,
+        9
+       ]
+      ]
+     },
+     "bonus": 9,
+     "p": 1004
+    },
+    [],
+    3
+   ],
+   [
+    8,
+    {
+     "marks": 45,
+     "memory": {
+      "$d": [
+       [
+        1000,
+        45
+       ],
+       [
+        1004,
+        9
+       ],
+       [
+        2000,
+        7
+       ],
+       [
+        2004,
+        8
+       ],
+       [
+        2008,
+        9
+       ]
+      ]
+     },
+     "bonus": 9,
+     "p": 1004,
+     "numbers": [
+      7,
+      8,
+      9
+     ]
+    },
+    [],
+    3
+   ],
+   [
+    9,
+    {
+     "marks": 45,
+     "memory": {
+      "$d": [
+       [
+        1000,
+        45
+       ],
+       [
+        1004,
+        9
+       ],
+       [
+        2000,
+        7
+       ],
+       [
+        2004,
+        8
+       ],
+       [
+        2008,
+        9
+       ]
+      ]
+     },
+     "bonus": 9,
+     "p": 2000,
+     "numbers": [
+      7,
+      8,
+      9
+     ]
+    },
+    [],
+    3
+   ],
+   [
+    10,
+    {
+     "marks": 45,
+     "memory": {
+      "$d": [
+       [
+        1000,
+        45
+       ],
+       [
+        1004,
+        9
+       ],
+       [
+        2000,
+        7
+       ],
+       [
+        2004,
+        8
+       ],
+       [
+        2008,
+        9
+       ]
+      ]
+     },
+     "bonus": 9,
+     "p": 2004,
+     "numbers": [
+      7,
+      8,
+      9
+     ]
+    },
+    [],
+    3
+   ],
+   [
+    11,
+    {
+     "marks": 45,
+     "memory": {
+      "$d": [
+       [
+        1000,
+        45
+       ],
+       [
+        1004,
+        9
+       ],
+       [
+        2000,
+        7
+       ],
+       [
+        2004,
+        80
+       ],
+       [
+        2008,
+        9
+       ]
+      ]
+     },
+     "bonus": 9,
+     "p": 2004,
+     "numbers": [
+      7,
+      80,
+      9
+     ]
+    },
+    [],
+    3
+   ],
+   [
+    -1,
+    {
+     "marks": 45,
+     "memory": {
+      "$d": [
+       [
+        1000,
+        45
+       ],
+       [
+        1004,
+        9
+       ],
+       [
+        2000,
+        7
+       ],
+       [
+        2004,
+        80
+       ],
+       [
+        2008,
+        9
+       ]
+      ]
+     },
+     "bonus": 9,
+     "p": 2004,
+     "numbers": [
+      7,
+      80,
+      9
+     ]
+    },
+    [],
+    8
+   ]
+  ],
+  "printed": "45\n9 80\n"
+ },
+ "problems": [
+  {
+   "slug": "bonus-by-address",
+   "level": "easy",
+   "name": "Five more marks",
+   "teaches": "Change a variable with a pointer to it.",
+   "story": "You get the marks of one student. Make a pointer `p` that points to `marks`. Add 5 to the marks, but use only the pointer to do it. Then print `marks`.",
+   "because": "The value behind the pointer goes from 40 to 45. That value is `marks`, so `marks` is 45.",
+   "think": "Which sign gives you the address of a variable, and which sign takes you to the value at an address?",
+   "hints": [
+    "`&marks` is the address of `marks`.",
+    "Write `int *p = &marks;` to keep this address.",
+    "`*p` is the value. Write `*p = *p + 5;`."
+   ],
+   "plan": [
+    "Make a pointer with the address of `marks`.",
+    "Add 5 to the value behind the pointer.",
+    "Print `marks`."
+   ],
+   "why": "`*p` is another way to say `marks` as long as `p` holds the address of `marks`.",
+   "tests": [
+    [
+     "40",
+     "45"
+    ],
+    [
+     "0",
+     "5"
+    ],
+    [
+     "95",
+     "100"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nint main() {\n    int marks;\n    scanf(\"%d\", &marks);\n    int *p = &marks;\n    *p = *p + 5;\n    printf(\"%d\\n\", marks);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\nint main() {\n    int marks;\n    scanf(\"%d\", &marks);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The marks did not change. Without the star you change the address in the pointer. You need the star to reach the value.",
+     [
+      "40",
+      "0",
+      "95"
+     ]
+    ],
+    [
+     "The old marks are gone. You put 5 into the box, but you should add 5 to what is there.",
+     [
+      "5",
+      "5",
+      "5"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "clear-one-box",
+   "level": "easy",
+   "name": "Empty one jar",
+   "teaches": "A pointer can point to this variable or to that one.",
+   "story": "There are two jars with sweets, `first` and `second`. The input has the number of sweets in each jar, then a choice: 1 or 2. Let a pointer point to the chosen jar. Then set the value behind the pointer to 0. Print the sweets in the first jar, then in the second jar.",
+   "because": "The choice is 2, so the pointer points to the second jar. It becomes 0. The first jar keeps its 12 sweets.",
+   "think": "Can you write the line that empties the jar only one time, for both choices?",
+   "hints": [
+    "Start with a pointer to the first jar: `int *jar = &first;`.",
+    "If the choice is 2, give the pointer a new address.",
+    "After the `if`, one line is enough: `*jar = 0;`."
+   ],
+   "plan": [
+    "Point to the first jar.",
+    "If the choice is 2, point to the second jar.",
+    "Put 0 into the jar behind the pointer.",
+    "Print both jars."
+   ],
+   "why": "The `if` only decides where the pointer points. The work after it is the same for every jar.",
+   "tests": [
+    [
+     "12\n8\n2",
+     "12\n0"
+    ],
+    [
+     "12\n8\n1",
+     "0\n8"
+    ],
+    [
+     "0\n5\n1",
+     "0\n5"
+    ],
+    [
+     "7\n7\n2",
+     "7\n0"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nint main() {\n    int first, second, choice;\n    scanf(\"%d %d %d\", &first, &second, &choice);\n    int *jar = &first;\n    if (choice == 2) {\n        jar = &second;\n    }\n    *jar = 0;\n    printf(\"%d\\n\", first);\n    printf(\"%d\\n\", second);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\nint main() {\n    int first, second, choice;\n    scanf(\"%d %d %d\", &first, &second, &choice);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "No jar is empty. You changed the pointer, not the jar. Use the star to reach the value.",
+     [
+      "12\n8",
+      "12\n8",
+      "0\n5",
+      "7\n7"
+     ]
+    ],
+    [
+     "The wrong jar is empty. Check which choice gives which address.",
+     [
+      "0\n8",
+      "12\n0",
+      "0\n0",
+      "0\n7"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "double-it-there",
+   "level": "easy",
+   "name": "Double it in its place",
+   "teaches": "A function can change a variable of main.",
+   "story": "A phone company doubles your data for free. Write the function `makeDouble`. It gets a pointer to a number and doubles the number that lives there. It returns nothing. `main` is given: it calls your function with `&data` and prints `data`.",
+   "because": "The function goes to the address of `data`, finds 3 and puts 6 there.",
+   "think": "The function gets an address. How do you read the number there, and how do you write a new one?",
+   "hints": [
+    "The function starts with `void makeDouble(int *number)`.",
+    "`*number` is the value you should double.",
+    "One line does it: `*number = *number * 2;`."
+   ],
+   "plan": [
+    "Write a function that takes an `int *`.",
+    "Read the value behind the pointer.",
+    "Put two times this value back in the same place."
+   ],
+   "why": "The function has the address of `data`, so it works on the real variable and not on a copy.",
+   "tests": [
+    [
+     "3",
+     "6"
+    ],
+    [
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "2"
+    ],
+    [
+     "250",
+     "500"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nvoid makeDouble(int *number) {\n    *number = *number * 2;\n}\n\nint main() {\n    int data;\n    scanf(\"%d\", &data);\n    makeDouble(&data);\n    printf(\"%d\\n\", data);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\n// Write your code here\n\n\nint main() {\n    int data;\n    scanf(\"%d\", &data);\n    makeDouble(&data);\n    printf(\"%d\\n\", data);\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The number is the same as before. You doubled a copy inside the function. Write the result back with the star.",
+     [
+      "3",
+      "0",
+      "1",
+      "250"
+     ]
+    ],
+    [
+     "You added 2. To double means times 2.",
+     [
+      "5",
+      "2",
+      "3",
+      "252"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "swap-two-seats",
+   "level": "easy",
+   "name": "Swap two seats",
+   "teaches": "Swap the values of two variables inside a function.",
+   "story": "Two friends in a bus want to change their seats. Write the function `swapSeats`. It gets two pointers and swaps the two values behind them. `main` is given and prints both seat numbers after the swap.",
+   "because": "The first friend had seat 12 and now has 31. The second friend has 12.",
+   "think": "You have two cups, one with tea and one with milk. What do you need to swap them without mixing?",
+   "hints": [
+    "You need a third box to keep one value safe.",
+    "Keep the first value: `int keep = *a;`.",
+    "Then `*a = *b;` and at the end `*b = keep;`."
+   ],
+   "plan": [
+    "Keep the first value in an extra variable.",
+    "Copy the second value to the first place.",
+    "Put the kept value in the second place."
+   ],
+   "why": "The extra variable saves the first value before it is overwritten.",
+   "tests": [
+    [
+     "12 31",
+     "31 12"
+    ],
+    [
+     "5 5",
+     "5 5"
+    ],
+    [
+     "1 40",
+     "40 1"
+    ],
+    [
+     "9 0",
+     "0 9"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nvoid swapSeats(int *a, int *b) {\n    int keep = *a;\n    *a = *b;\n    *b = keep;\n}\n\nint main() {\n    int first, second;\n    scanf(\"%d %d\", &first, &second);\n    swapSeats(&first, &second);\n    printf(\"%d %d\\n\", first, second);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\n// Write your code here\n\n\nint main() {\n    int first, second;\n    scanf(\"%d %d\", &first, &second);\n    swapSeats(&first, &second);\n    printf(\"%d %d\\n\", first, second);\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Both friends have the same seat. The first value was lost. Keep it in an extra variable before you overwrite it.",
+     [
+      "31 31",
+      "5 5",
+      "40 40",
+      "0 0"
+     ]
+    ],
+    [
+     "Nothing was swapped for `main`. You swapped the two addresses inside the function. Swap the values: use the stars.",
+     [
+      "12 31",
+      "5 5",
+      "1 40",
+      "9 0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "two-answers-back",
+   "level": "easy",
+   "name": "Two answers from one function",
+   "teaches": "Pointers let a function give back more than one value.",
+   "story": "A bank machine gives 500 rupee notes. Write the function `splitMoney`. It gets the amount `total` and two pointers, `notes` and `rest`. Put the number of full 500 rupee notes behind `notes`, and the rupees that are left behind `rest`. `main` is given and prints the notes, then the rest.",
+   "because": "Two notes make 1000 rupees. 300 rupees are left.",
+   "think": "`return` can send back only one value. Where can the function write two values?",
+   "hints": [
+    "Nothing is returned, so the function starts with `void`.",
+    "`total / 500` is the number of notes, `total % 500` is the rest.",
+    "Write them to the two addresses: `*notes = total / 500;` and the same way for `*rest`."
+   ],
+   "plan": [
+    "Take the total and two addresses.",
+    "Write the number of notes to the first address.",
+    "Write the rest to the second address."
+   ],
+   "why": "`main` owns two empty boxes and tells the function where they are. The function fills them.",
+   "tests": [
+    [
+     "1300",
+     "2\n300"
+    ],
+    [
+     "500",
+     "1\n0"
+    ],
+    [
+     "120",
+     "0\n120"
+    ],
+    [
+     "99999",
+     "199\n499"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nvoid splitMoney(int total, int *notes, int *rest) {\n    *notes = total / 500;\n    *rest = total % 500;\n}\n\nint main() {\n    int total, notes, rest;\n    scanf(\"%d\", &total);\n    splitMoney(total, &notes, &rest);\n    printf(\"%d\\n\", notes);\n    printf(\"%d\\n\", rest);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\n// Write your code here\n\n\nint main() {\n    int total, notes, rest;\n    scanf(\"%d\", &total);\n    splitMoney(total, &notes, &rest);\n    printf(\"%d\\n\", notes);\n    printf(\"%d\\n\", rest);\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The two answers are in the wrong boxes. The notes come from `/`, the rest comes from `%`.",
+     [
+      "300\n2",
+      "0\n1",
+      "120\n0",
+      "499\n199"
+     ]
+    ],
+    [
+     "You took away only one note. The rest is what stays after all full notes: use `%`.",
+     [
+      "2\n800",
+      "1\n0",
+      "0\n-380",
+      "199\n99499"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "walk-with-a-pointer",
+   "level": "medium",
+   "name": "Walk along the array",
+   "teaches": "Move a pointer from box to box with p++.",
+   "story": "You get `n` and then `n` numbers, the money you got or spent each day. Add them all and print the total. Walk with a pointer: start at the first box, move on with `p++`, and stop behind the last box. Don't use `list[i]`. `n` is from 1 to 100.",
+   "because": "10 + 20 + 5 + 1 = 36.",
+   "think": "If `list` is the address of the first box, what is the address right behind the last box?",
+   "hints": [
+    "Start with `int *p = list`.",
+    "Go on while `p < list + n`.",
+    "In each round: `total = total + *p;`, then `p++` moves to the next box."
+   ],
+   "plan": [
+    "Start the total at 0.",
+    "Let the pointer start at the first box.",
+    "While it is not behind the last box, add the value and move on.",
+    "Print the total."
+   ],
+   "why": "`p++` always goes to the next `int`, so the pointer visits each box one time.",
+   "tests": [
+    [
+     "4\n10 20 5 1",
+     "36"
+    ],
+    [
+     "1\n7",
+     "7"
+    ],
+    [
+     "3\n-5 5 -2",
+     "-2"
+    ],
+    [
+     "5\n100 200 300 400 500",
+     "1500"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    int list[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &list[i]);\n    }\n    int total = 0;\n    for (int *p = list; p < list + n; p++) {\n        total = total + *p;\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    int list[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &list[i]);\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The last number is missing. The pointer must also visit the last box. `list + n` is already behind the end, and `<` stops there.",
+     [
+      "35",
+      "0",
+      "0",
+      "1000"
+     ]
+    ],
+    [
+     "You only see the last number. Add to the old total, don't replace it.",
+     [
+      "1",
+      "7",
+      "-2",
+      "500"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "bonus-for-the-class",
+   "level": "medium",
+   "name": "Bonus for the class",
+   "teaches": "A function changes the array of main.",
+   "story": "A question in the exam was wrong, so every student gets a bonus. Write the function `addBonus`. It gets the address of the first mark, the number of students `n` and the bonus. Add the bonus to each mark. No mark can be more than 100. `main` is given and prints the marks after your function.",
+   "because": "60, 72 and 35 get 5 more. 98 + 5 would be 103, so this student gets 100.",
+   "think": "The function gets only one address. How does it find the other marks?",
+   "hints": [
+    "The function starts with `void addBonus(int *marks, int n, int bonus)`.",
+    "You can write `marks[i]` with a pointer, as with an array.",
+    "Add the bonus first. Then, if `marks[i] > 100`, set it to 100."
+   ],
+   "plan": [
+    "Go through all `n` marks.",
+    "Add the bonus to the mark.",
+    "If it is above 100, make it 100."
+   ],
+   "why": "The array is not copied. The function gets its address, so it writes into the boxes of `main`.",
+   "tests": [
+    [
+     "4\n60 72 98 35\n5",
+     "65 77 100 40"
+    ],
+    [
+     "2\n95 96\n5",
+     "100 100"
+    ],
+    [
+     "1\n0\n10",
+     "10"
+    ],
+    [
+     "3\n100 50 91\n10",
+     "100 60 100"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nvoid addBonus(int *marks, int n, int bonus) {\n    for (int i = 0; i < n; i++) {\n        marks[i] = marks[i] + bonus;\n        if (marks[i] > 100) {\n            marks[i] = 100;\n        }\n    }\n}\n\nint main() {\n    int n, bonus;\n    int marks[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &marks[i]);\n    }\n    scanf(\"%d\", &bonus);\n    addBonus(marks, n, bonus);\n    for (int i = 0; i < n; i++) {\n        printf(\"%d \", marks[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\n// Write your code here\n\n\nint main() {\n    int n, bonus;\n    int marks[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &marks[i]);\n    }\n    scanf(\"%d\", &bonus);\n    addBonus(marks, n, bonus);\n    for (int i = 0; i < n; i++) {\n        printf(\"%d \", marks[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "A mark is above 100. After you add the bonus, check the limit.",
+     [
+      "65 77 103 40",
+      "100 101",
+      "10",
+      "110 60 101"
+     ]
+    ],
+    [
+     "A student close to 100 lost the bonus. This mark should become 100, not stay as it was.",
+     [
+      "65 77 98 40",
+      "100 96",
+      "10",
+      "100 60 91"
+     ]
+    ],
+    [
+     "The first student got nothing. The first box has number 0.",
+     [
+      "60 77 100 40",
+      "95 100",
+      "0",
+      "100 60 100"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "coldest-and-hottest",
+   "level": "medium",
+   "name": "Coldest and hottest",
+   "teaches": "One walk through an array, two answers through pointers.",
+   "story": "You get the temperatures of `n` days. They can be below 0. Write the function `findRange`. It gets the array, `n`, and two pointers: `low` and `high`. Put the smallest temperature behind `low` and the largest behind `high`. `main` is given and prints both, the smallest first.",
+   "because": "The coldest day has 24 degrees and the hottest has 40.",
+   "think": "Which value should `*low` and `*high` have before you look at the other days?",
+   "hints": [
+    "Start both with the first day: `*low = list[0];` and the same for `*high`.",
+    "Compare each day with `*low` and with `*high`.",
+    "If `list[i] < *low`, write `*low = list[i];`. Do the same with `>` for `*high`."
+   ],
+   "plan": [
+    "Set both results to the first value.",
+    "Walk through all values.",
+    "If a value is smaller than the lowest, keep it. If it is larger than the highest, keep it."
+   ],
+   "why": "The boxes behind `low` and `high` belong to `main`. When the function ends, the best values are already there.",
+   "tests": [
+    [
+     "5\n31 24 28 40 26",
+     "24\n40"
+    ],
+    [
+     "1\n12",
+     "12\n12"
+    ],
+    [
+     "3\n-4 -9 -2",
+     "-9\n-2"
+    ],
+    [
+     "4\n5 5 5 5",
+     "5\n5"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nvoid findRange(int *list, int n, int *low, int *high) {\n    *low = list[0];\n    *high = list[0];\n    for (int i = 1; i < n; i++) {\n        if (list[i] < *low) {\n            *low = list[i];\n        }\n        if (list[i] > *high) {\n            *high = list[i];\n        }\n    }\n}\n\nint main() {\n    int n, low, high;\n    int list[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &list[i]);\n    }\n    findRange(list, n, &low, &high);\n    printf(\"%d\\n\", low);\n    printf(\"%d\\n\", high);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\n// Write your code here\n\n\nint main() {\n    int n, low, high;\n    int list[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &list[i]);\n    }\n    findRange(list, n, &low, &high);\n    printf(\"%d\\n\", low);\n    printf(\"%d\\n\", high);\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Your smallest value is 0, but there was no such day. Start with the first temperature, not with 0.",
+     [
+      "0\n40",
+      "0\n12",
+      "-9\n-2",
+      "0\n5"
+     ]
+    ],
+    [
+     "When all days are below 0, your largest value is wrong. Start with the first temperature, not with 0.",
+     [
+      "24\n40",
+      "12\n0",
+      "-9\n0",
+      "5\n5"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "sell-the-heaviest",
+   "level": "medium",
+   "name": "The heaviest sack is sold",
+   "teaches": "A function can return an address.",
+   "story": "A farmer has `n` sacks of rice and sells the heaviest one. Write the function `findHeaviest`. It gets the array of weights and `n`, and it returns the address of the heaviest sack. If two sacks are equally heavy, take the first one. `main` is given: it writes 0 to this address and prints all weights.",
+   "because": "45 is the heaviest. It is there two times, so the first one is sold and becomes 0.",
+   "think": "If you return only the weight 45, does `main` know which sack to change?",
+   "hints": [
+    "The function starts with `int *findHeaviest(int *list, int n)`. The star says that it returns an address.",
+    "Keep the best address so far: `int *best = list;`.",
+    "If `list[i] > *best`, then `best = &list[i];`. At the end `return best;`."
+   ],
+   "plan": [
+    "Say the first sack is the best for now.",
+    "Compare each next sack with the sack behind the pointer.",
+    "If it is heavier, point to this one.",
+    "Return the pointer."
+   ],
+   "why": "The address tells where the sack is. With it, `main` can both read and change the sack.",
+   "tests": [
+    [
+     "5\n12 45 30 45 8",
+     "12 0 30 45 8"
+    ],
+    [
+     "1\n50",
+     "0"
+    ],
+    [
+     "3\n9 4 2",
+     "0 4 2"
+    ],
+    [
+     "4\n1 2 3 4",
+     "1 2 3 0"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nint *findHeaviest(int *list, int n) {\n    int *best = list;\n    for (int i = 1; i < n; i++) {\n        if (list[i] > *best) {\n            best = &list[i];\n        }\n    }\n    return best;\n}\n\nint main() {\n    int n;\n    int list[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &list[i]);\n    }\n    int *heaviest = findHeaviest(list, n);\n    *heaviest = 0;\n    for (int i = 0; i < n; i++) {\n        printf(\"%d \", list[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\n// Write your code here\n\n\nint main() {\n    int n;\n    int list[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &list[i]);\n    }\n    int *heaviest = findHeaviest(list, n);\n    *heaviest = 0;\n    for (int i = 0; i < n; i++) {\n        printf(\"%d \", list[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You sold the last of the heaviest sacks. For equal weights the first one counts, so change the pointer only for a heavier sack.",
+     [
+      "12 45 30 0 8",
+      "0",
+      "0 4 2",
+      "1 2 3 0"
+     ]
+    ],
+    [
+     "You sold the lightest sack. Turn the comparison around.",
+     [
+      "12 45 30 45 0",
+      "0",
+      "9 4 0",
+      "0 2 3 4"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "token-or-null",
+   "level": "medium",
+   "name": "Is my token in the queue?",
+   "teaches": "NULL is the address that means: nothing found.",
+   "story": "People wait in a bank with token numbers. Write the function `findToken`. It gets the array of tokens, `n` and the wanted number. Return the address of the first box with this number. If it is not there, return `NULL`. `main` is given: it prints the place in the queue, counted from 1, or `not here`.",
+   "because": "Token 9 is the third number in the queue.",
+   "think": "When can you be sure that the token is not in the queue: after the first look, or after all looks?",
+   "hints": [
+    "Go through the array and compare each number with `wanted`.",
+    "As soon as you find it, `return &list[i];`.",
+    "Write `return NULL;` after the loop, not inside it."
+   ],
+   "plan": [
+    "Look at each box from the start.",
+    "If the number is the wanted one, return its address.",
+    "If the loop ends, return `NULL`."
+   ],
+   "why": "No real variable lives at `NULL`, so `main` can test for it. It must do this test before it uses the address.",
+   "tests": [
+    [
+     "4\n15 22 9 30\n9",
+     "3"
+    ],
+    [
+     "3\n5 6 7\n8",
+     "not here"
+    ],
+    [
+     "1\n4\n4",
+     "1"
+    ],
+    [
+     "5\n2 7 2 7 1\n7",
+     "2"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nint *findToken(int *list, int n, int wanted) {\n    for (int i = 0; i < n; i++) {\n        if (list[i] == wanted) {\n            return &list[i];\n        }\n    }\n    return NULL;\n}\n\nint main() {\n    int n, wanted;\n    int list[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &list[i]);\n    }\n    scanf(\"%d\", &wanted);\n    int *found = findToken(list, n, wanted);\n    if (found == NULL) {\n        printf(\"not here\\n\");\n    } else {\n        // found - list tells how many boxes are before it\n        int place = found - list + 1;\n        printf(\"%d\\n\", place);\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\n// Write your code here\n\n\nint main() {\n    int n, wanted;\n    int list[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &list[i]);\n    }\n    scanf(\"%d\", &wanted);\n    int *found = findToken(list, n, wanted);\n    if (found == NULL) {\n        printf(\"not here\\n\");\n    } else {\n        // found - list tells how many boxes are before it\n        int place = found - list + 1;\n        printf(\"%d\\n\", place);\n    }\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You gave up after the first box. Another box can still have the number. Return `NULL` only after the loop.",
+     [
+      "not here",
+      "not here",
+      "1",
+      "not here"
+     ]
+    ],
+    [
+     "You found the last box with this number. The story wants the first one, so start at the front.",
+     [
+      "3",
+      "not here",
+      "1",
+      "4"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "three-in-order",
+   "level": "hard",
+   "name": "Three friends in order",
+   "teaches": "Pass a pointer on to another function, without a new &.",
+   "story": "Three friends stand in a line for a photo, and the smallest should stand first. You get their heights. The function `swapValues` is given. Write the function `sortThree`. It gets three pointers and uses `swapValues` until the values behind `a`, `b` and `c` go from small to large. `main` is given and prints them.",
+   "because": "142 is the smallest, then comes 151, and 160 is the largest.",
+   "think": "Inside `sortThree`, what is `a`: a height, or the address of a height?",
+   "hints": [
+    "Compare values with the stars: `if (*a > *b)`.",
+    "`a` and `b` are addresses already, so call `swapValues(a, b);` without `&`.",
+    "Three checks are enough: first `a` and `b`, then `b` and `c`, then `a` and `b` again."
+   ],
+   "plan": [
+    "If the first is larger than the second, swap them.",
+    "If the second is larger than the third, swap them. Now the largest is last.",
+    "Check the first two again."
+   ],
+   "why": "After two checks the largest value is at the end. The third check puts the other two in order.",
+   "tests": [
+    [
+     "160 142 151",
+     "142 151 160"
+    ],
+    [
+     "120 130 140",
+     "120 130 140"
+    ],
+    [
+     "3 2 1",
+     "1 2 3"
+    ],
+    [
+     "150 150 110",
+     "110 150 150"
+    ],
+    [
+     "2 3 1",
+     "1 2 3"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nvoid swapValues(int *x, int *y) {\n    int keep = *x;\n    *x = *y;\n    *y = keep;\n}\n\nvoid sortThree(int *a, int *b, int *c) {\n    if (*a > *b) {\n        swapValues(a, b);\n    }\n    if (*b > *c) {\n        swapValues(b, c);\n    }\n    if (*a > *b) {\n        swapValues(a, b);\n    }\n}\n\nint main() {\n    int first, second, third;\n    scanf(\"%d %d %d\", &first, &second, &third);\n    sortThree(&first, &second, &third);\n    printf(\"%d %d %d\\n\", first, second, third);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\nvoid swapValues(int *x, int *y) {\n    int keep = *x;\n    *x = *y;\n    *y = keep;\n}\n\n// Write your code here\n\n\nint main() {\n    int first, second, third;\n    scanf(\"%d %d %d\", &first, &second, &third);\n    sortThree(&first, &second, &third);\n    printf(\"%d %d %d\\n\", first, second, third);\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "For some lines the first two are still wrong. After you swap the last two, check the first two one more time.",
+     [
+      "142 151 160",
+      "120 130 140",
+      "2 1 3",
+      "150 110 150",
+      "2 1 3"
+     ]
+    ],
+    [
+     "The largest is not at the end. Swap the last two when the second is larger than the third.",
+     [
+      "142 160 151",
+      "120 140 130",
+      "2 3 1",
+      "150 150 110",
+      "2 3 1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "turn-a-part-around",
+   "level": "hard",
+   "name": "Turn a part around",
+   "teaches": "Two pointers walk towards each other.",
+   "story": "Railway coaches stand in a row, each with a number. A part of the train must be turned around. The input has `n`, the `n` coach numbers, and then two places `from` and `to`, counted from 1. Write the function `turnAround`. It gets the address of the first and of the last coach of this part, and turns the order of the part around. `main` is given and prints the whole train.",
+   "because": "Only the places 2 to 4 are turned: 2 3 4 becomes 4 3 2. The coaches 1 and 5 stay.",
+   "think": "Put one finger on each end. What do you do with the two numbers, and when do the fingers stop?",
+   "hints": [
+    "Swap the values behind `left` and `right`.",
+    "Then move both: `left++;` and `right--;`.",
+    "Go on while `left < right`. Addresses in one array can be compared like this."
+   ],
+   "plan": [
+    "While the left pointer is before the right one, go on.",
+    "Swap the two values.",
+    "Move the left pointer forward and the right pointer back."
+   ],
+   "why": "Each swap puts two coaches in their final places. When the pointers meet, all are done.",
+   "tests": [
+    [
+     "5\n1 2 3 4 5\n2 4",
+     "1 4 3 2 5"
+    ],
+    [
+     "4\n9 8 7 6\n1 4",
+     "6 7 8 9"
+    ],
+    [
+     "3\n5 6 7\n2 2",
+     "5 6 7"
+    ],
+    [
+     "6\n1 2 3 4 5 6\n3 6",
+     "1 2 6 5 4 3"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nvoid turnAround(int *left, int *right) {\n    while (left < right) {\n        int keep = *left;\n        *left = *right;\n        *right = keep;\n        left++;\n        right--;\n    }\n}\n\nint main() {\n    int n, from, to;\n    int list[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &list[i]);\n    }\n    scanf(\"%d %d\", &from, &to);\n    turnAround(list + from - 1, list + to - 1);\n    for (int i = 0; i < n; i++) {\n        printf(\"%d \", list[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\n// Write your code here\n\n\nint main() {\n    int n, from, to;\n    int list[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &list[i]);\n    }\n    scanf(\"%d %d\", &from, &to);\n    turnAround(list + from - 1, list + to - 1);\n    for (int i = 0; i < n; i++) {\n        printf(\"%d \", list[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Only the left finger moved. Both must move, one forward and one back.",
+     [
+      "1 4 2 3 5",
+      "6 9 8 7",
+      "5 6 7",
+      "1 2 6 3 4 5"
+     ]
+    ],
+    [
+     "A number is there two times and another one is lost. Put the kept value into the right box.",
+     [
+      "1 4 3 4 5",
+      "6 7 7 6",
+      "5 6 7",
+      "1 2 6 5 5 6"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "cut-at-the-equals",
+   "level": "hard",
+   "name": "Cut the line in two",
+   "teaches": "A char pointer can point into the middle of a text.",
+   "story": "A settings file has lines such as `city=Pune`. Read one line. Print the part before the first `=`, then on the next line the part after it. There is always an `=`, with something on both sides. Don't copy the text: find the `=` with a pointer and put the end sign `'\\0'` in its place.",
+   "because": "The part before `=` is `city`, the part after it is `Pune`.",
+   "think": "`printf` with `%s` starts at an address and stops at `'\\0'`. What happens if you put a `'\\0'` in the middle?",
+   "hints": [
+    "Start with `char *value = line;` and move it with `value++` while `*value != '='`.",
+    "Now `*value = '\\0';` ends the first text here.",
+    "One more `value++`, and the pointer stands on the first letter of the second text. Print `line` and `value`."
+   ],
+   "plan": [
+    "Move a pointer to the first `=`.",
+    "Put the end sign there.",
+    "Move the pointer one letter on.",
+    "Print the line, then the text at the pointer."
+   ],
+   "why": "A text in C is only a start address and an end sign. One new end sign makes two texts out of one.",
+   "tests": [
+    [
+     "city=Pune",
+     "city\nPune"
+    ],
+    [
+     "bus number=12 A",
+     "bus number\n12 A"
+    ],
+    [
+     "a=b=c",
+     "a\nb=c"
+    ],
+    [
+     "full name=Meena Rao",
+     "full name\nMeena Rao"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nint main() {\n    char line[100];\n    scanf(\"%99[^\\n]\", line);\n    char *value = line;\n    while (*value != '=') {\n        value++;\n    }\n    *value = '\\0';\n    value++;\n    printf(\"%s\\n\", line);\n    printf(\"%s\\n\", value);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\nint main() {\n    char line[100];\n    scanf(\"%99[^\\n]\", line);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The second line is empty. The pointer still stands on the end sign. Move it one letter on.",
+     [
+      "city",
+      "bus number",
+      "a",
+      "full name"
+     ]
+    ],
+    [
+     "The first line still shows everything. Put `'\\0'` where the `=` was, so that the first text ends there.",
+     [
+      "city=Pune\nPune",
+      "bus number=12 A\n12 A",
+      "a=b=c\nb=c",
+      "full name=Meena Rao\nMeena Rao"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "close-the-gaps",
+   "level": "hard",
+   "name": "Close the gaps",
+   "teaches": "One pointer reads, another pointer writes.",
+   "story": "People type phone numbers and codes with spaces in them. Write the function `removeSpaces`. It gets the address of a text and removes all spaces in the same text, without a second array. `main` is given: it reads the line, calls your function and prints the text. The line starts with a letter or a digit.",
+   "because": "The digits move together and the two spaces are gone.",
+   "think": "Two people work on one line. The reader looks at every letter. When does the writer have something to write?",
+   "hints": [
+    "Make two pointers, `reader` and `writer`. Both start at `text`.",
+    "If `*reader` is not a space, write `*writer = *reader;` and move the writer. The reader moves in every round.",
+    "At the end the text is shorter, so write `*writer = '\\0';` after the loop."
+   ],
+   "plan": [
+    "Start both pointers at the first letter.",
+    "Let the reader visit every letter up to the end sign.",
+    "Copy each letter that is not a space to the writer and move the writer.",
+    "Write the end sign at the writer."
+   ],
+   "why": "The writer is never in front of the reader, so it only writes over letters that were already read.",
+   "tests": [
+    [
+     "98 76 54",
+     "987654"
+    ],
+    [
+     "tea",
+     "tea"
+    ],
+    [
+     "a b c d",
+     "abcd"
+    ],
+    [
+     "Ravi Kumar 12",
+     "RaviKumar12"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nvoid removeSpaces(char *text) {\n    char *writer = text;\n    for (char *reader = text; *reader != '\\0'; reader++) {\n        if (*reader != ' ') {\n            *writer = *reader;\n            writer++;\n        }\n    }\n    *writer = '\\0';\n}\n\nint main() {\n    char line[100];\n    scanf(\"%99[^\\n]\", line);\n    removeSpaces(line);\n    printf(\"%s\\n\", line);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\n// Write your code here\n\n\nint main() {\n    char line[100];\n    scanf(\"%99[^\\n]\", line);\n    removeSpaces(line);\n    printf(\"%s\\n\", line);\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Old letters are left at the end. The text is shorter now, so it needs a new end sign after the last letter you wrote.",
+     [
+      "98765454",
+      "tea",
+      "abcdc d",
+      "RaviKumar1212"
+     ]
+    ],
+    [
+     "The spaces are still there. The writer should move only after it has written a letter.",
+     [
+      "98 76 54",
+      "tea",
+      "a b c d",
+      "Ravi Kumar 12"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "sort-the-addresses",
+   "level": "hard",
+   "name": "Sort the slips, not the shelf",
+   "teaches": "An array of pointers gives a second order without moving the values.",
+   "story": "A shelf has `n` things with prices. Nothing on the shelf may move. Print the prices from cheap to expensive, one line each: the price, a space, and its place on the shelf, counted from 1. For equal prices, the one that comes first on the shelf is printed first. The array `slips` is given: `slips[i]` holds the address of `prices[i]`. Sort the addresses in `slips`. The printing is given too.",
+   "because": "The cheapest thing costs 10 and is at place 2. The next one costs 20 and is at place 4.",
+   "think": "You compare two things and then swap two things. Which ones are prices and which ones are addresses?",
+   "hints": [
+    "Compare neighbours. If the left one is more expensive, swap the two slips. Go through the row `n - 1` times, then all is in order.",
+    "Compare the prices behind the slips: `*slips[i] > *slips[i + 1]`.",
+    "Swap the addresses: `int *keep = slips[i];`, then `slips[i] = slips[i + 1];`, then `slips[i + 1] = keep;`."
+   ],
+   "plan": [
+    "Repeat `n - 1` times: go through all neighbours.",
+    "Compare the prices behind two neighbour slips.",
+    "If they are in the wrong order, swap the two addresses."
+   ],
+   "why": "Each slip still has the address of its price. So after sorting, `slips[i] - prices` tells the old place on the shelf.",
+   "tests": [
+    [
+     "4\n40 10 30 20",
+     "10 2\n20 4\n30 3\n40 1"
+    ],
+    [
+     "1\n5",
+     "5 1"
+    ],
+    [
+     "4\n7 7 1 3",
+     "1 3\n3 4\n7 1\n7 2"
+    ],
+    [
+     "5\n5 4 3 2 1",
+     "1 5\n2 4\n3 3\n4 2\n5 1"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    int prices[50];\n    int *slips[50];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &prices[i]);\n        slips[i] = &prices[i];\n    }\n    for (int round = 1; round < n; round++) {\n        for (int i = 0; i < n - 1; i++) {\n            if (*slips[i] > *slips[i + 1]) {\n                int *keep = slips[i];\n                slips[i] = slips[i + 1];\n                slips[i + 1] = keep;\n            }\n        }\n    }\n    for (int i = 0; i < n; i++) {\n        int place = slips[i] - prices + 1;\n        printf(\"%d %d\\n\", *slips[i], place);\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    int prices[50];\n    int *slips[50];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &prices[i]);\n        slips[i] = &prices[i];\n    }\n    // Write your code here\n\n    for (int i = 0; i < n; i++) {\n        int place = slips[i] - prices + 1;\n        printf(\"%d %d\\n\", *slips[i], place);\n    }\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Equal prices changed their order. Swap only if the left price is really larger.",
+     [
+      "10 2\n20 4\n30 3\n40 1",
+      "5 1",
+      "1 3\n3 4\n7 2\n7 1",
+      "1 5\n2 4\n3 3\n4 2\n5 1"
+     ]
+    ],
+    [
+     "The most expensive thing is first. Turn the comparison around.",
+     [
+      "40 1\n30 3\n20 4\n10 2",
+      "5 1",
+      "7 1\n7 2\n3 4\n1 3",
+      "5 1\n4 2\n3 3\n2 4\n1 5"
+     ]
+    ],
+    [
+     "The places are wrong, because the prices on the shelf have moved. Swap the addresses in `slips`, without the star.",
+     [
+      "10 1\n20 2\n30 3\n40 4",
+      "5 1",
+      "1 1\n3 2\n7 3\n7 4",
+      "1 1\n2 2\n3 3\n4 4\n5 5"
+     ]
+    ]
+   ]
+  }
+ ]
+}

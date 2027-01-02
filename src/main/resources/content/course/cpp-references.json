@@ -1,0 +1,1311 @@
+{
+ "slug": "references",
+ "langs": [
+  "cpp"
+ ],
+ "name": "References and pointers",
+ "group": "Going deeper",
+ "words": "reference pointer address const nullptr swap star ampersand & * pass by reference by value pata naam",
+ "line": "A reference is a second name for a variable, and a pointer is a note with its address.",
+ "picture": "At school he is Rahul, at home everybody calls him Golu. Two names, but one boy. When Golu gets a haircut, Rahul has short hair too. That is a reference: a second name for the same variable. Now think of a note with a house address on it. The note is not the house, but it leads you there. You can also write another address on it. That is a pointer.",
+ "idea": [
+  "`int &nick = marks;` makes `nick` a second name for `marks`. Change one, and the other changes too.",
+  "Normally a function gets a copy. With `&` in the parameter, it works on the real variable.",
+  "`const` in front of the type means: you may read it, but you may not change it.",
+  "`int *p = &marks;` stores the address of `marks`. `*p` is the value that lives there.",
+  "`nullptr` is an empty note. It leads nowhere, so never write `*p` while `p` is `nullptr`."
+ ],
+ "mistakes": [
+  [
+   "Forgetting `&` in the parameter, so the function changes only a copy.",
+   "Ask yourself: must the caller see the change? If yes, write `int &x`."
+  ],
+  [
+   "Writing `p = 5` when you want to change the value.",
+   "`p` is the address. The value is `*p`, so write `*p = 5`."
+  ],
+  [
+   "Using `*p` when `p` is `nullptr`.",
+   "The program crashes, because there is no value to go to. Ask `if (p != nullptr)` first."
+  ],
+  [
+   "Returning the address of a variable that was made inside the function.",
+   "That variable is gone when the function ends. Return the address of something that stays, such as a value in the caller's vector."
+  ]
+ ],
+ "doubts": [
+  [
+   "Reference or pointer, which one do I use?",
+   "Use a reference when there is always a variable to work on. Use a pointer when there may be none, or when it must point to another variable later."
+  ],
+  [
+   "Why not use & for every parameter?",
+   "For small values such as an `int`, a copy is fast and safe. Use `&` when the caller must see the change, or when the value is large."
+  ],
+  [
+   "What does an address look like?",
+   "It is a long number that says where the value lives in memory. You don't need to know the number. You only store it and follow it."
+  ],
+  [
+   "Can a reference move to another variable?",
+   "No. It belongs to one variable for its whole life. `nick = other;` copies the value of `other` into the first variable."
+  ],
+  [
+   "What does const protect me from?",
+   "If you try to change a `const` value, the program does not compile. You find the mistake before the program runs."
+  ],
+  [
+   "Is the star the same as in a multiplication?",
+   "It is the same sign with another job. Between two numbers it multiplies. Before a pointer it means: go to this address."
+  ]
+ ],
+ "notes": {
+  "cpp": [
+   "After a type, `&` means reference: `int &a`. Before a variable, `&` means address of: `&a`.",
+   "After a type, `*` means pointer: `int *p`. Before a pointer, `*` means the value at this address: `*p`.",
+   "Large values such as a `vector` or a long `string` are often passed as `const vector<int> &list`. Nothing is copied, and nothing can be changed by accident.",
+   "`for (int &x : list)` lets you change the values of the list. Without `&`, `x` is only a copy.",
+   "`swap(a, b)` from `#include <utility>` exchanges two values."
+  ]
+ },
+ "code": {
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid doubleCopy(int number) {\n    number = number * 2;\n}\n\nvoid doubleReal(int &number) {\n    number = number * 2;\n}\n\nvoid addOne(int *place) {\n    if (place != nullptr) {\n        *place += 1;\n    }\n}\n\nint main() {\n    int sweets = 10;\n    doubleCopy(sweets);\n    cout << sweets << endl;\n    doubleReal(sweets);\n    cout << sweets << endl;\n    addOne(&sweets);\n    cout << sweets << endl;\n    addOne(nullptr);\n    return 0;\n}"
+ },
+ "prints": "10\n20\n21",
+ "demo": [
+  {
+   "say": "The marks of three students.",
+   "cpp": "vector<int> marks = {60, 45, 70};"
+  },
+  {
+   "say": "`first` is a second name for the first mark. Nothing is copied.",
+   "cpp": "int &first = marks[0];"
+  },
+  {
+   "say": "Change `first`, and the mark in the list changes too.",
+   "cpp": "first += 5;"
+  },
+  {
+   "say": "No `&` here, so this is a copy.",
+   "cpp": "int copied = marks[1];"
+  },
+  {
+   "say": "Only the copy changes. The list stays the same.",
+   "cpp": "copied += 5;"
+  },
+  {
+   "say": "The pointer `p` holds the address of the last mark.",
+   "cpp": "int *p = &marks[2];"
+  },
+  {
+   "say": "Go to this address and put 99 there.",
+   "cpp": "*p = 99;"
+  },
+  {
+   "say": "Now `p` gets the address of another mark. No mark changes.",
+   "cpp": "p = &marks[1];"
+  },
+  {
+   "say": "Go to the new address and add 1 there.",
+   "cpp": "*p += 1;"
+  },
+  {
+   "say": "An empty note: `p` leads nowhere now.",
+   "cpp": "p = nullptr;"
+  },
+  {
+   "say": "Print all three marks.",
+   "cpp": "cout << marks[0] << \" \" << marks[1] << \" \" << marks[2] << endl;"
+  }
+ ],
+ "view": {
+  "draw": [
+   "marks"
+  ],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "marks": [
+      60,
+      45,
+      70
+     ]
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "marks": [
+      60,
+      45,
+      70
+     ],
+     "first": 60
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "marks": [
+      65,
+      45,
+      70
+     ],
+     "first": 65
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "marks": [
+      65,
+      45,
+      70
+     ],
+     "first": 65,
+     "copied": 45
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "marks": [
+      65,
+      45,
+      70
+     ],
+     "first": 65,
+     "copied": 50
+    },
+    [],
+    0
+   ],
+   [
+    6,
+    {
+     "marks": [
+      65,
+      45,
+      70
+     ],
+     "first": 65,
+     "copied": 50,
+     "p": "address of marks[2]"
+    },
+    [],
+    0
+   ],
+   [
+    7,
+    {
+     "marks": [
+      65,
+      45,
+      99
+     ],
+     "first": 65,
+     "copied": 50,
+     "p": "address of marks[2]"
+    },
+    [],
+    0
+   ],
+   [
+    8,
+    {
+     "marks": [
+      65,
+      45,
+      99
+     ],
+     "first": 65,
+     "copied": 50,
+     "p": "address of marks[1]"
+    },
+    [],
+    0
+   ],
+   [
+    9,
+    {
+     "marks": [
+      65,
+      46,
+      99
+     ],
+     "first": 65,
+     "copied": 50,
+     "p": "address of marks[1]"
+    },
+    [],
+    0
+   ],
+   [
+    10,
+    {
+     "marks": [
+      65,
+      46,
+      99
+     ],
+     "first": 65,
+     "copied": 50,
+     "p": "nullptr"
+    },
+    [],
+    0
+   ],
+   [
+    -1,
+    {
+     "marks": [
+      65,
+      46,
+      99
+     ],
+     "first": 65,
+     "copied": 50,
+     "p": "nullptr"
+    },
+    [],
+    9
+   ]
+  ],
+  "printed": "65 46 99\n"
+ },
+ "problems": [
+  {
+   "slug": "grace-marks",
+   "level": "easy",
+   "name": "Five grace marks",
+   "teaches": "With & the function changes the real variable.",
+   "story": "The teacher gives every student 5 extra marks. Write a function `addGrace` that gets the marks and adds 5 to them. It returns nothing. `main` calls the function and prints its own variable `marks`, so the function must change the real one.",
+   "because": "The student had 60 marks. After 5 extra marks it is 65.",
+   "think": "What does the function need so that it does not work on a copy?",
+   "hints": [
+    "The function returns nothing, so its type is `void`.",
+    "Put `&` between the type and the name of the parameter.",
+    "`void addGrace(int &marks)` and inside one line: `marks += 5;`"
+   ],
+   "plan": [
+    "Write a `void` function with a reference as its parameter.",
+    "Add 5 to this parameter."
+   ],
+   "why": "`marks` in the function is a second name for `marks` in `main`. So adding 5 to one of them is adding 5 to both.",
+   "tests": [
+    [
+     "60",
+     "65"
+    ],
+    [
+     "0",
+     "5"
+    ],
+    [
+     "95",
+     "100"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\nusing namespace std;\n\nvoid addGrace(int &marks) {\n    marks += 5;\n}\n\nint main() {\n    int marks;\n    cin >> marks;\n    addGrace(marks);\n    cout << marks << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int marks;\n    cin >> marks;\n    addGrace(marks);\n    cout << marks << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The marks did not change. Without `&`, the function adds 5 to a copy, and the copy is thrown away.",
+     [
+      "60",
+      "0",
+      "95"
+     ]
+    ],
+    [
+     "You always get 5. `=` throws the old marks away, `+=` adds to them.",
+     [
+      "5",
+      "5",
+      "5"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "swap-two-cups",
+   "level": "easy",
+   "name": "Swap two cups",
+   "teaches": "Two references and a helper variable exchange two values.",
+   "story": "There are two cups on the table. You get the drink in the left cup and the drink in the right cup. Write a function `swapCups` that exchanges the two drinks. `main` prints the left drink and then the right drink.",
+   "because": "Before, tea was on the left. After the swap, milk is on the left and tea on the right.",
+   "think": "If you pour milk into the cup with tea, where is the tea now? What do you need before you start?",
+   "hints": [
+    "Both parameters must be references: `string &left, string &right`.",
+    "You need a third, empty cup. Save the left drink in a variable `spare`.",
+    "`string spare = left;`, then `left = right;`, then `right = spare;`"
+   ],
+   "plan": [
+    "Take both drinks as references.",
+    "Save the left drink in a helper variable.",
+    "Put the right drink into the left cup.",
+    "Put the saved drink into the right cup."
+   ],
+   "why": "The helper variable keeps the left drink safe while it is being replaced. The references make sure that the cups of `main` change.",
+   "tests": [
+    [
+     "tea milk",
+     "milk tea"
+    ],
+    [
+     "water water",
+     "water water"
+    ],
+    [
+     "lassi coffee",
+     "coffee lassi"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nvoid swapCups(string &left, string &right) {\n    string spare = left;\n    left = right;\n    right = spare;\n}\n\nint main() {\n    string left, right;\n    cin >> left >> right;\n    swapCups(left, right);\n    cout << left << \" \" << right << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    string left, right;\n    cin >> left >> right;\n    swapCups(left, right);\n    cout << left << \" \" << right << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The same drink is in both cups. The old left drink was already replaced. Save it first and use the saved one.",
+     [
+      "milk milk",
+      "water water",
+      "coffee coffee"
+     ]
+    ],
+    [
+     "Nothing was swapped. Without `&`, the function swaps only two copies.",
+     [
+      "tea milk",
+      "water water",
+      "lassi coffee"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "read-only-message",
+   "level": "easy",
+   "name": "Read it, don't change it",
+   "teaches": "const with & reads a big value without a copy.",
+   "story": "You get a long message and then one letter. Write a function `countLetter` that returns how often this letter is in the message. The function must not copy the message, and it must not be able to change it. Small and big letters are different: `a` is not `A`.",
+   "because": "The letter e is twice in meet, and once in me, near, the and gate. That makes 6.",
+   "think": "Which word in front of the type promises that you only read?",
+   "hints": [
+    "The parameters are `const string &message` and `char wanted`.",
+    "Start a counter at 0 and walk through the message: `for (char letter : message)`.",
+    "If `letter == wanted`, add 1. At the end, `return count;`"
+   ],
+   "plan": [
+    "Take the message as a `const` reference and the letter as a `char`.",
+    "Walk through all letters and count the equal ones.",
+    "Return the counter."
+   ],
+   "why": "The `&` avoids a copy of the long text. The `const` makes sure that the function only reads. The counting is the same as always.",
+   "tests": [
+    [
+     "meet me near the gate\ne",
+     "6"
+    ],
+    [
+     "Asha ate a mango\na",
+     "4"
+    ],
+    [
+     "hello\nz",
+     "0"
+    ],
+    [
+     "ooo\no",
+     "3"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint countLetter(const string &message, char wanted) {\n    int count = 0;\n    for (char letter : message) {\n        if (letter == wanted) {\n            count++;\n        }\n    }\n    return count;\n}\n\nint main() {\n    string message;\n    getline(cin, message);\n    char wanted;\n    cin >> wanted;\n    cout << countLetter(message, wanted) << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    string message;\n    getline(cin, message);\n    char wanted;\n    cin >> wanted;\n    cout << countLetter(message, wanted) << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You count all the other letters. Count only when the letter is equal to the wanted one.",
+     [
+      "15",
+      "12",
+      "5",
+      "0"
+     ]
+    ],
+    [
+     "You return the length of the whole message. Return your counter.",
+     [
+      "21",
+      "16",
+      "5",
+      "3"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "festival-prices",
+   "level": "easy",
+   "name": "All prices go up",
+   "teaches": "for with & changes the values inside a vector.",
+   "story": "Before a festival, a shop makes every item 20 rupees more expensive. Write a function `raisePrices` that gets the vector of prices and adds 20 to each price. It returns nothing. `main` prints the changed prices, one per line.",
+   "because": "50 + 20 = 70, 100 + 20 = 120 and 35 + 20 = 55.",
+   "think": "There are two places where a copy could be made: the vector and each price in the loop. What stops both?",
+   "hints": [
+    "The parameter needs `&`: `vector<int> &prices`.",
+    "The loop variable needs `&` too, or you change only a copy of each price.",
+    "`for (int &price : prices) { price += 20; }`"
+   ],
+   "plan": [
+    "Take the vector as a reference.",
+    "Walk through it with a reference to each price.",
+    "Add 20 to each price."
+   ],
+   "why": "The first `&` leads to the vector of `main`. The second `&` leads to the real price in this vector. So each `+= 20` reaches the right place.",
+   "tests": [
+    [
+     "3\n50 100 35",
+     "70\n120\n55"
+    ],
+    [
+     "1\n0",
+     "20"
+    ],
+    [
+     "4\n10 10 20 5",
+     "30\n30\n40\n25"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nvoid raisePrices(vector<int> &prices) {\n    for (int &price : prices) {\n        price += 20;\n    }\n}\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> prices(n);\n    for (int i = 0; i < n; i++) {\n        cin >> prices[i];\n    }\n    raisePrices(prices);\n    for (int price : prices) {\n        cout << price << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> prices(n);\n    for (int i = 0; i < n; i++) {\n        cin >> prices[i];\n    }\n    raisePrices(prices);\n    for (int price : prices) {\n        cout << price << endl;\n    }\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The prices did not change. In the loop, `price` is a copy of each price. Write `int &price`, and look at the parameter too.",
+     [
+      "50\n100\n35",
+      "0",
+      "10\n10\n20\n5"
+     ]
+    ],
+    [
+     "Every item costs 20 now. Add 20 to the old price with `+=`.",
+     [
+      "20\n20\n20",
+      "20",
+      "20\n20\n20\n20"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "recharge-by-address",
+   "level": "easy",
+   "name": "Recharge by address",
+   "teaches": "The star goes to the address and changes the value there.",
+   "story": "A phone has a balance in rupees. Write a function `recharge` that gets the address of the balance and an amount, and adds the amount to the balance. It returns nothing. `main` calls it with `recharge(&balance, amount)` and then prints `balance`.",
+   "because": "There were 50 rupees. 199 more make 249.",
+   "think": "The function gets an address, not a number of rupees. How do you reach the rupees?",
+   "hints": [
+    "An address of an `int` is stored in a parameter of type `int *`.",
+    "`balance` is the address. `*balance` is the money that lives there.",
+    "`void recharge(int *balance, int amount)` and inside `*balance += amount;`"
+   ],
+   "plan": [
+    "Take a pointer to the balance and the amount.",
+    "Go to the address with the star and add the amount."
+   ],
+   "why": "`main` gives the address of its own variable. `*balance` follows this address, so the money is added to the real balance.",
+   "tests": [
+    [
+     "50 199",
+     "249"
+    ],
+    [
+     "0 10",
+     "10"
+    ],
+    [
+     "300 0",
+     "300"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\nusing namespace std;\n\nvoid recharge(int *balance, int amount) {\n    *balance += amount;\n}\n\nint main() {\n    int balance, amount;\n    cin >> balance >> amount;\n    recharge(&balance, amount);\n    cout << balance << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int balance, amount;\n    cin >> balance >> amount;\n    recharge(&balance, amount);\n    cout << balance << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The balance did not change. Without the star you change the address in your note, not the money that lives there.",
+     [
+      "50",
+      "0",
+      "300"
+     ]
+    ],
+    [
+     "The old money is gone. Add the amount with `+=`.",
+     [
+      "199",
+      "10",
+      "0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "coldest-and-hottest",
+   "level": "medium",
+   "name": "Coldest and hottest day",
+   "teaches": "References let one function give back two results.",
+   "story": "You get the temperatures of `n` days. They can be below 0. Write a function `findRange` with three parameters: the vector of temperatures, `low` and `high`. It only reads the vector. It puts the lowest temperature into `low` and the highest into `high`. `main` prints both.",
+   "because": "28 is the lowest of the five temperatures and 35 is the highest.",
+   "think": "`return` gives back only one value. How can the function fill two variables of `main`?",
+   "hints": [
+    "The vector is only read: `const vector<int> &days`. The results are `int &low, int &high`.",
+    "Start both results with the first temperature, not with 0.",
+    "For each day: if it is lower than `low`, it is the new `low`. If it is higher than `high`, it is the new `high`."
+   ],
+   "plan": [
+    "Take the vector as `const` reference and the two results as references.",
+    "Set `low` and `high` to the first temperature.",
+    "Walk through all days and change `low` or `high` when needed."
+   ],
+   "why": "`low` and `high` are second names for the variables of `main`, so the results are there when the function ends. Starting with a real temperature also works for days below 0.",
+   "tests": [
+    [
+     "5\n31 28 35 30 29",
+     "28 35"
+    ],
+    [
+     "1\n12",
+     "12 12"
+    ],
+    [
+     "3\n-4 -9 -2",
+     "-9 -2"
+    ],
+    [
+     "4\n0 7 -1 3",
+     "-1 7"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nvoid findRange(const vector<int> &days, int &low, int &high) {\n    low = days[0];\n    high = days[0];\n    for (int day : days) {\n        if (day < low) {\n            low = day;\n        }\n        if (day > high) {\n            high = day;\n        }\n    }\n}\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> days(n);\n    for (int i = 0; i < n; i++) {\n        cin >> days[i];\n    }\n    int low = 0;\n    int high = 0;\n    findRange(days, low, high);\n    cout << low << \" \" << high << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> days(n);\n    for (int i = 0; i < n; i++) {\n        cin >> days[i];\n    }\n    int low = 0;\n    int high = 0;\n    findRange(days, low, high);\n    cout << low << \" \" << high << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The lowest value is 0, but no day had 0 degrees. Start with the first temperature.",
+     [
+      "0 35",
+      "0 12",
+      "-9 -2",
+      "-1 7"
+     ]
+    ],
+    [
+     "When all days are below 0, you print 0 as the highest. Start with the first temperature.",
+     [
+      "28 35",
+      "12 12",
+      "-9 0",
+      "-1 7"
+     ]
+    ],
+    [
+     "`main` still has its old zeros. The two results need `&`, or the function fills only copies.",
+     [
+      "0 0",
+      "0 0",
+      "0 0",
+      "0 0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "three-in-order",
+   "level": "medium",
+   "name": "Three numbers in order",
+   "teaches": "A function can hand its references on to another function.",
+   "story": "Three children stand in a row, and you get their heights. They must stand from small to tall. Write two functions. `putInOrder` gets two heights and swaps them if the first one is bigger. `sortThree` gets all three heights and uses only `putInOrder`. `main` prints the three heights.",
+   "because": "First 30 and 20 swap: 20 30 10. Then 30 and 10 swap: 20 10 30. Then 20 and 10 swap: 10 20 30.",
+   "think": "After you have put places 1 and 2 in order, and then places 2 and 3, is everything in order?",
+   "hints": [
+    "All parameters of both functions are references.",
+    "`putInOrder` swaps only if `small > big`. You can use `swap(small, big)`.",
+    "In `sortThree`, call it for first and second, then for second and third, and then for first and second again."
+   ],
+   "plan": [
+    "Write `putInOrder` with two references and one `if`.",
+    "Write `sortThree` with three references.",
+    "Compare places 1 and 2, then 2 and 3, then 1 and 2 again."
+   ],
+   "why": "After two calls the tallest child is at the end. The third call puts the other two in order. All the references lead back to the same three variables of `main`.",
+   "tests": [
+    [
+     "30 20 10",
+     "10 20 30"
+    ],
+    [
+     "9 4 6",
+     "4 6 9"
+    ],
+    [
+     "1 2 3",
+     "1 2 3"
+    ],
+    [
+     "5 5 1",
+     "1 5 5"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <utility>\nusing namespace std;\n\nvoid putInOrder(int &small, int &big) {\n    if (small > big) {\n        swap(small, big);\n    }\n}\n\nvoid sortThree(int &first, int &second, int &third) {\n    putInOrder(first, second);\n    putInOrder(second, third);\n    putInOrder(first, second);\n}\n\nint main() {\n    int a, b, c;\n    cin >> a >> b >> c;\n    sortThree(a, b, c);\n    cout << a << \" \" << b << \" \" << c << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <utility>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int a, b, c;\n    cin >> a >> b >> c;\n    sortThree(a, b, c);\n    cout << a << \" \" << b << \" \" << c << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The first two can still be wrong. After you compare places 2 and 3, a small child may have moved to place 2. Compare places 1 and 2 once more.",
+     [
+      "20 10 30",
+      "4 6 9",
+      "1 2 3",
+      "5 1 5"
+     ]
+    ],
+    [
+     "The tallest child stands first. Swap only when the first height is bigger than the second.",
+     [
+      "30 20 10",
+      "9 6 4",
+      "3 2 1",
+      "5 5 1"
+     ]
+    ],
+    [
+     "Nobody moved. `putInOrder` must get references, or it swaps only copies.",
+     [
+      "30 20 10",
+      "9 4 6",
+      "1 2 3",
+      "5 5 1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "fill-the-emptier-tank",
+   "level": "medium",
+   "name": "Fill the emptier tank",
+   "teaches": "A function can answer with an address.",
+   "story": "A house has a roof tank and a garden tank. You get the litres in both tanks and then `n` buckets of water. Each bucket goes into the tank that has less water at this moment. If both have the same, it goes into the roof tank. Write a function `emptier` that gets the addresses of both tanks and returns the address of the right one. `main` pours the water and prints both tanks.",
+   "because": "The roof tank has less, so it gets 15 and then 10 litres: 35. Now the garden tank has less, and it gets 5: 35.",
+   "think": "`main` wants to pour water into the chosen tank. Is it enough to tell it how many litres the tank has?",
+   "hints": [
+    "Both parameters have the type `int *`, and the function returns an `int *` too.",
+    "Compare the water, not the addresses: `*roof <= *garden`.",
+    "If that is true, `return roof;`, else `return garden;`. No star here, because you return the address."
+   ],
+   "plan": [
+    "Take two pointers.",
+    "Compare the values behind them.",
+    "Return the pointer to the tank with less water, or the roof tank if both are equal."
+   ],
+   "why": "With the address, `main` can reach the real tank and pour water into it. With only a number of litres, `main` would not know which tank it was.",
+   "tests": [
+    [
+     "10 30\n3\n15 10 5",
+     "35 35"
+    ],
+    [
+     "5 5\n1\n4",
+     "9 5"
+    ],
+    [
+     "0 8\n2\n3 3",
+     "6 8"
+    ],
+    [
+     "7 2\n1\n10",
+     "7 12"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint *emptier(int *roof, int *garden) {\n    if (*roof <= *garden) {\n        return roof;\n    }\n    return garden;\n}\n\nint main() {\n    int roof, garden, n;\n    cin >> roof >> garden >> n;\n    for (int i = 0; i < n; i++) {\n        int bucket;\n        cin >> bucket;\n        int *tank = emptier(&roof, &garden);\n        *tank += bucket;\n    }\n    cout << roof << \" \" << garden << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int roof, garden, n;\n    cin >> roof >> garden >> n;\n    for (int i = 0; i < n; i++) {\n        int bucket;\n        cin >> bucket;\n        int *tank = emptier(&roof, &garden);\n        *tank += bucket;\n    }\n    cout << roof << \" \" << garden << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "When both tanks have the same, the water went into the garden tank. The story gives it to the roof tank, so use `<=`.",
+     [
+      "35 35",
+      "5 9",
+      "6 8",
+      "7 12"
+     ]
+    ],
+    [
+     "You always fill the fuller tank. The bucket must go where less water is.",
+     [
+      "10 60",
+      "9 5",
+      "0 14",
+      "17 2"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "first-too-expensive",
+   "level": "medium",
+   "name": "The first price above the limit",
+   "teaches": "nullptr means: nothing was found.",
+   "story": "A shop may not ask for more than `limit` rupees. Write two functions. `findAbove` returns the address of the first price that is above the limit, or `nullptr` if there is none. `fixFirst` uses it: if a price was found, it sets this price to the limit and returns `true`. Else it changes nothing and returns `false`. `main` prints what happened and then all prices.",
+   "because": "150 is the first price above 100, so it becomes 100. The price 200 stays, because only the first one is changed.",
+   "think": "What can a function return when it looks for something and does not find it?",
+   "hints": [
+    "In `findAbove`, walk with `for (int &price : prices)`. If `price > limit`, `return &price;`.",
+    "After the loop, nothing was found: `return nullptr;`",
+    "In `fixFirst`: `int *found = findAbove(prices, limit);`. If `found == nullptr`, return `false`. Else `*found = limit;` and return `true`."
+   ],
+   "plan": [
+    "Walk through the real prices and return the address of the first one above the limit.",
+    "Return `nullptr` after the loop.",
+    "In `fixFirst`, check for `nullptr` first.",
+    "Only then follow the address and change the price."
+   ],
+   "why": "`nullptr` can never be the address of a price, so it is a clear sign for \"not found\". Because you check it first, `*found` always leads to a real price.",
+   "tests": [
+    [
+     "4\n40 150 90 200\n100",
+     "changed\n40 100 90 200"
+    ],
+    [
+     "2\n10 20\n100",
+     "nothing to change\n10 20"
+    ],
+    [
+     "3\n50 100 120\n100",
+     "changed\n50 100 100"
+    ],
+    [
+     "1\n500\n1",
+     "changed\n1"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint *findAbove(vector<int> &prices, int limit) {\n    for (int &price : prices) {\n        if (price > limit) {\n            return &price;\n        }\n    }\n    return nullptr;\n}\n\nbool fixFirst(vector<int> &prices, int limit) {\n    int *found = findAbove(prices, limit);\n    if (found == nullptr) {\n        return false;\n    }\n    *found = limit;\n    return true;\n}\n\nint main() {\n    int n, limit;\n    cin >> n;\n    vector<int> prices(n);\n    for (int i = 0; i < n; i++) {\n        cin >> prices[i];\n    }\n    cin >> limit;\n    if (fixFirst(prices, limit)) {\n        cout << \"changed\" << endl;\n    } else {\n        cout << \"nothing to change\" << endl;\n    }\n    for (int i = 0; i < n; i++) {\n        if (i > 0) {\n            cout << \" \";\n        }\n        cout << prices[i];\n    }\n    cout << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int n, limit;\n    cin >> n;\n    vector<int> prices(n);\n    for (int i = 0; i < n; i++) {\n        cin >> prices[i];\n    }\n    cin >> limit;\n    if (fixFirst(prices, limit)) {\n        cout << \"changed\" << endl;\n    } else {\n        cout << \"nothing to change\" << endl;\n    }\n    for (int i = 0; i < n; i++) {\n        if (i > 0) {\n            cout << \" \";\n        }\n        cout << prices[i];\n    }\n    cout << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "A price that is equal to the limit is allowed. You stop there, and the price that is really too high stays.",
+     [
+      "changed\n40 100 90 200",
+      "nothing to change\n10 20",
+      "changed\n50 100 120",
+      "changed\n1"
+     ]
+    ],
+    [
+     "You say that a price was changed, but it is still the same. You changed the address in the note. The value behind it is `*found`.",
+     [
+      "changed\n40 150 90 200",
+      "nothing to change\n10 20",
+      "changed\n50 100 120",
+      "changed\n500"
+     ]
+    ],
+    [
+     "When no price is too high, you change the first one. Return `nullptr` to say that nothing was found.",
+     [
+      "changed\n40 100 90 200",
+      "changed\n100 20",
+      "changed\n50 100 100",
+      "changed\n1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "turn-the-word-around",
+   "level": "medium",
+   "name": "Turn the word around",
+   "teaches": "Change a text in its own place, without a second text.",
+   "story": "You get one word. Write a function `turnAround` that reverses the letters of the word in its own place. It returns nothing and does not build a second word. One spare letter is allowed. `main` prints the word after the call.",
+   "because": "m and o swap, then a and g swap. The n in the middle stays.",
+   "think": "Which two letters must change places first? And which two after that?",
+   "hints": [
+    "Use two places: `left` starts at 0, `right` starts at the last letter.",
+    "Swap the two letters with a spare `char`. Then `left` goes one to the right and `right` goes one to the left.",
+    "Repeat while `left < right`. The parameter must be `string &word`."
+   ],
+   "plan": [
+    "Take the word as a reference.",
+    "Start one place at each end.",
+    "Swap the two letters and move both places towards the middle.",
+    "Stop when the places meet."
+   ],
+   "why": "Each round puts two letters at their final places. When `left` and `right` meet, all pairs are done. A letter in the middle is already right.",
+   "tests": [
+    [
+     "mango",
+     "ognam"
+    ],
+    [
+     "a",
+     "a"
+    ],
+    [
+     "ravi",
+     "ivar"
+    ],
+    [
+     "tiffin",
+     "niffit"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nvoid turnAround(string &word) {\n    int left = 0;\n    int right = word.size() - 1;\n    while (left < right) {\n        char spare = word[left];\n        word[left] = word[right];\n        word[right] = spare;\n        left++;\n        right--;\n    }\n}\n\nint main() {\n    string word;\n    cin >> word;\n    turnAround(word);\n    cout << word << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    string word;\n    cin >> word;\n    turnAround(word);\n    cout << word << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The second half is right, but it is also in the first half. The old left letter was replaced, so use the spare one.",
+     [
+      "ogngo",
+      "a",
+      "ivvi",
+      "niffin"
+     ]
+    ],
+    [
+     "The word did not change. Without `&`, you turn around a copy.",
+     [
+      "mango",
+      "a",
+      "ravi",
+      "tiffin"
+     ]
+    ],
+    [
+     "The first letter never moves. Places start at 0.",
+     [
+      "mogna",
+      "a",
+      "riva",
+      "tniffi"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "send-money",
+   "level": "hard",
+   "name": "Send money",
+   "teaches": "Change two values together, or none of them.",
+   "story": "A bank has `n` accounts with whole rupees. You get `m` orders, each with three numbers: the account that pays, the account that receives (never the same one) and the amount. Accounts are numbered from 1. Write a function `transfer` that gets both balances and the amount. If there is enough money, it moves the money and returns `true`. Else it changes nothing and returns `false`. `main` prints `ok` or `no` for each order, and at the end all balances.",
+   "because": "Account 1 sends 30 to account 2. Account 2 has only 80, so it can't send 100. Then account 1 sends its last 70 to account 3.",
+   "think": "What must you check before you change any balance?",
+   "hints": [
+    "Both balances change, so both are references: `int &from, int &to`.",
+    "First ask `if (from < amount)`. If that is true, return `false` and touch nothing.",
+    "Else `from -= amount;`, `to += amount;` and `return true;`"
+   ],
+   "plan": [
+    "Take both balances as references and the amount as a copy.",
+    "If the money is not enough, return `false`.",
+    "Else take it from one balance, add it to the other and return `true`."
+   ],
+   "why": "The check stands before the first change, so a refused order leaves no trace. What one account loses, the other one gets, so no rupee appears or disappears.",
+   "tests": [
+    [
+     "3\n100 50 0\n3\n1 2 30\n2 3 100\n1 3 70",
+     "ok\nno\nok\n0 80 70"
+    ],
+    [
+     "2\n10 20\n1\n2 1 5",
+     "ok\n15 15"
+    ],
+    [
+     "2\n0 5\n2\n1 2 1\n2 1 5",
+     "no\nok\n5 0"
+    ],
+    [
+     "2\n40 0\n2\n1 2 40\n1 2 1",
+     "ok\nno\n0 40"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nbool transfer(int &from, int &to, int amount) {\n    if (from < amount) {\n        return false;\n    }\n    from -= amount;\n    to += amount;\n    return true;\n}\n\nint main() {\n    int n, m;\n    cin >> n;\n    vector<int> money(n);\n    for (int i = 0; i < n; i++) {\n        cin >> money[i];\n    }\n    cin >> m;\n    for (int i = 0; i < m; i++) {\n        int from, to, amount;\n        cin >> from >> to >> amount;\n        if (transfer(money[from - 1], money[to - 1], amount)) {\n            cout << \"ok\" << endl;\n        } else {\n            cout << \"no\" << endl;\n        }\n    }\n    for (int i = 0; i < n; i++) {\n        if (i > 0) {\n            cout << \" \";\n        }\n        cout << money[i];\n    }\n    cout << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int n, m;\n    cin >> n;\n    vector<int> money(n);\n    for (int i = 0; i < n; i++) {\n        cin >> money[i];\n    }\n    cin >> m;\n    for (int i = 0; i < m; i++) {\n        int from, to, amount;\n        cin >> from >> to >> amount;\n        if (transfer(money[from - 1], money[to - 1], amount)) {\n            cout << \"ok\" << endl;\n        } else {\n            cout << \"no\" << endl;\n        }\n    }\n    for (int i = 0; i < n; i++) {\n        if (i > 0) {\n            cout << \" \";\n        }\n        cout << money[i];\n    }\n    cout << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The money leaves one account but never arrives. The receiving balance needs `&` too.",
+     [
+      "ok\nno\nok\n0 50 0",
+      "ok\n10 15",
+      "no\nok\n0 0",
+      "ok\nno\n0 0"
+     ]
+    ],
+    [
+     "An account may send all its money. When balance and amount are equal, the order is allowed.",
+     [
+      "ok\nno\nno\n70 80 0",
+      "ok\n15 15",
+      "no\nno\n0 5",
+      "no\nok\n39 1"
+     ]
+    ],
+    [
+     "The receiver gets money, but nobody pays. Take the amount from the first balance.",
+     [
+      "ok\nno\nok\n100 80 70",
+      "ok\n15 20",
+      "no\nok\n5 5",
+      "ok\nok\n40 41"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "shrink-the-biggest-pile",
+   "level": "hard",
+   "name": "Always the biggest pile",
+   "teaches": "A function can return a reference to a value in your list.",
+   "story": "There are `n` piles of clothes to wash. In each round you take the biggest pile and wash half of it, so the pile becomes `pile / 2` (without the rest). If several piles are the biggest, take the first of them. Write `biggest`, which returns a reference to the biggest pile, and `wash`, which gets the piles and the number of rounds and does the work. `main` prints the piles at the end.",
+   "because": "First 20 is the biggest and becomes 10. Now 14 is the biggest and becomes 7.",
+   "think": "If `biggest` returns only the number 20, can `wash` change the pile in the vector?",
+   "hints": [
+    "The first line is `int &biggest(vector<int> &piles)`. The `&` after `int` means that a reference comes back.",
+    "Find the place of the biggest pile with a loop and `return piles[place];`.",
+    "In `wash`, for each round: `int &pile = biggest(piles);` and then `pile = pile / 2;`"
+   ],
+   "plan": [
+    "In `biggest`, remember the place of the biggest pile.",
+    "Return the pile at this place as a reference.",
+    "In `wash`, get the biggest pile in every round and cut it in half."
+   ],
+   "why": "The reference is the pile in the vector itself. So `pile = pile / 2` changes the vector, and the next round sees the new sizes.",
+   "tests": [
+    [
+     "3\n20 9 14\n2",
+     "10 9 7"
+    ],
+    [
+     "2\n8 8\n1",
+     "4 8"
+    ],
+    [
+     "1\n7\n3",
+     "0"
+    ],
+    [
+     "4\n5 1 3 2\n2",
+     "2 1 1 2"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint &biggest(vector<int> &piles) {\n    int place = 0;\n    for (int i = 1; i < (int)piles.size(); i++) {\n        if (piles[i] > piles[place]) {\n            place = i;\n        }\n    }\n    return piles[place];\n}\n\nvoid wash(vector<int> &piles, int rounds) {\n    for (int round = 0; round < rounds; round++) {\n        int &pile = biggest(piles);\n        pile = pile / 2;\n    }\n}\n\nint main() {\n    int n, rounds;\n    cin >> n;\n    vector<int> piles(n);\n    for (int i = 0; i < n; i++) {\n        cin >> piles[i];\n    }\n    cin >> rounds;\n    wash(piles, rounds);\n    for (int i = 0; i < n; i++) {\n        if (i > 0) {\n            cout << \" \";\n        }\n        cout << piles[i];\n    }\n    cout << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int n, rounds;\n    cin >> n;\n    vector<int> piles(n);\n    for (int i = 0; i < n; i++) {\n        cin >> piles[i];\n    }\n    cin >> rounds;\n    wash(piles, rounds);\n    for (int i = 0; i < n; i++) {\n        if (i > 0) {\n            cout << \" \";\n        }\n        cout << piles[i];\n    }\n    cout << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "When two piles are equal, you take the last one. Change the place only for a pile that is really bigger.",
+     [
+      "10 9 7",
+      "8 4",
+      "0",
+      "2 1 1 2"
+     ]
+    ],
+    [
+     "No pile gets smaller. `pile` is only a copy here. Keep the reference with `int &pile`.",
+     [
+      "20 9 14",
+      "8 8",
+      "7",
+      "5 1 3 2"
+     ]
+    ],
+    [
+     "You always wash the smallest pile. Look for a bigger one with `>`.",
+     [
+      "20 2 14",
+      "4 8",
+      "0",
+      "5 0 3 2"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "sort-by-neighbours",
+   "level": "hard",
+   "name": "Swap the neighbours",
+   "teaches": "Sort a vector yourself, only by swapping neighbours.",
+   "story": "Books stand on a shelf, each with a number. You may only swap two books that stand next to each other, and only when the left number is bigger than the right one. Write a function `sortShelf` that swaps until the shelf is in order, from small to big. It returns how many swaps it made. `main` prints the shelf and then the number of swaps.",
+   "because": "3 and 1 swap, then 4 and 2 swap: 1 3 2 4. In the next walk, 3 and 2 swap. That makes 3 swaps.",
+   "think": "You walk along the shelf once and swap wrong neighbours. Which book is surely at its right place after this walk?",
+   "hints": [
+    "One walk: for each place `i`, compare `shelf[i]` with `shelf[i + 1]`. Stop before the last book, because it has no right neighbour.",
+    "One walk is not enough. Walk as many times as there are books.",
+    "If `shelf[i] > shelf[i + 1]`, then `swap(shelf[i], shelf[i + 1]);` and `swaps++;`"
+   ],
+   "plan": [
+    "Take the shelf as a reference and start a counter at 0.",
+    "Walk along the shelf again and again, once for each book.",
+    "Swap neighbours that stand wrong, and count the swap.",
+    "Return the counter."
+   ],
+   "why": "Each walk carries the biggest book that is not yet in place to the right. With one walk per book, every book gets its place. `swap` works on the real places, because it takes references.",
+   "tests": [
+    [
+     "4\n3 1 4 2",
+     "1 2 3 4\n3"
+    ],
+    [
+     "3\n5 5 1",
+     "1 5 5\n2"
+    ],
+    [
+     "1\n9",
+     "9\n0"
+    ],
+    [
+     "5\n5 4 3 2 1",
+     "1 2 3 4 5\n10"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <utility>\n#include <vector>\nusing namespace std;\n\nint sortShelf(vector<int> &shelf) {\n    int size = shelf.size();\n    int swaps = 0;\n    for (int walk = 0; walk < size; walk++) {\n        for (int i = 0; i + 1 < size; i++) {\n            if (shelf[i] > shelf[i + 1]) {\n                swap(shelf[i], shelf[i + 1]);\n                swaps++;\n            }\n        }\n    }\n    return swaps;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> shelf(n);\n    for (int i = 0; i < n; i++) {\n        cin >> shelf[i];\n    }\n    int swaps = sortShelf(shelf);\n    for (int i = 0; i < n; i++) {\n        if (i > 0) {\n            cout << \" \";\n        }\n        cout << shelf[i];\n    }\n    cout << endl << swaps << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <utility>\n#include <vector>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> shelf(n);\n    for (int i = 0; i < n; i++) {\n        cin >> shelf[i];\n    }\n    int swaps = sortShelf(shelf);\n    for (int i = 0; i < n; i++) {\n        if (i > 0) {\n            cout << \" \";\n        }\n        cout << shelf[i];\n    }\n    cout << endl << swaps << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The shelf is not in order yet. One walk brings only the biggest book to the end. Repeat the walk for every book.",
+     [
+      "1 3 2 4\n2",
+      "5 1 5\n1",
+      "9\n0",
+      "4 3 2 1 5\n4"
+     ]
+    ],
+    [
+     "The shelf is right, but you count too many swaps. Equal books must not be swapped.",
+     [
+      "1 2 3 4\n3",
+      "1 5 5\n5",
+      "9\n0",
+      "1 2 3 4 5\n10"
+     ]
+    ],
+    [
+     "The number of swaps is right, but the shelf did not change. Without `&`, you sorted a copy.",
+     [
+      "3 1 4 2\n3",
+      "5 5 1\n2",
+      "9\n0",
+      "5 4 3 2 1\n10"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "delivery-arrives",
+   "level": "hard",
+   "name": "The delivery arrives",
+   "teaches": "One map is changed, the other is only read.",
+   "story": "A shop keeps its stock in a map: item and number of pieces. A delivery arrives, and it is a map too. Write a function `unpack` that gets both maps and adds the delivery to the stock. The delivery must be read only. The function returns how many items of the delivery were not in the stock before. `main` prints the stock in ABC order and then `new` with this number.",
+   "because": "Soap was there, so it grows from 2 to 5. Tea was not there before, so there is 1 new item.",
+   "think": "You add the pieces and you ask if the item is new. Which of the two must come first?",
+   "hints": [
+    "The parameters are `map<string, int> &stock` and `const map<string, int> &delivery`.",
+    "Walk through the delivery with `for (pair<string, int> item : delivery)`.",
+    "First ask `stock.count(item.first) == 0` and count a new item. Then `stock[item.first] += item.second;`"
+   ],
+   "plan": [
+    "Take the stock as a reference and the delivery as a `const` reference.",
+    "For each item of the delivery, count it if the stock does not have it.",
+    "Add its pieces to the stock.",
+    "Return the counter."
+   ],
+   "why": "The question comes before the square brackets, because the brackets would create the item. `const` makes sure that the delivery stays as it was.",
+   "tests": [
+    [
+     "2\nrice 5\nsoap 2\n2\nsoap 3\ntea 4",
+     "rice 5\nsoap 5\ntea 4\nnew 1"
+    ],
+    [
+     "1\nsalt 1\n1\nsalt 1",
+     "salt 2\nnew 0"
+    ],
+    [
+     "1\noil 3\n2\nghee 1\natta 6",
+     "atta 6\nghee 1\noil 3\nnew 2"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint unpack(map<string, int> &stock, const map<string, int> &delivery) {\n    int newItems = 0;\n    for (pair<string, int> item : delivery) {\n        if (stock.count(item.first) == 0) {\n            newItems++;\n        }\n        stock[item.first] += item.second;\n    }\n    return newItems;\n}\n\nmap<string, int> readItems() {\n    int n;\n    cin >> n;\n    map<string, int> items;\n    for (int i = 0; i < n; i++) {\n        string name;\n        int pieces;\n        cin >> name >> pieces;\n        items[name] = pieces;\n    }\n    return items;\n}\n\nint main() {\n    map<string, int> shop = readItems();\n    map<string, int> truck = readItems();\n    int newItems = unpack(shop, truck);\n    for (pair<string, int> item : shop) {\n        cout << item.first << \" \" << item.second << endl;\n    }\n    cout << \"new \" << newItems << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\n// Write your code here\n\n\nmap<string, int> readItems() {\n    int n;\n    cin >> n;\n    map<string, int> items;\n    for (int i = 0; i < n; i++) {\n        string name;\n        int pieces;\n        cin >> name >> pieces;\n        items[name] = pieces;\n    }\n    return items;\n}\n\nint main() {\n    map<string, int> shop = readItems();\n    map<string, int> truck = readItems();\n    int newItems = unpack(shop, truck);\n    for (pair<string, int> item : shop) {\n        cout << item.first << \" \" << item.second << endl;\n    }\n    cout << \"new \" << newItems << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The old pieces are gone. The delivery comes on top of what the shop already has, so use `+=`.",
+     [
+      "rice 5\nsoap 3\ntea 4\nnew 1",
+      "salt 1\nnew 0",
+      "atta 6\nghee 1\noil 3\nnew 2"
+     ]
+    ],
+    [
+     "The stock looks like before. Without `&`, the function unpacks into a copy of the shop.",
+     [
+      "rice 5\nsoap 2\nnew 1",
+      "salt 1\nnew 0",
+      "oil 3\nnew 2"
+     ]
+    ],
+    [
+     "You count the items that were already there. New means that the count is 0.",
+     [
+      "rice 5\nsoap 5\ntea 4\nnew 1",
+      "salt 2\nnew 1",
+      "atta 6\nghee 1\noil 3\nnew 0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "whose-turn",
+   "level": "hard",
+   "name": "Whose turn is it?",
+   "teaches": "Swapping two pointers is not the same as swapping two values.",
+   "story": "Asha and Ravi play a game. Both start with 0 points, and Asha begins. You get `n` commands. `add 5`: the player whose turn it is gets 5 points. `change`: it is the other player's turn now. `trade`: the two players exchange their points, but the turn stays. Use a pointer `current` to the points of the player whose turn it is, and a pointer `other`. `main` prints both results.",
+   "because": "Asha has 4, Ravi gets 6 + 1 = 7. After the trade Asha has 7 and Ravi 4. It is still Ravi's turn, so he gets 10 more: 14.",
+   "think": "For `change`, do the points move or do the notes with the addresses move? And for `trade`?",
+   "hints": [
+    "At the start: `int *current = &asha;` and `int *other = &ravi;`.",
+    "`add` needs the star: `*current += points[i];`",
+    "`change` swaps the addresses: `swap(current, other);`. `trade` swaps the points behind them: `swap(*current, *other);`"
+   ],
+   "plan": [
+    "Let `current` point to Asha's points and `other` to Ravi's.",
+    "For `add`, add to the value behind `current`.",
+    "For `change`, swap the two pointers.",
+    "For `trade`, swap the two values behind the pointers."
+   ],
+   "why": "A pointer says who it is, the value behind it says how many points. When you swap the pointers, no points move. When you swap the values, the turn does not change.",
+   "tests": [
+    [
+     "6\nadd 4\nchange\nadd 6\nadd 1\ntrade\nadd 10",
+     "Asha 7\nRavi 14"
+    ],
+    [
+     "3\nadd 2\nadd 3\nchange",
+     "Asha 5\nRavi 0"
+    ],
+    [
+     "4\nadd 9\ntrade\nadd 1\nchange",
+     "Asha 1\nRavi 9"
+    ],
+    [
+     "5\nchange\nadd 8\nchange\nchange\nadd 2",
+     "Asha 0\nRavi 10"
+    ]
+   ],
+   "answer": {
+    "cpp": "#include <iostream>\n#include <string>\n#include <utility>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> commands(n);\n    vector<int> points(n);\n    for (int i = 0; i < n; i++) {\n        cin >> commands[i];\n        if (commands[i] == \"add\") {\n            cin >> points[i];\n        }\n    }\n    int asha = 0;\n    int ravi = 0;\n    int *current = &asha;\n    int *other = &ravi;\n    for (int i = 0; i < n; i++) {\n        if (commands[i] == \"add\") {\n            *current += points[i];\n        } else if (commands[i] == \"change\") {\n            swap(current, other);\n        } else {\n            swap(*current, *other);\n        }\n    }\n    cout << \"Asha \" << asha << endl;\n    cout << \"Ravi \" << ravi << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "cpp": "#include <iostream>\n#include <string>\n#include <utility>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> commands(n);\n    vector<int> points(n);\n    for (int i = 0; i < n; i++) {\n        cin >> commands[i];\n        if (commands[i] == \"add\") {\n            cin >> points[i];\n        }\n    }\n    int asha = 0;\n    int ravi = 0;\n    // Write your code here\n\n    cout << \"Asha \" << asha << endl;\n    cout << \"Ravi \" << ravi << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The command `change` moved the points. Only the turn should change, so swap the pointers without the star.",
+     [
+      "Asha 14\nRavi 7",
+      "Asha 0\nRavi 5",
+      "Asha 9\nRavi 1",
+      "Asha 10\nRavi 0"
+     ]
+    ],
+    [
+     "The command `trade` changed the turn, and the points stayed. Swap the values behind the pointers, with the star.",
+     [
+      "Asha 14\nRavi 7",
+      "Asha 5\nRavi 0",
+      "Asha 9\nRavi 1",
+      "Asha 0\nRavi 10"
+     ]
+    ],
+    [
+     "A player loses the old points with each `add`. Use `+=` to add to them.",
+     [
+      "Asha 1\nRavi 10",
+      "Asha 3\nRavi 0",
+      "Asha 1\nRavi 9",
+      "Asha 0\nRavi 2"
+     ]
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1507 @@
+{
+ "slug": "classes",
+ "langs": [
+  "java"
+ ],
+ "name": "Classes and objects",
+ "group": "Going deeper",
+ "words": "class object constructor new this private field method static getter toString oop null class kya hai object kaise banaye",
+ "line": "A class is a plan. With it you make objects that keep their own data and can do things.",
+ "picture": "A school prints one empty form for the student card: name, class, phone. The form itself is no student. For each child the office takes the form and fills it in. Now there are 300 cards. All have the same lines, but each card has its own name. If you change the phone on one card, the other cards stay the same. In Java the empty form is a `class`. Each filled card is an object.",
+ "idea": [
+  "A class lists what each object has. These variables are called fields, such as `String owner;`.",
+  "`new Phone(\"Asha\", 90)` makes one object. The constructor runs at that moment and fills the fields.",
+  "A method is something an object can do. `mine.use(25)` works with the fields of `mine` only.",
+  "`private` hides a field from other classes. They must use the methods, so nobody can break your data.",
+  "`static` means: one for the whole class, shared by all objects."
+ ],
+ "mistakes": [
+  [
+   "Writing `marks = marks;` in the constructor. That copies the parameter to itself and the field stays 0.",
+   "Write `this.marks = marks;`. The word `this` means the object you are filling."
+  ],
+  [
+   "Using a variable before `new`. Then you get a `NullPointerException`, because there is no object yet.",
+   "First make the object: `Phone mine = new Phone(\"Asha\", 90);`. An array of objects also starts with empty places."
+  ],
+  [
+   "Calling a method on the class: `Phone.use(10)`.",
+   "Say which phone you mean: `mine.use(10)`. Only `static` methods belong to the class itself."
+  ],
+  [
+   "Writing `static` in front of every field because the error message goes away.",
+   "With `static` all objects share one value. Leave it out when each object needs its own."
+  ]
+ ],
+ "doubts": [
+  [
+   "What is the difference between a class and an object?",
+   "The class is the empty form, the object is one filled card. You write a class once and can make as many objects as you need."
+  ],
+  [
+   "What does `this` mean?",
+   "It means the object that is working right now. In `mine.use(25)` the word `this` is `mine`. You need it when a parameter has the same name as a field."
+  ],
+  [
+   "Why should fields be private?",
+   "Then only the methods of the class can change them. If a balance must never go below 0, you check that in one place and it is always true."
+  ],
+  [
+   "What is a getter?",
+   "A small method that gives back a private field, such as `getTotal()`. Others can read the value but not change it."
+  ],
+  [
+   "Does `Phone b = a;` copy the phone?",
+   "No. Both names now lead to the same object. If you change it through `b`, you see the change through `a` too. For a second object you need `new`."
+  ],
+  [
+   "When do I use `static`?",
+   "When something belongs to the whole class and not to one object, such as a counter for all tokens. `main` is static because it runs before any object exists."
+  ],
+  [
+   "What is `null`?",
+   "It means: this variable leads to no object. Ask `if (book == null)` before you use it."
+  ]
+ ],
+ "notes": {
+  "java": [
+   "A constructor has the same name as the class and no return type. `void Phone(...)` would be a normal method, not a constructor.",
+   "A number field starts at 0, a `boolean` field at `false`, and a text field at `null`, which means \"nothing here\".",
+   "Java prints an object with its method `toString()`. If you write your own, it must begin with `public String toString()`.",
+   "`==` between two objects asks: is it the very same object? For text use `name.equals(other)`.",
+   "Put your other classes next to `Main`, not inside its `main` method. Their order in the file does not matter."
+  ]
+ },
+ "code": {
+  "java": "class Bill {\n    private String shop;\n    private int total = 0;\n\n    Bill(String shop) {\n        this.shop = shop;\n    }\n\n    void add(int price) {\n        total += price;\n    }\n\n    int getTotal() {\n        return total;\n    }\n\n    String getShop() {\n        return shop;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Bill milk = new Bill(\"Dairy\");\n        Bill books = new Bill(\"Bookshop\");\n        milk.add(30);\n        milk.add(25);\n        books.add(200);\n        System.out.println(milk.getShop() + \" \" + milk.getTotal());\n        System.out.println(books.getShop() + \" \" + books.getTotal());\n    }\n}"
+ },
+ "prints": "Dairy 55\nBookshop 200",
+ "demo": [
+  {
+   "say": "The plan for phones. The constructor needs an owner and a battery value.",
+   "java": "class Phone {\n    String owner;\n    int battery;\n\n    Phone(String owner, int battery) {"
+  },
+  {
+   "say": "The constructor puts the values into the new object.",
+   "java": "        this.owner = owner;\n        this.battery = battery;\n    }"
+  },
+  {
+   "say": "A method: every phone can use some battery.",
+   "java": "    void use(int percent) {"
+  },
+  {
+   "say": "Only the battery of this one phone goes down.",
+   "java": "        this.battery -= percent;\n    }\n}"
+  },
+  {
+   "say": "Make the first phone.",
+   "java": "Phone mine = new Phone(\"Asha\", 90);"
+  },
+  {
+   "say": "Make a second phone from the same plan.",
+   "java": "Phone yours = new Phone(\"Ravi\", 40);"
+  },
+  {
+   "say": "Use 25 percent on the phone `mine`.",
+   "java": "mine.use(25);"
+  },
+  {
+   "say": "Use 10 percent on the phone `yours`.",
+   "java": "yours.use(10);"
+  },
+  {
+   "say": "Asha's phone has its own value.",
+   "java": "System.out.println(mine.battery);"
+  },
+  {
+   "say": "Ravi's phone has another one.",
+   "java": "System.out.println(yours.battery);"
+  }
+ ],
+ "view": {
+  "draw": [
+   "mine",
+   "yours"
+  ],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    2,
+    {},
+    [],
+    0
+   ],
+   [
+    4,
+    {},
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "owner": "Asha",
+     "battery": 90
+    },
+    [
+     "Phone(Asha, 90)"
+    ],
+    0
+   ],
+   [
+    5,
+    {
+     "mine": {
+      "$d": [
+       [
+        "owner",
+        "Asha"
+       ],
+       [
+        "battery",
+        90
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "mine": {
+      "$d": [
+       [
+        "owner",
+        "Asha"
+       ],
+       [
+        "battery",
+        90
+       ]
+      ]
+     },
+     "owner": "Ravi",
+     "battery": 40
+    },
+    [
+     "Phone(Ravi, 40)"
+    ],
+    0
+   ],
+   [
+    6,
+    {
+     "mine": {
+      "$d": [
+       [
+        "owner",
+        "Asha"
+       ],
+       [
+        "battery",
+        90
+       ]
+      ]
+     },
+     "yours": {
+      "$d": [
+       [
+        "owner",
+        "Ravi"
+       ],
+       [
+        "battery",
+        40
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "mine": {
+      "$d": [
+       [
+        "owner",
+        "Asha"
+       ],
+       [
+        "battery",
+        90
+       ]
+      ]
+     },
+     "yours": {
+      "$d": [
+       [
+        "owner",
+        "Ravi"
+       ],
+       [
+        "battery",
+        40
+       ]
+      ]
+     },
+     "this": {
+      "$d": [
+       [
+        "owner",
+        "Asha"
+       ],
+       [
+        "battery",
+        90
+       ]
+      ]
+     },
+     "percent": 25
+    },
+    [
+     "use(this, 25)"
+    ],
+    0
+   ],
+   [
+    7,
+    {
+     "mine": {
+      "$d": [
+       [
+        "owner",
+        "Asha"
+       ],
+       [
+        "battery",
+        65
+       ]
+      ]
+     },
+     "yours": {
+      "$d": [
+       [
+        "owner",
+        "Ravi"
+       ],
+       [
+        "battery",
+        40
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "mine": {
+      "$d": [
+       [
+        "owner",
+        "Asha"
+       ],
+       [
+        "battery",
+        65
+       ]
+      ]
+     },
+     "yours": {
+      "$d": [
+       [
+        "owner",
+        "Ravi"
+       ],
+       [
+        "battery",
+        40
+       ]
+      ]
+     },
+     "this": {
+      "$d": [
+       [
+        "owner",
+        "Ravi"
+       ],
+       [
+        "battery",
+        40
+       ]
+      ]
+     },
+     "percent": 10
+    },
+    [
+     "use(this, 10)"
+    ],
+    0
+   ],
+   [
+    8,
+    {
+     "mine": {
+      "$d": [
+       [
+        "owner",
+        "Asha"
+       ],
+       [
+        "battery",
+        65
+       ]
+      ]
+     },
+     "yours": {
+      "$d": [
+       [
+        "owner",
+        "Ravi"
+       ],
+       [
+        "battery",
+        30
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    9,
+    {
+     "mine": {
+      "$d": [
+       [
+        "owner",
+        "Asha"
+       ],
+       [
+        "battery",
+        65
+       ]
+      ]
+     },
+     "yours": {
+      "$d": [
+       [
+        "owner",
+        "Ravi"
+       ],
+       [
+        "battery",
+        30
+       ]
+      ]
+     }
+    },
+    [],
+    3
+   ],
+   [
+    -1,
+    {
+     "mine": {
+      "$d": [
+       [
+        "owner",
+        "Asha"
+       ],
+       [
+        "battery",
+        65
+       ]
+      ]
+     },
+     "yours": {
+      "$d": [
+       [
+        "owner",
+        "Ravi"
+       ],
+       [
+        "battery",
+        30
+       ]
+      ]
+     }
+    },
+    [],
+    6
+   ]
+  ],
+  "printed": "65\n30\n"
+ },
+ "problems": [
+  {
+   "slug": "pack-the-tiffin",
+   "level": "easy",
+   "name": "Pack the tiffin",
+   "teaches": "Make one object and fill its fields.",
+   "story": "The class `Tiffin` is given. It has two fields: `rotis` and `sweets`. The program has read two whole numbers, `r` and `s`. Make one `Tiffin` object, put `r` into its field `rotis` and `s` into its field `sweets`. Then print how many things are in the box together.",
+   "because": "The box has 4 rotis and 2 sweets. 4 + 2 is 6.",
+   "think": "The class is only the plan. Which word makes a real box from it?",
+   "hints": [
+    "An object is made with `new`.",
+    "`Tiffin box = new Tiffin();` gives you an empty box.",
+    "With a dot you reach a field: `box.rotis = r;`. At the end print `box.rotis + box.sweets`."
+   ],
+   "plan": [
+    "Make a new `Tiffin`.",
+    "Fill its two fields.",
+    "Print the sum of the fields."
+   ],
+   "why": "The object keeps both numbers together under one name. With the dot you read them back whenever you need them.",
+   "tests": [
+    [
+     "4\n2",
+     "6"
+    ],
+    [
+     "0\n3",
+     "3"
+    ],
+    [
+     "1\n0",
+     "1"
+    ],
+    [
+     "12\n5",
+     "17"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Tiffin {\n    int rotis;\n    int sweets;\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int r = in.nextInt();\n        int s = in.nextInt();\n        Tiffin box = new Tiffin();\n        box.rotis = r;\n        box.sweets = s;\n        System.out.println(box.rotis + box.sweets);\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Tiffin {\n    int rotis;\n    int sweets;\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int r = in.nextInt();\n        int s = in.nextInt();\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "You put the rotis into both fields. Look at which number belongs to the sweets.",
+     [
+      "8",
+      "0",
+      "2",
+      "24"
+     ]
+    ],
+    [
+     "The two numbers stand side by side like text. Add them as numbers, without any text between them.",
+     [
+      "42",
+      "03",
+      "10",
+      "125"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "student-card",
+   "level": "easy",
+   "name": "Fill the student card",
+   "teaches": "A constructor fills the fields when the object is made.",
+   "story": "The class `Student` has the fields `name` and `marks`. `main` makes a student with `new Student(name, marks)` and prints the card. Write the missing constructor. It gets a name and the marks and puts them into the two fields.",
+   "because": "The constructor puts Asha into `name` and 82 into `marks`. Then `main` prints both fields.",
+   "think": "The parameter and the field have the same name. How can you tell Java which one is the field?",
+   "hints": [
+    "A constructor is named like the class and has no return type.",
+    "It begins with `Student(String name, int marks) {`.",
+    "`this.name = name;` puts the parameter into the field. Do the same for `marks`."
+   ],
+   "plan": [
+    "Write the first line of the constructor with its two parameters.",
+    "Put the name into the field.",
+    "Put the marks into the field."
+   ],
+   "why": "`this.marks` is the field of the new object, `marks` alone is the parameter. So the value moves from outside into the object.",
+   "tests": [
+    [
+     "Asha\n82",
+     "Asha has 82 marks"
+    ],
+    [
+     "Ravi Kumar\n35",
+     "Ravi Kumar has 35 marks"
+    ],
+    [
+     "Meena\n0",
+     "Meena has 0 marks"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Student {\n    String name;\n    int marks;\n\n    Student(String name, int marks) {\n        this.name = name;\n        this.marks = marks;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String name = in.nextLine();\n        int marks = in.nextInt();\n        Student student = new Student(name, marks);\n        System.out.println(student.name + \" has \" + student.marks + \" marks\");\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Student {\n    String name;\n    int marks;\n\n    // Write your code here\n\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String name = in.nextLine();\n        int marks = in.nextInt();\n        Student student = new Student(name, marks);\n        System.out.println(student.name + \" has \" + student.marks + \" marks\");\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "The marks are always 0, because the field was never filled. Without `this.` the parameter is copied to itself.",
+     [
+      "Asha has 0 marks",
+      "Ravi Kumar has 0 marks",
+      "Meena has 0 marks"
+     ]
+    ],
+    [
+     "The name is `null`, which means the field is still empty. Write `this.` in front of the field.",
+     [
+      "null has 82 marks",
+      "null has 35 marks",
+      "null has 0 marks"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "tiles-for-a-room",
+   "level": "easy",
+   "name": "Tiles for a room",
+   "teaches": "A method can work with the fields and give back an answer.",
+   "story": "A `Room` has a `length` and a `width` in metres. One floor tile covers exactly 1 metre by 1 metre. Write the method `tiles()`. It needs no parameters and returns how many tiles cover the whole floor. `main` prints the result.",
+   "because": "There are 4 rows with 5 tiles each. 5 * 4 is 20.",
+   "think": "The method has no parameters. Where does it find the length and the width?",
+   "hints": [
+    "A method inside the class can use the fields directly.",
+    "The answer is a whole number, so the method begins with `int tiles() {`.",
+    "Return `length * width`."
+   ],
+   "plan": [
+    "Write a method that gives back an `int`.",
+    "Return length times width."
+   ],
+   "why": "The room already knows its own size. That is why nobody has to send the numbers again when they ask for the tiles.",
+   "tests": [
+    [
+     "5\n4",
+     "20"
+    ],
+    [
+     "1\n1",
+     "1"
+    ],
+    [
+     "7\n3",
+     "21"
+    ],
+    [
+     "12\n10",
+     "120"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Room {\n    int length;\n    int width;\n\n    Room(int length, int width) {\n        this.length = length;\n        this.width = width;\n    }\n\n    int tiles() {\n        return length * width;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        Room room = new Room(in.nextInt(), in.nextInt());\n        System.out.println(room.tiles());\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Room {\n    int length;\n    int width;\n\n    Room(int length, int width) {\n        this.length = length;\n        this.width = width;\n    }\n\n    // Write your code here\n\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        Room room = new Room(in.nextInt(), in.nextInt());\n        System.out.println(room.tiles());\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "You added the two sides. Each row has `length` tiles and there are `width` rows, so you must multiply.",
+     [
+      "9",
+      "2",
+      "10",
+      "22"
+     ]
+    ],
+    [
+     "This is the way around the room, along the walls. Tiles cover the floor inside.",
+     [
+      "18",
+      "4",
+      "20",
+      "44"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "phone-battery",
+   "level": "easy",
+   "name": "Phone battery",
+   "teaches": "A method can change a field of its object.",
+   "story": "A `Battery` object has the field `percent`. Write the method `use(int amount)`. It gives nothing back. It takes `amount` away from `percent`. A battery can't have less than 0, so in that case `percent` becomes 0. `main` reads the first value, calls `use` for each of the `n` amounts, and prints what is left.",
+   "because": "80 - 10 is 70, 70 - 25 is 45, and 45 - 5 is 40.",
+   "think": "What should happen when only 10 percent are left and somebody uses 20?",
+   "hints": [
+    "A method that gives nothing back begins with `void`.",
+    "First take the amount away: `percent -= amount;`.",
+    "Then ask if `percent` is below 0. If yes, set `percent` to 0."
+   ],
+   "plan": [
+    "Take the amount away from the field.",
+    "If the field is below 0, set it to 0."
+   ],
+   "why": "The field lives in the object, so the new value is still there at the next call. The check in the method makes sure it never gets below 0.",
+   "tests": [
+    [
+     "80\n3\n10 25 5",
+     "40"
+    ],
+    [
+     "30\n2\n20 20",
+     "0"
+    ],
+    [
+     "60\n4\n10 10 10 10",
+     "20"
+    ],
+    [
+     "100\n1\n100",
+     "0"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Battery {\n    int percent;\n\n    Battery(int percent) {\n        this.percent = percent;\n    }\n\n    void use(int amount) {\n        percent -= amount;\n        if (percent < 0) {\n            percent = 0;\n        }\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        Battery battery = new Battery(in.nextInt());\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            battery.use(in.nextInt());\n        }\n        System.out.println(battery.percent);\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Battery {\n    int percent;\n\n    Battery(int percent) {\n        this.percent = percent;\n    }\n\n    // Write your code here\n\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        Battery battery = new Battery(in.nextInt());\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            battery.use(in.nextInt());\n        }\n        System.out.println(battery.percent);\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "Your battery always shows the last amount. You replaced the value, but you should take something away from it.",
+     [
+      "5",
+      "20",
+      "10",
+      "100"
+     ]
+    ],
+    [
+     "The battery went below 0. You changed the parameter `amount`, but the field `percent` must become 0.",
+     [
+      "40",
+      "-10",
+      "20",
+      "0"
+     ]
+    ],
+    [
+     "The sign points the wrong way. Set the battery to 0 only when it is below 0.",
+     [
+      "-30",
+      "-20",
+      "-30",
+      "0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "piggy-bank",
+   "level": "easy",
+   "name": "A closed piggy bank",
+   "teaches": "Private fields are changed and read only through methods.",
+   "story": "Write the whole class `PiggyBank`. It has two private fields that start at 0: the money inside and the number of coins. It has three methods: `add(int value)` puts one coin in, `getTotal()` returns the money, `getCoins()` returns how many coins are inside. `main` reads `n` coins, adds them, and prints the money and then the number of coins.",
+   "because": "5 + 10 + 2 + 5 is 22 rupees, and 4 coins went in.",
+   "think": "One coin of 10 rupees goes in. By how much does each of the two fields grow?",
+   "hints": [
+    "Write the fields as `private int total = 0;` and `private int coins = 0;`.",
+    "`add` changes both fields: the money grows by the value, the number of coins grows by 1.",
+    "A getter has one line: `return total;`. Write a second one for `coins`."
+   ],
+   "plan": [
+    "Write the two private fields.",
+    "Write `add`, which changes both of them.",
+    "Write the two getters."
+   ],
+   "why": "Nobody outside can touch the fields. The only way in is `add`, so the money and the number of coins always fit together.",
+   "tests": [
+    [
+     "4\n5 10 2 5",
+     "22\n4"
+    ],
+    [
+     "1\n20",
+     "20\n1"
+    ],
+    [
+     "3\n1 1 1",
+     "3\n3"
+    ],
+    [
+     "0",
+     "0\n0"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass PiggyBank {\n    private int total = 0;\n    private int coins = 0;\n\n    void add(int value) {\n        total += value;\n        coins++;\n    }\n\n    int getTotal() {\n        return total;\n    }\n\n    int getCoins() {\n        return coins;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        PiggyBank bank = new PiggyBank();\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            bank.add(in.nextInt());\n        }\n        System.out.println(bank.getTotal());\n        System.out.println(bank.getCoins());\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\n// Write your code here\n\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        PiggyBank bank = new PiggyBank();\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            bank.add(in.nextInt());\n        }\n        System.out.println(bank.getTotal());\n        System.out.println(bank.getCoins());\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "You see only the last coin. Add the new coin to the money that is already inside.",
+     [
+      "5\n4",
+      "20\n1",
+      "1\n3",
+      "0\n0"
+     ]
+    ],
+    [
+     "The number of coins grew by the value of the coin. One coin is one coin, whatever it is worth.",
+     [
+      "22\n22",
+      "20\n20",
+      "3\n3",
+      "0\n0"
+     ]
+    ],
+    [
+     "The number of coins never gets above 1. Each call must add 1 to the old number.",
+     [
+      "22\n1",
+      "20\n1",
+      "3\n1",
+      "0\n0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "which-team-wins",
+   "level": "medium",
+   "name": "Which team wins?",
+   "teaches": "A method can get another object of the same class.",
+   "story": "Two cricket teams play. The input has the two team names, the number of overs `n`, then the runs of the first team in each over and the runs of the second team in each over. The program already collects the runs. Write the method `isAheadOf(Team other)` that returns `true` if this team has more runs than the other one. Then use it in `main` and print the name of the better team and the word `wins`. If both have the same runs, print `Tie`.",
+   "because": "Tigers have 6 + 8 + 4 = 18 runs, Royals have 5 + 7 + 10 = 22.",
+   "think": "In `first.isAheadOf(second)`, which team is the object that works, and which one is `other`?",
+   "hints": [
+    "Inside the method, `runs` belongs to this team and `other.runs` to the other team.",
+    "The method needs one line: `return runs > other.runs;`.",
+    "In `main` ask `first.isAheadOf(second)`, then `second.isAheadOf(first)`. If both say no, it is a tie."
+   ],
+   "plan": [
+    "Write the method that compares the runs of two teams.",
+    "Ask if the first team is ahead.",
+    "If not, ask if the second team is ahead.",
+    "Else print `Tie`."
+   ],
+   "why": "One method is enough for both questions, because you can swap the two teams. A tie is what is left when nobody is ahead.",
+   "tests": [
+    [
+     "Tigers\nRoyals\n3\n6 8 4\n5 7 10",
+     "Royals wins"
+    ],
+    [
+     "Tigers\nRoyals\n2\n9 3\n4 4",
+     "Tigers wins"
+    ],
+    [
+     "Kings\nStars\n2\n5 5\n10 0",
+     "Tie"
+    ],
+    [
+     "Kings\nStars\n1\n0\n1",
+     "Stars wins"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Team {\n    String name;\n    private int runs = 0;\n\n    Team(String name) {\n        this.name = name;\n    }\n\n    void addRuns(int more) {\n        runs += more;\n    }\n\n    boolean isAheadOf(Team other) {\n        return runs > other.runs;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        Team first = new Team(in.next());\n        Team second = new Team(in.next());\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            first.addRuns(in.nextInt());\n        }\n        for (int i = 0; i < n; i++) {\n            second.addRuns(in.nextInt());\n        }\n        if (first.isAheadOf(second)) {\n            System.out.println(first.name + \" wins\");\n        } else if (second.isAheadOf(first)) {\n            System.out.println(second.name + \" wins\");\n        } else {\n            System.out.println(\"Tie\");\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Team {\n    String name;\n    private int runs = 0;\n\n    Team(String name) {\n        this.name = name;\n    }\n\n    void addRuns(int more) {\n        runs += more;\n    }\n\n    // Write your code here\n\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        Team first = new Team(in.next());\n        Team second = new Team(in.next());\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            first.addRuns(in.nextInt());\n        }\n        for (int i = 0; i < n; i++) {\n            second.addRuns(in.nextInt());\n        }\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "With equal runs you name a winner. Ahead means more runs, not the same number.",
+     [
+      "Royals wins",
+      "Tigers wins",
+      "Kings wins",
+      "Stars wins"
+     ]
+    ],
+    [
+     "You print the team with fewer runs. Check the direction of the sign in `isAheadOf`.",
+     [
+      "Tigers wins",
+      "Royals wins",
+      "Tie",
+      "Kings wins"
+     ]
+    ],
+    [
+     "You asked the same question twice, so the second team can never win. Swap the two teams in the second question.",
+     [
+      "Tie",
+      "Tigers wins",
+      "Tie",
+      "Tie"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "seats-in-the-bus",
+   "level": "medium",
+   "name": "Seats in the bus",
+   "teaches": "A method can protect its data: it says no and changes nothing.",
+   "story": "A `Bus` has a private field `free`, the number of free seats. Write two methods. `book(int people)` is for one group that wants to sit in the same bus. If there are enough free seats, it takes them and returns `true`. If not, it changes nothing and returns `false`. `getFree()` returns the free seats. `main` reads the seats, the number of groups `n` and the size of each group. It prints `Booked` or `No room` for each group and the free seats at the end.",
+   "because": "After groups of 4 and 5 only 1 of 10 seats is free. The group of 3 can't sit, but the single person can.",
+   "think": "What must be checked before you take the seats away?",
+   "hints": [
+    "The method gives back yes or no, so its type is `boolean`.",
+    "First ask `if (people > free)`. In that case `return false;`.",
+    "After the check, take the seats away with `free -= people;` and `return true;`."
+   ],
+   "plan": [
+    "If the group is bigger than the free seats, return `false`.",
+    "Else take the seats away.",
+    "Return `true`.",
+    "Write the getter for the free seats."
+   ],
+   "why": "The check comes before the change. So the number of free seats can never go below 0, no matter who calls the method.",
+   "tests": [
+    [
+     "10\n4\n4 5 3 1",
+     "Booked\nBooked\nNo room\nBooked\nFree: 0"
+    ],
+    [
+     "8\n3\n3 3 3",
+     "Booked\nBooked\nNo room\nFree: 2"
+    ],
+    [
+     "2\n2\n3 2",
+     "No room\nBooked\nFree: 0"
+    ],
+    [
+     "5\n1\n6",
+     "No room\nFree: 5"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Bus {\n    private int free;\n\n    Bus(int seats) {\n        free = seats;\n    }\n\n    boolean book(int people) {\n        if (people > free) {\n            return false;\n        }\n        free -= people;\n        return true;\n    }\n\n    int getFree() {\n        return free;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        Bus bus = new Bus(in.nextInt());\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            if (bus.book(in.nextInt())) {\n                System.out.println(\"Booked\");\n            } else {\n                System.out.println(\"No room\");\n            }\n        }\n        System.out.println(\"Free: \" + bus.getFree());\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Bus {\n    private int free;\n\n    Bus(int seats) {\n        free = seats;\n    }\n\n    // Write your code here\n\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        Bus bus = new Bus(in.nextInt());\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            if (bus.book(in.nextInt())) {\n                System.out.println(\"Booked\");\n            } else {\n                System.out.println(\"No room\");\n            }\n        }\n        System.out.println(\"Free: \" + bus.getFree());\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "A group that fits exactly is sent away. If 2 seats are free, 2 people can sit.",
+     [
+      "Booked\nBooked\nNo room\nNo room\nFree: 1",
+      "Booked\nBooked\nNo room\nFree: 2",
+      "No room\nNo room\nFree: 2",
+      "No room\nFree: 5"
+     ]
+    ],
+    [
+     "The free seats never change. You worked out a new number, but you didn't store it in the field.",
+     [
+      "Booked\nBooked\nBooked\nBooked\nFree: 10",
+      "Booked\nBooked\nBooked\nFree: 8",
+      "No room\nBooked\nFree: 2",
+      "No room\nFree: 5"
+     ]
+    ],
+    [
+     "Each group takes only one seat in your program. Take away as many seats as the group has people.",
+     [
+      "Booked\nBooked\nBooked\nBooked\nFree: 6",
+      "Booked\nBooked\nBooked\nFree: 5",
+      "No room\nBooked\nFree: 1",
+      "No room\nFree: 5"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "time-on-the-board",
+   "level": "medium",
+   "name": "Time on the station board",
+   "teaches": "With `toString` you decide how an object looks when it is printed.",
+   "story": "A station board shows times such as `07:05`, always with two digits for the hour and two for the minute. The class `Time` has the fields `hours` and `minutes`. `main` reads `n` times, one per line, and prints each object with `System.out.println(time)`. Java then calls the method `toString()` of the object. Write this method, so that the time looks right on the board.",
+   "because": "7 and 5 have only one digit, so each gets a 0 in front. 18 and 30 already have two digits.",
+   "think": "For which numbers do you need a 0 in front? You need the same answer for hours and for minutes.",
+   "hints": [
+    "The method begins with `public String toString() {` and returns a text.",
+    "Write a small helper method `twoDigits(int number)` that returns `\"0\" + number` for numbers below 10.",
+    "For other numbers the helper returns `\"\" + number`. Then join the hour, a `:` and the minute."
+   ],
+   "plan": [
+    "Write a helper that turns a number into a text with two digits.",
+    "In `toString` use it for the hours and for the minutes.",
+    "Put a `:` between them and return the text."
+   ],
+   "why": "`println` asks every object for its `toString`. You wrote the rule once in the class, and now each time prints itself in the right form.",
+   "tests": [
+    [
+     "2\n7 5\n18 30",
+     "07:05\n18:30"
+    ],
+    [
+     "2\n10 10\n9 59",
+     "10:10\n09:59"
+    ],
+    [
+     "1\n0 0",
+     "00:00"
+    ],
+    [
+     "1\n23 9",
+     "23:09"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Time {\n    private int hours;\n    private int minutes;\n\n    Time(int hours, int minutes) {\n        this.hours = hours;\n        this.minutes = minutes;\n    }\n\n    private String twoDigits(int number) {\n        if (number < 10) {\n            return \"0\" + number;\n        }\n        return \"\" + number;\n    }\n\n    public String toString() {\n        return twoDigits(hours) + \":\" + twoDigits(minutes);\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            Time time = new Time(in.nextInt(), in.nextInt());\n            System.out.println(time);\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Time {\n    private int hours;\n    private int minutes;\n\n    Time(int hours, int minutes) {\n        this.hours = hours;\n        this.minutes = minutes;\n    }\n\n    // Write your code here\n\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            Time time = new Time(in.nextInt(), in.nextInt());\n            System.out.println(time);\n        }\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "10 already has two digits, but it gets a 0 in front. Only numbers below 10 need it.",
+     [
+      "07:05\n18:30",
+      "010:010\n09:59",
+      "00:00",
+      "23:09"
+     ]
+    ],
+    [
+     "The minutes look right, but early hours miss their 0. The hours need the same treatment.",
+     [
+      "7:05\n18:30",
+      "10:10\n9:59",
+      "0:00",
+      "23:09"
+     ]
+    ],
+    [
+     "The 0 stands behind the digit, so 7 looks like 70. Put the `\"0\"` first.",
+     [
+      "70:50\n18:30",
+      "10:10\n90:59",
+      "00:00",
+      "23:90"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "token-machine",
+   "level": "medium",
+   "name": "Tokens at the doctor",
+   "teaches": "A static field is one value that all objects share.",
+   "story": "At the doctor each patient gets a token with the next number: 1, 2, 3 and so on. Write the class `Token`. Its constructor gets only the name. The token must find its own `number` with the help of a static field that remembers the last number given. The method `behind()` returns how many people got a token after this one. `main` makes all the tokens first and prints them after that.",
+   "because": "Asha has token 1 and the last token is 3, so 2 people are behind her.",
+   "think": "Who knows the last number: one token, or all tokens together?",
+   "hints": [
+    "A shared counter is written as `static int last = 0;`.",
+    "In the constructor add 1 to `last`. Then the new value is the `number` of this token.",
+    "All tokens see the same `last`, so `behind()` returns `last - number`."
+   ],
+   "plan": [
+    "Write a static field for the last number, and normal fields for name and number.",
+    "In the constructor store the name.",
+    "Add 1 to the shared field and copy it into `number`.",
+    "`behind` returns the last number minus the own number."
+   ],
+   "why": "There is only one `last` for the whole class. Each new token moves it on, and older tokens see the new value too. `number` is not static, so each token keeps its own.",
+   "tests": [
+    [
+     "3\nAsha Ravi Meena",
+     "1 Asha, 2 behind\n2 Ravi, 1 behind\n3 Meena, 0 behind"
+    ],
+    [
+     "1\nIrfan",
+     "1 Irfan, 0 behind"
+    ],
+    [
+     "4\nAnu Bina Anu Dev",
+     "1 Anu, 3 behind\n2 Bina, 2 behind\n3 Anu, 1 behind\n4 Dev, 0 behind"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Token {\n    static int last = 0;\n    String name;\n    int number;\n\n    Token(String name) {\n        this.name = name;\n        last++;\n        number = last;\n    }\n\n    int behind() {\n        return last - number;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        Token[] tokens = new Token[n];\n        for (int i = 0; i < n; i++) {\n            tokens[i] = new Token(in.next());\n        }\n        for (Token token : tokens) {\n            System.out.println(token.number + \" \" + token.name + \", \" + token.behind() + \" behind\");\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\n// Write your code here\n\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        Token[] tokens = new Token[n];\n        for (int i = 0; i < n; i++) {\n            tokens[i] = new Token(in.next());\n        }\n        for (Token token : tokens) {\n            System.out.println(token.number + \" \" + token.name + \", \" + token.behind() + \" behind\");\n        }\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "Every token has number 1. Without `static` each token gets its own counter that starts at 0.",
+     [
+      "1 Asha, 0 behind\n1 Ravi, 0 behind\n1 Meena, 0 behind",
+      "1 Irfan, 0 behind",
+      "1 Anu, 0 behind\n1 Bina, 0 behind\n1 Anu, 0 behind\n1 Dev, 0 behind"
+     ]
+    ],
+    [
+     "This is the number of people in front. People behind have a bigger number.",
+     [
+      "1 Asha, 0 behind\n2 Ravi, 1 behind\n3 Meena, 2 behind",
+      "1 Irfan, 0 behind",
+      "1 Anu, 0 behind\n2 Bina, 1 behind\n3 Anu, 2 behind\n4 Dev, 3 behind"
+     ]
+    ],
+    [
+     "You counted the person too. Nobody stands behind the last one, so the answer there is 0.",
+     [
+      "1 Asha, 3 behind\n2 Ravi, 2 behind\n3 Meena, 1 behind",
+      "1 Irfan, 1 behind",
+      "1 Anu, 4 behind\n2 Bina, 3 behind\n3 Anu, 2 behind\n4 Dev, 1 behind"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "best-in-class",
+   "level": "medium",
+   "name": "Best marks in the class",
+   "teaches": "An array can hold objects, and one variable can remember the best object.",
+   "story": "The input has the number of students `n` (at least 1) and then a name and the marks of each student. The array `students` is ready, but its places are empty. First, inside the loop, make a `Student` and put it into the array. Then, after the loop, find the student with the most marks and print the name and the marks. If two students have the same best marks, take the one who comes first.",
+   "because": "Meena has 91 marks. Asha has 78 and Ravi has 64.",
+   "think": "You need the name at the end, not only the marks. What should you remember while you walk through the array?",
+   "hints": [
+    "Inside the loop: `students[i] = new Student(name, marks);`.",
+    "Remember a whole student: `Student best = students[0];`.",
+    "Walk through the array. If `student.marks > best.marks`, then `best = student;`."
+   ],
+   "plan": [
+    "Fill place `i` of the array with a new student.",
+    "Take the first student as the best one so far.",
+    "Look at each student. If the marks are higher, this one is the best now.",
+    "Print the name and the marks of the best."
+   ],
+   "why": "`best` leads to a whole object, so the name and the marks always belong together. You don't need two variables that could get mixed up.",
+   "tests": [
+    [
+     "3\nAsha 78\nMeena 91\nRavi 64",
+     "Best: Meena with 91"
+    ],
+    [
+     "3\nAnu 55\nBina 80\nDev 80",
+     "Best: Bina with 80"
+    ],
+    [
+     "1\nIrfan 0",
+     "Best: Irfan with 0"
+    ],
+    [
+     "4\nRavi 90\nAsha 12\nDev 89\nAnu 40",
+     "Best: Ravi with 90"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Student {\n    String name;\n    int marks;\n\n    Student(String name, int marks) {\n        this.name = name;\n        this.marks = marks;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        Student[] students = new Student[n];\n        for (int i = 0; i < n; i++) {\n            String name = in.next();\n            int marks = in.nextInt();\n            students[i] = new Student(name, marks);\n        }\n        Student best = students[0];\n        for (Student student : students) {\n            if (student.marks > best.marks) {\n                best = student;\n            }\n        }\n        System.out.println(\"Best: \" + best.name + \" with \" + best.marks);\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Student {\n    String name;\n    int marks;\n\n    Student(String name, int marks) {\n        this.name = name;\n        this.marks = marks;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        Student[] students = new Student[n];\n        for (int i = 0; i < n; i++) {\n            String name = in.next();\n            int marks = in.nextInt();\n            // Write your code here\n\n        }\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "With equal marks you take the later student. Change `best` only when the marks are really higher.",
+     [
+      "Best: Meena with 91",
+      "Best: Dev with 80",
+      "Best: Irfan with 0",
+      "Best: Ravi with 90"
+     ]
+    ],
+    [
+     "You found the student with the fewest marks. Turn the sign around.",
+     [
+      "Best: Ravi with 64",
+      "Best: Anu with 55",
+      "Best: Irfan with 0",
+      "Best: Asha with 12"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "tea-stall-orders",
+   "level": "hard",
+   "name": "Three ways to order",
+   "teaches": "A class can have several constructors, and one can call another.",
+   "story": "At a tea stall people order in three ways. `tea 3` means 3 cups of tea. `coffee` without a number means 1 cup. `again` means the same as the order before. `main` reads `n` orders and makes the objects with `new Order(item, cups)`, `new Order(item)` or `new Order(other)`, where `other` is the order before. Write these three constructors. They fill the fields `item` and `cups`. The first order is never `again`.",
+   "because": "The second order copies `tea` and 3 from the first one. Coffee has no number, so it is 1 cup, and the last order copies that.",
+   "think": "All three ways end in the same two fields. Which constructor can do the work for the other two?",
+   "hints": [
+    "Java picks the constructor by its parameters, so all three have the same name `Order`.",
+    "In the first line of a constructor, `this(...)` calls another constructor of the same class.",
+    "`Order(String item)` calls `this(item, 1);`. `Order(Order other)` calls `this(other.item, other.cups);`."
+   ],
+   "plan": [
+    "Write the constructor with two parameters that fills both fields.",
+    "Write the one with only the item. It uses 1 cup.",
+    "Write the one with another order. It takes both values from there."
+   ],
+   "why": "Only one constructor fills the fields. The other two choose the values and pass them on, so there is one place to change later.",
+   "tests": [
+    [
+     "4\ntea 3\nagain\ncoffee\nagain",
+     "3 x tea\n3 x tea\n1 x coffee\n1 x coffee"
+    ],
+    [
+     "1\ntea",
+     "1 x tea"
+    ],
+    [
+     "5\nmilk 2\nagain\nagain\ntea 10\nagain",
+     "2 x milk\n2 x milk\n2 x milk\n10 x tea\n10 x tea"
+    ],
+    [
+     "2\nlassi\ncoffee 1",
+     "1 x lassi\n1 x coffee"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Order {\n    String item;\n    int cups;\n\n    Order(String item, int cups) {\n        this.item = item;\n        this.cups = cups;\n    }\n\n    Order(String item) {\n        this(item, 1);\n    }\n\n    Order(Order other) {\n        this(other.item, other.cups);\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = Integer.parseInt(in.nextLine().trim());\n        Order[] orders = new Order[n];\n        for (int i = 0; i < n; i++) {\n            String[] words = in.nextLine().trim().split(\" \");\n            if (words[0].equals(\"again\")) {\n                orders[i] = new Order(orders[i - 1]);\n            } else if (words.length == 1) {\n                orders[i] = new Order(words[0]);\n            } else {\n                orders[i] = new Order(words[0], Integer.parseInt(words[1]));\n            }\n        }\n        for (Order order : orders) {\n            System.out.println(order.cups + \" x \" + order.item);\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Order {\n    String item;\n    int cups;\n\n    // Write your code here\n\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = Integer.parseInt(in.nextLine().trim());\n        Order[] orders = new Order[n];\n        for (int i = 0; i < n; i++) {\n            String[] words = in.nextLine().trim().split(\" \");\n            if (words[0].equals(\"again\")) {\n                orders[i] = new Order(orders[i - 1]);\n            } else if (words.length == 1) {\n                orders[i] = new Order(words[0]);\n            } else {\n                orders[i] = new Order(words[0], Integer.parseInt(words[1]));\n            }\n        }\n        for (Order order : orders) {\n            System.out.println(order.cups + \" x \" + order.item);\n        }\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "An order without a number has 0 cups in your program. The story says it means 1 cup.",
+     [
+      "3 x tea\n3 x tea\n0 x coffee\n0 x coffee",
+      "0 x tea",
+      "2 x milk\n2 x milk\n2 x milk\n10 x tea\n10 x tea",
+      "0 x lassi\n1 x coffee"
+     ]
+    ],
+    [
+     "`again` copies the drink but forgets how many cups it was. Take both values from the other order.",
+     [
+      "3 x tea\n1 x tea\n1 x coffee\n1 x coffee",
+      "1 x tea",
+      "2 x milk\n1 x milk\n1 x milk\n10 x tea\n1 x tea",
+      "1 x lassi\n1 x coffee"
+     ]
+    ],
+    [
+     "All cups are 0, because the field was never filled. Write `this.cups` for the field.",
+     [
+      "0 x tea\n0 x tea\n0 x coffee\n0 x coffee",
+      "0 x tea",
+      "0 x milk\n0 x milk\n0 x milk\n0 x tea\n0 x tea",
+      "0 x lassi\n0 x coffee"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "clean-contact-list",
+   "level": "hard",
+   "name": "Clean the contact list",
+   "teaches": "You decide when two objects count as the same.",
+   "story": "A phone has `n` contacts, each with a name and a phone number. Some numbers were saved twice under different names. Two contacts are the same if their phone numbers are the same. Write the method `sameAs(Contact other)`. Then, inside the loop, put the new contact into the array `book` only if it is not the same as one already there. `kept` counts the contacts in `book`. `main` prints the names that stay, and how many were removed.",
+   "because": "Ashu has the number 98111, and Asha already has it. So Ashu is removed and three names stay.",
+   "think": "You can only say \"this one is new\" after you looked at all kept contacts. How do you remember what you saw on the way?",
+   "hints": [
+    "A phone number is text here, so compare with `phone.equals(other.phone)`.",
+    "Before the inner loop set `boolean known = false;`. Set it to `true` when one of the kept contacts is the same.",
+    "After the inner loop: if it is not known, do `book[kept] = contact;` and `kept++;`."
+   ],
+   "plan": [
+    "Write `sameAs`, which compares the phone numbers.",
+    "Compare the new contact with the first `kept` contacts in `book`.",
+    "Remember if one of them is the same.",
+    "If none was the same, store it and count it."
+   ],
+   "why": "Java can't know what \"the same contact\" means for you. Your method holds that rule in one place, and the loop only has to ask.",
+   "tests": [
+    [
+     "4\nAsha 98111\nRavi 98222\nAshu 98111\nMeena 98333",
+     "Asha\nRavi\nMeena\nRemoved: 1"
+    ],
+    [
+     "3\nRavi 70001\nRavi 70002\nRavi 70001",
+     "Ravi\nRavi\nRemoved: 1"
+    ],
+    [
+     "1\nDev 90000",
+     "Dev\nRemoved: 0"
+    ],
+    [
+     "4\nAnu 55\nBina 55\nDev 55\nAnu 55",
+     "Anu\nRemoved: 3"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Contact {\n    String name;\n    private String phone;\n\n    Contact(String name, String phone) {\n        this.name = name;\n        this.phone = phone;\n    }\n\n    boolean sameAs(Contact other) {\n        return phone.equals(other.phone);\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        Contact[] book = new Contact[n];\n        int kept = 0;\n        for (int i = 0; i < n; i++) {\n            Contact contact = new Contact(in.next(), in.next());\n            boolean known = false;\n            for (int j = 0; j < kept; j++) {\n                if (contact.sameAs(book[j])) {\n                    known = true;\n                }\n            }\n            if (!known) {\n                book[kept] = contact;\n                kept++;\n            }\n        }\n        for (int i = 0; i < kept; i++) {\n            System.out.println(book[i].name);\n        }\n        System.out.println(\"Removed: \" + (n - kept));\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Contact {\n    String name;\n    private String phone;\n\n    Contact(String name, String phone) {\n        this.name = name;\n        this.phone = phone;\n    }\n\n    // Write your code here\n\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        Contact[] book = new Contact[n];\n        int kept = 0;\n        for (int i = 0; i < n; i++) {\n            Contact contact = new Contact(in.next(), in.next());\n            // Write your code here\n\n        }\n        for (int i = 0; i < kept; i++) {\n            System.out.println(book[i].name);\n        }\n        System.out.println(\"Removed: \" + (n - kept));\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "Nothing is removed. `==` asks if it is the very same text object in memory. Use `equals` to compare the letters and digits.",
+     [
+      "Asha\nRavi\nAshu\nMeena\nRemoved: 0",
+      "Ravi\nRavi\nRavi\nRemoved: 0",
+      "Dev\nRemoved: 0",
+      "Anu\nBina\nDev\nAnu\nRemoved: 0"
+     ]
+    ],
+    [
+     "You compared the names. Two people can have the same name, and one number can have two names.",
+     [
+      "Asha\nRavi\nAshu\nMeena\nRemoved: 0",
+      "Ravi\nRemoved: 2",
+      "Dev\nRemoved: 0",
+      "Anu\nBina\nDev\nRemoved: 1"
+     ]
+    ],
+    [
+     "You store only contacts that are already known, so the book stays empty. Store the new ones.",
+     [
+      "Removed: 4",
+      "Removed: 3",
+      "Removed: 1",
+      "Removed: 4"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "joined-ropes",
+   "level": "hard",
+   "name": "Ropes in feet and inches",
+   "teaches": "A method can give back a new object and leave the old ones as they are.",
+   "story": "You join `n` ropes. Each length is given in feet and inches, and 12 inches are 1 foot. The fields of `Length` are `final`, so they can't change after the constructor. Write the method `plus(Length other)`. It returns a new `Length`, the sum of both, and its inches must be below 12. Then, inside the loop in `main`, use it to add each `rope` to `total`.",
+   "because": "8 + 7 is 15 inches, which is 1 foot and 3 inches. So the first two ropes are 8 feet 3 inches. The last rope adds 1 foot.",
+   "think": "`total` can't change inside. So how can the variable `total` have a new length after each rope?",
+   "hints": [
+    "First add the inches of both: `int sum = inches + other.inches;`.",
+    "`sum / 12` gives the extra feet and `sum % 12` the inches that are left.",
+    "Return `new Length(feet + other.feet + sum / 12, sum % 12)`. In the loop write `total = total.plus(rope);`."
+   ],
+   "plan": [
+    "Add the inches of both lengths.",
+    "Turn each 12 inches into 1 extra foot.",
+    "Return a new `Length` with the result.",
+    "In the loop, store the result in `total`."
+   ],
+   "why": "Like 3 + 4, which gives 7 and does not change the 3, `plus` makes a new value. The variable `total` then moves on to the new object.",
+   "tests": [
+    [
+     "3\n5 8\n2 7\n1 0",
+     "9 feet 3 inches"
+    ],
+    [
+     "1\n4 11",
+     "4 feet 11 inches"
+    ],
+    [
+     "2\n0 6\n0 6",
+     "1 feet 0 inches"
+    ],
+    [
+     "4\n0 11\n0 11\n0 11\n0 11",
+     "3 feet 8 inches"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Length {\n    final int feet;\n    final int inches;\n\n    Length(int feet, int inches) {\n        this.feet = feet;\n        this.inches = inches;\n    }\n\n    Length plus(Length other) {\n        int sum = inches + other.inches;\n        return new Length(feet + other.feet + sum / 12, sum % 12);\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        Length total = new Length(0, 0);\n        for (int i = 0; i < n; i++) {\n            Length rope = new Length(in.nextInt(), in.nextInt());\n            total = total.plus(rope);\n        }\n        System.out.println(total.feet + \" feet \" + total.inches + \" inches\");\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Length {\n    final int feet;\n    final int inches;\n\n    Length(int feet, int inches) {\n        this.feet = feet;\n        this.inches = inches;\n    }\n\n    // Write your code here\n\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        Length total = new Length(0, 0);\n        for (int i = 0; i < n; i++) {\n            Length rope = new Length(in.nextInt(), in.nextInt());\n            // Write your code here\n\n        }\n        System.out.println(total.feet + \" feet \" + total.inches + \" inches\");\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "The total stays 0. `plus` gives back a new length, but you didn't store it. Put it into `total`.",
+     [
+      "0 feet 0 inches",
+      "0 feet 0 inches",
+      "0 feet 0 inches",
+      "0 feet 0 inches"
+     ]
+    ],
+    [
+     "Some feet are missing. 12 inches are a whole foot, and you lost these extra feet.",
+     [
+      "8 feet 3 inches",
+      "4 feet 11 inches",
+      "0 feet 0 inches",
+      "0 feet 8 inches"
+     ]
+    ],
+    [
+     "The inches went above 11. You turned them into feet, but you also kept them as inches. Keep only the rest.",
+     [
+      "10 feet 15 inches",
+      "4 feet 11 inches",
+      "1 feet 12 inches",
+      "6 feet 44 inches"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "one-wallet-for-two",
+   "level": "hard",
+   "name": "One wallet for two",
+   "teaches": "Two objects can lead to the same third object.",
+   "story": "Asha and Ravi share one wallet. Meena has her own. The input has the money in the shared wallet, the money in Meena's wallet, and `n` payments with a name and an amount. Write the class `Friend` with the fields `name` and `wallet`, a constructor and the method `pay(int amount)`. If the wallet has enough money, `pay` takes it out. If not, it prints the name and `cannot pay`. Then make the three friends `asha`, `ravi` and `meena` in `main`. At the end `main` prints what each one sees in the wallet.",
+   "because": "Asha takes 30 and Ravi takes 50 from the same 100 rupees, so 20 are left for both. Meena has 50 - 20 = 30.",
+   "think": "How many wallets are there, and how many times should `new Wallet` run?",
+   "hints": [
+    "A field can hold an object: `Wallet wallet;`.",
+    "In `pay` compare `amount` with `wallet.money`. Take the money out with `wallet.money -= amount;`.",
+    "Make two wallets, `shared` and `own`. Then write `new Friend(\"Asha\", shared)` and `new Friend(\"Ravi\", shared)`."
+   ],
+   "plan": [
+    "Write `Friend` with a name and a wallet.",
+    "In `pay`, refuse if the amount is bigger than the money in the wallet.",
+    "Else take the money out of the wallet.",
+    "Make two wallets and three friends. Asha and Ravi get the same wallet."
+   ],
+   "why": "A variable does not hold the object itself, it leads to it. Asha and Ravi lead to the same wallet, so both see every change.",
+   "tests": [
+    [
+     "100 50\n3\nAsha 30\nRavi 50\nMeena 20",
+     "Asha sees 20\nRavi sees 20\nMeena sees 30"
+    ],
+    [
+     "40 10\n3\nRavi 40\nAsha 1\nMeena 11",
+     "Asha cannot pay\nMeena cannot pay\nAsha sees 0\nRavi sees 0\nMeena sees 10"
+    ],
+    [
+     "60 5\n4\nAsha 50\nRavi 20\nMeena 5\nRavi 10",
+     "Ravi cannot pay\nAsha sees 0\nRavi sees 0\nMeena sees 0"
+    ],
+    [
+     "25 7\n0",
+     "Asha sees 25\nRavi sees 25\nMeena sees 7"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Wallet {\n    int money;\n\n    Wallet(int money) {\n        this.money = money;\n    }\n}\n\nclass Friend {\n    String name;\n    Wallet wallet;\n\n    Friend(String name, Wallet wallet) {\n        this.name = name;\n        this.wallet = wallet;\n    }\n\n    void pay(int amount) {\n        if (amount > wallet.money) {\n            System.out.println(name + \" cannot pay\");\n        } else {\n            wallet.money -= amount;\n        }\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int sharedMoney = in.nextInt();\n        int ownMoney = in.nextInt();\n        Wallet shared = new Wallet(sharedMoney);\n        Wallet own = new Wallet(ownMoney);\n        Friend asha = new Friend(\"Asha\", shared);\n        Friend ravi = new Friend(\"Ravi\", shared);\n        Friend meena = new Friend(\"Meena\", own);\n        Friend[] friends = {asha, ravi, meena};\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            String name = in.next();\n            int amount = in.nextInt();\n            for (Friend friend : friends) {\n                if (friend.name.equals(name)) {\n                    friend.pay(amount);\n                }\n            }\n        }\n        for (Friend friend : friends) {\n            System.out.println(friend.name + \" sees \" + friend.wallet.money);\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Wallet {\n    int money;\n\n    Wallet(int money) {\n        this.money = money;\n    }\n}\n\n// Write your code here\n\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int sharedMoney = in.nextInt();\n        int ownMoney = in.nextInt();\n        // Write your code here\n\n        Friend[] friends = {asha, ravi, meena};\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            String name = in.next();\n            int amount = in.nextInt();\n            for (Friend friend : friends) {\n                if (friend.name.equals(name)) {\n                    friend.pay(amount);\n                }\n            }\n        }\n        for (Friend friend : friends) {\n            System.out.println(friend.name + \" sees \" + friend.wallet.money);\n        }\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "Asha and Ravi see different amounts. Each of them got a new wallet, but both must get the same one.",
+     [
+      "Asha sees 70\nRavi sees 50\nMeena sees 30",
+      "Meena cannot pay\nAsha sees 39\nRavi sees 0\nMeena sees 10",
+      "Asha sees 10\nRavi sees 30\nMeena sees 0",
+      "Asha sees 25\nRavi sees 25\nMeena sees 7"
+     ]
+    ],
+    [
+     "Meena pays from the shared wallet in your program. She needs her own.",
+     [
+      "Asha sees 0\nRavi sees 0\nMeena sees 0",
+      "Asha cannot pay\nMeena cannot pay\nAsha sees 0\nRavi sees 0\nMeena sees 0",
+      "Ravi cannot pay\nRavi cannot pay\nAsha sees 5\nRavi sees 5\nMeena sees 5",
+      "Asha sees 25\nRavi sees 25\nMeena sees 25"
+     ]
+    ],
+    [
+     "Someone with exactly enough money can't pay. Refuse only if the amount is bigger than what is there.",
+     [
+      "Asha sees 20\nRavi sees 20\nMeena sees 30",
+      "Ravi cannot pay\nMeena cannot pay\nAsha sees 39\nRavi sees 39\nMeena sees 10",
+      "Ravi cannot pay\nMeena cannot pay\nRavi cannot pay\nAsha sees 10\nRavi sees 10\nMeena sees 5",
+      "Asha sees 25\nRavi sees 25\nMeena sees 7"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "village-library",
+   "level": "hard",
+   "name": "The village library",
+   "teaches": "One object can look after many other objects.",
+   "story": "Write the class `Library`. It keeps up to 50 `Book` objects in a private array. Each title is added only once. `add(title)` puts a book on the shelf. `borrow(title)` returns `Take it`, or `It is out` if somebody has the book. `giveBack(title)` returns `Thank you`, or `It was not out`. Both return `Unknown book` if there is no such title. `onShelf()` returns how many books are not out. `main` reads `n` commands, calls these methods and prints the answers.",
+   "because": "Atlas can be taken once, then it is out. Comics was never added. Only Poems is still on the shelf.",
+   "think": "`borrow` and `giveBack` begin with the same work: find the book with this title. Where can you write that only once?",
+   "hints": [
+    "Keep an array `books` and a number `count` that says how many places are used.",
+    "Write a private method `find(String title)`. It returns the book, or `null` if there is none.",
+    "In `borrow`: if `book == null` return `Unknown book`. If `book.out` is true return `It is out`. Else set `book.out = true;` and return `Take it`."
+   ],
+   "plan": [
+    "Write the private array and the counter.",
+    "Write `add`, which uses the next empty place.",
+    "Write `find`, which returns a book or `null`.",
+    "Write `borrow` and `giveBack` with the help of `find`.",
+    "Write `onShelf`, which counts the books that are not out."
+   ],
+   "why": "The library finds the book, and the book remembers if it is out. Each object has one clear job, so each method stays short.",
+   "tests": [
+    [
+     "5\nadd Atlas\nadd Poems\nborrow Atlas\nborrow Atlas\nborrow Comics",
+     "Take it\nIt is out\nUnknown book\nOn the shelf: 1"
+    ],
+    [
+     "6\nadd Maps\nborrow Maps\nback Maps\nback Maps\nborrow Maps\nback Maps",
+     "Take it\nThank you\nIt was not out\nTake it\nThank you\nOn the shelf: 1"
+    ],
+    [
+     "2\nback Atlas\nadd Atlas",
+     "Unknown book\nOn the shelf: 1"
+    ],
+    [
+     "5\nadd Atlas\nadd Poems\nadd Maps\nborrow Maps\nborrow Atlas",
+     "Take it\nTake it\nOn the shelf: 1"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.Scanner;\n\nclass Book {\n    String title;\n    boolean out = false;\n\n    Book(String title) {\n        this.title = title;\n    }\n}\n\nclass Library {\n    private Book[] books = new Book[50];\n    private int count = 0;\n\n    void add(String title) {\n        books[count] = new Book(title);\n        count++;\n    }\n\n    private Book find(String title) {\n        for (int i = 0; i < count; i++) {\n            if (books[i].title.equals(title)) {\n                return books[i];\n            }\n        }\n        return null;\n    }\n\n    String borrow(String title) {\n        Book book = find(title);\n        if (book == null) {\n            return \"Unknown book\";\n        }\n        if (book.out) {\n            return \"It is out\";\n        }\n        book.out = true;\n        return \"Take it\";\n    }\n\n    String giveBack(String title) {\n        Book book = find(title);\n        if (book == null) {\n            return \"Unknown book\";\n        }\n        if (!book.out) {\n            return \"It was not out\";\n        }\n        book.out = false;\n        return \"Thank you\";\n    }\n\n    int onShelf() {\n        int total = 0;\n        for (int i = 0; i < count; i++) {\n            if (!books[i].out) {\n                total++;\n            }\n        }\n        return total;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        Library library = new Library();\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            String command = in.next();\n            String title = in.next();\n            if (command.equals(\"add\")) {\n                library.add(title);\n            } else if (command.equals(\"borrow\")) {\n                System.out.println(library.borrow(title));\n            } else {\n                System.out.println(library.giveBack(title));\n            }\n        }\n        System.out.println(\"On the shelf: \" + library.onShelf());\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.Scanner;\n\nclass Book {\n    String title;\n    boolean out = false;\n\n    Book(String title) {\n        this.title = title;\n    }\n}\n\n// Write your code here\n\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        Library library = new Library();\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            String command = in.next();\n            String title = in.next();\n            if (command.equals(\"add\")) {\n                library.add(title);\n            } else if (command.equals(\"borrow\")) {\n                System.out.println(library.borrow(title));\n            } else {\n                System.out.println(library.giveBack(title));\n            }\n        }\n        System.out.println(\"On the shelf: \" + library.onShelf());\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "The same book can be borrowed twice. After borrowing, the book must remember that it is out.",
+     [
+      "Take it\nTake it\nUnknown book\nOn the shelf: 2",
+      "Take it\nIt was not out\nIt was not out\nTake it\nIt was not out\nOn the shelf: 1",
+      "Unknown book\nOn the shelf: 1",
+      "Take it\nTake it\nOn the shelf: 3"
+     ]
+    ],
+    [
+     "A book that came back is still out in your program. Change the field when somebody gives the book back.",
+     [
+      "Take it\nIt is out\nUnknown book\nOn the shelf: 1",
+      "Take it\nThank you\nThank you\nIt is out\nThank you\nOn the shelf: 0",
+      "Unknown book\nOn the shelf: 1",
+      "Take it\nTake it\nOn the shelf: 1"
+     ]
+    ],
+    [
+     "You counted the books that are out. The last line asks for the books that are still on the shelf.",
+     [
+      "Take it\nIt is out\nUnknown book\nOn the shelf: 1",
+      "Take it\nThank you\nIt was not out\nTake it\nThank you\nOn the shelf: 0",
+      "Unknown book\nOn the shelf: 0",
+      "Take it\nTake it\nOn the shelf: 2"
+     ]
+    ]
+   ]
+  }
+ ]
+}

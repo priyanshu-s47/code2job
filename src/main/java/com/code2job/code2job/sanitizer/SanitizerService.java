@@ -74,7 +74,8 @@ public class SanitizerService {
 
     public Answer answer(QuestionRequest request) {
 
-        String instructions = TUTOR + "Answer the learner's question about their code.\n" + inLanguage(request.explainIn());
+        String instructions = TUTOR + "Answer the learner's question. It is usually about their code. If it is about something else, answer that.\n" + inLanguage(request.explainIn())
+                + " If the question itself is in another language or script, answer in that one instead.";
 
         String before = request.previousQuestion() == null || request.previousQuestion().isBlank() ? ""
                 : "\n\nEarlier I asked: " + request.previousQuestion() + "\nYou said: " + request.previousAnswer();

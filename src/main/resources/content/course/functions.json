@@ -1,0 +1,1595 @@
+{
+ "slug": "functions",
+ "langs": [
+  "python",
+  "javascript",
+  "java",
+  "c",
+  "cpp"
+ ],
+ "name": "Functions",
+ "group": "Building blocks",
+ "words": "function def return parameter argument method call void banana kaam ka tukda",
+ "line": "A function is a small piece of work with a name. You write it once and use it as often as you like.",
+ "picture": "You go to a juice shop. You say what you want: 2 oranges. The man works behind the counter, and you get a glass of juice. You don't see how he does it, and you don't need to. The name of the shop is the function. The oranges you hand over are the parameters. The glass you get back is the return value.",
+ "idea": [
+  "First you describe the work: give it a name and write the lines. This is called defining a function. Nothing runs yet.",
+  "Then you use it by its name with round brackets, such as `bill(10, 3)`. This is called calling the function.",
+  "The names in the brackets of the definition are parameters. They are variables that get their values from the call, in the same order.",
+  "`return` gives one value back to the place of the call and ends the function at once.",
+  "A function can call another function. So big work is made from small pieces."
+ ],
+ "mistakes": [
+  [
+   "Printing the answer when it should be returned.",
+   "`return` gives the value back to the program. Print only if the story says that the function prints."
+  ],
+  [
+   "Writing a function but never calling it.",
+   "A definition is only a recipe. It runs when you use its name with brackets."
+  ],
+  [
+   "Mixing up the order of the values.",
+   "The first value goes into the first parameter, the second into the second. Compare the call with the definition."
+  ],
+  [
+   "Reading input inside the function.",
+   "The values are already there, in the parameters. Use them."
+  ]
+ ],
+ "doubts": [
+  [
+   "What is the difference between print and return?",
+   "Print shows something to a person on the screen. Return gives a value back to the program, so that it can go on working with it."
+  ],
+  [
+   "Parameter or argument, what is what?",
+   "The name in the definition is the parameter. The value you hand over in the call is the argument. Many people mix the words, and that is fine."
+  ],
+  [
+   "What happens after `return`?",
+   "The function is over. Lines below it do not run any more in this call."
+  ],
+  [
+   "Can I use a variable of the function outside?",
+   "No. Variables made inside a function disappear when it ends. Return the value you need."
+  ],
+  [
+   "Does a function change my number outside?",
+   "No. The function gets a copy of the number. If you change the parameter, your variable outside stays the same."
+  ],
+  [
+   "Can a function have no parameters?",
+   "Yes. Then the brackets are empty, but you must still write them."
+  ],
+  [
+   "What is `main`?",
+   "In Java, C and C++ it is the function where the program starts. In Python and JavaScript the program starts at the first line that is not inside a function."
+  ]
+ ],
+ "notes": {
+  "python": [
+   "A function starts with `def`, its name, the parameters in brackets and a colon: `def triple(number):`.",
+   "The lines of the function have 4 spaces in front.",
+   "A function without `return` gives back `None`, which means nothing.",
+   "Yes and no are written `True` and `False`, with a big first letter."
+  ],
+  "javascript": [
+   "A function starts with `function`, its name and the parameters in brackets: `function triple(number) {`.",
+   "Parameters have no `let` in front.",
+   "A function without `return` gives back `undefined`, which means nothing.",
+   "Yes and no are written `true` and `false`."
+  ],
+  "java": [
+   "Say the type of the result and of every parameter: `static int triple(int number) {`.",
+   "`static` lets `main` call the function directly. Put it in front of every function here.",
+   "Write `void` as the type if the function returns nothing.",
+   "For yes or no the type is `boolean`, with the values `true` and `false`."
+  ],
+  "c": [
+   "Say the type of the result and of every parameter: `int triple(int number) {`.",
+   "Write `void` as the type if the function returns nothing.",
+   "For yes or no use the type `bool` with `true` and `false`. It needs `#include <stdbool.h>`, which is already given.",
+   "A text parameter is written `char name[]`, a single letter or sign is `char symbol`.",
+   "Write a function above the place where you call it."
+  ],
+  "cpp": [
+   "Say the type of the result and of every parameter: `int triple(int number) {`.",
+   "Write `void` as the type if the function returns nothing.",
+   "For yes or no the type is `bool`, with the values `true` and `false`.",
+   "A text parameter is written `string name`, a single letter or sign is `char symbol`.",
+   "Write a function above the place where you call it."
+  ],
+  "csharp": [
+   "Write a function inside the class, next to `Main`, not inside `Main`: `static int Triple(int number) { return number * 3; }`.",
+   "The word after `static` is the kind of the result: `int`, `string`, `bool` for true or false. Write `void` if the function gives nothing back.",
+   "Every parameter needs its type too: `static int Change(int paid, int price)`. Call it with values in the same order: `Change(500, 420)`.",
+   "`return` gives the result back and ends the function at once. Keep the result or print it: `Console.WriteLine(Triple(4));`.",
+   "Function names start with a capital letter in C#. Big and small letters matter, so `triple(4)` does not find `Triple`."
+  ],
+  "go": [
+   "A function starts with `func` and stands outside `main`: `func triple(number int) int { return number * 3 }`.",
+   "The type comes after the name: `number int`, `name string`. Two parameters: `func change(paid int, price int) int`.",
+   "The last word before the curly bracket is the kind of the result: `int`, `string`, or `bool` for `true` and `false`. Leave it out if the function gives nothing back.",
+   "`return` gives the result back and ends the function at once. If a function promises a result, its last line must be a `return` too.",
+   "To print two digits for the minutes, such as `05`, use `fmt.Printf(\"%d:%02d\\n\", hour, minute)`."
+  ],
+  "php": [
+   "A function starts with `function`, its name and the parameters in brackets: `function triple($number) { ... }`. Parameters have a dollar sign too.",
+   "`return $result;` gives a value back and ends the function. Store it or print it: `$answer = triple(4);`.",
+   "A function can't see the variables outside of it. Give it everything it needs in the brackets.",
+   "Two parameters need a comma: `function change($paid, $price)`. Call it in the same order: `change(500, 420)`.",
+   "Yes and no are `true` and `false`. You can return a question: `return $people <= 6;`. Then ask `if (fits($people)) { ... }`."
+  ],
+  "ruby": [
+   "A function starts with `def`, its name and the parameters in brackets, and stops with `end`: `def triple(number)`. In Ruby it is called a method.",
+   "`return result` gives a value back and ends the function. Store it or print it: `answer = triple(4)`.",
+   "Without `return`, Ruby gives back the value of the last line. You will see this often in the code of others.",
+   "A function can't see the variables outside of it. Give it everything it needs: `def change(paid, price)`.",
+   "Yes and no are `true` and `false`. You can return a question: `return people <= 6`. The names of such functions often end with a question mark: `def fits?(people)`."
+  ],
+  "rust": [
+   "A function starts with `fn` and stands outside `main`: `fn triple(number: i32) -> i32 { return number * 3; }`.",
+   "Every parameter needs its type after a colon: `fn change(paid: i32, price: i32) -> i32`. The type after `->` is the kind of the result. Leave `->` out if the function gives nothing back.",
+   "For yes or no the type is `bool`, with the values `true` and `false`. For text write `&str`.",
+   "A text that you read with `input()` needs an `&` when you give it to a function: `let name = input();` and then `thanks(&name);`.",
+   "To print two digits for the minutes, such as `05`, use `println!(\"{}:{:02}\", hour, minute);`."
+  ],
+  "swift": [
+   "A function starts with `func`. Write the kind of every parameter, and after the arrow the kind of the result: `func triple(_ number: Int) -> Int { ... }`.",
+   "Whole numbers are `Int`, decimal numbers `Double`, texts `String`, yes or no `Bool`. A function without an arrow gives nothing back.",
+   "The `_` lets you call `triple(4)`. Without it you must write the name too: `triple(number: 4)`.",
+   "Two parameters need a comma: `func change(_ paid: Int, _ price: Int) -> Int`. `return` gives the result back and ends the function.",
+   "You can't change a parameter. Make a copy first: `var rest = number`. A function can return a question: `return people <= 6`, with `-> Bool`."
+  ],
+  "typescript": [
+   "Write a function like this: `function triple(value: number): number { return value * 3; }`. Each parameter has its type after a colon.",
+   "The type after the round brackets is the kind of the result: `number`, `string`, or `boolean` for `true` and `false`. Write `void` if the function gives nothing back.",
+   "Two parameters need a comma: `function change(paid: number, price: number): number`. Call it with values in the same order: `change(500, 420)`.",
+   "`return` gives the result back and ends the function at once. Keep the result or print it: `console.log(triple(4));`.",
+   "The input is text. Turn it into a number before you give it to a function: `const hours: number = Number(input());`. If you forget it, the compiler shows an error."
+  ]
+ },
+ "code": {
+  "python": "def thanks(name):\n    print(\"Thank you, \" + name)\n\ndef triple(number):\n    return number * 3\n\nthanks(\"Sita\")\nprint(triple(4))",
+  "javascript": "function thanks(name) {\n    console.log(\"Thank you, \" + name);\n}\n\nfunction triple(number) {\n    return number * 3;\n}\n\nthanks(\"Sita\");\nconsole.log(triple(4));",
+  "java": "class Main {\n    static void thanks(String name) {\n        System.out.println(\"Thank you, \" + name);\n    }\n\n    static int triple(int number) {\n        return number * 3;\n    }\n\n    public static void main(String[] args) {\n        thanks(\"Sita\");\n        System.out.println(triple(4));\n    }\n}",
+  "c": "#include <stdio.h>\n\nvoid thanks(char name[]) {\n    printf(\"Thank you, %s\\n\", name);\n}\n\nint triple(int number) {\n    return number * 3;\n}\n\nint main() {\n    thanks(\"Sita\");\n    printf(\"%d\\n\", triple(4));\n    return 0;\n}",
+  "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nvoid thanks(string name) {\n    cout << \"Thank you, \" << name << endl;\n}\n\nint triple(int number) {\n    return number * 3;\n}\n\nint main() {\n    thanks(\"Sita\");\n    cout << triple(4) << endl;\n    return 0;\n}",
+  "csharp": "using System;\n\nclass Program\n{\n    static void Thanks(string name)\n    {\n        Console.WriteLine(\"Thank you, \" + name);\n    }\n\n    static int Triple(int number)\n    {\n        return number * 3;\n    }\n\n    static void Main()\n    {\n        Thanks(\"Sita\");\n        Console.WriteLine(Triple(4));\n    }\n}\n",
+  "go": "package main\n\nimport \"fmt\"\n\nfunc thanks(name string) {\n\tfmt.Println(\"Thank you, \" + name)\n}\n\nfunc triple(number int) int {\n\treturn number * 3\n}\n\nfunc main() {\n\tthanks(\"Sita\")\n\tfmt.Println(triple(4))\n}\n",
+  "php": "<?php\nfunction thanks($name) {\n    echo \"Thank you, \" . $name . \"\\n\";\n}\n\nfunction triple($number) {\n    return $number * 3;\n}\n\nthanks(\"Sita\");\necho triple(4) . \"\\n\";\n",
+  "ruby": "def thanks(name)\n  puts \"Thank you, \" + name\nend\n\ndef triple(number)\n  return number * 3\nend\n\nthanks(\"Sita\")\nputs triple(4)\n",
+  "rust": "fn thanks(name: &str) {\n    println!(\"Thank you, {}\", name);\n}\n\nfn triple(number: i32) -> i32 {\n    return number * 3;\n}\n\nfn main() {\n    thanks(\"Sita\");\n    println!(\"{}\", triple(4));\n}\n",
+  "swift": "func thanks(_ name: String) {\n    print(\"Thank you, \" + name)\n}\n\nfunc triple(_ number: Int) -> Int {\n    return number * 3\n}\n\nthanks(\"Sita\")\nprint(triple(4))\n",
+  "typescript": "function thanks(name: string): void {\n    console.log(\"Thank you, \" + name);\n}\n\nfunction triple(number: number): number {\n    return number * 3;\n}\n\nthanks(\"Sita\");\nconsole.log(triple(4));\n"
+ },
+ "prints": "Thank you, Sita\n12",
+ "demo": [
+  {
+   "say": "Here is a function with the name `bill`. It needs a price and a count. The computer only remembers it for now. When it is called, both parameters get their values.",
+   "python": "def bill(price, count):",
+   "javascript": "function bill(price, count) {",
+   "java": "static int bill(int price, int count) {",
+   "c": "int bill(int price, int count) {",
+   "cpp": "int bill(int price, int count) {"
+  },
+  {
+   "say": "Inside the function: calculate the money.",
+   "python": "    total = price * count",
+   "javascript": "    let total = price * count;",
+   "java": "    int total = price * count;",
+   "c": "    int total = price * count;",
+   "cpp": "    int total = price * count;"
+  },
+  {
+   "say": "Give the result back to the place where `bill` was called.",
+   "python": "    return total",
+   "javascript": "    return total;\n}",
+   "java": "    return total;\n}",
+   "c": "    return total;\n}",
+   "cpp": "    return total;\n}"
+  },
+  {
+   "say": "A second function. It tells you the price for delivery.",
+   "python": "def delivery(amount):",
+   "javascript": "function delivery(amount) {",
+   "java": "static int delivery(int amount) {",
+   "c": "int delivery(int amount) {",
+   "cpp": "int delivery(int amount) {"
+  },
+  {
+   "say": "Is it a big order?",
+   "python": "    if amount > 100:",
+   "javascript": "    if (amount > 100) {",
+   "java": "    if (amount > 100) {",
+   "c": "    if (amount > 100) {",
+   "cpp": "    if (amount > 100) {"
+  },
+  {
+   "say": "Yes, so delivery is free. The function ends here.",
+   "python": "        return 0",
+   "javascript": "        return 0;\n    }",
+   "java": "        return 0;\n    }",
+   "c": "        return 0;\n    }",
+   "cpp": "        return 0;\n    }"
+  },
+  {
+   "say": "We only come here for a small order. It costs 20 rupees.",
+   "python": "    return 20",
+   "javascript": "    return 20;\n}",
+   "java": "    return 20;\n}",
+   "c": "    return 20;\n}",
+   "cpp": "    return 20;\n}"
+  },
+  {
+   "say": "The first customer buys 3 pens for 10 rupees each. Call `bill` and keep what comes back.",
+   "python": "goods = bill(10, 3)",
+   "javascript": "let goods = bill(10, 3);",
+   "java": "public static void main(String[] args) {\n    int goods = bill(10, 3);",
+   "c": "int main() {\n    int goods = bill(10, 3);",
+   "cpp": "int main() {\n    int goods = bill(10, 3);"
+  },
+  {
+   "say": "Call `delivery`, add its answer and print.",
+   "python": "print(goods + delivery(goods))",
+   "javascript": "console.log(goods + delivery(goods));",
+   "java": "    System.out.println(goods + delivery(goods));",
+   "c": "    printf(\"%d\\n\", goods + delivery(goods));",
+   "cpp": "    cout << goods + delivery(goods) << endl;"
+  },
+  {
+   "say": "The second customer buys 3 books for 40 rupees each. The same function works with new values.",
+   "python": "goods = bill(40, 3)",
+   "javascript": "goods = bill(40, 3);",
+   "java": "    goods = bill(40, 3);",
+   "c": "    goods = bill(40, 3);",
+   "cpp": "    goods = bill(40, 3);"
+  },
+  {
+   "say": "This time the delivery is free.",
+   "python": "print(goods + delivery(goods))",
+   "javascript": "console.log(goods + delivery(goods));",
+   "java": "    System.out.println(goods + delivery(goods));\n}",
+   "c": "    printf(\"%d\\n\", goods + delivery(goods));\n    return 0;\n}",
+   "cpp": "    cout << goods + delivery(goods) << endl;\n    return 0;\n}"
+  }
+ ],
+ "view": {
+  "draw": [],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    3,
+    {},
+    [],
+    0
+   ],
+   [
+    7,
+    {},
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "price": 10,
+     "count": 3
+    },
+    [
+     "bill(10, 3)"
+    ],
+    0
+   ],
+   [
+    2,
+    {
+     "price": 10,
+     "count": 3,
+     "total": 30
+    },
+    [
+     "bill(10, 3)"
+    ],
+    0
+   ],
+   [
+    8,
+    {
+     "goods": 30
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "goods": 30,
+     "amount": 30
+    },
+    [
+     "delivery(30)"
+    ],
+    0
+   ],
+   [
+    6,
+    {
+     "goods": 30,
+     "amount": 30
+    },
+    [
+     "delivery(30)"
+    ],
+    0
+   ],
+   [
+    9,
+    {
+     "goods": 30
+    },
+    [],
+    3
+   ],
+   [
+    1,
+    {
+     "goods": 30,
+     "price": 40,
+     "count": 3
+    },
+    [
+     "bill(40, 3)"
+    ],
+    3
+   ],
+   [
+    2,
+    {
+     "goods": 30,
+     "price": 40,
+     "count": 3,
+     "total": 120
+    },
+    [
+     "bill(40, 3)"
+    ],
+    3
+   ],
+   [
+    10,
+    {
+     "goods": 120
+    },
+    [],
+    3
+   ],
+   [
+    4,
+    {
+     "goods": 120,
+     "amount": 120
+    },
+    [
+     "delivery(120)"
+    ],
+    3
+   ],
+   [
+    5,
+    {
+     "goods": 120,
+     "amount": 120
+    },
+    [
+     "delivery(120)"
+    ],
+    3
+   ],
+   [
+    -1,
+    {
+     "goods": 120
+    },
+    [],
+    7
+   ]
+  ],
+  "printed": "50\n120\n"
+ },
+ "problems": [
+  {
+   "slug": "welcome-two-guests",
+   "level": "easy",
+   "name": "Welcome two guests",
+   "teaches": "Write a function and let it be called twice.",
+   "story": "Two guests come to your house. Write the function `welcome(name)`. It prints `Welcome, ` and then the name. The rest of the program is given: it reads two names and calls your function for each of them.",
+   "because": "The first call has the name `Asha`, the second call has the name `Ravi`.",
+   "think": "Where does the function get the name from?",
+   "hints": [
+    "The name is already in the parameter `name`. You don't read it again.",
+    "The function has one line inside. It prints a text and the parameter.",
+    "Look at the function `thanks` on the topic page. Yours has another name and another text."
+   ],
+   "plan": [
+    "Write the first line of the function with the name `welcome` and one parameter `name`.",
+    "Inside, print `Welcome, ` together with `name`."
+   ],
+   "why": "The program calls the function two times. Each time the parameter holds another name, so one print line can greet every guest.",
+   "tests": [
+    [
+     "Asha\nRavi",
+     "Welcome, Asha\nWelcome, Ravi"
+    ],
+    [
+     "Kiran\nKiran",
+     "Welcome, Kiran\nWelcome, Kiran"
+    ],
+    [
+     "Om\nLakshmi",
+     "Welcome, Om\nWelcome, Lakshmi"
+    ]
+   ],
+   "answer": {
+    "python": "def welcome(name):\n    print(\"Welcome, \" + name)\n\nfirst = input()\nsecond = input()\nwelcome(first)\nwelcome(second)",
+    "javascript": "function welcome(name) {\n    console.log(\"Welcome, \" + name);\n}\n\nlet first = prompt();\nlet second = prompt();\nwelcome(first);\nwelcome(second);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    static void welcome(String name) {\n        System.out.println(\"Welcome, \" + name);\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String first = in.next();\n        String second = in.next();\n        welcome(first);\n        welcome(second);\n    }\n}",
+    "c": "#include <stdio.h>\n\nvoid welcome(char name[]) {\n    printf(\"Welcome, %s\\n\", name);\n}\n\nint main() {\n    char first[100], second[100];\n    scanf(\"%99s\", first);\n    scanf(\"%99s\", second);\n    welcome(first);\n    welcome(second);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nvoid welcome(string name) {\n    cout << \"Welcome, \" << name << endl;\n}\n\nint main() {\n    string first, second;\n    cin >> first >> second;\n    welcome(first);\n    welcome(second);\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\nfirst = input()\nsecond = input()\nwelcome(first)\nwelcome(second)\n",
+    "javascript": "// Write your code here\n\n\nlet first = prompt();\nlet second = prompt();\nwelcome(first);\nwelcome(second);\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    // Write your code here\n\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String first = in.next();\n        String second = in.next();\n        welcome(first);\n        welcome(second);\n    }\n}\n",
+    "c": "#include <stdio.h>\n\n// Write your code here\n\n\nint main() {\n    char first[100], second[100];\n    scanf(\"%99s\", first);\n    scanf(\"%99s\", second);\n    welcome(first);\n    welcome(second);\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    string first, second;\n    cin >> first >> second;\n    welcome(first);\n    welcome(second);\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You print the word name itself. Keep the parameter outside the quotes, so that its value is used.",
+     [
+      "Welcome, name\nWelcome, name",
+      "Welcome, name\nWelcome, name",
+      "Welcome, name\nWelcome, name"
+     ]
+    ],
+    [
+     "The space after the comma is missing. Put it inside the quotes.",
+     [
+      "Welcome,Asha\nWelcome,Ravi",
+      "Welcome,Kiran\nWelcome,Kiran",
+      "Welcome,Om\nWelcome,Lakshmi"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "hours-to-minutes",
+   "level": "easy",
+   "name": "Hours to minutes",
+   "teaches": "Give a result back with return.",
+   "story": "How many minutes are in some hours? Write the function `minutes(hours)`. It returns the number of minutes. The function does not print anything. The given part of the program prints what comes back.",
+   "because": "1 hour has 60 minutes, so 3 hours have 180.",
+   "think": "Who prints the answer, your function or the rest of the program?",
+   "hints": [
+    "Multiply the hours by 60.",
+    "Use `return` to hand the result back.",
+    "The function has one line inside: return `hours * 60`."
+   ],
+   "plan": [
+    "Write a function `minutes` with the parameter `hours`.",
+    "Return the hours times 60."
+   ],
+   "why": "The call is replaced by the value that comes back. So the given print line sees 180 and shows it.",
+   "tests": [
+    [
+     "3",
+     "180"
+    ],
+    [
+     "1",
+     "60"
+    ],
+    [
+     "0",
+     "0"
+    ],
+    [
+     "24",
+     "1440"
+    ]
+   ],
+   "answer": {
+    "python": "def minutes(hours):\n    return hours * 60\n\nhours = int(input())\nprint(minutes(hours))",
+    "javascript": "function minutes(hours) {\n    return hours * 60;\n}\n\nlet hours = Number(prompt());\nconsole.log(minutes(hours));",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    static int minutes(int hours) {\n        return hours * 60;\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int hours = in.nextInt();\n        System.out.println(minutes(hours));\n    }\n}",
+    "c": "#include <stdio.h>\n\nint minutes(int hours) {\n    return hours * 60;\n}\n\nint main() {\n    int hours;\n    scanf(\"%d\", &hours);\n    printf(\"%d\\n\", minutes(hours));\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint minutes(int hours) {\n    return hours * 60;\n}\n\nint main() {\n    int hours;\n    cin >> hours;\n    cout << minutes(hours) << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\nhours = int(input())\nprint(minutes(hours))\n",
+    "javascript": "// Write your code here\n\n\nlet hours = Number(prompt());\nconsole.log(minutes(hours));\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    // Write your code here\n\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int hours = in.nextInt();\n        System.out.println(minutes(hours));\n    }\n}\n",
+    "c": "#include <stdio.h>\n\n// Write your code here\n\n\nint main() {\n    int hours;\n    scanf(\"%d\", &hours);\n    printf(\"%d\\n\", minutes(hours));\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int hours;\n    cin >> hours;\n    cout << minutes(hours) << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Your function prints the answer but gives nothing back. Use `return`. The given part does the printing.",
+     [
+      "180\nNone",
+      "60\nNone",
+      "0\nNone",
+      "1440\nNone"
+     ]
+    ],
+    [
+     "You add 60. Every hour has 60 minutes, so multiply.",
+     [
+      "63",
+      "61",
+      "60",
+      "84"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "money-back",
+   "level": "easy",
+   "name": "Money back at the shop",
+   "teaches": "Two parameters, and their order matters.",
+   "story": "A customer gives the shopkeeper some money and gets the rest back. Write the function `change(paid, price)`. It returns how many rupees the customer gets back. `paid` is never smaller than `price`.",
+   "because": "500 - 420 = 80 rupees come back.",
+   "think": "The call is `change(500, 420)`. Which number lands in which parameter?",
+   "hints": [
+    "Write two parameters in the brackets, with a comma between them.",
+    "The first one is the money that was paid, the second one is the price.",
+    "Return `paid - price`."
+   ],
+   "plan": [
+    "Write a function `change` with the parameters `paid` and `price`, in this order.",
+    "Return the difference."
+   ],
+   "why": "The values are handed over by their place, not by their name. The first value goes to `paid`, the second to `price`.",
+   "tests": [
+    [
+     "500\n420",
+     "80"
+    ],
+    [
+     "100\n100",
+     "0"
+    ],
+    [
+     "2000\n1999",
+     "1"
+    ],
+    [
+     "50\n5",
+     "45"
+    ]
+   ],
+   "answer": {
+    "python": "def change(paid, price):\n    return paid - price\n\nmoney = int(input())\ncost = int(input())\nprint(change(money, cost))",
+    "javascript": "function change(paid, price) {\n    return paid - price;\n}\n\nlet money = Number(prompt());\nlet cost = Number(prompt());\nconsole.log(change(money, cost));",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    static int change(int paid, int price) {\n        return paid - price;\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int money = in.nextInt();\n        int cost = in.nextInt();\n        System.out.println(change(money, cost));\n    }\n}",
+    "c": "#include <stdio.h>\n\nint change(int paid, int price) {\n    return paid - price;\n}\n\nint main() {\n    int money, cost;\n    scanf(\"%d\", &money);\n    scanf(\"%d\", &cost);\n    printf(\"%d\\n\", change(money, cost));\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint change(int paid, int price) {\n    return paid - price;\n}\n\nint main() {\n    int money, cost;\n    cin >> money >> cost;\n    cout << change(money, cost) << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\nmoney = int(input())\ncost = int(input())\nprint(change(money, cost))\n",
+    "javascript": "// Write your code here\n\n\nlet money = Number(prompt());\nlet cost = Number(prompt());\nconsole.log(change(money, cost));\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    // Write your code here\n\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int money = in.nextInt();\n        int cost = in.nextInt();\n        System.out.println(change(money, cost));\n    }\n}\n",
+    "c": "#include <stdio.h>\n\n// Write your code here\n\n\nint main() {\n    int money, cost;\n    scanf(\"%d\", &money);\n    scanf(\"%d\", &cost);\n    printf(\"%d\\n\", change(money, cost));\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int money, cost;\n    cin >> money >> cost;\n    cout << change(money, cost) << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Your answer has a minus in front. The order is turned around. The paid money comes first, and the price is taken away from it.",
+     [
+      "-80",
+      "0",
+      "-1",
+      "-45"
+     ]
+    ],
+    [
+     "You add the two numbers. The customer gets back what is left after paying.",
+     [
+      "920",
+      "200",
+      "3999",
+      "55"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "longer-rope",
+   "level": "easy",
+   "name": "The longer rope",
+   "teaches": "An if inside a function chooses what to return.",
+   "story": "Two friends bring a rope for a game. They want to use the longer one. Write the function `longer(first, second)`. It gets the two lengths in metres and returns the larger one. If both are the same, return this length.",
+   "because": "12 metres is longer than 7 metres.",
+   "think": "A function can have more than one `return`. Which question decides between them?",
+   "hints": [
+    "Ask if `first` is larger than `second`.",
+    "If yes, return `first`. The function ends there.",
+    "Below the `if` write one more line: return `second`. It only runs if the answer was no."
+   ],
+   "plan": [
+    "Write a function `longer` with two parameters.",
+    "If the first is larger, return the first.",
+    "Otherwise return the second."
+   ],
+   "why": "`return` ends the function at once. So the last line is reached only when the first rope is not longer. Then the second rope is longer or both are the same, and `second` is right.",
+   "tests": [
+    [
+     "12\n7",
+     "12"
+    ],
+    [
+     "3\n9",
+     "9"
+    ],
+    [
+     "5\n5",
+     "5"
+    ],
+    [
+     "0\n1",
+     "1"
+    ]
+   ],
+   "answer": {
+    "python": "def longer(first, second):\n    if first > second:\n        return first\n    return second\n\nropeA = int(input())\nropeB = int(input())\nprint(longer(ropeA, ropeB))",
+    "javascript": "function longer(first, second) {\n    if (first > second) {\n        return first;\n    }\n    return second;\n}\n\nlet ropeA = Number(prompt());\nlet ropeB = Number(prompt());\nconsole.log(longer(ropeA, ropeB));",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    static int longer(int first, int second) {\n        if (first > second) {\n            return first;\n        }\n        return second;\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int ropeA = in.nextInt();\n        int ropeB = in.nextInt();\n        System.out.println(longer(ropeA, ropeB));\n    }\n}",
+    "c": "#include <stdio.h>\n\nint longer(int first, int second) {\n    if (first > second) {\n        return first;\n    }\n    return second;\n}\n\nint main() {\n    int ropeA, ropeB;\n    scanf(\"%d\", &ropeA);\n    scanf(\"%d\", &ropeB);\n    printf(\"%d\\n\", longer(ropeA, ropeB));\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint longer(int first, int second) {\n    if (first > second) {\n        return first;\n    }\n    return second;\n}\n\nint main() {\n    int ropeA, ropeB;\n    cin >> ropeA >> ropeB;\n    cout << longer(ropeA, ropeB) << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\nropeA = int(input())\nropeB = int(input())\nprint(longer(ropeA, ropeB))\n",
+    "javascript": "// Write your code here\n\n\nlet ropeA = Number(prompt());\nlet ropeB = Number(prompt());\nconsole.log(longer(ropeA, ropeB));\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    // Write your code here\n\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int ropeA = in.nextInt();\n        int ropeB = in.nextInt();\n        System.out.println(longer(ropeA, ropeB));\n    }\n}\n",
+    "c": "#include <stdio.h>\n\n// Write your code here\n\n\nint main() {\n    int ropeA, ropeB;\n    scanf(\"%d\", &ropeA);\n    scanf(\"%d\", &ropeB);\n    printf(\"%d\\n\", longer(ropeA, ropeB));\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int ropeA, ropeB;\n    cin >> ropeA >> ropeB;\n    cout << longer(ropeA, ropeB) << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You return the shorter rope. Look at the sign in your question.",
+     [
+      "7",
+      "3",
+      "5",
+      "0"
+     ]
+    ],
+    [
+     "You always return the first rope. When the question is answered with no, return the second.",
+     [
+      "12",
+      "3",
+      "5",
+      "0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "is-the-lift-full",
+   "level": "easy",
+   "name": "Do we fit in the lift?",
+   "teaches": "A function can answer with yes or no.",
+   "story": "A lift can carry 6 people at most. Write the function `fits(people)`. It returns true if that many people may go in, and false if not. The given part prints `Go` or `Wait`, depending on your answer.",
+   "because": "4 people are not more than 6, so the lift can go.",
+   "think": "What is the answer for exactly 6 people?",
+   "hints": [
+    "The values true and false are called boolean values. They are the yes and no of a computer.",
+    "A comparison such as `people <= 6` is already true or false.",
+    "So you can return the comparison itself. An `if` with two returns is fine too."
+   ],
+   "plan": [
+    "Write a function `fits` with the parameter `people`.",
+    "Return if `people` is 6 or less."
+   ],
+   "why": "The given part writes the call inside an `if`. The function answers the question there, and the `if` chooses what to print. Reading `if fits(people)` is almost like reading English.",
+   "tests": [
+    [
+     "4",
+     "Go"
+    ],
+    [
+     "6",
+     "Go"
+    ],
+    [
+     "7",
+     "Wait"
+    ],
+    [
+     "1",
+     "Go"
+    ]
+   ],
+   "answer": {
+    "python": "def fits(people):\n    return people <= 6\n\npeople = int(input())\nif fits(people):\n    print(\"Go\")\nelse:\n    print(\"Wait\")",
+    "javascript": "function fits(people) {\n    return people <= 6;\n}\n\nlet people = Number(prompt());\nif (fits(people)) {\n    console.log(\"Go\");\n} else {\n    console.log(\"Wait\");\n}",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    static boolean fits(int people) {\n        return people <= 6;\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int people = in.nextInt();\n        if (fits(people)) {\n            System.out.println(\"Go\");\n        } else {\n            System.out.println(\"Wait\");\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n#include <stdbool.h>\n\nbool fits(int people) {\n    return people <= 6;\n}\n\nint main() {\n    int people;\n    scanf(\"%d\", &people);\n    if (fits(people)) {\n        printf(\"Go\\n\");\n    } else {\n        printf(\"Wait\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nbool fits(int people) {\n    return people <= 6;\n}\n\nint main() {\n    int people;\n    cin >> people;\n    if (fits(people)) {\n        cout << \"Go\" << endl;\n    } else {\n        cout << \"Wait\" << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\npeople = int(input())\nif fits(people):\n    print(\"Go\")\nelse:\n    print(\"Wait\")\n",
+    "javascript": "// Write your code here\n\n\nlet people = Number(prompt());\nif (fits(people)) {\n    console.log(\"Go\");\n} else {\n    console.log(\"Wait\");\n}\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    // Write your code here\n\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int people = in.nextInt();\n        if (fits(people)) {\n            System.out.println(\"Go\");\n        } else {\n            System.out.println(\"Wait\");\n        }\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <stdbool.h>\n\n// Write your code here\n\n\nint main() {\n    int people;\n    scanf(\"%d\", &people);\n    if (fits(people)) {\n        printf(\"Go\\n\");\n    } else {\n        printf(\"Wait\\n\");\n    }\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int people;\n    cin >> people;\n    if (fits(people)) {\n        cout << \"Go\" << endl;\n    } else {\n        cout << \"Wait\" << endl;\n    }\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "With 6 people you say no. 6 is allowed, so the comparison must include 6.",
+     [
+      "Go",
+      "Wait",
+      "Wait",
+      "Go"
+     ]
+    ],
+    [
+     "Your answers are turned around. True must mean that the people fit.",
+     [
+      "Wait",
+      "Wait",
+      "Go",
+      "Wait"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "news-goes-round",
+   "level": "medium",
+   "name": "The news goes round",
+   "teaches": "A loop inside a function, and return after it.",
+   "story": "One person has good news. In round 1 she tells it to `friends` new people. In round 2 each of these people tells it to `friends` new people, and so on. Write the function `reached(friends, rounds)`. It returns how many people hear the news in the last round. If there are 0 rounds, return 1, because only the first person knows it.",
+   "because": "In round 1 she tells 3 people. In round 2 each of these 3 tells 3 more: 3 * 3 = 9.",
+   "think": "How do you get from the people of one round to the people of the next round?",
+   "hints": [
+    "Start with `people` at 1, the person who has the news.",
+    "In every round multiply `people` by `friends`.",
+    "Use a loop with `rounds` rounds. Return `people` after the loop, not inside it."
+   ],
+   "plan": [
+    "Write a function `reached` with the parameters `friends` and `rounds`.",
+    "Start `people` at 1.",
+    "Repeat `rounds` times: multiply `people` by `friends`.",
+    "Return `people`."
+   ],
+   "why": "Each person passes the news to the same number of friends, so every round is a multiplication. Starting at 1 also gives the right answer for 0 rounds.",
+   "tests": [
+    [
+     "3\n2",
+     "9"
+    ],
+    [
+     "5\n0",
+     "1"
+    ],
+    [
+     "2\n10",
+     "1024"
+    ],
+    [
+     "1\n8",
+     "1"
+    ]
+   ],
+   "answer": {
+    "python": "def reached(friends, rounds):\n    people = 1\n    for i in range(rounds):\n        people *= friends\n    return people\n\nfriends = int(input())\nrounds = int(input())\nprint(reached(friends, rounds))",
+    "javascript": "function reached(friends, rounds) {\n    let people = 1;\n    for (let i = 0; i < rounds; i++) {\n        people *= friends;\n    }\n    return people;\n}\n\nlet friends = Number(prompt());\nlet rounds = Number(prompt());\nconsole.log(reached(friends, rounds));",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    static int reached(int friends, int rounds) {\n        int people = 1;\n        for (int i = 0; i < rounds; i++) {\n            people *= friends;\n        }\n        return people;\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int friends = in.nextInt();\n        int rounds = in.nextInt();\n        System.out.println(reached(friends, rounds));\n    }\n}",
+    "c": "#include <stdio.h>\n\nint reached(int friends, int rounds) {\n    int people = 1;\n    for (int i = 0; i < rounds; i++) {\n        people *= friends;\n    }\n    return people;\n}\n\nint main() {\n    int friends, rounds;\n    scanf(\"%d\", &friends);\n    scanf(\"%d\", &rounds);\n    printf(\"%d\\n\", reached(friends, rounds));\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint reached(int friends, int rounds) {\n    int people = 1;\n    for (int i = 0; i < rounds; i++) {\n        people *= friends;\n    }\n    return people;\n}\n\nint main() {\n    int friends, rounds;\n    cin >> friends >> rounds;\n    cout << reached(friends, rounds) << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\nfriends = int(input())\nrounds = int(input())\nprint(reached(friends, rounds))\n",
+    "javascript": "// Write your code here\n\n\nlet friends = Number(prompt());\nlet rounds = Number(prompt());\nconsole.log(reached(friends, rounds));\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    // Write your code here\n\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int friends = in.nextInt();\n        int rounds = in.nextInt();\n        System.out.println(reached(friends, rounds));\n    }\n}\n",
+    "c": "#include <stdio.h>\n\n// Write your code here\n\n\nint main() {\n    int friends, rounds;\n    scanf(\"%d\", &friends);\n    scanf(\"%d\", &rounds);\n    printf(\"%d\\n\", reached(friends, rounds));\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int friends, rounds;\n    cin >> friends >> rounds;\n    cout << reached(friends, rounds) << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You always get 0. A multiplication that starts with 0 stays 0. Start with 1 person.",
+     [
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    [
+     "You are one round ahead. At the start only 1 person has the news.",
+     [
+      "27",
+      "5",
+      "2048",
+      "1"
+     ]
+    ],
+    [
+     "You add in every round. Each of the people tells `friends` others, so multiply.",
+     [
+      "7",
+      "1",
+      "21",
+      "9"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "notice-board",
+   "level": "medium",
+   "name": "A sign for the notice board",
+   "teaches": "A function that prints and returns nothing.",
+   "story": "A sign has a line above and below its title. Write the function `border(symbol, width)`. It prints one line with the sign `symbol`, `width` times, and then ends the line. It returns nothing. The given part calls it before and after the title.",
+   "because": "The border has 6 stars. It comes once above and once below `Menu`.",
+   "think": "This is the row of lamps again. Which two things can now be different from call to call?",
+   "hints": [
+    "Inside the function you need one loop with `width` rounds.",
+    "Put `symbol` on the same line in every round. Don't use quotes around it, because it is a parameter.",
+    "After the loop end the line. The function needs no `return`."
+   ],
+   "plan": [
+    "Write a function `border` with the parameters `symbol` and `width`.",
+    "Repeat `width` times: put `symbol` on the line.",
+    "End the line after the loop."
+   ],
+   "why": "You wrote the loop once, and it is used twice. If you want another border tomorrow, you change one place only.",
+   "tests": [
+    [
+     "*\n6\nMenu",
+     "******\nMenu\n******"
+    ],
+    [
+     "=\n3\nSale",
+     "===\nSale\n==="
+    ],
+    [
+     "#\n1\nExit",
+     "#\nExit\n#"
+    ]
+   ],
+   "answer": {
+    "python": "def border(symbol, width):\n    for i in range(width):\n        print(symbol, end=\"\")\n    print()\n\nsymbol = input()\nwidth = int(input())\ntitle = input()\nborder(symbol, width)\nprint(title)\nborder(symbol, width)",
+    "javascript": "function border(symbol, width) {\n    let line = \"\";\n    for (let i = 0; i < width; i++) {\n        line += symbol;\n    }\n    console.log(line);\n}\n\nlet symbol = prompt();\nlet width = Number(prompt());\nlet title = prompt();\nborder(symbol, width);\nconsole.log(title);\nborder(symbol, width);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    static void border(String symbol, int width) {\n        for (int i = 0; i < width; i++) {\n            System.out.print(symbol);\n        }\n        System.out.println();\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String symbol = in.next();\n        int width = in.nextInt();\n        String title = in.next();\n        border(symbol, width);\n        System.out.println(title);\n        border(symbol, width);\n    }\n}",
+    "c": "#include <stdio.h>\n\nvoid border(char symbol, int width) {\n    for (int i = 0; i < width; i++) {\n        printf(\"%c\", symbol);\n    }\n    printf(\"\\n\");\n}\n\nint main() {\n    char symbol;\n    int width;\n    char title[100];\n    scanf(\" %c\", &symbol);\n    scanf(\"%d\", &width);\n    scanf(\"%99s\", title);\n    border(symbol, width);\n    printf(\"%s\\n\", title);\n    border(symbol, width);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nvoid border(char symbol, int width) {\n    for (int i = 0; i < width; i++) {\n        cout << symbol;\n    }\n    cout << endl;\n}\n\nint main() {\n    char symbol;\n    int width;\n    string title;\n    cin >> symbol >> width >> title;\n    border(symbol, width);\n    cout << title << endl;\n    border(symbol, width);\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\nsymbol = input()\nwidth = int(input())\ntitle = input()\nborder(symbol, width)\nprint(title)\nborder(symbol, width)\n",
+    "javascript": "// Write your code here\n\n\nlet symbol = prompt();\nlet width = Number(prompt());\nlet title = prompt();\nborder(symbol, width);\nconsole.log(title);\nborder(symbol, width);\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    // Write your code here\n\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String symbol = in.next();\n        int width = in.nextInt();\n        String title = in.next();\n        border(symbol, width);\n        System.out.println(title);\n        border(symbol, width);\n    }\n}\n",
+    "c": "#include <stdio.h>\n\n// Write your code here\n\n\nint main() {\n    char symbol;\n    int width;\n    char title[100];\n    scanf(\" %c\", &symbol);\n    scanf(\"%d\", &width);\n    scanf(\"%99s\", title);\n    border(symbol, width);\n    printf(\"%s\\n\", title);\n    border(symbol, width);\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    char symbol;\n    int width;\n    string title;\n    cin >> symbol >> width >> title;\n    border(symbol, width);\n    cout << title << endl;\n    border(symbol, width);\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Your border is one sign too short. The loop needs exactly `width` rounds.",
+     [
+      "*****\nMenu\n*****",
+      "==\nSale\n==",
+      "Exit"
+     ]
+    ],
+    [
+     "The title sticks to the border. End the line after the loop, still inside the function.",
+     [
+      "******Menu\n******",
+      "===Sale\n===",
+      "#Exit\n#"
+     ]
+    ],
+    [
+     "Every sign stands on its own line. Stay on the line inside the loop and end it only once.",
+     [
+      "*\n*\n*\n*\n*\n*\n\nMenu\n*\n*\n*\n*\n*\n*",
+      "=\n=\n=\n\nSale\n=\n=\n=",
+      "#\n\nExit\n#"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "grass-around-the-pond",
+   "level": "medium",
+   "name": "Grass around the pond",
+   "teaches": "One function uses another one.",
+   "story": "A garden is a square with the side `outer`. In it is a square pond with the side `inner`. Write two functions. `square(side)` returns the area of a square, which is side times side. `grass(outer, inner)` returns the area of the garden without the pond, and it must use `square`. If `inner` is 0, there is no pond.",
+   "because": "The garden has 5 * 5 = 25, the pond has 3 * 3 = 9. 25 - 9 = 16.",
+   "think": "You need the same calculation for the garden and for the pond. What is different?",
+   "hints": [
+    "First write `square`. It has one parameter and one line.",
+    "In `grass` call `square` two times, once for each side.",
+    "Return `square(outer) - square(inner)`."
+   ],
+   "plan": [
+    "Write `square(side)` and return side times side.",
+    "Write `grass(outer, inner)`.",
+    "In it, get the area of both squares from `square` and return the difference."
+   ],
+   "why": "`grass` does not need to know how an area is calculated. It asks `square` and only subtracts. Small functions like this are easy to read and easy to test.",
+   "tests": [
+    [
+     "5\n3",
+     "16"
+    ],
+    [
+     "4\n0",
+     "16"
+    ],
+    [
+     "10\n10",
+     "0"
+    ],
+    [
+     "7\n1",
+     "48"
+    ]
+   ],
+   "answer": {
+    "python": "def square(side):\n    return side * side\n\ndef grass(outer, inner):\n    return square(outer) - square(inner)\n\nouter = int(input())\ninner = int(input())\nprint(grass(outer, inner))",
+    "javascript": "function square(side) {\n    return side * side;\n}\n\nfunction grass(outer, inner) {\n    return square(outer) - square(inner);\n}\n\nlet outer = Number(prompt());\nlet inner = Number(prompt());\nconsole.log(grass(outer, inner));",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    static int square(int side) {\n        return side * side;\n    }\n\n    static int grass(int outer, int inner) {\n        return square(outer) - square(inner);\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int outer = in.nextInt();\n        int inner = in.nextInt();\n        System.out.println(grass(outer, inner));\n    }\n}",
+    "c": "#include <stdio.h>\n\nint square(int side) {\n    return side * side;\n}\n\nint grass(int outer, int inner) {\n    return square(outer) - square(inner);\n}\n\nint main() {\n    int outer, inner;\n    scanf(\"%d\", &outer);\n    scanf(\"%d\", &inner);\n    printf(\"%d\\n\", grass(outer, inner));\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint square(int side) {\n    return side * side;\n}\n\nint grass(int outer, int inner) {\n    return square(outer) - square(inner);\n}\n\nint main() {\n    int outer, inner;\n    cin >> outer >> inner;\n    cout << grass(outer, inner) << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\nouter = int(input())\ninner = int(input())\nprint(grass(outer, inner))\n",
+    "javascript": "// Write your code here\n\n\nlet outer = Number(prompt());\nlet inner = Number(prompt());\nconsole.log(grass(outer, inner));\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    // Write your code here\n\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int outer = in.nextInt();\n        int inner = in.nextInt();\n        System.out.println(grass(outer, inner));\n    }\n}\n",
+    "c": "#include <stdio.h>\n\n// Write your code here\n\n\nint main() {\n    int outer, inner;\n    scanf(\"%d\", &outer);\n    scanf(\"%d\", &inner);\n    printf(\"%d\\n\", grass(outer, inner));\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int outer, inner;\n    cin >> outer >> inner;\n    cout << grass(outer, inner) << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You subtract the sides first. First get both areas, then subtract them.",
+     [
+      "4",
+      "16",
+      "0",
+      "36"
+     ]
+    ],
+    [
+     "Side times 4 is the way around the square. The area is side times side.",
+     [
+      "8",
+      "16",
+      "0",
+      "24"
+     ]
+    ],
+    [
+     "You add the pond. There is no grass in the pond, so take its area away.",
+     [
+      "34",
+      "16",
+      "200",
+      "50"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "family-at-the-zoo",
+   "level": "medium",
+   "name": "A family at the zoo",
+   "teaches": "Several returns, and a call inside a loop.",
+   "story": "The price of a zoo ticket depends on the age. Younger than 5: free, so 0 rupees. From 5 to 17: 20 rupees. From 18 to 59: 50 rupees. 60 or older: 30 rupees. Write the function `ticket(age)` that returns the price for one person. The given part reads `n` and the ages of `n` people, calls your function for each and prints the sum.",
+   "because": "Age 4 is free, age 10 pays 20, age 35 pays 50. Together that is 70 rupees.",
+   "think": "How many different prices can come back, and which ages are at the borders?",
+   "hints": [
+    "Ask the questions one after the other. Each one returns a price at once.",
+    "First: younger than 5. Then: younger than 18. Then: 60 or older.",
+    "After these three questions only the ages 18 to 59 are left. Return 50 in the last line."
+   ],
+   "plan": [
+    "Write a function `ticket` with the parameter `age`.",
+    "If the age is below 5, return 0.",
+    "If it is below 18, return 20.",
+    "If it is 60 or more, return 30.",
+    "Return 50 for everybody else."
+   ],
+   "why": "Each `return` ends the function, so the next question is asked only for those who are left. That is why the second question does not need to say `5 or older` again.",
+   "tests": [
+    [
+     "3\n4\n10\n35",
+     "70"
+    ],
+    [
+     "4\n5\n17\n18\n60",
+     "120"
+    ],
+    [
+     "1\n0",
+     "0"
+    ],
+    [
+     "2\n59\n61",
+     "80"
+    ]
+   ],
+   "answer": {
+    "python": "def ticket(age):\n    if age < 5:\n        return 0\n    if age < 18:\n        return 20\n    if age >= 60:\n        return 30\n    return 50\n\nn = int(input())\ntotal = 0\nfor i in range(n):\n    age = int(input())\n    total += ticket(age)\nprint(total)",
+    "javascript": "function ticket(age) {\n    if (age < 5) {\n        return 0;\n    }\n    if (age < 18) {\n        return 20;\n    }\n    if (age >= 60) {\n        return 30;\n    }\n    return 50;\n}\n\nlet n = Number(prompt());\nlet total = 0;\nfor (let i = 0; i < n; i++) {\n    let age = Number(prompt());\n    total += ticket(age);\n}\nconsole.log(total);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    static int ticket(int age) {\n        if (age < 5) {\n            return 0;\n        }\n        if (age < 18) {\n            return 20;\n        }\n        if (age >= 60) {\n            return 30;\n        }\n        return 50;\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int total = 0;\n        for (int i = 0; i < n; i++) {\n            int age = in.nextInt();\n            total += ticket(age);\n        }\n        System.out.println(total);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint ticket(int age) {\n    if (age < 5) {\n        return 0;\n    }\n    if (age < 18) {\n        return 20;\n    }\n    if (age >= 60) {\n        return 30;\n    }\n    return 50;\n}\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int total = 0;\n    for (int i = 0; i < n; i++) {\n        int age;\n        scanf(\"%d\", &age);\n        total += ticket(age);\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint ticket(int age) {\n    if (age < 5) {\n        return 0;\n    }\n    if (age < 18) {\n        return 20;\n    }\n    if (age >= 60) {\n        return 30;\n    }\n    return 50;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    int total = 0;\n    for (int i = 0; i < n; i++) {\n        int age;\n        cin >> age;\n        total += ticket(age);\n    }\n    cout << total << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\nn = int(input())\ntotal = 0\nfor i in range(n):\n    age = int(input())\n    total += ticket(age)\nprint(total)\n",
+    "javascript": "// Write your code here\n\n\nlet n = Number(prompt());\nlet total = 0;\nfor (let i = 0; i < n; i++) {\n    let age = Number(prompt());\n    total += ticket(age);\n}\nconsole.log(total);\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    // Write your code here\n\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int total = 0;\n        for (int i = 0; i < n; i++) {\n            int age = in.nextInt();\n            total += ticket(age);\n        }\n        System.out.println(total);\n    }\n}\n",
+    "c": "#include <stdio.h>\n\n// Write your code here\n\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int total = 0;\n    for (int i = 0; i < n; i++) {\n        int age;\n        scanf(\"%d\", &age);\n        total += ticket(age);\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int n;\n    cin >> n;\n    int total = 0;\n    for (int i = 0; i < n; i++) {\n        int age;\n        cin >> age;\n        total += ticket(age);\n    }\n    cout << total << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "A child of exactly 5 years pays 20 rupees. Only children younger than 5 are free.",
+     [
+      "70",
+      "100",
+      "0",
+      "80"
+     ]
+    ],
+    [
+     "At 18 you pay the full price. Only ages up to 17 pay 20 rupees.",
+     [
+      "70",
+      "90",
+      "0",
+      "80"
+     ]
+    ],
+    [
+     "A person of exactly 60 pays 30 rupees. Include 60 in your question.",
+     [
+      "70",
+      "140",
+      "0",
+      "80"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "air-cooler-limits",
+   "level": "medium",
+   "name": "The cooler has limits",
+   "teaches": "Keep a value between two borders.",
+   "story": "You wish for a temperature, but an air cooler can only go from `low` to `high` degrees. Write the function `limit(wish, low, high)`. If the wish is too low, return `low`. If it is too high, return `high`. Otherwise return the wish itself. The input has the three numbers in the order wish, low, high.",
+   "because": "You wish for 40 degrees, but the cooler stops at 30.",
+   "think": "There are three possible answers. Which one is left when nothing is wrong with the wish?",
+   "hints": [
+    "The function has three parameters: `wish`, `low` and `high`.",
+    "First ask if `wish` is smaller than `low`. Then ask if it is larger than `high`.",
+    "If neither question was answered with yes, the wish is fine. Return `wish` in the last line."
+   ],
+   "plan": [
+    "Write a function `limit` with three parameters.",
+    "If the wish is below `low`, return `low`.",
+    "If the wish is above `high`, return `high`.",
+    "Return `wish`."
+   ],
+   "why": "The two questions catch the wishes outside the borders. Everything that reaches the last line is between them, so it can stay as it is.",
+   "tests": [
+    [
+     "40\n16\n30",
+     "30"
+    ],
+    [
+     "10\n16\n30",
+     "16"
+    ],
+    [
+     "22\n16\n30",
+     "22"
+    ],
+    [
+     "16\n16\n30",
+     "16"
+    ]
+   ],
+   "answer": {
+    "python": "def limit(wish, low, high):\n    if wish < low:\n        return low\n    if wish > high:\n        return high\n    return wish\n\nwish = int(input())\nlow = int(input())\nhigh = int(input())\nprint(limit(wish, low, high))",
+    "javascript": "function limit(wish, low, high) {\n    if (wish < low) {\n        return low;\n    }\n    if (wish > high) {\n        return high;\n    }\n    return wish;\n}\n\nlet wish = Number(prompt());\nlet low = Number(prompt());\nlet high = Number(prompt());\nconsole.log(limit(wish, low, high));",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    static int limit(int wish, int low, int high) {\n        if (wish < low) {\n            return low;\n        }\n        if (wish > high) {\n            return high;\n        }\n        return wish;\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int wish = in.nextInt();\n        int low = in.nextInt();\n        int high = in.nextInt();\n        System.out.println(limit(wish, low, high));\n    }\n}",
+    "c": "#include <stdio.h>\n\nint limit(int wish, int low, int high) {\n    if (wish < low) {\n        return low;\n    }\n    if (wish > high) {\n        return high;\n    }\n    return wish;\n}\n\nint main() {\n    int wish, low, high;\n    scanf(\"%d\", &wish);\n    scanf(\"%d\", &low);\n    scanf(\"%d\", &high);\n    printf(\"%d\\n\", limit(wish, low, high));\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint limit(int wish, int low, int high) {\n    if (wish < low) {\n        return low;\n    }\n    if (wish > high) {\n        return high;\n    }\n    return wish;\n}\n\nint main() {\n    int wish, low, high;\n    cin >> wish >> low >> high;\n    cout << limit(wish, low, high) << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\nwish = int(input())\nlow = int(input())\nhigh = int(input())\nprint(limit(wish, low, high))\n",
+    "javascript": "// Write your code here\n\n\nlet wish = Number(prompt());\nlet low = Number(prompt());\nlet high = Number(prompt());\nconsole.log(limit(wish, low, high));\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    // Write your code here\n\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int wish = in.nextInt();\n        int low = in.nextInt();\n        int high = in.nextInt();\n        System.out.println(limit(wish, low, high));\n    }\n}\n",
+    "c": "#include <stdio.h>\n\n// Write your code here\n\n\nint main() {\n    int wish, low, high;\n    scanf(\"%d\", &wish);\n    scanf(\"%d\", &low);\n    scanf(\"%d\", &high);\n    printf(\"%d\\n\", limit(wish, low, high));\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int wish, low, high;\n    cin >> wish >> low >> high;\n    cout << limit(wish, low, high) << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "A wish that is too high comes back unchanged. Ask the second question too.",
+     [
+      "40",
+      "16",
+      "22",
+      "16"
+     ]
+    ],
+    [
+     "A wish that is too low comes back unchanged. Check the lower border too.",
+     [
+      "30",
+      "10",
+      "22",
+      "16"
+     ]
+    ],
+    [
+     "A good wish is lost. If it is between the borders, return the wish itself.",
+     [
+      "30",
+      "16",
+      "30",
+      "30"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "count-the-primes",
+   "level": "hard",
+   "name": "Count the prime numbers",
+   "teaches": "Hide one loop in a function, then loop over its answers.",
+   "story": "A prime number is 2 or bigger and can be divided without a rest only by 1 and by itself. Write two functions. `prime(number)` returns true if the number is prime, otherwise false. `primes(last)` returns how many prime numbers there are from 1 to `last`. It uses `prime`.",
+   "because": "The prime numbers up to 10 are 2, 3, 5 and 7. 1 is not a prime number.",
+   "think": "If somebody gives you a finished `prime`, how do you write `primes`?",
+   "hints": [
+    "In `prime`: a number below 2 is not prime, so return false at once.",
+    "Then try all numbers from 2 up to the one below. If one divides without a rest, return false. Return true only after the loop.",
+    "In `primes`: start a counter at 0, let a number go from 1 to `last`, and add 1 whenever `prime` says yes."
+   ],
+   "plan": [
+    "In `prime`, return false for numbers below 2.",
+    "Try every smaller number from 2. If one fits, return false.",
+    "After the loop return true.",
+    "In `primes`, go from 1 to `last` and count the numbers for which `prime` is true.",
+    "Return the counter."
+   ],
+   "why": "One number that fits is enough to say no, so you may return false in the middle of the loop. To say yes you must have tried them all, so true comes after the loop.",
+   "tests": [
+    [
+     "10",
+     "4"
+    ],
+    [
+     "1",
+     "0"
+    ],
+    [
+     "2",
+     "1"
+    ],
+    [
+     "30",
+     "10"
+    ]
+   ],
+   "answer": {
+    "python": "def prime(number):\n    if number < 2:\n        return False\n    for size in range(2, number):\n        if number % size == 0:\n            return False\n    return True\n\ndef primes(last):\n    found = 0\n    for number in range(1, last + 1):\n        if prime(number):\n            found += 1\n    return found\n\nlast = int(input())\nprint(primes(last))",
+    "javascript": "function prime(number) {\n    if (number < 2) {\n        return false;\n    }\n    for (let size = 2; size < number; size++) {\n        if (number % size === 0) {\n            return false;\n        }\n    }\n    return true;\n}\n\nfunction primes(last) {\n    let found = 0;\n    for (let number = 1; number <= last; number++) {\n        if (prime(number)) {\n            found++;\n        }\n    }\n    return found;\n}\n\nlet last = Number(prompt());\nconsole.log(primes(last));",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    static boolean prime(int number) {\n        if (number < 2) {\n            return false;\n        }\n        for (int size = 2; size < number; size++) {\n            if (number % size == 0) {\n                return false;\n            }\n        }\n        return true;\n    }\n\n    static int primes(int last) {\n        int found = 0;\n        for (int number = 1; number <= last; number++) {\n            if (prime(number)) {\n                found++;\n            }\n        }\n        return found;\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int last = in.nextInt();\n        System.out.println(primes(last));\n    }\n}",
+    "c": "#include <stdio.h>\n#include <stdbool.h>\n\nbool prime(int number) {\n    if (number < 2) {\n        return false;\n    }\n    for (int size = 2; size < number; size++) {\n        if (number % size == 0) {\n            return false;\n        }\n    }\n    return true;\n}\n\nint primes(int last) {\n    int found = 0;\n    for (int number = 1; number <= last; number++) {\n        if (prime(number)) {\n            found++;\n        }\n    }\n    return found;\n}\n\nint main() {\n    int last;\n    scanf(\"%d\", &last);\n    printf(\"%d\\n\", primes(last));\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nbool prime(int number) {\n    if (number < 2) {\n        return false;\n    }\n    for (int size = 2; size < number; size++) {\n        if (number % size == 0) {\n            return false;\n        }\n    }\n    return true;\n}\n\nint primes(int last) {\n    int found = 0;\n    for (int number = 1; number <= last; number++) {\n        if (prime(number)) {\n            found++;\n        }\n    }\n    return found;\n}\n\nint main() {\n    int last;\n    cin >> last;\n    cout << primes(last) << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\nlast = int(input())\nprint(primes(last))\n",
+    "javascript": "// Write your code here\n\n\nlet last = Number(prompt());\nconsole.log(primes(last));\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    // Write your code here\n\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int last = in.nextInt();\n        System.out.println(primes(last));\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <stdbool.h>\n\n// Write your code here\n\n\nint main() {\n    int last;\n    scanf(\"%d\", &last);\n    printf(\"%d\\n\", primes(last));\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int last;\n    cin >> last;\n    cout << primes(last) << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You count 1 as a prime number. Prime numbers start at 2, so send 1 away first.",
+     [
+      "5",
+      "1",
+      "2",
+      "11"
+     ]
+    ],
+    [
+     "You say yes after trying only one number. Then 9 looks prime. Return true only when the loop is over.",
+     [
+      "4",
+      "0",
+      "0",
+      "14"
+     ]
+    ],
+    [
+     "You forget the number `last` itself. If it is prime, it counts too.",
+     [
+      "4",
+      "0",
+      "0",
+      "10"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "days-of-the-month",
+   "level": "hard",
+   "name": "How many days has the month?",
+   "teaches": "Put a difficult rule into its own function.",
+   "story": "Write two functions. `leap(year)` returns true if the year is a leap year, a year in which February has 29 days. The rule: a year that can be divided by 400 is a leap year. Any other year that can be divided by 100 is not. Of the years that are left, those that can be divided by 4 are leap years. `days(month, year)` returns the days of a month, 1 to 12. Months 4, 6, 9 and 11 have 30 days. February, month 2, has 29 days in a leap year, otherwise 28. All others have 31.",
+   "because": "Month 4 is April, and April always has 30 days.",
+   "think": "For which single month do you need the function `leap`?",
+   "hints": [
+    "In `leap` ask in the order of the story: first 400, then 100, then 4. Return at once when a rule fits.",
+    "In `days` first handle month 2. Inside that `if`, ask `leap(year)` and return 29 or 28.",
+    "Then ask if the month is 4, 6, 9 or 11 and return 30. The last line returns 31."
+   ],
+   "plan": [
+    "Write `leap`: divided by 400 means true, otherwise divided by 100 means false, otherwise ask for 4.",
+    "Write `days`: for month 2 ask `leap` and return 29 or 28.",
+    "For months 4, 6, 9 and 11 return 30.",
+    "For all others return 31."
+   ],
+   "why": "The order of the questions in `leap` matters: 2000 can be divided by 100 too, but the rule for 400 comes first. `days` stays short, because the difficult part has its own name.",
+   "tests": [
+    [
+     "4\n2023",
+     "30"
+    ],
+    [
+     "2\n2024",
+     "29"
+    ],
+    [
+     "2\n1900",
+     "28"
+    ],
+    [
+     "2\n2000",
+     "29"
+    ],
+    [
+     "12\n2025",
+     "31"
+    ]
+   ],
+   "answer": {
+    "python": "def leap(year):\n    if year % 400 == 0:\n        return True\n    if year % 100 == 0:\n        return False\n    return year % 4 == 0\n\ndef days(month, year):\n    if month == 2:\n        if leap(year):\n            return 29\n        return 28\n    if month == 4 or month == 6 or month == 9 or month == 11:\n        return 30\n    return 31\n\nmonth = int(input())\nyear = int(input())\nprint(days(month, year))",
+    "javascript": "function leap(year) {\n    if (year % 400 === 0) {\n        return true;\n    }\n    if (year % 100 === 0) {\n        return false;\n    }\n    return year % 4 === 0;\n}\n\nfunction days(month, year) {\n    if (month === 2) {\n        if (leap(year)) {\n            return 29;\n        }\n        return 28;\n    }\n    if (month === 4 || month === 6 || month === 9 || month === 11) {\n        return 30;\n    }\n    return 31;\n}\n\nlet month = Number(prompt());\nlet year = Number(prompt());\nconsole.log(days(month, year));",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    static boolean leap(int year) {\n        if (year % 400 == 0) {\n            return true;\n        }\n        if (year % 100 == 0) {\n            return false;\n        }\n        return year % 4 == 0;\n    }\n\n    static int days(int month, int year) {\n        if (month == 2) {\n            if (leap(year)) {\n                return 29;\n            }\n            return 28;\n        }\n        if (month == 4 || month == 6 || month == 9 || month == 11) {\n            return 30;\n        }\n        return 31;\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int month = in.nextInt();\n        int year = in.nextInt();\n        System.out.println(days(month, year));\n    }\n}",
+    "c": "#include <stdio.h>\n#include <stdbool.h>\n\nbool leap(int year) {\n    if (year % 400 == 0) {\n        return true;\n    }\n    if (year % 100 == 0) {\n        return false;\n    }\n    return year % 4 == 0;\n}\n\nint days(int month, int year) {\n    if (month == 2) {\n        if (leap(year)) {\n            return 29;\n        }\n        return 28;\n    }\n    if (month == 4 || month == 6 || month == 9 || month == 11) {\n        return 30;\n    }\n    return 31;\n}\n\nint main() {\n    int month, year;\n    scanf(\"%d\", &month);\n    scanf(\"%d\", &year);\n    printf(\"%d\\n\", days(month, year));\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nbool leap(int year) {\n    if (year % 400 == 0) {\n        return true;\n    }\n    if (year % 100 == 0) {\n        return false;\n    }\n    return year % 4 == 0;\n}\n\nint days(int month, int year) {\n    if (month == 2) {\n        if (leap(year)) {\n            return 29;\n        }\n        return 28;\n    }\n    if (month == 4 || month == 6 || month == 9 || month == 11) {\n        return 30;\n    }\n    return 31;\n}\n\nint main() {\n    int month, year;\n    cin >> month >> year;\n    cout << days(month, year) << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\nmonth = int(input())\nyear = int(input())\nprint(days(month, year))\n",
+    "javascript": "// Write your code here\n\n\nlet month = Number(prompt());\nlet year = Number(prompt());\nconsole.log(days(month, year));\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    // Write your code here\n\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int month = in.nextInt();\n        int year = in.nextInt();\n        System.out.println(days(month, year));\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <stdbool.h>\n\n// Write your code here\n\n\nint main() {\n    int month, year;\n    scanf(\"%d\", &month);\n    scanf(\"%d\", &year);\n    printf(\"%d\\n\", days(month, year));\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int month, year;\n    cin >> month >> year;\n    cout << days(month, year) << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "1900 is no leap year. Years that can be divided by 100 are out, unless 400 fits too.",
+     [
+      "30",
+      "29",
+      "29",
+      "29",
+      "31"
+     ]
+    ],
+    [
+     "2000 was a leap year. Ask for 400 first, before the rule for 100.",
+     [
+      "30",
+      "29",
+      "28",
+      "28",
+      "31"
+     ]
+    ],
+    [
+     "January and December have 31 days. Everything that is not February and not in the group 4, 6, 9, 11 has 31.",
+     [
+      "30",
+      "29",
+      "28",
+      "29",
+      "30"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "two-buses-meet",
+   "level": "hard",
+   "name": "When do two buses leave together?",
+   "teaches": "Solve a small question first, then the big one with it.",
+   "story": "Two buses leave the station together now. The first leaves every `first` minutes, the second every `second` minutes, both 1 or more. Write two functions. `common(first, second)` returns the largest number that divides both without a rest. `meet(first, second)` returns after how many minutes both buses leave together again. The rule: multiply the two numbers and divide the result by their `common` number.",
+   "because": "The largest number that divides 4 and 6 is 2. 4 * 6 = 24, and 24 divided by 2 is 12. The first bus leaves at 4, 8, 12 and the second at 6, 12.",
+   "think": "Which numbers can divide both 4 and 6? How would you find the largest one by trying?",
+   "hints": [
+    "In `common` try every number from 1 to `first`. Nothing bigger can divide `first`.",
+    "If a number divides `first` and also `second`, remember it in `best`. Later ones are larger, so the last one wins. Return `best` after the loop.",
+    "In `meet` return `first` times `second`, divided by `common(first, second)`, as a whole number."
+   ],
+   "plan": [
+    "In `common`, start `best` at 1.",
+    "Try every number from 1 to `first`. If it divides both, put it into `best`.",
+    "Return `best`.",
+    "In `meet`, multiply the two numbers and divide by `common`."
+   ],
+   "why": "After `first * second` minutes both buses surely leave together. If the two numbers share a part, this happens earlier. Dividing by the largest shared part gives the first time.",
+   "tests": [
+    [
+     "4\n6",
+     "12"
+    ],
+    [
+     "5\n7",
+     "35"
+    ],
+    [
+     "10\n10",
+     "10"
+    ],
+    [
+     "15\n20",
+     "60"
+    ],
+    [
+     "12\n3",
+     "12"
+    ]
+   ],
+   "answer": {
+    "python": "def common(first, second):\n    best = 1\n    for size in range(1, first + 1):\n        if first % size == 0 and second % size == 0:\n            best = size\n    return best\n\ndef meet(first, second):\n    return first * second // common(first, second)\n\nfirst = int(input())\nsecond = int(input())\nprint(meet(first, second))",
+    "javascript": "function common(first, second) {\n    let best = 1;\n    for (let size = 1; size <= first; size++) {\n        if (first % size === 0 && second % size === 0) {\n            best = size;\n        }\n    }\n    return best;\n}\n\nfunction meet(first, second) {\n    return Math.floor(first * second / common(first, second));\n}\n\nlet first = Number(prompt());\nlet second = Number(prompt());\nconsole.log(meet(first, second));",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    static int common(int first, int second) {\n        int best = 1;\n        for (int size = 1; size <= first; size++) {\n            if (first % size == 0 && second % size == 0) {\n                best = size;\n            }\n        }\n        return best;\n    }\n\n    static int meet(int first, int second) {\n        return first * second / common(first, second);\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int first = in.nextInt();\n        int second = in.nextInt();\n        System.out.println(meet(first, second));\n    }\n}",
+    "c": "#include <stdio.h>\n\nint common(int first, int second) {\n    int best = 1;\n    for (int size = 1; size <= first; size++) {\n        if (first % size == 0 && second % size == 0) {\n            best = size;\n        }\n    }\n    return best;\n}\n\nint meet(int first, int second) {\n    return first * second / common(first, second);\n}\n\nint main() {\n    int first, second;\n    scanf(\"%d\", &first);\n    scanf(\"%d\", &second);\n    printf(\"%d\\n\", meet(first, second));\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint common(int first, int second) {\n    int best = 1;\n    for (int size = 1; size <= first; size++) {\n        if (first % size == 0 && second % size == 0) {\n            best = size;\n        }\n    }\n    return best;\n}\n\nint meet(int first, int second) {\n    return first * second / common(first, second);\n}\n\nint main() {\n    int first, second;\n    cin >> first >> second;\n    cout << meet(first, second) << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\nfirst = int(input())\nsecond = int(input())\nprint(meet(first, second))\n",
+    "javascript": "// Write your code here\n\n\nlet first = Number(prompt());\nlet second = Number(prompt());\nconsole.log(meet(first, second));\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    // Write your code here\n\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int first = in.nextInt();\n        int second = in.nextInt();\n        System.out.println(meet(first, second));\n    }\n}\n",
+    "c": "#include <stdio.h>\n\n// Write your code here\n\n\nint main() {\n    int first, second;\n    scanf(\"%d\", &first);\n    scanf(\"%d\", &second);\n    printf(\"%d\\n\", meet(first, second));\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int first, second;\n    cin >> first >> second;\n    cout << meet(first, second) << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Your time is often too long. The buses may meet earlier. Divide the product by the common number.",
+     [
+      "24",
+      "35",
+      "100",
+      "300",
+      "36"
+     ]
+    ],
+    [
+     "You remember numbers that divide only one of the two. The number must divide both, so connect the questions with and.",
+     [
+      "6",
+      "7",
+      "10",
+      "20",
+      "3"
+     ]
+    ],
+    [
+     "You return the common number itself. Use it to divide the product of both numbers.",
+     [
+      "2",
+      "1",
+      "10",
+      "5",
+      "3"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "when-does-the-train-arrive",
+   "level": "hard",
+   "name": "When does the train arrive?",
+   "teaches": "Change a value into an easier form, calculate, change it back.",
+   "story": "A train starts at `hour` and `minute` (24 hour clock) and travels for `length` minutes. Write two functions. `passed(hour, minute)` returns how many minutes have passed since midnight. `show(total)` gets minutes since midnight and prints the time, such as `9:05`. The minutes always have two digits, the hours have no 0 in front. After 23:59 comes 0:00. The given part adds the travel time and calls both functions.",
+   "because": "85 minutes are 1 hour and 25 minutes. 9:40 plus 1:25 is 11:05.",
+   "think": "How many hours and how many minutes are in 665 minutes?",
+   "hints": [
+    "In `passed` every hour counts 60 minutes: `hour * 60 + minute`.",
+    "In `show` divide `total` by 60 without the rest to get the hours. The remainder is the minutes.",
+    "For the next day take the remainder of the hours divided by 24. If the minutes are below 10, print a `0` in front of them."
+   ],
+   "plan": [
+    "In `passed`, return the hours times 60 plus the minutes.",
+    "In `show`, get the hours and the minutes from `total`.",
+    "Bring the hours back to 0 after 23.",
+    "If the minutes are below 10, print them with a 0 in front, otherwise without."
+   ],
+   "why": "Adding to hours and minutes at the same time is difficult. Adding to one number is easy. So you turn the time into minutes, add, and turn the result back into a time.",
+   "tests": [
+    [
+     "9\n40\n85",
+     "11:05"
+    ],
+    [
+     "6\n0\n45",
+     "6:45"
+    ],
+    [
+     "22\n30\n120",
+     "0:30"
+    ],
+    [
+     "23\n59\n1",
+     "0:00"
+    ]
+   ],
+   "answer": {
+    "python": "def passed(hour, minute):\n    return hour * 60 + minute\n\ndef show(total):\n    hour = total // 60 % 24\n    minute = total % 60\n    if minute < 10:\n        print(str(hour) + \":0\" + str(minute))\n    else:\n        print(str(hour) + \":\" + str(minute))\n\nhour = int(input())\nminute = int(input())\nlength = int(input())\nshow(passed(hour, minute) + length)",
+    "javascript": "function passed(hour, minute) {\n    return hour * 60 + minute;\n}\n\nfunction show(total) {\n    let hour = Math.floor(total / 60) % 24;\n    let minute = total % 60;\n    if (minute < 10) {\n        console.log(hour + \":0\" + minute);\n    } else {\n        console.log(hour + \":\" + minute);\n    }\n}\n\nlet hour = Number(prompt());\nlet minute = Number(prompt());\nlet length = Number(prompt());\nshow(passed(hour, minute) + length);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    static int passed(int hour, int minute) {\n        return hour * 60 + minute;\n    }\n\n    static void show(int total) {\n        int hour = total / 60 % 24;\n        int minute = total % 60;\n        if (minute < 10) {\n            System.out.println(hour + \":0\" + minute);\n        } else {\n            System.out.println(hour + \":\" + minute);\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int hour = in.nextInt();\n        int minute = in.nextInt();\n        int length = in.nextInt();\n        show(passed(hour, minute) + length);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint passed(int hour, int minute) {\n    return hour * 60 + minute;\n}\n\nvoid show(int total) {\n    int hour = total / 60 % 24;\n    int minute = total % 60;\n    if (minute < 10) {\n        printf(\"%d:0%d\\n\", hour, minute);\n    } else {\n        printf(\"%d:%d\\n\", hour, minute);\n    }\n}\n\nint main() {\n    int hour, minute, length;\n    scanf(\"%d\", &hour);\n    scanf(\"%d\", &minute);\n    scanf(\"%d\", &length);\n    show(passed(hour, minute) + length);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint passed(int hour, int minute) {\n    return hour * 60 + minute;\n}\n\nvoid show(int total) {\n    int hour = total / 60 % 24;\n    int minute = total % 60;\n    if (minute < 10) {\n        cout << hour << \":0\" << minute << endl;\n    } else {\n        cout << hour << \":\" << minute << endl;\n    }\n}\n\nint main() {\n    int hour, minute, length;\n    cin >> hour >> minute >> length;\n    show(passed(hour, minute) + length);\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\nhour = int(input())\nminute = int(input())\nlength = int(input())\nshow(passed(hour, minute) + length)\n",
+    "javascript": "// Write your code here\n\n\nlet hour = Number(prompt());\nlet minute = Number(prompt());\nlet length = Number(prompt());\nshow(passed(hour, minute) + length);\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    // Write your code here\n\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int hour = in.nextInt();\n        int minute = in.nextInt();\n        int length = in.nextInt();\n        show(passed(hour, minute) + length);\n    }\n}\n",
+    "c": "#include <stdio.h>\n\n// Write your code here\n\n\nint main() {\n    int hour, minute, length;\n    scanf(\"%d\", &hour);\n    scanf(\"%d\", &minute);\n    scanf(\"%d\", &length);\n    show(passed(hour, minute) + length);\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int hour, minute, length;\n    cin >> hour >> minute >> length;\n    show(passed(hour, minute) + length);\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Your hours go above 23. After midnight the clock starts again at 0. The remainder after dividing by 24 does this.",
+     [
+      "11:05",
+      "6:45",
+      "24:30",
+      "24:00"
+     ]
+    ],
+    [
+     "The 0 is missing when the minutes are below 10. 11:05 must not look like 11:5.",
+     [
+      "11:5",
+      "6:45",
+      "0:30",
+      "0:0"
+     ]
+    ],
+    [
+     "An hour is 60 minutes. Multiply the hours by 60 before you add the minutes.",
+     [
+      "2:14",
+      "0:51",
+      "2:52",
+      "1:23"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "lucky-digit",
+   "level": "hard",
+   "name": "The lucky digit",
+   "teaches": "Call a function again with its own result.",
+   "story": "A children's game finds the lucky digit of a number: add all its digits. If the result has more than one digit, add its digits again, until only one digit is left. Write two functions. `digits(number)` returns the sum of the digits of a number. `lucky(number)` returns the lucky digit and uses `digits`. The number is 1 or more.",
+   "because": "9 + 8 + 7 + 5 = 29. Then 2 + 9 = 11. Then 1 + 1 = 2.",
+   "think": "How can you see from a number that it has only one digit?",
+   "hints": [
+    "You know `digits` from the loops topic: take the last digit with the remainder by 10, add it, then cut it off.",
+    "In `lucky` you don't know how often you must add. So use a `while` loop.",
+    "While `number` is bigger than 9, put the result of `digits(number)` back into `number`. Then return it."
+   ],
+   "plan": [
+    "Write `digits` with a loop that adds the last digit and cuts it off.",
+    "Write `lucky`: while the number is bigger than 9, replace it with `digits(number)`.",
+    "Return the number that is left."
+   ],
+   "why": "The result of one call is the input of the next call. The number gets smaller each time, so at some point one digit is left. A number that starts with one digit is returned without any round.",
+   "tests": [
+    [
+     "9875",
+     "2"
+    ],
+    [
+     "7",
+     "7"
+    ],
+    [
+     "99",
+     "9"
+    ],
+    [
+     "10",
+     "1"
+    ],
+    [
+     "999999999",
+     "9"
+    ]
+   ],
+   "answer": {
+    "python": "def digits(number):\n    total = 0\n    while number > 0:\n        total += number % 10\n        number = number // 10\n    return total\n\ndef lucky(number):\n    while number > 9:\n        number = digits(number)\n    return number\n\nnumber = int(input())\nprint(lucky(number))",
+    "javascript": "function digits(number) {\n    let total = 0;\n    while (number > 0) {\n        total += number % 10;\n        number = Math.floor(number / 10);\n    }\n    return total;\n}\n\nfunction lucky(number) {\n    while (number > 9) {\n        number = digits(number);\n    }\n    return number;\n}\n\nlet number = Number(prompt());\nconsole.log(lucky(number));",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    static int digits(int number) {\n        int total = 0;\n        while (number > 0) {\n            total += number % 10;\n            number = number / 10;\n        }\n        return total;\n    }\n\n    static int lucky(int number) {\n        while (number > 9) {\n            number = digits(number);\n        }\n        return number;\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int number = in.nextInt();\n        System.out.println(lucky(number));\n    }\n}",
+    "c": "#include <stdio.h>\n\nint digits(int number) {\n    int total = 0;\n    while (number > 0) {\n        total += number % 10;\n        number = number / 10;\n    }\n    return total;\n}\n\nint lucky(int number) {\n    while (number > 9) {\n        number = digits(number);\n    }\n    return number;\n}\n\nint main() {\n    int number;\n    scanf(\"%d\", &number);\n    printf(\"%d\\n\", lucky(number));\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint digits(int number) {\n    int total = 0;\n    while (number > 0) {\n        total += number % 10;\n        number = number / 10;\n    }\n    return total;\n}\n\nint lucky(int number) {\n    while (number > 9) {\n        number = digits(number);\n    }\n    return number;\n}\n\nint main() {\n    int number;\n    cin >> number;\n    cout << lucky(number) << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\nnumber = int(input())\nprint(lucky(number))\n",
+    "javascript": "// Write your code here\n\n\nlet number = Number(prompt());\nconsole.log(lucky(number));\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    // Write your code here\n\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int number = in.nextInt();\n        System.out.println(lucky(number));\n    }\n}\n",
+    "c": "#include <stdio.h>\n\n// Write your code here\n\n\nint main() {\n    int number;\n    scanf(\"%d\", &number);\n    printf(\"%d\\n\", lucky(number));\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\n// Write your code here\n\n\nint main() {\n    int number;\n    cin >> number;\n    cout << lucky(number) << endl;\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You add the digits only once. The result can have two digits again, so repeat until one digit is left.",
+     [
+      "29",
+      "7",
+      "18",
+      "1",
+      "81"
+     ]
+    ],
+    [
+     "You stop at 10. But 10 has two digits, so go on as long as the number is bigger than 9.",
+     [
+      "2",
+      "7",
+      "9",
+      "10",
+      "9"
+     ]
+    ],
+    [
+     "In `digits` the first digit gets lost. Go on until nothing of the number is left.",
+     [
+      "0",
+      "7",
+      "9",
+      "0",
+      "2"
+     ]
+    ]
+   ]
+  }
+ ]
+}

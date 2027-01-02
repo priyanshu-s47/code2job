@@ -1,0 +1,1878 @@
+{
+ "slug": "counting",
+ "langs": [
+  "python",
+  "javascript",
+  "java",
+  "c",
+  "cpp"
+ ],
+ "name": "Counting and looking up",
+ "group": "Building blocks",
+ "words": "dictionary dict map hashmap hash map key value count frequency lookup group repeat duplicate ginti ginna dhundhna",
+ "line": "Keep a value under a name, find it again at once, and count many things in one walk.",
+ "picture": "Open the contact list on your phone. You don't remember the number of Ravi, and you don't read the whole list. You look for the name `Ravi`, and his number stands next to it. A program can keep such a list too. The name you search with is called the key. What stands next to it is called the value. If the value is a counter, the same list can count votes, letters or visitors.",
+ "idea": [
+  "Store pairs: a key and its value, such as `tea` and `10`. Every key is there only once.",
+  "A store of pairs is called a dictionary or a map. Where a language has none, arrays do the same work.",
+  "Give the key, and you get the value. First ask if the key is there.",
+  "To count, look at each thing once. Is its key new? Write 1. Is it there already? Add 1."
+ ],
+ "mistakes": [
+  [
+   "Looking up a key that is not there.",
+   "Ask first if the key is there, and decide what to do when it is not."
+  ],
+  [
+   "Writing 1 into the counter every time.",
+   "1 is only for a new key. For a key that is there already, take the old value and add 1."
+  ],
+  [
+   "Mixing up the key and the value.",
+   "Ask yourself: what do I know, and what do I want to know? What you know is the key."
+  ],
+  [
+   "Hoping that the keys come out in the order you need.",
+   "Sort the keys, or walk through the first list again."
+  ]
+ ],
+ "doubts": [
+  [
+   "How is this different from a list?",
+   "In a list you find a value by its place: 0, 1, 2. Here you find it by a key that means something, such as a name."
+  ],
+  [
+   "Can the same key be there twice?",
+   "No. If you store a value under a key that is there already, the new value replaces the old one."
+  ],
+  [
+   "Can two keys have the same value?",
+   "Yes. Tea and biscuits may both cost 10 rupees."
+  ],
+  [
+   "Why not search through the list each time?",
+   "That works for short lists. With thousands of names it is slow, because every search may walk through the whole list."
+  ],
+  [
+   "What can be a key?",
+   "Whole numbers, letters and texts are good keys. Capital and small letters are different: `Ravi` and `ravi` are two keys."
+  ],
+  [
+   "Can I find the key when I know the value?",
+   "Not at once. You have to walk through all pairs and compare the values."
+  ]
+ ],
+ "notes": {
+  "python": [
+   "A dictionary is written with curly brackets: `{\"tea\": 10}`. An empty one is `{}`.",
+   "`item in prices` asks if the key is there. `prices[item]` stops with a `KeyError` when it is not.",
+   "`counts.get(key, 0)` gives the value, or 0 when the key is missing.",
+   "`for key in sorted(counts)` walks through the keys in order."
+  ],
+  "javascript": [
+   "Use a `Map`: `new Map()`, then `set(key, value)`, `get(key)` and `has(key)`. `size` is the number of keys.",
+   "`get` gives `undefined` for a missing key. `(counts.get(key) || 0) + 1` counts without a question before it.",
+   "`[...counts.keys()].sort()` gives a list of the keys in alphabetical order."
+  ],
+  "java": [
+   "A `HashMap<String, Integer>` has keys of type `String` and whole numbers as values. Write `Integer` and `Character` here, not `int` and `char`.",
+   "Use `put(key, value)`, `get(key)` and `containsKey(key)`.",
+   "`getOrDefault(key, 0)` gives the value, or 0 when the key is missing.",
+   "A `HashMap` has no fixed order. A `TreeMap` works the same way and keeps its keys sorted."
+  ],
+  "c": [
+   "C has no dictionary. For small numbers or letters use an array: the key is the place, the counter stands in it.",
+   "A letter is a number inside C, so `counts[letter - 'a']` has the places 0 to 25 for `a` to `z`.",
+   "For names use two arrays side by side. Find the place of the name in the first one, then use the same place in the second one.",
+   "Compare texts with `strcmp(a, b) == 0`, not with `==`. `int counts[26] = {0};` makes all counters start at 0."
+  ],
+  "cpp": [
+   "Include `<map>`. `map<string, int>` has texts as keys and whole numbers as values.",
+   "`counts.count(key) > 0` asks if the key is there.",
+   "`counts[key]` makes a missing key and gives it the value 0. So `counts[key]++` is enough to count.",
+   "A `map` keeps its keys sorted. `for (auto pair : counts)` walks through it: `pair.first` is the key, `pair.second` the value."
+  ],
+  "csharp": [
+   "`Dictionary<string, int>` has texts as keys and whole numbers as values. Put `using System.Collections.Generic;` at the top.",
+   "`prices[\"tea\"] = 10;` saves a value and `prices[\"tea\"]` reads it. Reading a key that is not there stops the program, so ask first: `if (prices.ContainsKey(item))`.",
+   "To count: `if (!counts.ContainsKey(name)) { counts[name] = 0; }` and then `counts[name]++;`.",
+   "Need the keys in order? Use `SortedDictionary<char, int>`. Go through it with `foreach (var pair in counts)`. Then `pair.Key` is the key and `pair.Value` is the value.",
+   "A line like `asha 5512`: `string[] parts = Console.ReadLine().Split();`. Then `parts[0]` is the name and `parts[1]` is the rest. Many numbers: `Array.ConvertAll(Console.ReadLine().Split(), int.Parse)`."
+  ],
+  "go": [
+   "`map[string]int` has texts as keys and whole numbers as values. An empty one is `counts := map[string]int{}`. Save with `prices[\"juice\"] = 30`.",
+   "`price, found := prices[item]` gives you two things: the value, and `true` or `false` for \"is it there?\". A missing key gives 0.",
+   "Because a missing key is 0, counting needs one line: `counts[name]++`.",
+   "A map has no fixed order. To print sorted, collect the keys: `keys := []string{}` and `for key := range counts { keys = append(keys, key) }`. Then `sort.Strings(keys)` with `\"sort\"` in the imports. For letters, save them as text: `counts[string(letter)]++`.",
+   "A line like `asha 5512`: `parts := strings.Fields(input())` with `\"strings\"` in the imports. Then `parts[0]` is the name. `amount, _ := strconv.Atoi(parts[1])` makes a number, with `\"strconv\"` in the imports."
+  ],
+  "php": [
+   "An array can have your own keys: `[\"tea\" => 10]`. `$prices[\"juice\"] = 30;` adds a key or changes its value. `count($prices)` is the number of keys.",
+   "`isset($prices[$item])` asks if the key is there. If you read a missing key, PHP shows a warning.",
+   "Count like this: `$counts[$key] = ($counts[$key] ?? 0) + 1;`. The `?? 0` means: take 0 when the key is missing.",
+   "`ksort($counts);` puts the keys in order. Then `foreach ($counts as $key => $count)` gives you each key with its value.",
+   "A word and a number in one line: `[$name, $amount] = explode(\" \", trim(fgets(STDIN)));`. Turn the second one into a number with `(int) $amount`."
+  ],
+  "ruby": [
+   "A table of keys and values is called a hash: `{ \"tea\" => 10 }`. An empty one is `{}`. `prices.length` is the number of keys.",
+   "`prices.key?(item)` asks if the key is there. `prices[item]` gives `nil`, which means nothing, when it is not. You can't calculate with `nil`.",
+   "For counting, make the hash with `counts = Hash.new(0)`. Then a missing key counts as 0, and `counts[key] += 1` always works.",
+   "`counts.keys.sort.each do |key|` walks through the keys in order. `counts.each do |key, count|` gives you both, in the order they were added.",
+   "A word and a number in one line: `name, amount = gets.split`. Turn the second one into a number with `amount.to_i`."
+  ],
+  "rust": [
+   "Put `use std::collections::HashMap;` at the top. An empty map for texts and numbers is `let mut counts: HashMap<String, i32> = HashMap::new();`.",
+   "`prices.insert(key, value);` saves a value. `prices.contains_key(&name)` asks if the key is there, and `prices[&name]` reads the value. Reading a key that is not there stops the program.",
+   "To count in one line: `*counts.entry(key).or_insert(0) += 1;`. It starts with 0 when the key is new. The `*` is needed.",
+   "A `HashMap` has no fixed order. A `BTreeMap` works the same way and keeps its keys sorted. Go through it with `for (key, value) in &counts { ... }`.",
+   "A line like `asha 5512`: first `let line = input();`, then `let parts: Vec<&str> = line.split_whitespace().collect();`. Save the name as its own text with `parts[0].to_string()`. A number is `parts[1].parse::<i32>().unwrap()`."
+  ],
+  "swift": [
+   "A dictionary is written with square brackets: `[\"tea\": 10]`. An empty one needs the kinds: `var counts: [String: Int] = [:]`. `counts.count` is the number of keys.",
+   "A key can be missing, so ask first: `if let price = prices[item] { ... } else { ... }`. Inside the first brackets, `price` is the value.",
+   "`counts[key, default: 0] += 1` counts. A missing key starts with 0.",
+   "A dictionary has no fixed order. `for key in counts.keys.sorted()` walks through the keys in order, and `counts[key]!` is the value.",
+   "A word and a number in one line: `let parts = readLine()!.split(separator: \" \").map { String($0) }`. The word is `parts[0]`, the number is `Int(parts[1])!`."
+  ],
+  "typescript": [
+   "`Record<string, number>` is an object with texts as keys and numbers as values. An empty one is `const counts: Record<string, number> = {};`.",
+   "`prices[\"juice\"] = 30;` saves a value, `prices[\"juice\"]` reads it, and `if (item in prices)` asks if the key is there.",
+   "To count: `counts[name] = (counts[name] || 0) + 1;`. The part `|| 0` gives 0 when the name is new.",
+   "For sorted keys write `for (const key of Object.keys(counts).sort()) { ... }`. Numbers as keys need `Record<number, number>`.",
+   "A line like `asha 5512`: `const parts: string[] = input().split(\" \");`. Then `parts[0]` is the name and `Number(parts[1])` is the number."
+  ]
+ },
+ "code": {
+  "python": "prices = {\"tea\": 10, \"samosa\": 15}\nprices[\"juice\"] = 30\norder = [\"tea\", \"cake\", \"juice\"]\ntotal = 0\nfor item in order:\n    if item in prices:\n        total += prices[item]\n    else:\n        print(\"no \" + item)\nprint(total)",
+  "javascript": "const prices = new Map([[\"tea\", 10], [\"samosa\", 15]]);\nprices.set(\"juice\", 30);\nconst order = [\"tea\", \"cake\", \"juice\"];\nlet total = 0;\nfor (const item of order) {\n    if (prices.has(item)) {\n        total += prices.get(item);\n    } else {\n        console.log(\"no \" + item);\n    }\n}\nconsole.log(total);",
+  "java": "import java.util.HashMap;\n\nclass Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> prices = new HashMap<>();\n        prices.put(\"tea\", 10);\n        prices.put(\"samosa\", 15);\n        prices.put(\"juice\", 30);\n        String[] order = {\"tea\", \"cake\", \"juice\"};\n        int total = 0;\n        for (String item : order) {\n            if (prices.containsKey(item)) {\n                total += prices.get(item);\n            } else {\n                System.out.println(\"no \" + item);\n            }\n        }\n        System.out.println(total);\n    }\n}",
+  "c": "#include <stdio.h>\n#include <string.h>\n\n// gives the place of the name, or -1 when it is not there\nint find_place(char names[][20], int size, char name[]) {\n    for (int i = 0; i < size; i++) {\n        if (strcmp(names[i], name) == 0) {\n            return i;\n        }\n    }\n    return -1;\n}\n\nint main() {\n    char names[3][20] = {\"tea\", \"samosa\", \"juice\"};\n    int prices[3] = {10, 15, 30};\n    char order[3][20] = {\"tea\", \"cake\", \"juice\"};\n    int total = 0;\n    for (int i = 0; i < 3; i++) {\n        int place = find_place(names, 3, order[i]);\n        if (place != -1) {\n            total += prices[place];\n        } else {\n            printf(\"no %s\\n\", order[i]);\n        }\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+  "cpp": "#include <iostream>\n#include <map>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    map<string, int> prices = {{\"tea\", 10}, {\"samosa\", 15}};\n    prices[\"juice\"] = 30;\n    vector<string> order = {\"tea\", \"cake\", \"juice\"};\n    int total = 0;\n    for (string item : order) {\n        if (prices.count(item) > 0) {\n            total += prices[item];\n        } else {\n            cout << \"no \" << item << endl;\n        }\n    }\n    cout << total << endl;\n    return 0;\n}",
+  "csharp": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    static void Main()\n    {\n        Dictionary<string, int> prices = new Dictionary<string, int>();\n        prices[\"tea\"] = 10;\n        prices[\"samosa\"] = 15;\n        prices[\"juice\"] = 30;\n        string[] order = { \"tea\", \"cake\", \"juice\" };\n        int total = 0;\n        foreach (string item in order)\n        {\n            if (prices.ContainsKey(item))\n            {\n                total += prices[item];\n            }\n            else\n            {\n                Console.WriteLine(\"no \" + item);\n            }\n        }\n        Console.WriteLine(total);\n    }\n}\n",
+  "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tprices := map[string]int{\"tea\": 10, \"samosa\": 15}\n\tprices[\"juice\"] = 30\n\torder := []string{\"tea\", \"cake\", \"juice\"}\n\ttotal := 0\n\tfor _, item := range order {\n\t\tprice, found := prices[item]\n\t\tif found {\n\t\t\ttotal += price\n\t\t} else {\n\t\t\tfmt.Println(\"no \" + item)\n\t\t}\n\t}\n\tfmt.Println(total)\n}\n",
+  "php": "<?php\n$prices = [\"tea\" => 10, \"samosa\" => 15];\n$prices[\"juice\"] = 30;\n$order = [\"tea\", \"cake\", \"juice\"];\n$total = 0;\nforeach ($order as $item) {\n    if (isset($prices[$item])) {\n        $total += $prices[$item];\n    } else {\n        echo \"no \" . $item . \"\\n\";\n    }\n}\necho $total . \"\\n\";\n",
+  "ruby": "prices = { \"tea\" => 10, \"samosa\" => 15 }\nprices[\"juice\"] = 30\norder = [\"tea\", \"cake\", \"juice\"]\ntotal = 0\norder.each do |item|\n  if prices.key?(item)\n    total += prices[item]\n  else\n    puts \"no \" + item\n  end\nend\nputs total\n",
+  "rust": "use std::collections::HashMap;\n\nfn main() {\n    let mut prices = HashMap::from([(\"tea\", 10), (\"samosa\", 15)]);\n    prices.insert(\"juice\", 30);\n    let order = [\"tea\", \"cake\", \"juice\"];\n    let mut total = 0;\n    for item in order {\n        if prices.contains_key(item) {\n            total += prices[item];\n        } else {\n            println!(\"no {}\", item);\n        }\n    }\n    println!(\"{}\", total);\n}\n",
+  "swift": "var prices = [\"tea\": 10, \"samosa\": 15]\nprices[\"juice\"] = 30\nlet order = [\"tea\", \"cake\", \"juice\"]\nvar total = 0\nfor item in order {\n    if let price = prices[item] {\n        total += price\n    } else {\n        print(\"no \" + item)\n    }\n}\nprint(total)\n",
+  "typescript": "const prices: Record<string, number> = { tea: 10, samosa: 15 };\nprices[\"juice\"] = 30;\nconst order: string[] = [\"tea\", \"cake\", \"juice\"];\nlet total: number = 0;\nfor (const item of order) {\n    if (item in prices) {\n        total += prices[item];\n    } else {\n        console.log(\"no \" + item);\n    }\n}\nconsole.log(total);\n"
+ },
+ "prints": "no cake\n40",
+ "demo": [
+  {
+   "say": "Five people voted for A, B or C.",
+   "python": "votes = [\"A\", \"B\", \"A\", \"C\", \"A\"]",
+   "javascript": "const votes = [\"A\", \"B\", \"A\", \"C\", \"A\"];",
+   "java": "char[] votes = {'A', 'B', 'A', 'C', 'A'};",
+   "c": "char votes[5] = {'A', 'B', 'A', 'C', 'A'};",
+   "cpp": "vector<char> votes = {'A', 'B', 'A', 'C', 'A'};"
+  },
+  {
+   "say": "Nothing is counted yet.",
+   "python": "counts = {}",
+   "javascript": "const counts = new Map();",
+   "java": "HashMap<Character, Integer> counts = new HashMap<>();",
+   "c": "int counts[128] = {0};",
+   "cpp": "map<char, int> counts;"
+  },
+  {
+   "say": "Take the next vote.",
+   "python": "for vote in votes:",
+   "javascript": "for (const vote of votes) {",
+   "java": "for (char vote : votes) {",
+   "c": "for (int i = 0; i < 5; i++) {\n    int vote = votes[i];",
+   "cpp": "for (char vote : votes) {"
+  },
+  {
+   "say": "Did we see this letter before?",
+   "python": "    if vote in counts:",
+   "javascript": "    if (counts.has(vote)) {",
+   "java": "    if (counts.containsKey(vote)) {",
+   "c": "    if (counts[vote] > 0) {",
+   "cpp": "    if (counts.count(vote) > 0) {"
+  },
+  {
+   "say": "Yes. Its counter goes up by 1.",
+   "python": "        counts[vote] += 1",
+   "javascript": "        counts.set(vote, counts.get(vote) + 1);",
+   "java": "        counts.put(vote, counts.get(vote) + 1);",
+   "c": "        counts[vote]++;",
+   "cpp": "        counts[vote]++;"
+  },
+  {
+   "say": "No. It is new, so its counter starts at 1.",
+   "python": "    else:\n        counts[vote] = 1",
+   "javascript": "    } else {\n        counts.set(vote, 1);\n    }\n}",
+   "java": "    } else {\n        counts.put(vote, 1);\n    }\n}",
+   "c": "    } else {\n        counts[vote] = 1;\n    }\n}",
+   "cpp": "    } else {\n        counts[vote] = 1;\n    }\n}"
+  },
+  {
+   "say": "Look up A. The answer is there at once.",
+   "python": "print(counts[\"A\"])",
+   "javascript": "console.log(counts.get(\"A\"));",
+   "java": "System.out.println(counts.get('A'));",
+   "c": "printf(\"%d\\n\", counts['A']);",
+   "cpp": "cout << counts['A'] << endl;"
+  }
+ ],
+ "view": {
+  "draw": [
+   "votes",
+   "counts"
+  ],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "votes": [
+      "A",
+      "B",
+      "A",
+      "C",
+      "A"
+     ]
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "votes": [
+      "A",
+      "B",
+      "A",
+      "C",
+      "A"
+     ],
+     "counts": {
+      "$d": []
+     }
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "votes": [
+      "A",
+      "B",
+      "A",
+      "C",
+      "A"
+     ],
+     "counts": {
+      "$d": []
+     },
+     "vote": "A"
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "votes": [
+      "A",
+      "B",
+      "A",
+      "C",
+      "A"
+     ],
+     "counts": {
+      "$d": []
+     },
+     "vote": "A"
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "votes": [
+      "A",
+      "B",
+      "A",
+      "C",
+      "A"
+     ],
+     "counts": {
+      "$d": [
+       [
+        "A",
+        1
+       ]
+      ]
+     },
+     "vote": "A"
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "votes": [
+      "A",
+      "B",
+      "A",
+      "C",
+      "A"
+     ],
+     "counts": {
+      "$d": [
+       [
+        "A",
+        1
+       ]
+      ]
+     },
+     "vote": "B"
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "votes": [
+      "A",
+      "B",
+      "A",
+      "C",
+      "A"
+     ],
+     "counts": {
+      "$d": [
+       [
+        "A",
+        1
+       ]
+      ]
+     },
+     "vote": "B"
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "votes": [
+      "A",
+      "B",
+      "A",
+      "C",
+      "A"
+     ],
+     "counts": {
+      "$d": [
+       [
+        "A",
+        1
+       ],
+       [
+        "B",
+        1
+       ]
+      ]
+     },
+     "vote": "B"
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "votes": [
+      "A",
+      "B",
+      "A",
+      "C",
+      "A"
+     ],
+     "counts": {
+      "$d": [
+       [
+        "A",
+        1
+       ],
+       [
+        "B",
+        1
+       ]
+      ]
+     },
+     "vote": "A"
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "votes": [
+      "A",
+      "B",
+      "A",
+      "C",
+      "A"
+     ],
+     "counts": {
+      "$d": [
+       [
+        "A",
+        1
+       ],
+       [
+        "B",
+        1
+       ]
+      ]
+     },
+     "vote": "A"
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "votes": [
+      "A",
+      "B",
+      "A",
+      "C",
+      "A"
+     ],
+     "counts": {
+      "$d": [
+       [
+        "A",
+        2
+       ],
+       [
+        "B",
+        1
+       ]
+      ]
+     },
+     "vote": "A"
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "votes": [
+      "A",
+      "B",
+      "A",
+      "C",
+      "A"
+     ],
+     "counts": {
+      "$d": [
+       [
+        "A",
+        2
+       ],
+       [
+        "B",
+        1
+       ]
+      ]
+     },
+     "vote": "C"
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "votes": [
+      "A",
+      "B",
+      "A",
+      "C",
+      "A"
+     ],
+     "counts": {
+      "$d": [
+       [
+        "A",
+        2
+       ],
+       [
+        "B",
+        1
+       ]
+      ]
+     },
+     "vote": "C"
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "votes": [
+      "A",
+      "B",
+      "A",
+      "C",
+      "A"
+     ],
+     "counts": {
+      "$d": [
+       [
+        "A",
+        2
+       ],
+       [
+        "B",
+        1
+       ],
+       [
+        "C",
+        1
+       ]
+      ]
+     },
+     "vote": "C"
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "votes": [
+      "A",
+      "B",
+      "A",
+      "C",
+      "A"
+     ],
+     "counts": {
+      "$d": [
+       [
+        "A",
+        2
+       ],
+       [
+        "B",
+        1
+       ],
+       [
+        "C",
+        1
+       ]
+      ]
+     },
+     "vote": "A"
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "votes": [
+      "A",
+      "B",
+      "A",
+      "C",
+      "A"
+     ],
+     "counts": {
+      "$d": [
+       [
+        "A",
+        2
+       ],
+       [
+        "B",
+        1
+       ],
+       [
+        "C",
+        1
+       ]
+      ]
+     },
+     "vote": "A"
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "votes": [
+      "A",
+      "B",
+      "A",
+      "C",
+      "A"
+     ],
+     "counts": {
+      "$d": [
+       [
+        "A",
+        3
+       ],
+       [
+        "B",
+        1
+       ],
+       [
+        "C",
+        1
+       ]
+      ]
+     },
+     "vote": "A"
+    },
+    [],
+    0
+   ],
+   [
+    6,
+    {
+     "votes": [
+      "A",
+      "B",
+      "A",
+      "C",
+      "A"
+     ],
+     "counts": {
+      "$d": [
+       [
+        "A",
+        3
+       ],
+       [
+        "B",
+        1
+       ],
+       [
+        "C",
+        1
+       ]
+      ]
+     },
+     "vote": "A"
+    },
+    [],
+    0
+   ],
+   [
+    -1,
+    {
+     "votes": [
+      "A",
+      "B",
+      "A",
+      "C",
+      "A"
+     ],
+     "counts": {
+      "$d": [
+       [
+        "A",
+        3
+       ],
+       [
+        "B",
+        1
+       ],
+       [
+        "C",
+        1
+       ]
+      ]
+     },
+     "vote": "A"
+    },
+    [],
+    2
+   ]
+  ],
+  "printed": "3\n"
+ },
+ "problems": [
+  {
+   "slug": "price-lookup",
+   "level": "easy",
+   "name": "What does it cost?",
+   "teaches": "Give the key, get the value.",
+   "story": "A tea stall has four prices: tea 10, samosa 15, juice 30, idli 40. They are already stored in the program. You get the name of one item. It is always one of the four. Print its price.",
+   "because": "The price that is stored next to samosa is 15.",
+   "think": "You know the name. Where does the number stand that belongs to it?",
+   "hints": [
+    "The name of the item is the key. The price is the value.",
+    "Use the variable `item` to find the price, not a fixed name.",
+    "Find the place of `item` in the stored prices and print what belongs to it."
+   ],
+   "plan": [
+    "Use the item to find its price.",
+    "Print the price."
+   ],
+   "why": "The program needs no long chain of questions. It uses the name and gets the price that was stored with it.",
+   "tests": [
+    [
+     "samosa",
+     "15"
+    ],
+    [
+     "tea",
+     "10"
+    ],
+    [
+     "idli",
+     "40"
+    ],
+    [
+     "juice",
+     "30"
+    ]
+   ],
+   "answer": {
+    "python": "prices = {\"tea\": 10, \"samosa\": 15, \"juice\": 30, \"idli\": 40}\nitem = input()\nprint(prices[item])",
+    "javascript": "const prices = new Map([[\"tea\", 10], [\"samosa\", 15], [\"juice\", 30], [\"idli\", 40]]);\nconst item = prompt();\nconsole.log(prices.get(item));",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        HashMap<String, Integer> prices = new HashMap<>();\n        prices.put(\"tea\", 10);\n        prices.put(\"samosa\", 15);\n        prices.put(\"juice\", 30);\n        prices.put(\"idli\", 40);\n        String item = in.next();\n        System.out.println(prices.get(item));\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char names[4][20] = {\"tea\", \"samosa\", \"juice\", \"idli\"};\n    int prices[4] = {10, 15, 30, 40};\n    char item[20];\n    scanf(\"%19s\", item);\n    for (int i = 0; i < 4; i++) {\n        if (strcmp(names[i], item) == 0) {\n            printf(\"%d\\n\", prices[i]);\n        }\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n    map<string, int> prices = {{\"tea\", 10}, {\"samosa\", 15}, {\"juice\", 30}, {\"idli\", 40}};\n    string item;\n    cin >> item;\n    cout << prices[item] << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "prices = {\"tea\": 10, \"samosa\": 15, \"juice\": 30, \"idli\": 40}\nitem = input()\n# Write your code here\n",
+    "javascript": "const prices = new Map([[\"tea\", 10], [\"samosa\", 15], [\"juice\", 30], [\"idli\", 40]]);\nconst item = prompt();\n// Write your code here\n",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        HashMap<String, Integer> prices = new HashMap<>();\n        prices.put(\"tea\", 10);\n        prices.put(\"samosa\", 15);\n        prices.put(\"juice\", 30);\n        prices.put(\"idli\", 40);\n        String item = in.next();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char names[4][20] = {\"tea\", \"samosa\", \"juice\", \"idli\"};\n    int prices[4] = {10, 15, 30, 40};\n    char item[20];\n    scanf(\"%19s\", item);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n    map<string, int> prices = {{\"tea\", 10}, {\"samosa\", 15}, {\"juice\", 30}, {\"idli\", 40}};\n    string item;\n    cin >> item;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You print the name that you got. Use the name to look up the price, and print the price.",
+     [
+      "samosa",
+      "tea",
+      "idli",
+      "juice"
+     ]
+    ],
+    [
+     "You always print the price of tea. Look up the item that was read, not a fixed name.",
+     [
+      "10",
+      "10",
+      "10",
+      "10"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "phone-book",
+   "level": "easy",
+   "name": "Search the phone book",
+   "teaches": "Ask if the key is there before you use it.",
+   "story": "You get `n` contacts, one per line: a name and a short phone number. They are stored for you. The last line is the name you search. Print the number of this person. If the name is not in the phone book, print `not saved`.",
+   "because": "ravi is in the phone book, and the number next to ravi is 7780.",
+   "think": "What should happen when nobody has this name?",
+   "hints": [
+    "There are two cases, so you need `if` and `else`.",
+    "The question is: is this name one of the keys?",
+    "If yes, print the number that belongs to the name. If not, print `not saved`."
+   ],
+   "plan": [
+    "Ask if the name is there.",
+    "If yes, print its number.",
+    "If not, print `not saved`."
+   ],
+   "why": "The program asks first. So it never uses a number that does not exist.",
+   "tests": [
+    [
+     "3\nasha 5512\nravi 7780\nmeena 6034\nravi",
+     "7780"
+    ],
+    [
+     "2\nasha 5512\nravi 7780\nkiran",
+     "not saved"
+    ],
+    [
+     "1\nsara 4100\nsara",
+     "4100"
+    ],
+    [
+     "2\nomar 2001\nravi 3002\nomar",
+     "2001"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\ncontacts = {}\nfor i in range(n):\n    parts = input().split()\n    contacts[parts[0]] = parts[1]\nname = input()\nif name in contacts:\n    print(contacts[name])\nelse:\n    print(\"not saved\")",
+    "javascript": "const n = Number(prompt());\nconst contacts = new Map();\nfor (let i = 0; i < n; i++) {\n    const parts = prompt().split(\" \");\n    contacts.set(parts[0], parts[1]);\n}\nconst name = prompt();\nif (contacts.has(name)) {\n    console.log(contacts.get(name));\n} else {\n    console.log(\"not saved\");\n}",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        HashMap<String, String> contacts = new HashMap<>();\n        for (int i = 0; i < n; i++) {\n            String person = in.next();\n            String number = in.next();\n            contacts.put(person, number);\n        }\n        String name = in.next();\n        if (contacts.containsKey(name)) {\n            System.out.println(contacts.get(name));\n        } else {\n            System.out.println(\"not saved\");\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n\n// gives the place of the name, or -1 when it is not there\nint find_place(char names[][20], int size, char name[]) {\n    for (int i = 0; i < size; i++) {\n        if (strcmp(names[i], name) == 0) {\n            return i;\n        }\n    }\n    return -1;\n}\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    char names[50][20];\n    char numbers[50][20];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s %19s\", names[i], numbers[i]);\n    }\n    char name[20];\n    scanf(\"%19s\", name);\n    int place = find_place(names, n, name);\n    if (place != -1) {\n        printf(\"%s\\n\", numbers[place]);\n    } else {\n        printf(\"not saved\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    map<string, string> contacts;\n    for (int i = 0; i < n; i++) {\n        string person, number;\n        cin >> person >> number;\n        contacts[person] = number;\n    }\n    string name;\n    cin >> name;\n    if (contacts.count(name) > 0) {\n        cout << contacts[name] << endl;\n    } else {\n        cout << \"not saved\" << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\ncontacts = {}\nfor i in range(n):\n    parts = input().split()\n    contacts[parts[0]] = parts[1]\nname = input()\n# Write your code here\n",
+    "javascript": "const n = Number(prompt());\nconst contacts = new Map();\nfor (let i = 0; i < n; i++) {\n    const parts = prompt().split(\" \");\n    contacts.set(parts[0], parts[1]);\n}\nconst name = prompt();\n// Write your code here\n",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        HashMap<String, String> contacts = new HashMap<>();\n        for (int i = 0; i < n; i++) {\n            String person = in.next();\n            String number = in.next();\n            contacts.put(person, number);\n        }\n        String name = in.next();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n\n// gives the place of the name, or -1 when it is not there\nint find_place(char names[][20], int size, char name[]) {\n    for (int i = 0; i < size; i++) {\n        if (strcmp(names[i], name) == 0) {\n            return i;\n        }\n    }\n    return -1;\n}\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    char names[50][20];\n    char numbers[50][20];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s %19s\", names[i], numbers[i]);\n    }\n    char name[20];\n    scanf(\"%19s\", name);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    map<string, string> contacts;\n    for (int i = 0; i < n; i++) {\n        string person, number;\n        cin >> person >> number;\n        contacts[person] = number;\n    }\n    string name;\n    cin >> name;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You print the name again. The name is only the key. Print the number that is stored with it.",
+     [
+      "ravi",
+      "not saved",
+      "sara",
+      "omar"
+     ]
+    ],
+    [
+     "The text is nearly right. Small and capital letters must be the same as in the story.",
+     [
+      "7780",
+      "Not saved",
+      "4100",
+      "2001"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "star-ratings",
+   "level": "easy",
+   "name": "Count the stars",
+   "teaches": "One counter for each possible value.",
+   "story": "Customers rate a food stall with 1 to 5 stars. You get `n` and then `n` ratings. Print five lines: how many customers gave 1 star, how many gave 2 stars, and so on up to 5 stars.",
+   "because": "One customer gave 1 star, nobody gave 2 or 3, two gave 4 stars and three gave 5 stars.",
+   "think": "How many counters do you need, and how do you find the right one?",
+   "hints": [
+    "Make five counters, one for each number of stars. All start at 0.",
+    "The rating itself tells you which counter must go up.",
+    "Walk through the ratings and add 1 to the counter of each rating. Then print the counters for 1 to 5."
+   ],
+   "plan": [
+    "Set the counters for 1 to 5 to 0.",
+    "For each rating, add 1 to its counter.",
+    "Print the five counters."
+   ],
+   "why": "The rating is the key, so every rating finds its own counter. One walk through the list is enough for all five answers.",
+   "tests": [
+    [
+     "6\n5 4 5 1 5 4",
+     "1\n0\n0\n2\n3"
+    ],
+    [
+     "1\n3",
+     "0\n0\n1\n0\n0"
+    ],
+    [
+     "5\n2 2 2 2 2",
+     "0\n5\n0\n0\n0"
+    ],
+    [
+     "5\n1 2 3 4 5",
+     "1\n1\n1\n1\n1"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nratings = list(map(int, input().split()))\ncounts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0}\nfor rating in ratings:\n    counts[rating] += 1\nfor stars in range(1, 6):\n    print(counts[stars])",
+    "javascript": "const n = Number(prompt());\nconst ratings = prompt().split(\" \").map(Number);\nconst counts = new Map([[1, 0], [2, 0], [3, 0], [4, 0], [5, 0]]);\nfor (const rating of ratings) {\n    counts.set(rating, counts.get(rating) + 1);\n}\nfor (let stars = 1; stars <= 5; stars++) {\n    console.log(counts.get(stars));\n}",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] ratings = new int[n];\n        for (int i = 0; i < n; i++) {\n            ratings[i] = in.nextInt();\n        }\n        HashMap<Integer, Integer> counts = new HashMap<>();\n        for (int stars = 1; stars <= 5; stars++) {\n            counts.put(stars, 0);\n        }\n        for (int rating : ratings) {\n            counts.put(rating, counts.get(rating) + 1);\n        }\n        for (int stars = 1; stars <= 5; stars++) {\n            System.out.println(counts.get(stars));\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int ratings[100];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &ratings[i]);\n    }\n    int counts[6] = {0};\n    for (int i = 0; i < n; i++) {\n        int rating = ratings[i];\n        counts[rating]++;\n    }\n    for (int stars = 1; stars <= 5; stars++) {\n        printf(\"%d\\n\", counts[stars]);\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <map>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> ratings(n);\n    for (int i = 0; i < n; i++) {\n        cin >> ratings[i];\n    }\n    map<int, int> counts;\n    for (int rating : ratings) {\n        counts[rating]++;\n    }\n    for (int stars = 1; stars <= 5; stars++) {\n        cout << counts[stars] << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\nratings = list(map(int, input().split()))\n# Write your code here\n",
+    "javascript": "const n = Number(prompt());\nconst ratings = prompt().split(\" \").map(Number);\n// Write your code here\n",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] ratings = new int[n];\n        for (int i = 0; i < n; i++) {\n            ratings[i] = in.nextInt();\n        }\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int ratings[100];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &ratings[i]);\n    }\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <map>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> ratings(n);\n    for (int i = 0; i < n; i++) {\n        cin >> ratings[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "No counter gets higher than 1. Take the old value and add 1, don't write 1 again.",
+     [
+      "1\n0\n0\n1\n1",
+      "0\n0\n1\n0\n0",
+      "0\n1\n0\n0\n0",
+      "1\n1\n1\n1\n1"
+     ]
+    ],
+    [
+     "The line for 5 stars is missing. Your last loop stops one number too early.",
+     [
+      "1\n0\n0\n2",
+      "0\n0\n1\n0",
+      "0\n5\n0\n0",
+      "1\n1\n1\n1"
+     ]
+    ],
+    [
+     "You add the stars, but we want to count customers. Each customer adds 1.",
+     [
+      "1\n0\n0\n8\n15",
+      "0\n0\n3\n0\n0",
+      "0\n10\n0\n0\n0",
+      "1\n2\n3\n4\n5"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "shop-stock",
+   "level": "easy",
+   "name": "What is left in the shop?",
+   "teaches": "Change the value that belongs to a key.",
+   "story": "In the morning a school shop has 10 pens, 5 books and 2 bags. These numbers are already stored. You get `n` and then `n` names of sold things. Each name means that one piece was sold. Print three lines: the pens, the books and the bags that are left. The shop never sells more than it has.",
+   "because": "Two pens were sold, so 8 are left. One book and one bag were sold, so 4 and 1 are left.",
+   "think": "One bag is sold. Which number changes, and which numbers stay the same?",
+   "hints": [
+    "The name tells you which number must change.",
+    "Each sale makes this number smaller by 1.",
+    "Walk through the sold names, take 1 away from the number of this name, and print the three numbers after the loop."
+   ],
+   "plan": [
+    "Walk through the sold names.",
+    "For each name, make its number smaller by 1.",
+    "Print the numbers of pen, book and bag."
+   ],
+   "why": "Every sale changes only the number that belongs to its key. The other two are not touched.",
+   "tests": [
+    [
+     "4\npen bag pen book",
+     "8\n4\n1"
+    ],
+    [
+     "1\nbag",
+     "10\n5\n1"
+    ],
+    [
+     "7\nbook book book book book bag bag",
+     "10\n0\n0"
+    ],
+    [
+     "3\npen pen pen",
+     "7\n5\n2"
+    ]
+   ],
+   "answer": {
+    "python": "stock = {\"pen\": 10, \"book\": 5, \"bag\": 2}\nn = int(input())\nsold = input().split()\nfor item in sold:\n    stock[item] -= 1\nprint(stock[\"pen\"])\nprint(stock[\"book\"])\nprint(stock[\"bag\"])",
+    "javascript": "const stock = new Map([[\"pen\", 10], [\"book\", 5], [\"bag\", 2]]);\nconst n = Number(prompt());\nconst sold = prompt().split(\" \");\nfor (const item of sold) {\n    stock.set(item, stock.get(item) - 1);\n}\nconsole.log(stock.get(\"pen\"));\nconsole.log(stock.get(\"book\"));\nconsole.log(stock.get(\"bag\"));",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        HashMap<String, Integer> stock = new HashMap<>();\n        stock.put(\"pen\", 10);\n        stock.put(\"book\", 5);\n        stock.put(\"bag\", 2);\n        int n = in.nextInt();\n        String[] sold = new String[n];\n        for (int i = 0; i < n; i++) {\n            sold[i] = in.next();\n        }\n        for (String item : sold) {\n            stock.put(item, stock.get(item) - 1);\n        }\n        System.out.println(stock.get(\"pen\"));\n        System.out.println(stock.get(\"book\"));\n        System.out.println(stock.get(\"bag\"));\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n\n// gives the place of the name, or -1 when it is not there\nint find_place(char names[][20], int size, char name[]) {\n    for (int i = 0; i < size; i++) {\n        if (strcmp(names[i], name) == 0) {\n            return i;\n        }\n    }\n    return -1;\n}\n\nint main() {\n    char names[3][20] = {\"pen\", \"book\", \"bag\"};\n    int stock[3] = {10, 5, 2};\n    int n;\n    scanf(\"%d\", &n);\n    char sold[50][20];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s\", sold[i]);\n    }\n    for (int i = 0; i < n; i++) {\n        int place = find_place(names, 3, sold[i]);\n        stock[place]--;\n    }\n    printf(\"%d\\n\", stock[0]);\n    printf(\"%d\\n\", stock[1]);\n    printf(\"%d\\n\", stock[2]);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    map<string, int> stock = {{\"pen\", 10}, {\"book\", 5}, {\"bag\", 2}};\n    int n;\n    cin >> n;\n    vector<string> sold(n);\n    for (int i = 0; i < n; i++) {\n        cin >> sold[i];\n    }\n    for (string item : sold) {\n        stock[item]--;\n    }\n    cout << stock[\"pen\"] << endl;\n    cout << stock[\"book\"] << endl;\n    cout << stock[\"bag\"] << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "stock = {\"pen\": 10, \"book\": 5, \"bag\": 2}\nn = int(input())\nsold = input().split()\n# Write your code here\n",
+    "javascript": "const stock = new Map([[\"pen\", 10], [\"book\", 5], [\"bag\", 2]]);\nconst n = Number(prompt());\nconst sold = prompt().split(\" \");\n// Write your code here\n",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        HashMap<String, Integer> stock = new HashMap<>();\n        stock.put(\"pen\", 10);\n        stock.put(\"book\", 5);\n        stock.put(\"bag\", 2);\n        int n = in.nextInt();\n        String[] sold = new String[n];\n        for (int i = 0; i < n; i++) {\n            sold[i] = in.next();\n        }\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n\n// gives the place of the name, or -1 when it is not there\nint find_place(char names[][20], int size, char name[]) {\n    for (int i = 0; i < size; i++) {\n        if (strcmp(names[i], name) == 0) {\n            return i;\n        }\n    }\n    return -1;\n}\n\nint main() {\n    char names[3][20] = {\"pen\", \"book\", \"bag\"};\n    int stock[3] = {10, 5, 2};\n    int n;\n    scanf(\"%d\", &n);\n    char sold[50][20];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s\", sold[i]);\n    }\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    map<string, int> stock = {{\"pen\", 10}, {\"book\", 5}, {\"bag\", 2}};\n    int n;\n    cin >> n;\n    vector<string> sold(n);\n    for (int i = 0; i < n; i++) {\n        cin >> sold[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Your stock grows with every sale. A sold piece leaves the shop, so take 1 away.",
+     [
+      "12\n6\n3",
+      "10\n5\n3",
+      "10\n10\n4",
+      "13\n5\n2"
+     ]
+    ],
+    [
+     "You replace the number by 1. Start from the old number and take 1 away.",
+     [
+      "1\n1\n1",
+      "10\n5\n1",
+      "10\n1\n1",
+      "1\n5\n2"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "different-students",
+   "level": "easy",
+   "name": "Who came through the gate?",
+   "teaches": "Remember what you have seen.",
+   "story": "Each time a student walks through the school gate, the guard writes down the roll number, a whole number from 1 to 100. Some students walk through more than once. You get `n` and then the `n` roll numbers. Print how many different students came.",
+   "because": "The different roll numbers are 12, 5, 8 and 30. That makes 4 students.",
+   "think": "You read a roll number. How can you know if you counted it already?",
+   "hints": [
+    "Keep a note of every roll number that you have seen.",
+    "Only a roll number that is not in your notes is counted.",
+    "If the number was not seen: note it, and add 1 to the counter. If it was seen: do nothing."
+   ],
+   "plan": [
+    "Start with empty notes and a counter at 0.",
+    "For each roll number, ask if it is in the notes.",
+    "If it is new, note it and count it.",
+    "Print the counter."
+   ],
+   "why": "Each student is counted only the first time. All later visits find the roll number in the notes.",
+   "tests": [
+    [
+     "7\n12 5 12 8 5 12 30",
+     "4"
+    ],
+    [
+     "1\n9",
+     "1"
+    ],
+    [
+     "4\n7 7 7 7",
+     "1"
+    ],
+    [
+     "5\n1 2 3 4 100",
+     "5"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nrolls = list(map(int, input().split()))\nseen = {}\ndifferent = 0\nfor roll in rolls:\n    if roll not in seen:\n        seen[roll] = True\n        different += 1\nprint(different)",
+    "javascript": "const n = Number(prompt());\nconst rolls = prompt().split(\" \").map(Number);\nconst seen = new Map();\nlet different = 0;\nfor (const roll of rolls) {\n    if (!seen.has(roll)) {\n        seen.set(roll, true);\n        different++;\n    }\n}\nconsole.log(different);",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] rolls = new int[n];\n        for (int i = 0; i < n; i++) {\n            rolls[i] = in.nextInt();\n        }\n        HashMap<Integer, Boolean> seen = new HashMap<>();\n        int different = 0;\n        for (int roll : rolls) {\n            if (!seen.containsKey(roll)) {\n                seen.put(roll, true);\n                different++;\n            }\n        }\n        System.out.println(different);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int rolls[100];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &rolls[i]);\n    }\n    int seen[101] = {0};\n    int different = 0;\n    for (int i = 0; i < n; i++) {\n        int roll = rolls[i];\n        if (seen[roll] == 0) {\n            seen[roll] = 1;\n            different++;\n        }\n    }\n    printf(\"%d\\n\", different);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <map>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> rolls(n);\n    for (int i = 0; i < n; i++) {\n        cin >> rolls[i];\n    }\n    map<int, bool> seen;\n    int different = 0;\n    for (int roll : rolls) {\n        if (seen.count(roll) == 0) {\n            seen[roll] = true;\n            different++;\n        }\n    }\n    cout << different << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\nrolls = list(map(int, input().split()))\n# Write your code here\n",
+    "javascript": "const n = Number(prompt());\nconst rolls = prompt().split(\" \").map(Number);\n// Write your code here\n",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] rolls = new int[n];\n        for (int i = 0; i < n; i++) {\n            rolls[i] = in.nextInt();\n        }\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int rolls[100];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &rolls[i]);\n    }\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <map>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> rolls(n);\n    for (int i = 0; i < n; i++) {\n        cin >> rolls[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You count every visit. After you count a new number, note it, or it looks new again next time.",
+     [
+      "7",
+      "1",
+      "4",
+      "5"
+     ]
+    ],
+    [
+     "You are one too high. Before the first student the counter must be 0.",
+     [
+      "5",
+      "2",
+      "2",
+      "6"
+     ]
+    ],
+    [
+     "Your counter never gets higher than 1. Add 1 to the old value.",
+     [
+      "1",
+      "1",
+      "1",
+      "1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "letter-table",
+   "level": "medium",
+   "name": "A table of letters",
+   "teaches": "Count keys you don't know before, and print them in order.",
+   "story": "You get one word in small letters. Print one line for each letter that is in the word: the letter, a space, and how often it is there. Print the lines in alphabetical order, from `a` to `z`. Leave out letters that are not in the word.",
+   "because": "banana has three times a, once b and twice n. In the alphabet a comes first, then b, then n.",
+   "think": "What do you do with a letter that you see for the first time?",
+   "hints": [
+    "First count everything. Print only after the counting is finished.",
+    "A new letter starts with 1. A letter that is there already gets 1 more.",
+    "After the loop, walk through the counted letters from `a` to `z` and print the letter and its counter."
+   ],
+   "plan": [
+    "Walk through the letters of the word.",
+    "Give a new letter the counter 1, or add 1 to the counter that is there.",
+    "Walk through the counted letters in alphabetical order.",
+    "Print each letter with its counter."
+   ],
+   "why": "Counting and printing are two separate steps. So the order of the letters in the word does not matter for the table.",
+   "tests": [
+    [
+     "banana",
+     "a 3\nb 1\nn 2"
+    ],
+    [
+     "z",
+     "z 1"
+    ],
+    [
+     "mississippi",
+     "i 4\nm 1\np 2\ns 4"
+    ],
+    [
+     "cab",
+     "a 1\nb 1\nc 1"
+    ]
+   ],
+   "answer": {
+    "python": "word = input()\ncounts = {}\nfor letter in word:\n    if letter in counts:\n        counts[letter] += 1\n    else:\n        counts[letter] = 1\nfor letter in sorted(counts):\n    print(letter, counts[letter])",
+    "javascript": "const word = prompt();\nconst counts = new Map();\nfor (const letter of word) {\n    if (counts.has(letter)) {\n        counts.set(letter, counts.get(letter) + 1);\n    } else {\n        counts.set(letter, 1);\n    }\n}\nfor (const letter of [...counts.keys()].sort()) {\n    console.log(letter + \" \" + counts.get(letter));\n}",
+    "java": "import java.util.Scanner;\nimport java.util.TreeMap;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String word = in.next();\n        TreeMap<Character, Integer> counts = new TreeMap<>();\n        for (int i = 0; i < word.length(); i++) {\n            char letter = word.charAt(i);\n            if (counts.containsKey(letter)) {\n                counts.put(letter, counts.get(letter) + 1);\n            } else {\n                counts.put(letter, 1);\n            }\n        }\n        for (char letter : counts.keySet()) {\n            System.out.println(letter + \" \" + counts.get(letter));\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    char word[100];\n    scanf(\"%99s\", word);\n    int counts[26] = {0};\n    for (int i = 0; word[i] != '\\0'; i++) {\n        int place = word[i] - 'a';\n        counts[place]++;\n    }\n    for (int place = 0; place < 26; place++) {\n        if (counts[place] > 0) {\n            printf(\"%c %d\\n\", 'a' + place, counts[place]);\n        }\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n    string word;\n    cin >> word;\n    map<char, int> counts;\n    for (char letter : word) {\n        if (counts.count(letter) > 0) {\n            counts[letter]++;\n        } else {\n            counts[letter] = 1;\n        }\n    }\n    for (auto pair : counts) {\n        cout << pair.first << \" \" << pair.second << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "word = input()\n# Write your code here\n",
+    "javascript": "const word = prompt();\n// Write your code here\n",
+    "java": "import java.util.Scanner;\nimport java.util.TreeMap;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String word = in.next();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    char word[100];\n    scanf(\"%99s\", word);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n    string word;\n    cin >> word;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The counters are right but the order is not. You print the letters as they came. Go through them from a to z.",
+     [
+      "b 1\na 3\nn 2",
+      "z 1",
+      "m 1\ni 4\ns 4\np 2",
+      "c 1\na 1\nb 1"
+     ]
+    ],
+    [
+     "All counters are one too low. When you see a letter for the first time, that is already one.",
+     [
+      "a 2\nb 0\nn 1",
+      "z 0",
+      "i 3\nm 0\np 1\ns 3",
+      "a 0\nb 0\nc 0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "first-repeat",
+   "level": "medium",
+   "name": "The token that came twice",
+   "teaches": "Look back with your notes, and stop at the first hit.",
+   "story": "People in a bank show a token with a number from 1 to 1000. You get `n` and then the `n` token numbers in the order they were shown. Find the first moment when a number is shown that was shown before. Print this number. If every number is shown only once, print `none`.",
+   "because": "4, 9 and 2 are new. Then 9 comes again, and that is the first number that is shown a second time.",
+   "think": "Should you look into your notes before or after you write the new number into them?",
+   "hints": [
+    "Keep notes of the numbers you have seen.",
+    "For each number, first look into the notes. Only then write it down.",
+    "If the number is in the notes, remember it as the answer and leave the loop with `break`."
+   ],
+   "plan": [
+    "Start with empty notes and no answer.",
+    "For each token, look into the notes.",
+    "If it is there, keep it as the answer and stop.",
+    "If not, write it down and go on.",
+    "Print the answer or `none`."
+   ],
+   "why": "The notes hold only tokens from before. So the first hit is the first repeated token, and nothing after it matters.",
+   "tests": [
+    [
+     "6\n4 9 2 9 4 2",
+     "9"
+    ],
+    [
+     "4\n1 2 3 4",
+     "none"
+    ],
+    [
+     "2\n5 5",
+     "5"
+    ],
+    [
+     "5\n8 3 6 3 8",
+     "3"
+    ],
+    [
+     "7\n1 2 3 4 5 6 1",
+     "1"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\ntokens = list(map(int, input().split()))\nseen = {}\nrepeated = 0\nfor token in tokens:\n    if token in seen:\n        repeated = token\n        break\n    seen[token] = True\nif repeated == 0:\n    print(\"none\")\nelse:\n    print(repeated)",
+    "javascript": "const n = Number(prompt());\nconst tokens = prompt().split(\" \").map(Number);\nconst seen = new Map();\nlet repeated = 0;\nfor (const token of tokens) {\n    if (seen.has(token)) {\n        repeated = token;\n        break;\n    }\n    seen.set(token, true);\n}\nif (repeated === 0) {\n    console.log(\"none\");\n} else {\n    console.log(repeated);\n}",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] tokens = new int[n];\n        for (int i = 0; i < n; i++) {\n            tokens[i] = in.nextInt();\n        }\n        HashMap<Integer, Boolean> seen = new HashMap<>();\n        int repeated = 0;\n        for (int token : tokens) {\n            if (seen.containsKey(token)) {\n                repeated = token;\n                break;\n            }\n            seen.put(token, true);\n        }\n        if (repeated == 0) {\n            System.out.println(\"none\");\n        } else {\n            System.out.println(repeated);\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int tokens[100];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &tokens[i]);\n    }\n    int seen[1001] = {0};\n    int repeated = 0;\n    for (int i = 0; i < n; i++) {\n        int token = tokens[i];\n        if (seen[token] == 1) {\n            repeated = token;\n            break;\n        }\n        seen[token] = 1;\n    }\n    if (repeated == 0) {\n        printf(\"none\\n\");\n    } else {\n        printf(\"%d\\n\", repeated);\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <map>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> tokens(n);\n    for (int i = 0; i < n; i++) {\n        cin >> tokens[i];\n    }\n    map<int, bool> seen;\n    int repeated = 0;\n    for (int token : tokens) {\n        if (seen.count(token) > 0) {\n            repeated = token;\n            break;\n        }\n        seen[token] = true;\n    }\n    if (repeated == 0) {\n        cout << \"none\" << endl;\n    } else {\n        cout << repeated << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\ntokens = list(map(int, input().split()))\n# Write your code here\n",
+    "javascript": "const n = Number(prompt());\nconst tokens = prompt().split(\" \").map(Number);\n// Write your code here\n",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] tokens = new int[n];\n        for (int i = 0; i < n; i++) {\n            tokens[i] = in.nextInt();\n        }\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int tokens[100];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &tokens[i]);\n    }\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <map>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> tokens(n);\n    for (int i = 0; i < n; i++) {\n        cin >> tokens[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You found a repeat but went on, so a later one replaced it. Leave the loop at the first hit.",
+     [
+      "2",
+      "none",
+      "5",
+      "8",
+      "1"
+     ]
+    ],
+    [
+     "You note the token before you look. So it always finds itself. Look first, then note it.",
+     [
+      "4",
+      "1",
+      "5",
+      "8",
+      "1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "class-monitor",
+   "level": "medium",
+   "name": "Who is the class monitor?",
+   "teaches": "Count first, then find the largest counter.",
+   "story": "A class votes for its monitor. You get `n` and then `n` names, one for each vote. Print the name with the most votes, a space, and the number of votes. If two names have equally many votes, take the one that comes first in the list of votes.",
+   "because": "asha has 3 votes, ravi has 2 and meena has 1.",
+   "think": "You have all the counters. In which order should you look at the names, so that the first one wins when the votes are equal?",
+   "hints": [
+    "Do it in two steps. First count all votes, then search the winner.",
+    "For the second step, walk through the list of votes again. Then the order is already right.",
+    "Change the winner only if the counter of this name is larger than the best one until now."
+   ],
+   "plan": [
+    "Count the votes for every name.",
+    "Start with the best count at 0.",
+    "Walk through the votes again and look up each counter.",
+    "If it is larger than the best, keep the name and the counter.",
+    "Print the winner and the best count."
+   ],
+   "why": "A name that only has the same count does not replace the winner. So the earlier name stays.",
+   "tests": [
+    [
+     "6\nasha ravi asha meena ravi asha",
+     "asha 3"
+    ],
+    [
+     "4\nravi asha ravi asha",
+     "ravi 2"
+    ],
+    [
+     "1\nmeena",
+     "meena 1"
+    ],
+    [
+     "5\nkiran ravi meena meena ravi",
+     "ravi 2"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nvotes = input().split()\ncounts = {}\nfor name in votes:\n    if name in counts:\n        counts[name] += 1\n    else:\n        counts[name] = 1\nwinner = \"\"\nbest = 0\nfor name in votes:\n    if counts[name] > best:\n        best = counts[name]\n        winner = name\nprint(winner, best)",
+    "javascript": "const n = Number(prompt());\nconst votes = prompt().split(\" \");\nconst counts = new Map();\nfor (const name of votes) {\n    if (counts.has(name)) {\n        counts.set(name, counts.get(name) + 1);\n    } else {\n        counts.set(name, 1);\n    }\n}\nlet winner = \"\";\nlet best = 0;\nfor (const name of votes) {\n    if (counts.get(name) > best) {\n        best = counts.get(name);\n        winner = name;\n    }\n}\nconsole.log(winner + \" \" + best);",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] votes = new String[n];\n        for (int i = 0; i < n; i++) {\n            votes[i] = in.next();\n        }\n        HashMap<String, Integer> counts = new HashMap<>();\n        for (String name : votes) {\n            if (counts.containsKey(name)) {\n                counts.put(name, counts.get(name) + 1);\n            } else {\n                counts.put(name, 1);\n            }\n        }\n        String winner = \"\";\n        int best = 0;\n        for (String name : votes) {\n            if (counts.get(name) > best) {\n                best = counts.get(name);\n                winner = name;\n            }\n        }\n        System.out.println(winner + \" \" + best);\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n\n// gives the place of the name, or -1 when it is not there\nint find_place(char names[][20], int size, char name[]) {\n    for (int i = 0; i < size; i++) {\n        if (strcmp(names[i], name) == 0) {\n            return i;\n        }\n    }\n    return -1;\n}\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    char votes[50][20];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s\", votes[i]);\n    }\n    char names[50][20];\n    int counts[50];\n    int size = 0;\n    for (int i = 0; i < n; i++) {\n        int place = find_place(names, size, votes[i]);\n        if (place != -1) {\n            counts[place]++;\n        } else {\n            strcpy(names[size], votes[i]);\n            counts[size] = 1;\n            size++;\n        }\n    }\n    // names keeps the order of the votes, so the first name wins\n    int winner = 0;\n    for (int i = 1; i < size; i++) {\n        if (counts[i] > counts[winner]) {\n            winner = i;\n        }\n    }\n    printf(\"%s %d\\n\", names[winner], counts[winner]);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> votes(n);\n    for (int i = 0; i < n; i++) {\n        cin >> votes[i];\n    }\n    map<string, int> counts;\n    for (string name : votes) {\n        if (counts.count(name) > 0) {\n            counts[name]++;\n        } else {\n            counts[name] = 1;\n        }\n    }\n    string winner = \"\";\n    int best = 0;\n    for (string name : votes) {\n        if (counts[name] > best) {\n            best = counts[name];\n            winner = name;\n        }\n    }\n    cout << winner << \" \" << best << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\nvotes = input().split()\n# Write your code here\n",
+    "javascript": "const n = Number(prompt());\nconst votes = prompt().split(\" \");\n// Write your code here\n",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] votes = new String[n];\n        for (int i = 0; i < n; i++) {\n            votes[i] = in.next();\n        }\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n\n// gives the place of the name, or -1 when it is not there\nint find_place(char names[][20], int size, char name[]) {\n    for (int i = 0; i < size; i++) {\n        if (strcmp(names[i], name) == 0) {\n            return i;\n        }\n    }\n    return -1;\n}\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    char votes[50][20];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s\", votes[i]);\n    }\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> votes(n);\n    for (int i = 0; i < n; i++) {\n        cin >> votes[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "When the votes are equal, you take the later name. Change the winner only for a larger count.",
+     [
+      "asha 3",
+      "asha 2",
+      "meena 1",
+      "ravi 2"
+     ]
+    ],
+    [
+     "Your number of votes is one too low. The first vote for a name already counts as 1.",
+     [
+      "asha 2",
+      "ravi 1",
+      " 0",
+      "ravi 1"
+     ]
+    ],
+    [
+     "You never keep the best count, so every name looks like a new winner. Save the count together with the name.",
+     [
+      "asha 0",
+      "asha 0",
+      "meena 0",
+      "ravi 0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "credit-book",
+   "level": "medium",
+   "name": "The credit book",
+   "teaches": "Add up amounts for each key.",
+   "story": "Some customers of a small shop pay at the end of the month. The owner writes one line for each time they buy: the name and the amount in rupees. You get `n` and then `n` such lines. Print for every customer the name, a space, and the sum of all amounts. Print the customers in the order in which they appear in the book for the first time.",
+   "because": "ravi bought for 20 and 30, that is 50. asha has one line with 50 and meena has one line with 10.",
+   "think": "What should stand next to a name before the first amount is added?",
+   "hints": [
+    "This is like counting, but you add the amount and not 1.",
+    "When a name is new, store it with the sum 0. Also put it into a list, so that you remember the order.",
+    "After this question, add the amount in both cases, for a new name and for an old one. At the end walk through the list of names and print each sum."
+   ],
+   "plan": [
+    "Take the lines one by one.",
+    "If the name is new, set its sum to 0 and put the name into a list.",
+    "Add the amount to the sum of this name.",
+    "Walk through the list of names and print name and sum."
+   ],
+   "why": "Each amount goes to the sum of its own name. The list of names keeps the order of the book.",
+   "tests": [
+    [
+     "4\nravi 20\nasha 50\nravi 30\nmeena 10",
+     "ravi 50\nasha 50\nmeena 10"
+    ],
+    [
+     "1\nsara 75",
+     "sara 75"
+    ],
+    [
+     "3\nomar 5\nomar 5\nomar 5",
+     "omar 15"
+    ],
+    [
+     "5\nzoya 100\namit 40\nzoya 1\namit 2\nbina 7",
+     "zoya 101\namit 42\nbina 7"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\ncustomers = []\namounts = []\nfor i in range(n):\n    parts = input().split()\n    customers.append(parts[0])\n    amounts.append(int(parts[1]))\nnames = []\ntotals = {}\nfor i in range(n):\n    name = customers[i]\n    if name not in totals:\n        totals[name] = 0\n        names.append(name)\n    totals[name] += amounts[i]\nfor name in names:\n    print(name, totals[name])",
+    "javascript": "const n = Number(prompt());\nconst customers = [];\nconst amounts = [];\nfor (let i = 0; i < n; i++) {\n    const parts = prompt().split(\" \");\n    customers.push(parts[0]);\n    amounts.push(Number(parts[1]));\n}\nconst names = [];\nconst totals = new Map();\nfor (let i = 0; i < n; i++) {\n    const name = customers[i];\n    if (!totals.has(name)) {\n        totals.set(name, 0);\n        names.push(name);\n    }\n    totals.set(name, totals.get(name) + amounts[i]);\n}\nfor (const name of names) {\n    console.log(name + \" \" + totals.get(name));\n}",
+    "java": "import java.util.ArrayList;\nimport java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] customers = new String[n];\n        int[] amounts = new int[n];\n        for (int i = 0; i < n; i++) {\n            customers[i] = in.next();\n            amounts[i] = in.nextInt();\n        }\n        ArrayList<String> names = new ArrayList<>();\n        HashMap<String, Integer> totals = new HashMap<>();\n        for (int i = 0; i < n; i++) {\n            String name = customers[i];\n            if (!totals.containsKey(name)) {\n                totals.put(name, 0);\n                names.add(name);\n            }\n            totals.put(name, totals.get(name) + amounts[i]);\n        }\n        for (String name : names) {\n            System.out.println(name + \" \" + totals.get(name));\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n\n// gives the place of the name, or -1 when it is not there\nint find_place(char names[][20], int size, char name[]) {\n    for (int i = 0; i < size; i++) {\n        if (strcmp(names[i], name) == 0) {\n            return i;\n        }\n    }\n    return -1;\n}\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    char customers[50][20];\n    int amounts[50];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s %d\", customers[i], &amounts[i]);\n    }\n    char names[50][20];\n    int totals[50];\n    int size = 0;\n    for (int i = 0; i < n; i++) {\n        int place = find_place(names, size, customers[i]);\n        if (place == -1) {\n            place = size;\n            strcpy(names[place], customers[i]);\n            totals[place] = 0;\n            size++;\n        }\n        totals[place] += amounts[i];\n    }\n    for (int i = 0; i < size; i++) {\n        printf(\"%s %d\\n\", names[i], totals[i]);\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> customers(n);\n    vector<int> amounts(n);\n    for (int i = 0; i < n; i++) {\n        cin >> customers[i] >> amounts[i];\n    }\n    vector<string> names;\n    map<string, int> totals;\n    for (int i = 0; i < n; i++) {\n        string name = customers[i];\n        if (totals.count(name) == 0) {\n            totals[name] = 0;\n            names.push_back(name);\n        }\n        totals[name] += amounts[i];\n    }\n    for (string name : names) {\n        cout << name << \" \" << totals[name] << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\ncustomers = []\namounts = []\nfor i in range(n):\n    parts = input().split()\n    customers.append(parts[0])\n    amounts.append(int(parts[1]))\n# Write your code here\n",
+    "javascript": "const n = Number(prompt());\nconst customers = [];\nconst amounts = [];\nfor (let i = 0; i < n; i++) {\n    const parts = prompt().split(\" \");\n    customers.push(parts[0]);\n    amounts.push(Number(parts[1]));\n}\n// Write your code here\n",
+    "java": "import java.util.ArrayList;\nimport java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] customers = new String[n];\n        int[] amounts = new int[n];\n        for (int i = 0; i < n; i++) {\n            customers[i] = in.next();\n            amounts[i] = in.nextInt();\n        }\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n\n// gives the place of the name, or -1 when it is not there\nint find_place(char names[][20], int size, char name[]) {\n    for (int i = 0; i < size; i++) {\n        if (strcmp(names[i], name) == 0) {\n            return i;\n        }\n    }\n    return -1;\n}\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    char customers[50][20];\n    int amounts[50];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s %d\", customers[i], &amounts[i]);\n    }\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> customers(n);\n    vector<int> amounts(n);\n    for (int i = 0; i < n; i++) {\n        cin >> customers[i] >> amounts[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You keep only the last amount. Add it to the sum that is there already.",
+     [
+      "ravi 30\nasha 50\nmeena 10",
+      "sara 75",
+      "omar 5",
+      "zoya 1\namit 2\nbina 7"
+     ]
+    ],
+    [
+     "You count the lines of each customer. Add the amount of the line, not 1.",
+     [
+      "ravi 2\nasha 1\nmeena 1",
+      "sara 1",
+      "omar 3",
+      "zoya 2\namit 2\nbina 1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "what-to-buy",
+   "level": "medium",
+   "name": "What must we buy?",
+   "teaches": "Turn one list into keys, then check the other list against it.",
+   "story": "For the dinner your family needs some things, and some of them may already be in the kitchen. You get `n` and a line with `n` needed things. Then you get `m` and a line with `m` things that are in the kitchen. Print every needed thing that is not in the kitchen, one per line, in the order of the first list. If all needed things are there, print `nothing to buy`.",
+   "because": "rice and tea are in the kitchen. milk and salt are missing, so they are printed.",
+   "think": "You will ask again and again: is this thing in the kitchen? How can you prepare the second list for this question?",
+   "hints": [
+    "Store every thing from the kitchen as a key.",
+    "Then walk through the needed things and ask for each one if it is there.",
+    "Print a thing when it is not there, and count how many you printed. If this counter is 0 at the end, print `nothing to buy`."
+   ],
+   "plan": [
+    "Store all things from the kitchen as keys.",
+    "Walk through the needed things.",
+    "If a thing is not in the kitchen, print it and count it.",
+    "If nothing was counted, print `nothing to buy`."
+   ],
+   "why": "Every needed thing is looked up once. The counter tells you at the end if something was printed.",
+   "tests": [
+    [
+     "4\nrice milk tea salt\n2\ntea rice",
+     "milk\nsalt"
+    ],
+    [
+     "2\nmilk tea\n3\ntea salt milk",
+     "nothing to buy"
+    ],
+    [
+     "1\nsugar\n1\nsalt",
+     "sugar"
+    ],
+    [
+     "3\noil dal onion\n1\ndal",
+     "oil\nonion"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nneeded = input().split()\nm = int(input())\nhome = input().split()\nkitchen = {}\nfor thing in home:\n    kitchen[thing] = True\nmissing = 0\nfor item in needed:\n    if item not in kitchen:\n        print(item)\n        missing += 1\nif missing == 0:\n    print(\"nothing to buy\")",
+    "javascript": "const n = Number(prompt());\nconst needed = prompt().split(\" \");\nconst m = Number(prompt());\nconst home = prompt().split(\" \");\nconst kitchen = new Map();\nfor (const thing of home) {\n    kitchen.set(thing, true);\n}\nlet missing = 0;\nfor (const item of needed) {\n    if (!kitchen.has(item)) {\n        console.log(item);\n        missing++;\n    }\n}\nif (missing === 0) {\n    console.log(\"nothing to buy\");\n}",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] needed = new String[n];\n        for (int i = 0; i < n; i++) {\n            needed[i] = in.next();\n        }\n        int m = in.nextInt();\n        String[] home = new String[m];\n        for (int i = 0; i < m; i++) {\n            home[i] = in.next();\n        }\n        HashMap<String, Boolean> kitchen = new HashMap<>();\n        for (String thing : home) {\n            kitchen.put(thing, true);\n        }\n        int missing = 0;\n        for (String item : needed) {\n            if (!kitchen.containsKey(item)) {\n                System.out.println(item);\n                missing++;\n            }\n        }\n        if (missing == 0) {\n            System.out.println(\"nothing to buy\");\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n\n// gives the place of the name, or -1 when it is not there\nint find_place(char names[][20], int size, char name[]) {\n    for (int i = 0; i < size; i++) {\n        if (strcmp(names[i], name) == 0) {\n            return i;\n        }\n    }\n    return -1;\n}\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    char needed[50][20];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s\", needed[i]);\n    }\n    int m;\n    scanf(\"%d\", &m);\n    char home[50][20];\n    for (int i = 0; i < m; i++) {\n        scanf(\"%19s\", home[i]);\n    }\n    int missing = 0;\n    for (int i = 0; i < n; i++) {\n        if (find_place(home, m, needed[i]) == -1) {\n            printf(\"%s\\n\", needed[i]);\n            missing++;\n        }\n    }\n    if (missing == 0) {\n        printf(\"nothing to buy\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> needed(n);\n    for (int i = 0; i < n; i++) {\n        cin >> needed[i];\n    }\n    int m;\n    cin >> m;\n    vector<string> home(m);\n    for (int i = 0; i < m; i++) {\n        cin >> home[i];\n    }\n    map<string, bool> kitchen;\n    for (string thing : home) {\n        kitchen[thing] = true;\n    }\n    int missing = 0;\n    for (string item : needed) {\n        if (kitchen.count(item) == 0) {\n            cout << item << endl;\n            missing++;\n        }\n    }\n    if (missing == 0) {\n        cout << \"nothing to buy\" << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\nneeded = input().split()\nm = int(input())\nhome = input().split()\n# Write your code here\n",
+    "javascript": "const n = Number(prompt());\nconst needed = prompt().split(\" \");\nconst m = Number(prompt());\nconst home = prompt().split(\" \");\n// Write your code here\n",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] needed = new String[n];\n        for (int i = 0; i < n; i++) {\n            needed[i] = in.next();\n        }\n        int m = in.nextInt();\n        String[] home = new String[m];\n        for (int i = 0; i < m; i++) {\n            home[i] = in.next();\n        }\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n\n// gives the place of the name, or -1 when it is not there\nint find_place(char names[][20], int size, char name[]) {\n    for (int i = 0; i < size; i++) {\n        if (strcmp(names[i], name) == 0) {\n            return i;\n        }\n    }\n    return -1;\n}\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    char needed[50][20];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s\", needed[i]);\n    }\n    int m;\n    scanf(\"%d\", &m);\n    char home[50][20];\n    for (int i = 0; i < m; i++) {\n        scanf(\"%19s\", home[i]);\n    }\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> needed(n);\n    for (int i = 0; i < n; i++) {\n        cin >> needed[i];\n    }\n    int m;\n    cin >> m;\n    vector<string> home(m);\n    for (int i = 0; i < m; i++) {\n        cin >> home[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You print the things that you already have. Turn the question around: print what is not in the kitchen.",
+     [
+      "rice\ntea",
+      "milk\ntea",
+      "nothing to buy",
+      "dal"
+     ]
+    ],
+    [
+     "You walk through the kitchen list. Of course all these things are in the kitchen. Walk through the needed things.",
+     [
+      "nothing to buy",
+      "nothing to buy",
+      "nothing to buy",
+      "nothing to buy"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "letter-cards",
+   "level": "hard",
+   "name": "The same letter cards",
+   "teaches": "Count up for one word and down for the other.",
+   "story": "You lay a word with letter cards, one letter on each card. Can you lay a second word with exactly the same cards? You must use all cards, and you have no others. You get two words in small letters, one per line. Print `yes` or `no`.",
+   "because": "Both words use the cards p, a, r and t, each one time.",
+   "think": "You take cards for the first word and give them back for the second word. What should be left in your hand at the end?",
+   "hints": [
+    "Comparing the order of the letters does not help. Compare how often each letter is used.",
+    "Add 1 for every letter of the first word. Take 1 away for every letter of the second word, in the same counters.",
+    "At the end every counter must be 0. If one of them is not 0, above or below, the answer is `no`."
+   ],
+   "plan": [
+    "Count the letters of the first word up.",
+    "Count the letters of the second word down.",
+    "Start with the idea that the cards are the same.",
+    "If any counter is not 0, they are not the same.",
+    "Print `yes` or `no`."
+   ],
+   "why": "A counter of 0 means that both words use this letter equally often. If this is true for all letters, the cards are the same.",
+   "tests": [
+    [
+     "part\ntrap",
+     "yes"
+    ],
+    [
+     "apple\nplea",
+     "no"
+    ],
+    [
+     "team\nmeats",
+     "no"
+    ],
+    [
+     "aab\nabb",
+     "no"
+    ],
+    [
+     "a\na",
+     "yes"
+    ]
+   ],
+   "answer": {
+    "python": "first = input()\nsecond = input()\ncounts = {}\nfor letter in first:\n    counts[letter] = counts.get(letter, 0) + 1\nfor letter in second:\n    counts[letter] = counts.get(letter, 0) - 1\nsame = True\nfor letter in counts:\n    if counts[letter] != 0:\n        same = False\nif same:\n    print(\"yes\")\nelse:\n    print(\"no\")",
+    "javascript": "const first = prompt();\nconst second = prompt();\nconst counts = new Map();\nfor (const letter of first) {\n    counts.set(letter, (counts.get(letter) || 0) + 1);\n}\nfor (const letter of second) {\n    counts.set(letter, (counts.get(letter) || 0) - 1);\n}\nlet same = true;\nfor (const letter of counts.keys()) {\n    if (counts.get(letter) !== 0) {\n        same = false;\n    }\n}\nif (same) {\n    console.log(\"yes\");\n} else {\n    console.log(\"no\");\n}",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String first = in.next();\n        String second = in.next();\n        HashMap<Character, Integer> counts = new HashMap<>();\n        for (int i = 0; i < first.length(); i++) {\n            char letter = first.charAt(i);\n            counts.put(letter, counts.getOrDefault(letter, 0) + 1);\n        }\n        for (int i = 0; i < second.length(); i++) {\n            char letter = second.charAt(i);\n            counts.put(letter, counts.getOrDefault(letter, 0) - 1);\n        }\n        boolean same = true;\n        for (char letter : counts.keySet()) {\n            if (counts.get(letter) != 0) {\n                same = false;\n            }\n        }\n        if (same) {\n            System.out.println(\"yes\");\n        } else {\n            System.out.println(\"no\");\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    char first[100];\n    char second[100];\n    scanf(\"%99s %99s\", first, second);\n    int counts[26] = {0};\n    for (int i = 0; first[i] != '\\0'; i++) {\n        counts[first[i] - 'a']++;\n    }\n    for (int i = 0; second[i] != '\\0'; i++) {\n        counts[second[i] - 'a']--;\n    }\n    int same = 1;\n    for (int i = 0; i < 26; i++) {\n        if (counts[i] != 0) {\n            same = 0;\n        }\n    }\n    if (same) {\n        printf(\"yes\\n\");\n    } else {\n        printf(\"no\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n    string first, second;\n    cin >> first >> second;\n    map<char, int> counts;\n    for (char letter : first) {\n        counts[letter]++;\n    }\n    for (char letter : second) {\n        counts[letter]--;\n    }\n    bool same = true;\n    for (auto pair : counts) {\n        if (pair.second != 0) {\n            same = false;\n        }\n    }\n    if (same) {\n        cout << \"yes\" << endl;\n    } else {\n        cout << \"no\" << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "first = input()\nsecond = input()\n# Write your code here\n",
+    "javascript": "const first = prompt();\nconst second = prompt();\n// Write your code here\n",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String first = in.next();\n        String second = in.next();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    char first[100];\n    char second[100];\n    scanf(\"%99s %99s\", first, second);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n    string first, second;\n    cin >> first >> second;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You only see cards that are left over. A counter below 0 means that the second word needs a card you don't have.",
+     [
+      "yes",
+      "no",
+      "yes",
+      "no",
+      "yes"
+     ]
+    ],
+    [
+     "You only see cards that are missing. A counter above 0 means that a card was not used.",
+     [
+      "yes",
+      "yes",
+      "no",
+      "no",
+      "yes"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "two-gifts",
+   "level": "hard",
+   "name": "Two gifts for all the money",
+   "teaches": "Work out the partner you need, and look it up.",
+   "story": "You want to spend your money on exactly two gifts, and nothing may be left. The first line is your money, up to 1000 rupees. Then come `n` and the `n` prices on the shelf, each from 1 to 1000. Walk along the shelf from left to right. Stop at the first price that makes exactly your money together with a price before it. Print the earlier price, a space, and this price. If there is no such pair, print `no pair`.",
+   "because": "At the price 30 you need a partner of 20, and 20 stands before it. The pair 35 and 15 would come later.",
+   "think": "You stand in front of a gift for 30 rupees and you have 50. Which price do you wish to have seen before?",
+   "hints": [
+    "For each price there is only one partner that fits: the money minus the price.",
+    "Keep notes of all prices you walked past. Then one look tells you if the partner was there.",
+    "First look for the partner, then note the price. If you do it the other way round, a gift can be its own partner."
+   ],
+   "plan": [
+    "Start with empty notes.",
+    "For each price, work out the partner.",
+    "If the partner is in the notes, print the pair and stop.",
+    "If not, note the price and go on.",
+    "If no pair was found, print `no pair`."
+   ],
+   "why": "You don't have to try every gift with every other gift. The partner is known, so one look into the notes is enough.",
+   "tests": [
+    [
+     "50\n5\n10 35 20 30 15",
+     "20 30"
+    ],
+    [
+     "20\n3\n10 5 4",
+     "no pair"
+    ],
+    [
+     "40\n4\n20 7 20 33",
+     "20 20"
+    ],
+    [
+     "12\n4\n15 5 30 7",
+     "5 7"
+    ],
+    [
+     "100\n2\n60 30",
+     "no pair"
+    ]
+   ],
+   "answer": {
+    "python": "money = int(input())\nn = int(input())\nprices = list(map(int, input().split()))\nseen = {}\nfound = False\nfor price in prices:\n    partner = money - price\n    if partner in seen:\n        print(partner, price)\n        found = True\n        break\n    seen[price] = True\nif not found:\n    print(\"no pair\")",
+    "javascript": "const money = Number(prompt());\nconst n = Number(prompt());\nconst prices = prompt().split(\" \").map(Number);\nconst seen = new Map();\nlet found = false;\nfor (const price of prices) {\n    const partner = money - price;\n    if (seen.has(partner)) {\n        console.log(partner + \" \" + price);\n        found = true;\n        break;\n    }\n    seen.set(price, true);\n}\nif (!found) {\n    console.log(\"no pair\");\n}",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int money = in.nextInt();\n        int n = in.nextInt();\n        int[] prices = new int[n];\n        for (int i = 0; i < n; i++) {\n            prices[i] = in.nextInt();\n        }\n        HashMap<Integer, Boolean> seen = new HashMap<>();\n        boolean found = false;\n        for (int price : prices) {\n            int partner = money - price;\n            if (seen.containsKey(partner)) {\n                System.out.println(partner + \" \" + price);\n                found = true;\n                break;\n            }\n            seen.put(price, true);\n        }\n        if (!found) {\n            System.out.println(\"no pair\");\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int money, n;\n    scanf(\"%d %d\", &money, &n);\n    int prices[100];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &prices[i]);\n    }\n    int seen[1001] = {0};\n    int found = 0;\n    for (int i = 0; i < n; i++) {\n        int price = prices[i];\n        int partner = money - price;\n        // a partner below 0 has no place in the array\n        if (partner > 0 && seen[partner] == 1) {\n            printf(\"%d %d\\n\", partner, price);\n            found = 1;\n            break;\n        }\n        seen[price] = 1;\n    }\n    if (!found) {\n        printf(\"no pair\\n\");\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <map>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int money, n;\n    cin >> money >> n;\n    vector<int> prices(n);\n    for (int i = 0; i < n; i++) {\n        cin >> prices[i];\n    }\n    map<int, bool> seen;\n    bool found = false;\n    for (int price : prices) {\n        int partner = money - price;\n        if (seen.count(partner) > 0) {\n            cout << partner << \" \" << price << endl;\n            found = true;\n            break;\n        }\n        seen[price] = true;\n    }\n    if (!found) {\n        cout << \"no pair\" << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "money = int(input())\nn = int(input())\nprices = list(map(int, input().split()))\n# Write your code here\n",
+    "javascript": "const money = Number(prompt());\nconst n = Number(prompt());\nconst prices = prompt().split(\" \").map(Number);\n// Write your code here\n",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int money = in.nextInt();\n        int n = in.nextInt();\n        int[] prices = new int[n];\n        for (int i = 0; i < n; i++) {\n            prices[i] = in.nextInt();\n        }\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int money, n;\n    scanf(\"%d %d\", &money, &n);\n    int prices[100];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &prices[i]);\n    }\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <map>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int money, n;\n    cin >> money >> n;\n    vector<int> prices(n);\n    for (int i = 0; i < n; i++) {\n        cin >> prices[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "One gift was used twice. Look for the partner before you note the price.",
+     [
+      "20 30",
+      "10 10",
+      "20 20",
+      "5 7",
+      "no pair"
+     ]
+    ],
+    [
+     "The two prices are right but the order is not. The earlier price must be printed first.",
+     [
+      "30 20",
+      "no pair",
+      "20 20",
+      "7 5",
+      "no pair"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "old-clock-numbers",
+   "level": "hard",
+   "name": "Read Roman numbers",
+   "teaches": "A table of values plus one rule.",
+   "story": "On old clocks and buildings, numbers are written with letters. The letters are worth: `I` 1, `V` 5, `X` 10, `L` 50, `C` 100, `D` 500, `M` 1000. Normally you add all values. But when a letter is worth less than the letter right after it, you take its value away. You get one correct number in this writing. Print it as a normal number.",
+   "because": "X gives 10. I stands before V and is worth less, so 1 is taken away. V gives 5. 10 - 1 + 5 is 14.",
+   "think": "You look at one letter. Which other letter must you see to know if you add or take away?",
+   "hints": [
+    "Look up the value of every letter in the table.",
+    "Compare the value of a letter with the value of the next letter. The last letter has no next one, so it is always added.",
+    "If there is a next letter and it is worth more, take the value away from the total. In all other cases add it."
+   ],
+   "plan": [
+    "Start the total at 0.",
+    "Look up the value of each letter.",
+    "If a next letter exists and is worth more, take the value away.",
+    "If not, add the value.",
+    "Print the total."
+   ],
+   "why": "The table gives the values and the next letter gives the sign. No long list of special cases is needed.",
+   "tests": [
+    [
+     "XIV",
+     "14"
+    ],
+    [
+     "III",
+     "3"
+    ],
+    [
+     "XC",
+     "90"
+    ],
+    [
+     "MMXXVI",
+     "2026"
+    ],
+    [
+     "CDXLIV",
+     "444"
+    ]
+   ],
+   "answer": {
+    "python": "values = {\"I\": 1, \"V\": 5, \"X\": 10, \"L\": 50, \"C\": 100, \"D\": 500, \"M\": 1000}\nroman = input()\ntotal = 0\nfor i in range(len(roman)):\n    value = values[roman[i]]\n    if i + 1 < len(roman) and value < values[roman[i + 1]]:\n        total -= value\n    else:\n        total += value\nprint(total)",
+    "javascript": "const values = new Map([[\"I\", 1], [\"V\", 5], [\"X\", 10], [\"L\", 50], [\"C\", 100], [\"D\", 500], [\"M\", 1000]]);\nconst roman = prompt();\nlet total = 0;\nfor (let i = 0; i < roman.length; i++) {\n    const value = values.get(roman[i]);\n    if (i + 1 < roman.length && value < values.get(roman[i + 1])) {\n        total -= value;\n    } else {\n        total += value;\n    }\n}\nconsole.log(total);",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        HashMap<Character, Integer> values = new HashMap<>();\n        values.put('I', 1);\n        values.put('V', 5);\n        values.put('X', 10);\n        values.put('L', 50);\n        values.put('C', 100);\n        values.put('D', 500);\n        values.put('M', 1000);\n        String roman = in.next();\n        int total = 0;\n        for (int i = 0; i < roman.length(); i++) {\n            int value = values.get(roman.charAt(i));\n            if (i + 1 < roman.length() && value < values.get(roman.charAt(i + 1))) {\n                total -= value;\n            } else {\n                total += value;\n            }\n        }\n        System.out.println(total);\n    }\n}",
+    "c": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    // each letter has its own place in the array\n    int values[128] = {0};\n    values['I'] = 1;\n    values['V'] = 5;\n    values['X'] = 10;\n    values['L'] = 50;\n    values['C'] = 100;\n    values['D'] = 500;\n    values['M'] = 1000;\n    char roman[30];\n    scanf(\"%29s\", roman);\n    int length = strlen(roman);\n    int total = 0;\n    for (int i = 0; i < length; i++) {\n        int letter = roman[i];\n        int next = roman[i + 1];\n        if (i + 1 < length && values[letter] < values[next]) {\n            total -= values[letter];\n        } else {\n            total += values[letter];\n        }\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n    map<char, int> values = {{'I', 1}, {'V', 5}, {'X', 10}, {'L', 50}, {'C', 100}, {'D', 500}, {'M', 1000}};\n    string roman;\n    cin >> roman;\n    int length = roman.size();\n    int total = 0;\n    for (int i = 0; i < length; i++) {\n        int value = values[roman[i]];\n        if (i + 1 < length && value < values[roman[i + 1]]) {\n            total -= value;\n        } else {\n            total += value;\n        }\n    }\n    cout << total << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "values = {\"I\": 1, \"V\": 5, \"X\": 10, \"L\": 50, \"C\": 100, \"D\": 500, \"M\": 1000}\nroman = input()\n# Write your code here\n",
+    "javascript": "const values = new Map([[\"I\", 1], [\"V\", 5], [\"X\", 10], [\"L\", 50], [\"C\", 100], [\"D\", 500], [\"M\", 1000]]);\nconst roman = prompt();\n// Write your code here\n",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        HashMap<Character, Integer> values = new HashMap<>();\n        values.put('I', 1);\n        values.put('V', 5);\n        values.put('X', 10);\n        values.put('L', 50);\n        values.put('C', 100);\n        values.put('D', 500);\n        values.put('M', 1000);\n        String roman = in.next();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    // each letter has its own place in the array\n    int values[128] = {0};\n    values['I'] = 1;\n    values['V'] = 5;\n    values['X'] = 10;\n    values['L'] = 50;\n    values['C'] = 100;\n    values['D'] = 500;\n    values['M'] = 1000;\n    char roman[30];\n    scanf(\"%29s\", roman);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n    map<char, int> values = {{'I', 1}, {'V', 5}, {'X', 10}, {'L', 50}, {'C', 100}, {'D', 500}, {'M', 1000}};\n    string roman;\n    cin >> roman;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You add every letter. A letter that stands before a larger one must be taken away.",
+     [
+      "16",
+      "3",
+      "110",
+      "2026",
+      "666"
+     ]
+    ],
+    [
+     "Look at two equal letters, such as II. Both are added. Take away only when the next one is worth more.",
+     [
+      "14",
+      "-1",
+      "90",
+      "6",
+      "444"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "word-shelves",
+   "level": "hard",
+   "name": "Shelves for words",
+   "teaches": "The value can be a whole list.",
+   "story": "A small library has one shelf for each first letter. You get `n` and then `n` words in small letters. Put every word on the shelf of its first letter. Print one line for each shelf that is not empty, in alphabetical order: the letter, a colon, and then each word with a space before it. On a shelf the words stay in the order in which they came.",
+   "because": "apple and ant go to shelf a, kiwi to shelf k, mango and melon to shelf m. The shelves are printed in the order a, k, m.",
+   "think": "One letter can have many words. What kind of value can hold many words?",
+   "hints": [
+    "The key is the first letter. The value is the list of words on this shelf.",
+    "When a letter is new, give it an empty shelf first. Then put the word on it.",
+    "At the end walk through the letters from `a` to `z`. Start a line with the letter and a colon, and add all words of this shelf."
+   ],
+   "plan": [
+    "Take the words one by one and look at the first letter.",
+    "If this letter has no shelf yet, make an empty one.",
+    "Put the word at the end of its shelf.",
+    "Walk through the shelves in alphabetical order and print each one in a line."
+   ],
+   "why": "Every word goes directly to its own shelf. So the groups are ready after one walk through the words.",
+   "tests": [
+    [
+     "5\nmango apple melon kiwi ant",
+     "a: apple ant\nk: kiwi\nm: mango melon"
+    ],
+    [
+     "1\nzebra",
+     "z: zebra"
+    ],
+    [
+     "3\nbus boat bike",
+     "b: bus boat bike"
+    ],
+    [
+     "4\ndog cat bat ant",
+     "a: ant\nb: bat\nc: cat\nd: dog"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nwords = input().split()\nshelves = {}\nfor word in words:\n    letter = word[0]\n    if letter not in shelves:\n        shelves[letter] = []\n    shelves[letter].append(word)\nfor letter in sorted(shelves):\n    line = letter + \":\"\n    for word in shelves[letter]:\n        line += \" \" + word\n    print(line)",
+    "javascript": "const n = Number(prompt());\nconst words = prompt().split(\" \");\nconst shelves = new Map();\nfor (const word of words) {\n    const letter = word[0];\n    if (!shelves.has(letter)) {\n        shelves.set(letter, []);\n    }\n    shelves.get(letter).push(word);\n}\nfor (const letter of [...shelves.keys()].sort()) {\n    let line = letter + \":\";\n    for (const word of shelves.get(letter)) {\n        line += \" \" + word;\n    }\n    console.log(line);\n}",
+    "java": "import java.util.ArrayList;\nimport java.util.Scanner;\nimport java.util.TreeMap;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] words = new String[n];\n        for (int i = 0; i < n; i++) {\n            words[i] = in.next();\n        }\n        TreeMap<Character, ArrayList<String>> shelves = new TreeMap<>();\n        for (String word : words) {\n            char letter = word.charAt(0);\n            if (!shelves.containsKey(letter)) {\n                shelves.put(letter, new ArrayList<>());\n            }\n            shelves.get(letter).add(word);\n        }\n        for (char letter : shelves.keySet()) {\n            String line = letter + \":\";\n            for (String word : shelves.get(letter)) {\n                line += \" \" + word;\n            }\n            System.out.println(line);\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    char words[50][20];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s\", words[i]);\n    }\n    // shelves[0] belongs to the letter a and holds the places of its words\n    int shelves[26][50];\n    int sizes[26] = {0};\n    for (int i = 0; i < n; i++) {\n        int shelf = words[i][0] - 'a';\n        shelves[shelf][sizes[shelf]] = i;\n        sizes[shelf]++;\n    }\n    for (int shelf = 0; shelf < 26; shelf++) {\n        if (sizes[shelf] > 0) {\n            printf(\"%c:\", 'a' + shelf);\n            for (int k = 0; k < sizes[shelf]; k++) {\n                printf(\" %s\", words[shelves[shelf][k]]);\n            }\n            printf(\"\\n\");\n        }\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> words(n);\n    for (int i = 0; i < n; i++) {\n        cin >> words[i];\n    }\n    map<char, vector<string>> shelves;\n    for (string word : words) {\n        char letter = word[0];\n        shelves[letter].push_back(word);\n    }\n    for (auto pair : shelves) {\n        cout << pair.first << \":\";\n        for (string word : pair.second) {\n            cout << \" \" << word;\n        }\n        cout << endl;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\nwords = input().split()\n# Write your code here\n",
+    "javascript": "const n = Number(prompt());\nconst words = prompt().split(\" \");\n// Write your code here\n",
+    "java": "import java.util.ArrayList;\nimport java.util.Scanner;\nimport java.util.TreeMap;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] words = new String[n];\n        for (int i = 0; i < n; i++) {\n            words[i] = in.next();\n        }\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    char words[50][20];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s\", words[i]);\n    }\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> words(n);\n    for (int i = 0; i < n; i++) {\n        cin >> words[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The shelves are right but the order is not. Print them from a to z, not in the order in which you made them.",
+     [
+      "m: mango melon\na: apple ant\nk: kiwi",
+      "z: zebra",
+      "b: bus boat bike",
+      "d: dog\nc: cat\nb: bat\na: ant"
+     ]
+    ],
+    [
+     "Only one word is left on each shelf. You make a new empty shelf every time. Do it only when the letter is new.",
+     [
+      "a: ant\nk: kiwi\nm: melon",
+      "z: zebra",
+      "b: bike",
+      "a: ant\nb: bat\nc: cat\nd: dog"
+     ]
+    ],
+    [
+     "You sort the words by their last letter. The shelf is named after the first letter.",
+     [
+      "e: apple\ni: kiwi\nn: melon\no: mango\nt: ant",
+      "a: zebra",
+      "e: bike\ns: bus\nt: boat",
+      "g: dog\nt: cat bat ant"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "song-chart",
+   "level": "hard",
+   "name": "The song chart",
+   "teaches": "Order things by their counters.",
+   "story": "A radio station gives every song a number from 1 to 50. You get `n` and then the numbers of the `n` songs that were played today. Print the chart: one line for each played song with its number, a space, and how often it was played. The song that was played most comes first. If two songs were played equally often, the smaller song number comes first.",
+   "because": "Song 4 was played 3 times and song 9 twice. Songs 2 and 7 were played once, and 2 is smaller than 7.",
+   "think": "No song can be played more than `n` times. Can you use this to go from the most played to the least played?",
+   "hints": [
+    "First count how often each song was played.",
+    "Ask in this order: which songs were played `n` times? Which ones `n - 1` times? And so on down to 1.",
+    "Use two loops. The outer loop goes from `n` down to 1. The inner loop goes through the songs 1 to 50 and prints those with exactly this counter."
+   ],
+   "plan": [
+    "Count how often each song was played.",
+    "Go with `times` from `n` down to 1.",
+    "For each `times`, go through the songs 1 to 50.",
+    "Print the songs whose counter is equal to `times`."
+   ],
+   "why": "The outer loop makes sure that larger counters come first. The inner loop goes up, so for equal counters the smaller number comes first.",
+   "tests": [
+    [
+     "7\n4 9 4 2 9 4 7",
+     "4 3\n9 2\n2 1\n7 1"
+    ],
+    [
+     "1\n50",
+     "50 1"
+    ],
+    [
+     "4\n8 3 8 3",
+     "3 2\n8 2"
+    ],
+    [
+     "6\n1 2 2 3 3 3",
+     "3 3\n2 2\n1 1"
+    ]
+   ],
+   "answer": {
+    "python": "n = int(input())\nsongs = list(map(int, input().split()))\ncounts = {}\nfor song in songs:\n    counts[song] = counts.get(song, 0) + 1\nfor times in range(n, 0, -1):\n    for song in range(1, 51):\n        if counts.get(song, 0) == times:\n            print(song, times)",
+    "javascript": "const n = Number(prompt());\nconst songs = prompt().split(\" \").map(Number);\nconst counts = new Map();\nfor (const song of songs) {\n    counts.set(song, (counts.get(song) || 0) + 1);\n}\nfor (let times = n; times >= 1; times--) {\n    for (let song = 1; song <= 50; song++) {\n        if (counts.get(song) === times) {\n            console.log(song + \" \" + times);\n        }\n    }\n}",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] songs = new int[n];\n        for (int i = 0; i < n; i++) {\n            songs[i] = in.nextInt();\n        }\n        HashMap<Integer, Integer> counts = new HashMap<>();\n        for (int song : songs) {\n            counts.put(song, counts.getOrDefault(song, 0) + 1);\n        }\n        for (int times = n; times >= 1; times--) {\n            for (int song = 1; song <= 50; song++) {\n                if (counts.getOrDefault(song, 0) == times) {\n                    System.out.println(song + \" \" + times);\n                }\n            }\n        }\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int songs[100];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &songs[i]);\n    }\n    int counts[51] = {0};\n    for (int i = 0; i < n; i++) {\n        counts[songs[i]]++;\n    }\n    for (int times = n; times >= 1; times--) {\n        for (int song = 1; song <= 50; song++) {\n            if (counts[song] == times) {\n                printf(\"%d %d\\n\", song, times);\n            }\n        }\n    }\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <map>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> songs(n);\n    for (int i = 0; i < n; i++) {\n        cin >> songs[i];\n    }\n    map<int, int> counts;\n    for (int song : songs) {\n        counts[song]++;\n    }\n    for (int times = n; times >= 1; times--) {\n        for (int song = 1; song <= 50; song++) {\n            if (counts[song] == times) {\n                cout << song << \" \" << times << endl;\n            }\n        }\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "python": "n = int(input())\nsongs = list(map(int, input().split()))\n# Write your code here\n",
+    "javascript": "const n = Number(prompt());\nconst songs = prompt().split(\" \").map(Number);\n// Write your code here\n",
+    "java": "import java.util.HashMap;\nimport java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int[] songs = new int[n];\n        for (int i = 0; i < n; i++) {\n            songs[i] = in.nextInt();\n        }\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int songs[100];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &songs[i]);\n    }\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <map>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> songs(n);\n    for (int i = 0; i < n; i++) {\n        cin >> songs[i];\n    }\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Your chart is upside down. The most played song must come first, so start with the largest counter.",
+     [
+      "2 1\n7 1\n9 2\n4 3",
+      "50 1",
+      "3 2\n8 2",
+      "1 1\n2 2\n3 3"
+     ]
+    ],
+    [
+     "For equal counters the larger song number comes first. Let the inner loop go up from 1 to 50.",
+     [
+      "4 3\n9 2\n7 1\n2 1",
+      "50 1",
+      "8 2\n3 2",
+      "3 3\n2 2\n1 1"
+     ]
+    ]
+   ]
+  }
+ ]
+}

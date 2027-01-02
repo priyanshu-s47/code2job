@@ -1,0 +1,1236 @@
+{
+ "slug": "async",
+ "langs": [
+  "javascript"
+ ],
+ "name": "Waiting without standing still",
+ "group": "Going deeper",
+ "words": "async await promise settimeout timer promise all race try catch error order callback javascript",
+ "line": "Async code starts something slow, goes on with other work, and comes back when it is ready.",
+ "picture": "You order tea at a stall. You don't stare at the pot until it boils. You get a token, sit down and talk, and when the tea is ready they call you. JavaScript works like this with everything slow, such as a timer or a website. The token is called a promise: it stands for something that you will get later. The word `await` means: I have nothing else to do here, so I wait for my token.",
+ "idea": [
+  "`setTimeout(() => console.log(\"tea\"), 50)` runs the function after 50 milliseconds. 1000 milliseconds are one second. The lines below do not wait for it.",
+  "First all normal lines run. Then the waiting promises get their turn, and after them the timers.",
+  "`await` pauses your function until a promise is ready and gives you its value. A function with `await` inside needs the word `async` in front.",
+  "`await Promise.all([a, b])` waits for several promises that run side by side and gives a list of their values.",
+  "If a promise fails, `await` throws an error. Catch it with `try { ... } catch (error) { ... }`."
+ ],
+ "mistakes": [
+  [
+   "Forgetting `await`. Then you hold the promise and not the value, and you see `NaN` or `[object Promise]`.",
+   "Write `await` in front of the call."
+  ],
+  [
+   "Writing `setTimeout(console.log(\"hi\"), 50)`. This prints at once.",
+   "Hand over a function: `setTimeout(() => console.log(\"hi\"), 50)`."
+  ],
+  [
+   "Waiting for one thing after another when they could run side by side.",
+   "Start all of them and use `await Promise.all(list)`."
+  ],
+  [
+   "Thinking that `setTimeout(..., 0)` runs at once.",
+   "It still goes to the end of the queue. All normal lines run first."
+  ]
+ ],
+ "doubts": [
+  [
+   "Why doesn't JavaScript wait at every line?",
+   "A page would freeze while it loads something. So JavaScript notes down slow things and goes on with the next line."
+  ],
+  [
+   "What is a promise?",
+   "An object that stands for a result you will get later. It is waiting, or ready with a value, or failed with an error."
+  ],
+  [
+   "Does await stop the whole program?",
+   "No. It pauses only the function it stands in. Timers and other functions go on."
+  ],
+  [
+   "Why does a promise come before a timer with 0?",
+   "After the normal lines, JavaScript first empties the queue of promises. Only then it looks at the timers."
+  ],
+  [
+   "What happens if one promise in Promise.all fails?",
+   "Then `await Promise.all` throws this error at once. If you want to keep the others, catch the error inside each function."
+  ],
+  [
+   "Where will I need this?",
+   "Everywhere you load something: `await fetch(address)` asks a website, and reading files or a database works in the same way."
+  ]
+ ],
+ "notes": {
+  "javascript": [
+   "`new Promise(done => ...)` makes your own promise. It is ready when somebody calls `done(value)`.",
+   "`promise.then(value => ...)` runs a function when the promise is ready. `await` does the same and is easier to read.",
+   "`throw new Error(\"no tea\")` stops the function with an error. In `catch (error)` you read the text with `error.message`.",
+   "An `async` function always gives back a promise, even if you write `return 10`. So call it with `await`.",
+   "In this editor you can use `await` everywhere. In many other places it must stand inside an `async` function."
+  ]
+ },
+ "code": {
+  "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\n\nasync function getPrice(item) {\n    await wait(20);\n    if (item !== \"tea\") {\n        throw new Error(\"we have no \" + item);\n    }\n    return 10;\n}\n\nconsole.log(\"1 normal line\");\nsetTimeout(() => console.log(\"4 timer\"), 0);\nPromise.resolve().then(() => console.log(\"3 promise\"));\nconsole.log(\"2 normal line\");\n\nconst price = await getPrice(\"tea\");\nconsole.log(\"5 tea costs \" + price);\n\ntry {\n    await getPrice(\"juice\");\n} catch (error) {\n    console.log(\"6 \" + error.message);\n}"
+ },
+ "prints": "1 normal line\n2 normal line\n3 promise\n4 timer\n5 tea costs 10\n6 we have no juice",
+ "demo": [
+  {
+   "say": "A small helper: `wait(100)` is a promise that is ready after 100 milliseconds. `clock` shows the time, `waiting` shows the timers that JavaScript remembers for you.",
+   "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));"
+  },
+  {
+   "say": "A normal line runs at once.",
+   "javascript": "console.log(\"order food\");"
+  },
+  {
+   "say": "The rice needs 50 milliseconds. JavaScript notes it down and goes on.",
+   "javascript": "setTimeout(() => console.log(\"rice is ready\"), 50);"
+  },
+  {
+   "say": "The tea needs only 20. Both timers run side by side.",
+   "javascript": "setTimeout(() => console.log(\"tea is ready\"), 20);"
+  },
+  {
+   "say": "This line comes before the food, because nothing has waited so far.",
+   "javascript": "console.log(\"sit down\");"
+  },
+  {
+   "say": "Now we wait for 100 milliseconds. In this time each timer gets its turn, the shortest one first.",
+   "javascript": "await wait(100);"
+  },
+  {
+   "say": "The waiting is over, so the next line runs.",
+   "javascript": "console.log(\"pay\");"
+  }
+ ],
+ "view": {
+  "draw": [
+   "waiting"
+  ],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    0,
+    {
+     "clock": 0
+    },
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "clock": 0,
+     "waiting": {
+      "$d": []
+     }
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "clock": 0,
+     "waiting": {
+      "$d": []
+     }
+    },
+    [],
+    11
+   ],
+   [
+    3,
+    {
+     "clock": 0,
+     "waiting": {
+      "$d": [
+       [
+        "rice",
+        50
+       ]
+      ]
+     }
+    },
+    [],
+    11
+   ],
+   [
+    4,
+    {
+     "clock": 0,
+     "waiting": {
+      "$d": [
+       [
+        "rice",
+        50
+       ],
+       [
+        "tea",
+        20
+       ]
+      ]
+     }
+    },
+    [],
+    11
+   ],
+   [
+    5,
+    {
+     "clock": 0,
+     "waiting": {
+      "$d": [
+       [
+        "rice",
+        50
+       ],
+       [
+        "tea",
+        20
+       ]
+      ]
+     }
+    },
+    [],
+    20
+   ],
+   [
+    5,
+    {
+     "clock": 0,
+     "waiting": {
+      "$d": [
+       [
+        "rice",
+        50
+       ],
+       [
+        "tea",
+        20
+       ]
+      ]
+     },
+     "dish": "tea"
+    },
+    [],
+    20
+   ],
+   [
+    5,
+    {
+     "clock": 20,
+     "waiting": {
+      "$d": [
+       [
+        "rice",
+        50
+       ]
+      ]
+     },
+     "dish": "tea"
+    },
+    [],
+    20
+   ],
+   [
+    5,
+    {
+     "clock": 20,
+     "waiting": {
+      "$d": [
+       [
+        "rice",
+        50
+       ]
+      ]
+     },
+     "dish": "tea"
+    },
+    [],
+    33
+   ],
+   [
+    5,
+    {
+     "clock": 20,
+     "waiting": {
+      "$d": [
+       [
+        "rice",
+        50
+       ]
+      ]
+     },
+     "dish": "rice"
+    },
+    [],
+    33
+   ],
+   [
+    5,
+    {
+     "clock": 50,
+     "waiting": {
+      "$d": []
+     },
+     "dish": "rice"
+    },
+    [],
+    33
+   ],
+   [
+    5,
+    {
+     "clock": 50,
+     "waiting": {
+      "$d": []
+     },
+     "dish": "rice"
+    },
+    [],
+    47
+   ],
+   [
+    5,
+    {
+     "clock": 50,
+     "waiting": {
+      "$d": []
+     },
+     "dish": "rice"
+    },
+    [],
+    47
+   ],
+   [
+    6,
+    {
+     "clock": 100,
+     "waiting": {
+      "$d": []
+     },
+     "dish": "rice"
+    },
+    [],
+    47
+   ],
+   [
+    -1,
+    {
+     "clock": 100,
+     "waiting": {
+      "$d": []
+     },
+     "dish": "rice"
+    },
+    [],
+    51
+   ]
+  ],
+  "printed": "order food\nsit down\ntea is ready\nrice is ready\npay\n"
+ },
+ "problems": [
+  {
+   "slug": "tea-comes-later",
+   "level": "easy",
+   "name": "The tea comes later",
+   "teaches": "`setTimeout` runs a function later, and the next lines don't wait.",
+   "story": "You get the name of a drink. Print the drink and the word `ordered` at once. Print the drink and `is ready` after 50 milliseconds. The last line is given and prints `please sit down`. It must come out in the middle.",
+   "because": "The timer starts, but the program goes on. So `please sit down` comes before `tea is ready`.",
+   "think": "Which of your two lines must run now, and which one later?",
+   "hints": [
+    "The first line is a normal `console.log`.",
+    "`setTimeout` needs two things: a function and the time in milliseconds.",
+    "`setTimeout(() => console.log(drink + \" is ready\"), 50);`"
+   ],
+   "plan": [
+    "Print that the drink is ordered.",
+    "Start a timer of 50 milliseconds that prints that it is ready."
+   ],
+   "why": "`setTimeout` only notes the function down. The given line runs next, and the timer rings after it.",
+   "tests": [
+    [
+     "tea",
+     "tea ordered\nplease sit down\ntea is ready"
+    ],
+    [
+     "coffee",
+     "coffee ordered\nplease sit down\ncoffee is ready"
+    ],
+    [
+     "lemon water",
+     "lemon water ordered\nplease sit down\nlemon water is ready"
+    ]
+   ],
+   "answer": {
+    "javascript": "const drink = prompt();\nconsole.log(drink + \" ordered\");\nsetTimeout(() => console.log(drink + \" is ready\"), 50);\nconsole.log(\"please sit down\");"
+   },
+   "start": {
+    "javascript": "const drink = prompt();\n// Write your code here\n\nconsole.log(\"please sit down\");\n"
+   },
+   "slips": [
+    [
+     "The drink was ready at once. Put the printing into a function with an arrow and give that function to `setTimeout`.",
+     [
+      "tea ordered\ntea is ready\nplease sit down",
+      "coffee ordered\ncoffee is ready\nplease sit down",
+      "lemon water ordered\nlemon water is ready\nplease sit down"
+     ]
+    ],
+    [
+     "The order came too late. This line must run at once, so it needs no timer.",
+     [
+      "please sit down\ntea ordered\ntea is ready",
+      "please sit down\ncoffee ordered\ncoffee is ready",
+      "please sit down\nlemon water ordered\nlemon water is ready"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "two-pots",
+   "level": "easy",
+   "name": "Two pots on the stove",
+   "teaches": "Timers run side by side. The shorter one rings first.",
+   "story": "You put two pots on the stove at the same moment. Each line has a dish and its time in milliseconds. The times are never equal. When the time of a dish is over, print the dish and `is ready`. Use one timer for each pot.",
+   "because": "The tea needs 40 milliseconds and the rice 120. So the tea is ready first.",
+   "think": "Do you need an `if` to find the shorter time?",
+   "hints": [
+    "No `if` is needed. The timers do the sorting.",
+    "Write two lines with `setTimeout`, one below the other.",
+    "`setTimeout(() => console.log(dishA + \" is ready\"), timeA);` and the same for B."
+   ],
+   "plan": [
+    "Start a timer for the first dish with its time.",
+    "Start a timer for the second dish with its time."
+   ],
+   "why": "The second timer starts right after the first one, without waiting. So only the times decide who is first.",
+   "tests": [
+    [
+     "rice 120\ntea 40",
+     "tea is ready\nrice is ready"
+    ],
+    [
+     "egg 30\ndal 110",
+     "egg is ready\ndal is ready"
+    ],
+    [
+     "milk 90\nroti 10",
+     "roti is ready\nmilk is ready"
+    ]
+   ],
+   "answer": {
+    "javascript": "const [dishA, textA] = prompt().split(\" \");\nconst [dishB, textB] = prompt().split(\" \");\nconst timeA = Number(textA);\nconst timeB = Number(textB);\nsetTimeout(() => console.log(dishA + \" is ready\"), timeA);\nsetTimeout(() => console.log(dishB + \" is ready\"), timeB);"
+   },
+   "start": {
+    "javascript": "const [dishA, textA] = prompt().split(\" \");\nconst [dishB, textB] = prompt().split(\" \");\nconst timeA = Number(textA);\nconst timeB = Number(textB);\n// Write your code here\n"
+   },
+   "slips": [
+    [
+     "Both pots have the same time, so they ring in the order of the lines. Give the second timer its own time.",
+     [
+      "rice is ready\ntea is ready",
+      "egg is ready\ndal is ready",
+      "milk is ready\nroti is ready"
+     ]
+    ],
+    [
+     "You added the times. But both pots cook at the same moment. Each timer needs only its own time.",
+     [
+      "tea is ready\nrice is ready",
+      "dal is ready\negg is ready",
+      "roti is ready\nmilk is ready"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "countdown-with-wait",
+   "level": "easy",
+   "name": "A countdown that waits",
+   "teaches": "`await` pauses your code until the promise is ready.",
+   "story": "Count down from `n` to 1 before a race. After each number wait 100 milliseconds. Then print `Go!`. The helper `wait` is given, and so is a timer that prints `whistle` after 150 milliseconds. If you wait in the right way, the whistle falls into the right place.",
+   "because": "3 comes at once, 2 after 100 and 1 after 200 milliseconds. The whistle after 150 is between 2 and 1.",
+   "think": "Where in the loop must the pause stand?",
+   "hints": [
+    "Use a `for` loop that counts down with `i--`.",
+    "`wait(100)` gives you a promise. It pauses your code only with `await` in front.",
+    "Inside the loop: first `console.log(i);`, then `await wait(100);`."
+   ],
+   "plan": [
+    "Count from `n` down to 1.",
+    "Print the number, then wait 100 milliseconds.",
+    "After the loop print `Go!`."
+   ],
+   "why": "At each `await` your code rests, and JavaScript has time for the other timer. That is why the whistle can sound in between.",
+   "tests": [
+    [
+     "3",
+     "3\n2\nwhistle\n1\nGo!"
+    ],
+    [
+     "1",
+     "1\nGo!\nwhistle"
+    ],
+    [
+     "2",
+     "2\n1\nwhistle\nGo!"
+    ]
+   ],
+   "answer": {
+    "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\nconst n = Number(prompt());\nsetTimeout(() => console.log(\"whistle\"), 150);\nfor (let i = n; i >= 1; i--) {\n    console.log(i);\n    await wait(100);\n}\nconsole.log(\"Go!\");"
+   },
+   "start": {
+    "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\nconst n = Number(prompt());\nsetTimeout(() => console.log(\"whistle\"), 150);\n// Write your code here\n"
+   },
+   "slips": [
+    [
+     "All numbers came at once and the whistle came last. Without `await` the promise is made, but nobody waits for it.",
+     [
+      "3\n2\n1\nGo!\nwhistle",
+      "1\nGo!\nwhistle",
+      "2\n1\nGo!\nwhistle"
+     ]
+    ],
+    [
+     "The number 1 is missing. The loop must still run when `i` is 1.",
+     [
+      "3\n2\nwhistle\nGo!",
+      "Go!\nwhistle",
+      "2\nGo!\nwhistle"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "ask-for-the-price",
+   "level": "easy",
+   "name": "Ask for the price",
+   "teaches": "`await` gives you the value inside the promise.",
+   "story": "The function `getPrice(item)` is given. It asks a slow shop and gives back a promise with the price. You get an item (`pen`, `book` or `bag`) and how many you want. Print how much you have to pay.",
+   "because": "A pen costs 10 rupees, and 3 pens cost 30.",
+   "think": "What does `getPrice` give you: the price, or a token for the price?",
+   "hints": [
+    "Without `await` you hold the promise. You can't calculate with it.",
+    "`const price = await getPrice(item);`",
+    "After this line `price` is a normal number. Multiply it by `count`."
+   ],
+   "plan": [
+    "Ask for the price and wait for it.",
+    "Multiply it by the count.",
+    "Print the result."
+   ],
+   "why": "`await` waits until the shop answers and takes the number out of the promise.",
+   "tests": [
+    [
+     "pen\n3",
+     "30"
+    ],
+    [
+     "book\n2",
+     "80"
+    ],
+    [
+     "bag\n1",
+     "300"
+    ]
+   ],
+   "answer": {
+    "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\nasync function getPrice(item) {\n    const prices = { pen: 10, book: 40, bag: 300 };\n    await wait(20);\n    return prices[item];\n}\nconst item = prompt();\nconst count = Number(prompt());\nconst price = await getPrice(item);\nconsole.log(price * count);"
+   },
+   "start": {
+    "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\nasync function getPrice(item) {\n    const prices = { pen: 10, book: 40, bag: 300 };\n    await wait(20);\n    return prices[item];\n}\nconst item = prompt();\nconst count = Number(prompt());\n// Write your code here\n"
+   },
+   "slips": [
+    [
+     "You see `NaN`, which means \"not a number\". You multiplied a promise. Write `await` to get the number out of it.",
+     [
+      "NaN",
+      "NaN",
+      "NaN"
+     ]
+    ],
+    [
+     "That is the price of one piece. Multiply it by the count.",
+     [
+      "10",
+      "40",
+      "300"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "your-first-async-function",
+   "level": "easy",
+   "name": "Your first async function",
+   "teaches": "An `async` function may wait inside and returns a promise.",
+   "story": "A slow cash machine needs time to work out the bill. Write the function `getBill(price, count)`. It waits 20 milliseconds with the given helper `wait` and then returns price times count. The given lines call it, print `please wait` and then the bill.",
+   "because": "15 times 4 is 60. `please wait` is printed while the function is still waiting.",
+   "think": "Which word must stand in front of `function`, so that you may use `await` inside?",
+   "hints": [
+    "Begin with `async function getBill(price, count) {`.",
+    "The first line inside is `await wait(20);`.",
+    "The last line inside is `return price * count;`."
+   ],
+   "plan": [
+    "Write an async function with two parameters.",
+    "Wait 20 milliseconds.",
+    "Return the product."
+   ],
+   "why": "The caller gets a promise at once and can go on. Your `return` puts the value into this promise later.",
+   "tests": [
+    [
+     "15\n4",
+     "please wait\nto pay: 60"
+    ],
+    [
+     "99\n1",
+     "please wait\nto pay: 99"
+    ],
+    [
+     "250\n0",
+     "please wait\nto pay: 0"
+    ]
+   ],
+   "answer": {
+    "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\nasync function getBill(price, count) {\n    await wait(20);\n    return price * count;\n}\nconst price = Number(prompt());\nconst count = Number(prompt());\nconst bill = getBill(price, count);\nconsole.log(\"please wait\");\nconsole.log(\"to pay: \" + await bill);"
+   },
+   "start": {
+    "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\n// Write your code here\n\nconst price = Number(prompt());\nconst count = Number(prompt());\nconst bill = getBill(price, count);\nconsole.log(\"please wait\");\nconsole.log(\"to pay: \" + await bill);\n"
+   },
+   "slips": [
+    [
+     "You see `undefined`. The function worked out the number but did not give it back. Write `return`.",
+     [
+      "please wait\nto pay: undefined",
+      "please wait\nto pay: undefined",
+      "please wait\nto pay: undefined"
+     ]
+    ],
+    [
+     "The function printed the number itself. It should give it back with `return`, so that the caller can use it.",
+     [
+      "please wait\n60\nto pay: undefined",
+      "please wait\n99\nto pay: undefined",
+      "please wait\n0\nto pay: undefined"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "now-soon-later",
+   "level": "medium",
+   "name": "Now, soon, later",
+   "teaches": "Normal lines first, then promises, then timers.",
+   "story": "The first line is `n`. Then come `n` lines, each with a command and a word. For `now` print the word at once. For `soon` print it with `Promise.resolve().then(...)`, which is a promise that is ready from the start. For `later` print it with `setTimeout` and 0 milliseconds. Look at the order that comes out!",
+   "because": "`hello` and `sit` are normal lines. Then the promise prints `water`, and the timer with `tea` comes last.",
+   "think": "You write no sorting at all. Who decides the order?",
+   "hints": [
+    "You need an `if` with three ways, one for each command.",
+    "`then` and `setTimeout` both want a function: `() => console.log(word)`.",
+    "`Promise.resolve().then(() => console.log(word));` and `setTimeout(() => console.log(word), 0);`"
+   ],
+   "plan": [
+    "For `now`, print the word.",
+    "For `soon`, give the printing to a ready promise.",
+    "For `later`, give the printing to a timer with 0 milliseconds."
+   ],
+   "why": "JavaScript finishes all normal lines first, the whole loop included. Then it empties the promise queue, and then it looks at the timers.",
+   "tests": [
+    [
+     "4\nlater tea\nsoon water\nnow hello\nnow sit",
+     "hello\nsit\nwater\ntea"
+    ],
+    [
+     "1\nlater bye",
+     "bye"
+    ],
+    [
+     "3\nsoon bus\nlater train\nsoon auto",
+     "bus\nauto\ntrain"
+    ],
+    [
+     "2\nnow one\nsoon two",
+     "one\ntwo"
+    ]
+   ],
+   "answer": {
+    "javascript": "const n = Number(prompt());\nfor (let i = 0; i < n; i++) {\n    const [command, word] = prompt().split(\" \");\n    if (command === \"now\") {\n        console.log(word);\n    } else if (command === \"soon\") {\n        Promise.resolve().then(() => console.log(word));\n    } else {\n        setTimeout(() => console.log(word), 0);\n    }\n}"
+   },
+   "start": {
+    "javascript": "const n = Number(prompt());\nfor (let i = 0; i < n; i++) {\n    const [command, word] = prompt().split(\" \");\n    // Write your code here\n\n}\n"
+   },
+   "slips": [
+    [
+     "Your `later` words come too early. They need `setTimeout`, because timers wait behind all promises.",
+     [
+      "hello\nsit\ntea\nwater",
+      "bye",
+      "bus\ntrain\nauto",
+      "one\ntwo"
+     ]
+    ],
+    [
+     "Your `soon` words come too early. Give the printing to `then`, so that it waits for the normal lines.",
+     [
+      "water\nhello\nsit\ntea",
+      "bye",
+      "bus\nauto\ntrain",
+      "one\ntwo"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "make-a-promise",
+   "level": "medium",
+   "name": "Make your own promise",
+   "teaches": "`new Promise` is ready when you call `done`.",
+   "story": "Write the function `cook(dish, ms)`. It gives back a new promise. After `ms` milliseconds the promise is ready, and its value is the dish and the words `is cooked`. Use `new Promise` and `setTimeout`. The given lines start a bell that prints `ting` after 60 milliseconds, and then they wait for your promise.",
+   "because": "The bell rings after 60 milliseconds. The rice needs 130, so it comes later.",
+   "think": "Who must call `done`, and when?",
+   "hints": [
+    "`new Promise(done => { ... })` gives you a function `done`. The promise is ready when you call it.",
+    "What you put into `done(...)` is the value that `await` gives.",
+    "`return new Promise(done => setTimeout(() => done(dish + \" is cooked\"), ms));`"
+   ],
+   "plan": [
+    "Return a new promise.",
+    "Inside, start a timer with `ms`.",
+    "When the timer rings, call `done` with the text."
+   ],
+   "why": "The promise stays open until the timer calls `done`. Then `await` gets the text and goes on.",
+   "tests": [
+    [
+     "rice\n130",
+     "ting\nrice is cooked"
+    ],
+    [
+     "tea\n5",
+     "tea is cooked\nting"
+    ],
+    [
+     "dal\n150",
+     "ting\ndal is cooked"
+    ]
+   ],
+   "answer": {
+    "javascript": "function cook(dish, ms) {\n    return new Promise(done => {\n        setTimeout(() => done(dish + \" is cooked\"), ms);\n    });\n}\n\nconst dish = prompt();\nconst time = Number(prompt());\nsetTimeout(() => console.log(\"ting\"), 60);\nconsole.log(await cook(dish, time));"
+   },
+   "start": {
+    "javascript": "// Write your code here\n\n\nconst dish = prompt();\nconst time = Number(prompt());\nsetTimeout(() => console.log(\"ting\"), 60);\nconsole.log(await cook(dish, time));\n"
+   },
+   "slips": [
+    [
+     "The dish was ready at once, before the bell. Call `done` inside a timer, not right away.",
+     [
+      "rice is cooked\nting",
+      "tea is cooked\nting",
+      "dal is cooked\nting"
+     ]
+    ],
+    [
+     "You see `undefined`. The promise became ready without a value. Put the text into the brackets of `done`.",
+     [
+      "ting\nundefined",
+      "undefined\nting",
+      "ting\nundefined"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "one-stove-only",
+   "level": "medium",
+   "name": "Only one stove",
+   "teaches": "`await` in a loop does one thing after another.",
+   "story": "You have one stove, so you can cook only one dish at a time. The first line is `n`, then come `n` lines with a dish and its time in milliseconds. The function `cook(dish, time)` is given. It prints when the dish starts and when it is done. Cook all dishes in the order of the input, each one only after the dish before is done. At the end print `all done`.",
+   "because": "The tea is quick, but it must wait until the rice is done.",
+   "think": "What stops the loop from starting the next dish too early?",
+   "hints": [
+    "Walk over `dishes` with a `for` loop.",
+    "`cook` gives back a promise that is ready when the dish is done.",
+    "`for (const [dish, time] of dishes) { await cook(dish, time); }`"
+   ],
+   "plan": [
+    "Walk over the dishes.",
+    "Start to cook one dish and wait until it is done.",
+    "After the loop print `all done`."
+   ],
+   "why": "The loop pauses at each `await`. The next round begins only when the promise of this dish is ready.",
+   "tests": [
+    [
+     "2\nrice 90\ntea 20",
+     "start rice\ndone rice\nstart tea\ndone tea\nall done"
+    ],
+    [
+     "1\negg 10",
+     "start egg\ndone egg\nall done"
+    ],
+    [
+     "3\ndal 50\nroti 10\nkheer 30",
+     "start dal\ndone dal\nstart roti\ndone roti\nstart kheer\ndone kheer\nall done"
+    ]
+   ],
+   "answer": {
+    "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\nasync function cook(dish, time) {\n    console.log(\"start \" + dish);\n    await wait(time);\n    console.log(\"done \" + dish);\n}\nconst n = Number(prompt());\nconst dishes = [];\nfor (let i = 0; i < n; i++) {\n    const [dish, time] = prompt().split(\" \");\n    dishes.push([dish, Number(time)]);\n}\nfor (const [dish, time] of dishes) {\n    await cook(dish, time);\n}\nconsole.log(\"all done\");"
+   },
+   "start": {
+    "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\nasync function cook(dish, time) {\n    console.log(\"start \" + dish);\n    await wait(time);\n    console.log(\"done \" + dish);\n}\nconst n = Number(prompt());\nconst dishes = [];\nfor (let i = 0; i < n; i++) {\n    const [dish, time] = prompt().split(\" \");\n    dishes.push([dish, Number(time)]);\n}\n// Write your code here\n"
+   },
+   "slips": [
+    [
+     "All dishes started together, and `all done` came too early. Nobody waited. Put `await` in front of the call.",
+     [
+      "start rice\nstart tea\nall done\ndone tea",
+      "start egg\nall done",
+      "start dal\nstart roti\nstart kheer\nall done\ndone roti\ndone kheer"
+     ]
+    ],
+    [
+     "All dishes were on the stove at the same time. `Promise.all` is for work side by side. Here you need a loop with `await`.",
+     [
+      "start rice\nstart tea\ndone tea\ndone rice\nall done",
+      "start egg\ndone egg\nall done",
+      "start dal\nstart roti\nstart kheer\ndone roti\ndone kheer\ndone dal\nall done"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "ask-all-shops",
+   "level": "medium",
+   "name": "Ask all shops together",
+   "teaches": "`Promise.all` waits for many promises side by side.",
+   "story": "You want the price of `n` things, each from a different shop. Each line has the thing, its price and how many milliseconds the shop needs. The function `getPrice(row)` is given. It prints `ask` and later `got`, and gives the price. Ask all shops at the same time. When all have answered, print the prices on one line in the order of the input, then the word `total` and the sum.",
+   "because": "Both shops are asked at once. The dal shop is faster, but the prices are printed in the order of the input.",
+   "think": "How do you start the second question before the first answer is there?",
+   "hints": [
+    "`rows.map(row => getPrice(row))` starts all questions at once and gives a list of promises.",
+    "`await Promise.all(list)` waits for all of them and gives the list of values.",
+    "`const prices = await Promise.all(rows.map(row => getPrice(row)));`"
+   ],
+   "plan": [
+    "Start all questions with `map`.",
+    "Wait for all answers with `Promise.all`.",
+    "Print the prices on one line.",
+    "Add them up and print the total."
+   ],
+   "why": "`Promise.all` keeps the order of your list. It does not matter which shop answers first.",
+   "tests": [
+    [
+     "2\nrice 50 120\ndal 30 40",
+     "ask rice\nask dal\ngot dal\ngot rice\n50 30\ntotal 80"
+    ],
+    [
+     "1\noil 140 10",
+     "ask oil\ngot oil\n140\ntotal 140"
+    ],
+    [
+     "3\nsalt 20 60\ntea 90 10\nsoap 25 120",
+     "ask salt\nask tea\nask soap\ngot tea\ngot salt\ngot soap\n20 90 25\ntotal 135"
+    ]
+   ],
+   "answer": {
+    "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\nasync function getPrice(row) {\n    console.log(\"ask \" + row.name);\n    await wait(row.time);\n    console.log(\"got \" + row.name);\n    return row.price;\n}\nconst n = Number(prompt());\nconst rows = [];\nfor (let i = 0; i < n; i++) {\n    const [name, price, time] = prompt().split(\" \");\n    rows.push({ name: name, price: Number(price), time: Number(time) });\n}\nconst prices = await Promise.all(rows.map(row => getPrice(row)));\nconsole.log(prices.join(\" \"));\nconst total = prices.reduce((sum, price) => sum + price, 0);\nconsole.log(\"total \" + total);"
+   },
+   "start": {
+    "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\nasync function getPrice(row) {\n    console.log(\"ask \" + row.name);\n    await wait(row.time);\n    console.log(\"got \" + row.name);\n    return row.price;\n}\nconst n = Number(prompt());\nconst rows = [];\nfor (let i = 0; i < n; i++) {\n    const [name, price, time] = prompt().split(\" \");\n    rows.push({ name: name, price: Number(price), time: Number(time) });\n}\n// Write your code here\n"
+   },
+   "slips": [
+    [
+     "You asked the second shop only after the first one had answered. Start all questions first, then wait once for all.",
+     [
+      "ask rice\ngot rice\nask dal\ngot dal\n50 30\ntotal 80",
+      "ask oil\ngot oil\n140\ntotal 140",
+      "ask salt\ngot salt\nask tea\ngot tea\nask soap\ngot soap\n20 90 25\ntotal 135"
+     ]
+    ],
+    [
+     "You see `[object Promise]`. Your list holds promises, not prices. Wait for them with `await Promise.all(...)`.",
+     [
+      "ask rice\nask dal\n[object Promise] [object Promise]\ntotal 0[object Promise][object Promise]\ngot dal",
+      "ask oil\n[object Promise]\ntotal 0[object Promise]",
+      "ask salt\nask tea\nask soap\n[object Promise] [object Promise] [object Promise]\ntotal 0[object Promise][object Promise][object Promise]\ngot tea\ngot salt"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "sorry-not-here",
+   "level": "medium",
+   "name": "Sorry, we don't have it",
+   "teaches": "`try` and `catch` handle a promise that fails.",
+   "story": "The function `getStock(item)` is given. It gives the number of pieces in the shop. If the shop does not know the item, it throws an error with a message. You get one item. Print the item, a colon, the number and the word `left`. If there is an error, print `sorry: ` and the message of the error. In both cases print `thank you` at the end.",
+   "because": "The shop knows `rice` and has 12 of it.",
+   "think": "Which line can fail, and what should still happen after it?",
+   "hints": [
+    "Put the `await getStock(item)` and the printing into `try { ... }`.",
+    "In `catch (error) { ... }` the text of the error is `error.message`.",
+    "Write the line with `thank you` below the whole `try` and `catch`, so that it always runs."
+   ],
+   "plan": [
+    "Try to get the stock and print it.",
+    "If it fails, print `sorry: ` and the message.",
+    "After both, print `thank you`."
+   ],
+   "why": "When the error comes, the rest of `try` is skipped and `catch` runs. Then the program goes on below, as if nothing had happened.",
+   "tests": [
+    [
+     "rice",
+     "rice: 12 left\nthank you"
+    ],
+    [
+     "mango",
+     "sorry: no mango here\nthank you"
+    ],
+    [
+     "dal",
+     "dal: 0 left\nthank you"
+    ]
+   ],
+   "answer": {
+    "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\nasync function getStock(item) {\n    const stock = { rice: 12, dal: 0, oil: 7 };\n    await wait(20);\n    if (stock[item] === undefined) {\n        throw new Error(\"no \" + item + \" here\");\n    }\n    return stock[item];\n}\nconst item = prompt();\ntry {\n    const count = await getStock(item);\n    console.log(item + \": \" + count + \" left\");\n} catch (error) {\n    console.log(\"sorry: \" + error.message);\n}\nconsole.log(\"thank you\");"
+   },
+   "start": {
+    "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\nasync function getStock(item) {\n    const stock = { rice: 12, dal: 0, oil: 7 };\n    await wait(20);\n    if (stock[item] === undefined) {\n        throw new Error(\"no \" + item + \" here\");\n    }\n    return stock[item];\n}\nconst item = prompt();\n// Write your code here\n"
+   },
+   "slips": [
+    [
+     "The word `Error:` is too much. `error` is the whole object. Its text is in `error.message`.",
+     [
+      "rice: 12 left\nthank you",
+      "sorry: Error: no mango here\nthank you",
+      "dal: 0 left\nthank you"
+     ]
+    ],
+    [
+     "`thank you` is missing when all goes well. You put it inside `catch`. It must stand below, outside the brackets.",
+     [
+      "rice: 12 left",
+      "sorry: no mango here\nthank you",
+      "dal: 0 left"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "try-again",
+   "level": "hard",
+   "name": "Bad network, try again",
+   "teaches": "`try` and `catch` in a loop give a second chance.",
+   "story": "Your message does not go out because the network is bad. The function `send()` is given. It throws an error or gives back the text `message sent`. Try it up to 3 times and stop as soon as it works. For each try print its number and what happened, such as `try 1: no network` or `try 2: message sent`. If all 3 tries fail, print `giving up`. The input says how many times `send` will fail.",
+   "because": "The first try fails. The second one works, so there is no third.",
+   "think": "How does the loop know that it may stop?",
+   "hints": [
+    "Put the `try` and `catch` inside the loop. Then an error ends only this round.",
+    "Keep a variable `sent` that starts with `false`. Set it to `true` after a try that worked.",
+    "The loop goes on while `i <= 3 && !sent`. After the loop, `if (!sent)` print `giving up`."
+   ],
+   "plan": [
+    "Remember that nothing is sent yet.",
+    "Repeat up to 3 times, as long as it is not sent.",
+    "In each round, try to send and print the answer, or catch the error and print its message.",
+    "After the loop, give up if it is still not sent."
+   ],
+   "why": "If `send` throws, the line `sent = true` is skipped. So `sent` tells you exactly if one try has worked.",
+   "tests": [
+    [
+     "1",
+     "try 1: no network\ntry 2: message sent"
+    ],
+    [
+     "0",
+     "try 1: message sent"
+    ],
+    [
+     "3",
+     "try 1: no network\ntry 2: no network\ntry 3: no network\ngiving up"
+    ],
+    [
+     "2",
+     "try 1: no network\ntry 2: no network\ntry 3: message sent"
+    ]
+   ],
+   "answer": {
+    "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\nlet failsLeft = Number(prompt());\nasync function send() {\n    await wait(10);\n    if (failsLeft > 0) {\n        failsLeft--;\n        throw new Error(\"no network\");\n    }\n    return \"message sent\";\n}\nlet sent = false;\nfor (let i = 1; i <= 3 && !sent; i++) {\n    try {\n        const answer = await send();\n        console.log(\"try \" + i + \": \" + answer);\n        sent = true;\n    } catch (error) {\n        console.log(\"try \" + i + \": \" + error.message);\n    }\n}\nif (!sent) {\n    console.log(\"giving up\");\n}"
+   },
+   "start": {
+    "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\nlet failsLeft = Number(prompt());\nasync function send() {\n    await wait(10);\n    if (failsLeft > 0) {\n        failsLeft--;\n        throw new Error(\"no network\");\n    }\n    return \"message sent\";\n}\n// Write your code here\n"
+   },
+   "slips": [
+    [
+     "You sent the message more than once. Stop the loop as soon as one try has worked.",
+     [
+      "try 1: no network\ntry 2: message sent\ntry 3: message sent",
+      "try 1: message sent\ntry 2: message sent\ntry 3: message sent",
+      "try 1: no network\ntry 2: no network\ntry 3: no network\ngiving up",
+      "try 1: no network\ntry 2: no network\ntry 3: message sent"
+     ]
+    ],
+    [
+     "You tried only two times. The third try must still run, so use `<=`.",
+     [
+      "try 1: no network\ntry 2: message sent",
+      "try 1: message sent",
+      "try 1: no network\ntry 2: no network\ngiving up",
+      "try 1: no network\ntry 2: no network\ngiving up"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "some-were-absent",
+   "level": "hard",
+   "name": "Some were absent",
+   "teaches": "Catch each error on its own, so that the others go on.",
+   "story": "You load the marks of `n` students. Each line has a name and the marks, or the word `absent`. The function `getMarks(row)` is given. It prints `load` and the name. Later it gives the marks, or throws an error such as `ravi was absent`. Load all students at the same time. Then print one line for each student in the order of the input: the name and the marks, or the message of the error. At the end print `total` and the sum of all marks.",
+   "because": "80 + 65 is 145. Ravi has no marks, but the others are still loaded.",
+   "think": "`Promise.all` stops at the first error. Where can you catch the error before `Promise.all` sees it?",
+   "hints": [
+    "Write your own async function around `getMarks`, with `try` and `catch` inside. It never fails.",
+    "Let it give back an object in both cases: a `text` to print and the `marks` to add. For an error the marks are 0.",
+    "Then `await Promise.all(rows.map(row => safeMarks(row)))` gives you the list of these objects."
+   ],
+   "plan": [
+    "Write a function that loads one student and turns an error into a normal result.",
+    "Call it for all students at once and wait for all.",
+    "Print the text of each result.",
+    "Add up the marks and print the total."
+   ],
+   "why": "Each error is caught inside its own small function. For `Promise.all` every promise ends well, so nothing is lost.",
+   "tests": [
+    [
+     "3\nasha 80\nravi absent\nmeena 65",
+     "load asha\nload ravi\nload meena\nasha 80\nravi was absent\nmeena 65\ntotal 145"
+    ],
+    [
+     "1\nsonu absent",
+     "load sonu\nsonu was absent\ntotal 0"
+    ],
+    [
+     "2\ntara 0\ngopi 50",
+     "load tara\nload gopi\ntara 0\ngopi 50\ntotal 50"
+    ]
+   ],
+   "answer": {
+    "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\nasync function getMarks(row) {\n    console.log(\"load \" + row.name);\n    await wait(30);\n    if (row.marks === \"absent\") {\n        throw new Error(row.name + \" was absent\");\n    }\n    return Number(row.marks);\n}\nconst n = Number(prompt());\nconst rows = [];\nfor (let i = 0; i < n; i++) {\n    const [name, marks] = prompt().split(\" \");\n    rows.push({ name: name, marks: marks });\n}\nasync function safeMarks(row) {\n    try {\n        const marks = await getMarks(row);\n        return { text: row.name + \" \" + marks, marks: marks };\n    } catch (error) {\n        return { text: error.message, marks: 0 };\n    }\n}\nconst results = await Promise.all(rows.map(row => safeMarks(row)));\nfor (const result of results) {\n    console.log(result.text);\n}\nconst total = results.reduce((sum, result) => sum + result.marks, 0);\nconsole.log(\"total \" + total);"
+   },
+   "start": {
+    "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\nasync function getMarks(row) {\n    console.log(\"load \" + row.name);\n    await wait(30);\n    if (row.marks === \"absent\") {\n        throw new Error(row.name + \" was absent\");\n    }\n    return Number(row.marks);\n}\nconst n = Number(prompt());\nconst rows = [];\nfor (let i = 0; i < n; i++) {\n    const [name, marks] = prompt().split(\" \");\n    rows.push({ name: name, marks: marks });\n}\n// Write your code here\n"
+   },
+   "slips": [
+    [
+     "Your total is `NaN`. An absent student has no marks in your result, and you can't add `undefined`. Use 0.",
+     [
+      "load asha\nload ravi\nload meena\nasha 80\nravi was absent\nmeena 65\ntotal NaN",
+      "load sonu\nsonu was absent\ntotal NaN",
+      "load tara\nload gopi\ntara 0\ngopi 50\ntotal 50"
+     ]
+    ],
+    [
+     "You printed 0 marks for an absent student. Print the message of the error instead.",
+     [
+      "load asha\nload ravi\nload meena\nasha 80\nravi 0\nmeena 65\ntotal 145",
+      "load sonu\nsonu 0\ntotal 0",
+      "load tara\nload gopi\ntara 0\ngopi 50\ntotal 50"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "too-slow",
+   "level": "hard",
+   "name": "Answer before the bell",
+   "teaches": "`Promise.race` takes the promise that is ready first.",
+   "story": "In a quiz you must answer before the bell. The three lines are: the answer, the time the player needs and the time until the bell, both in milliseconds. The function `getAnswer()` is given and gives the answer after the player's time. If the answer comes before the bell, print it. If the bell is faster, print `too slow`. The two times are never equal. Use `Promise.race([a, b])`: it waits only for the first promise that is ready and gives its value.",
+   "because": "The player needs 30 milliseconds and the bell rings after 120. So the answer counts.",
+   "think": "The answer is one promise. What is the second runner in this race?",
+   "hints": [
+    "Make the bell a promise too: an async function that waits and then returns `too slow`.",
+    "Start both in one list: `[getAnswer(), bell()]`.",
+    "`const result = await Promise.race([getAnswer(), bell()]);` Then print `result`."
+   ],
+   "plan": [
+    "Write a function that waits until the bell and then returns `too slow`.",
+    "Let the answer and the bell race.",
+    "Print the value of the winner."
+   ],
+   "why": "Both promises start together. `Promise.race` does not care who loses, it gives you the value of the first one.",
+   "tests": [
+    [
+     "Pune\n30\n120",
+     "Pune"
+    ],
+    [
+     "Delhi\n160\n50",
+     "too slow"
+    ],
+    [
+     "Agra\n10\n100",
+     "Agra"
+    ]
+   ],
+   "answer": {
+    "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\nconst answer = prompt();\nconst time = Number(prompt());\nconst limit = Number(prompt());\nasync function getAnswer() {\n    await wait(time);\n    return answer;\n}\nasync function bell() {\n    await wait(limit);\n    return \"too slow\";\n}\nconst result = await Promise.race([getAnswer(), bell()]);\nconsole.log(result);"
+   },
+   "start": {
+    "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\nconst answer = prompt();\nconst time = Number(prompt());\nconst limit = Number(prompt());\nasync function getAnswer() {\n    await wait(time);\n    return answer;\n}\n// Write your code here\n"
+   },
+   "slips": [
+    [
+     "You got both values in a list. `Promise.all` waits for everybody. `Promise.race` takes only the first.",
+     [
+      "[\"Pune\",\"too slow\"]",
+      "[\"Delhi\",\"too slow\"]",
+      "[\"Agra\",\"too slow\"]"
+     ]
+    ],
+    [
+     "It is always too slow. Your bell rings at once. Let it wait for its time before it returns.",
+     [
+      "too slow",
+      "too slow",
+      "too slow"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "two-stoves-in-groups",
+   "level": "hard",
+   "name": "Two stoves, group by group",
+   "teaches": "A loop with `Promise.all` inside works in groups.",
+   "story": "Now you have two stoves. The first line is `n`, then come `n` lines with a dish and its time in milliseconds. Cook the first two dishes side by side. When both are done, print `serve`. Then cook the next two, and so on. The last group may have only one dish, and it is served too. The function `cook(dish, time)` is given. It prints `start` and `done`.",
+   "because": "Rice and tea cook together. The dal starts only after both are done and served.",
+   "think": "Which part runs side by side, and which part runs one after another?",
+   "hints": [
+    "A loop that jumps by two: `for (let i = 0; i < n; i += 2)`.",
+    "`dishes.slice(i, i + 2)` takes the next two dishes, or one if only one is left.",
+    "In each round: `await Promise.all(group.map(([dish, time]) => cook(dish, time)));` and then print `serve`."
+   ],
+   "plan": [
+    "Jump through the list in steps of two.",
+    "Take the group that starts at `i`.",
+    "Cook the group side by side and wait for all of it.",
+    "Print `serve`."
+   ],
+   "why": "`Promise.all` lets the two dishes run side by side. The `await` in the loop keeps the next group waiting.",
+   "tests": [
+    [
+     "3\nrice 110\ntea 40\ndal 20",
+     "start rice\nstart tea\ndone tea\ndone rice\nserve\nstart dal\ndone dal\nserve"
+    ],
+    [
+     "1\negg 10",
+     "start egg\ndone egg\nserve"
+    ],
+    [
+     "4\nidli 20\nvada 90\npoha 80\nupma 10",
+     "start idli\nstart vada\ndone idli\ndone vada\nserve\nstart poha\nstart upma\ndone upma\ndone poha\nserve"
+    ]
+   ],
+   "answer": {
+    "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\nasync function cook(dish, time) {\n    console.log(\"start \" + dish);\n    await wait(time);\n    console.log(\"done \" + dish);\n}\nconst n = Number(prompt());\nconst dishes = [];\nfor (let i = 0; i < n; i++) {\n    const [dish, time] = prompt().split(\" \");\n    dishes.push([dish, Number(time)]);\n}\nfor (let i = 0; i < n; i += 2) {\n    const group = dishes.slice(i, i + 2);\n    await Promise.all(group.map(([dish, time]) => cook(dish, time)));\n    console.log(\"serve\");\n}"
+   },
+   "start": {
+    "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\nasync function cook(dish, time) {\n    console.log(\"start \" + dish);\n    await wait(time);\n    console.log(\"done \" + dish);\n}\nconst n = Number(prompt());\nconst dishes = [];\nfor (let i = 0; i < n; i++) {\n    const [dish, time] = prompt().split(\" \");\n    dishes.push([dish, Number(time)]);\n}\n// Write your code here\n"
+   },
+   "slips": [
+    [
+     "All dishes started at once and were served before they were done. Write `await` in front of `Promise.all`.",
+     [
+      "start rice\nstart tea\nserve\nstart dal\nserve\ndone dal\ndone tea",
+      "start egg\nserve",
+      "start idli\nstart vada\nserve\nstart poha\nstart upma\nserve\ndone upma\ndone idli\ndone poha"
+     ]
+    ],
+    [
+     "Some dishes were cooked twice. Each group takes two dishes, so move on by 2.",
+     [
+      "start rice\nstart tea\ndone tea\ndone rice\nserve\nstart tea\nstart dal\ndone dal\ndone tea\nserve\nstart dal\ndone dal\nserve",
+      "start egg\ndone egg\nserve",
+      "start idli\nstart vada\ndone idli\ndone vada\nserve\nstart vada\nstart poha\ndone poha\ndone vada\nserve\nstart poha\nstart upma\ndone upma\ndone poha\nserve\nstart upma\ndone upma\nserve"
+     ]
+    ],
+    [
+     "Only the first group was cooked. The second number of `slice` is the place where it stops, so it must move too: `i + 2`.",
+     [
+      "start rice\nstart tea\ndone tea\ndone rice\nserve\nserve",
+      "start egg\ndone egg\nserve",
+      "start idli\nstart vada\ndone idli\ndone vada\nserve\nserve"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "two-cooks-one-queue",
+   "level": "hard",
+   "name": "Two cooks, one queue",
+   "teaches": "Several workers take the next job from the same list.",
+   "story": "Two cooks work side by side. The orders wait in one queue. Each line has a dish and its time in milliseconds. Cook 1 takes the first order, then cook 2 takes the next. As soon as a cook is done, this cook takes the next order from the front of the queue. Print `cook 1 starts rice` and `cook 1 is done with rice`, each with the right cook and dish. When the queue is empty and both cooks are done, print `kitchen closed`.",
+   "because": "Cook 1 is busy with the rice for a long time. So cook 2 makes the tea and then the dal.",
+   "think": "Describe the day of one cook. What does this cook do again and again, and when does the cook stop?",
+   "hints": [
+    "Write an async function `work(cook)` for the day of one cook.",
+    "While `queue.length > 0`, take the first order out of the queue with `queue.shift()`. Then print, wait and print.",
+    "Start both cooks side by side: `await Promise.all([work(1), work(2)]);`"
+   ],
+   "plan": [
+    "Write a function for one cook that repeats while orders are waiting.",
+    "In each round take the first order, print the start, wait, and print the end.",
+    "Let both cooks work side by side and wait for both.",
+    "Print `kitchen closed`."
+   ],
+   "why": "Both cooks look at the same queue. `shift` takes an order out, so no dish is cooked twice, and the cook who is free first gets the next one.",
+   "tests": [
+    [
+     "3\nrice 400\ntea 60\ndal 60",
+     "cook 1 starts rice\ncook 2 starts tea\ncook 2 is done with tea\ncook 2 starts dal\ncook 2 is done with dal\ncook 1 is done with rice\nkitchen closed"
+    ],
+    [
+     "1\npoha 20",
+     "cook 1 starts poha\ncook 1 is done with poha\nkitchen closed"
+    ],
+    [
+     "4\nidli 50\nvada 200\nupma 450\ntea 30",
+     "cook 1 starts idli\ncook 2 starts vada\ncook 1 is done with idli\ncook 1 starts upma\ncook 2 is done with vada\ncook 2 starts tea\ncook 2 is done with tea\ncook 1 is done with upma\nkitchen closed"
+    ]
+   ],
+   "answer": {
+    "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\nconst n = Number(prompt());\nconst queue = [];\nfor (let i = 0; i < n; i++) {\n    const [dish, time] = prompt().split(\" \");\n    queue.push([dish, Number(time)]);\n}\nasync function work(cook) {\n    while (queue.length > 0) {\n        const [dish, time] = queue.shift();\n        console.log(\"cook \" + cook + \" starts \" + dish);\n        await wait(time);\n        console.log(\"cook \" + cook + \" is done with \" + dish);\n    }\n}\nawait Promise.all([work(1), work(2)]);\nconsole.log(\"kitchen closed\");"
+   },
+   "start": {
+    "javascript": "const wait = ms => new Promise(done => setTimeout(done, ms));\nconst n = Number(prompt());\nconst queue = [];\nfor (let i = 0; i < n; i++) {\n    const [dish, time] = prompt().split(\" \");\n    queue.push([dish, Number(time)]);\n}\n// Write your code here\n"
+   },
+   "slips": [
+    [
+     "Cook 1 did everything alone. You waited for cook 1 before cook 2 could start. Start both with `Promise.all`.",
+     [
+      "cook 1 starts rice\ncook 1 is done with rice\ncook 1 starts tea\ncook 1 is done with tea\ncook 1 starts dal\ncook 1 is done with dal\nkitchen closed",
+      "cook 1 starts poha\ncook 1 is done with poha\nkitchen closed",
+      "cook 1 starts idli\ncook 1 is done with idli\ncook 1 starts vada\ncook 1 is done with vada\ncook 1 starts upma\ncook 1 is done with upma\ncook 1 starts tea\ncook 1 is done with tea\nkitchen closed"
+     ]
+    ],
+    [
+     "Each cook made only one dish and went home. A cook must look at the queue again and again, so use a loop.",
+     [
+      "cook 1 starts rice\ncook 2 starts tea\ncook 2 is done with tea\ncook 1 is done with rice\nkitchen closed",
+      "cook 1 starts poha\ncook 1 is done with poha\nkitchen closed",
+      "cook 1 starts idli\ncook 2 starts vada\ncook 1 is done with idli\ncook 2 is done with vada\nkitchen closed"
+     ]
+    ]
+   ]
+  }
+ ]
+}

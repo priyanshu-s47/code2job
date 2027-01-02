@@ -1,0 +1,3939 @@
+{
+ "slug": "select",
+ "langs": [
+  "sql"
+ ],
+ "name": "Choose columns",
+ "group": "First steps",
+ "words": "select from columns as distinct concat upper lower length substr table query database kaise nikale",
+ "line": "SELECT says which columns you want to see, and FROM says which table they come from.",
+ "picture": "Think of the big register in a shop. Every page has the same columns: name, price, stock. Every line is one product. You ask the shopkeeper: \"Read me only the names and the prices.\" He does not change the register. He only reads out the part you asked for. In a database the register is called a table, one line is a row, and your question is called a query.",
+ "idea": [
+  "Write `SELECT`, then the columns you want, with a comma between them.",
+  "Write `FROM` and the name of the table.",
+  "A column can also be calculated, such as `price * 2`. `AS` gives it a name.",
+  "`DISTINCT` after `SELECT` shows equal rows only once.",
+  "`||` glues texts together, such as `name || '!'`."
+ ],
+ "mistakes": [
+  [
+   "Forgetting the comma between two columns. `SELECT name price` shows one column, and it is called price.",
+   "Put a comma after every column except the last one."
+  ],
+  [
+   "A comma after the last column, right before `FROM`.",
+   "Remove it. After a comma the database waits for one more column."
+  ],
+  [
+   "Writing text without quotes, such as `name || Rs`.",
+   "Without quotes the database looks for a column called Rs. Write `'Rs'`."
+  ],
+  [
+   "Thinking that `price * 2` changes the price in the table.",
+   "`SELECT` only reads. The table stays as it is."
+  ]
+ ],
+ "doubts": [
+  [
+   "What is a database?",
+   "A place where a program keeps its data in tables. A table looks like a sheet in Excel: it has columns with names, and rows with values."
+  ],
+  [
+   "Why not always write SELECT *?",
+   "The star gives every column, also the ones you don't need. Naming the columns makes the result easy to read and quick to load."
+  ],
+  [
+   "Do I need the semicolon at the end?",
+   "It marks the end of a query. With one query it also works without it, but it is a good habit."
+  ],
+  [
+   "What is NULL?",
+   "NULL means that the value is missing. Nobody wrote anything there. It is not 0 and not an empty text."
+  ],
+  [
+   "Does the order of the columns matter?",
+   "Yes. The result shows the columns in the order in which you write them after `SELECT`."
+  ],
+  [
+   "In which order do the rows come?",
+   "Without a special wish the database may use any order. You learn to sort in the topic Sort and limit."
+  ]
+ ],
+ "notes": {
+  "sql": [
+   "Text stands in single quotes: `'Pune'`. Names of columns and tables have no quotes.",
+   "Big or small letters do not matter in words like `SELECT`. Many people write them big, so that the query is easy to read.",
+   "`substr(name, 1, 3)` takes 3 letters of the name, starting at letter 1.",
+   "Dividing two whole numbers gives a whole number in SQLite: `17 / 5` is 3. The rest is `17 % 5`, and that is 2.",
+   "MySQL glues text with `CONCAT(a, b)` instead of `||`."
+  ]
+ },
+ "code": {
+  "sql": "SELECT name,\n       price * 2 AS price_for_two,\n       upper(category) AS category_name\nFROM products;"
+ },
+ "prints": "",
+ "demo": [
+  {
+   "say": "The star means: all columns of the table.",
+   "sql": "SELECT * FROM products"
+  },
+  {
+   "say": "Now only one column. All rows are still there.",
+   "sql": "SELECT name FROM products"
+  },
+  {
+   "say": "Two columns, with a comma between them.",
+   "sql": "SELECT name, price FROM products"
+  },
+  {
+   "say": "A calculated column: the price of two pieces. `AS` gives it a name.",
+   "sql": "SELECT name, price * 2 AS price_for_two FROM products"
+  },
+  {
+   "say": "Text can be changed too. `upper` makes big letters, `length` counts the letters.",
+   "sql": "SELECT upper(name) AS big_name, length(name) AS letters FROM products"
+  },
+  {
+   "say": "`||` glues pieces of text together into one column.",
+   "sql": "SELECT name || ' (' || category || ')' AS label FROM products"
+  },
+  {
+   "say": "Only the category. The same word comes again and again.",
+   "sql": "SELECT category FROM products"
+  },
+  {
+   "say": "With `DISTINCT` every category comes once.",
+   "sql": "SELECT DISTINCT category FROM products"
+  }
+ ],
+ "view": {
+  "draw": [],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   {
+    "columns": [
+     "id",
+     "name",
+     "category",
+     "price",
+     "stock"
+    ],
+    "rows": [
+     [
+      1,
+      "Pen",
+      "Stationery",
+      10,
+      200
+     ],
+     [
+      2,
+      "Notebook",
+      "Stationery",
+      45,
+      80
+     ],
+     [
+      3,
+      "Bag",
+      "Travel",
+      650,
+      12
+     ],
+     [
+      4,
+      "Bottle",
+      "Kitchen",
+      220,
+      0
+     ],
+     [
+      5,
+      "Lunch box",
+      "Kitchen",
+      350,
+      15
+     ],
+     [
+      6,
+      "Umbrella",
+      "Travel",
+      350,
+      5
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name"
+    ],
+    "rows": [
+     [
+      "Pen"
+     ],
+     [
+      "Notebook"
+     ],
+     [
+      "Bag"
+     ],
+     [
+      "Bottle"
+     ],
+     [
+      "Lunch box"
+     ],
+     [
+      "Umbrella"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "price"
+    ],
+    "rows": [
+     [
+      "Pen",
+      10
+     ],
+     [
+      "Notebook",
+      45
+     ],
+     [
+      "Bag",
+      650
+     ],
+     [
+      "Bottle",
+      220
+     ],
+     [
+      "Lunch box",
+      350
+     ],
+     [
+      "Umbrella",
+      350
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "name",
+     "price_for_two"
+    ],
+    "rows": [
+     [
+      "Pen",
+      20
+     ],
+     [
+      "Notebook",
+      90
+     ],
+     [
+      "Bag",
+      1300
+     ],
+     [
+      "Bottle",
+      440
+     ],
+     [
+      "Lunch box",
+      700
+     ],
+     [
+      "Umbrella",
+      700
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "big_name",
+     "letters"
+    ],
+    "rows": [
+     [
+      "PEN",
+      3
+     ],
+     [
+      "NOTEBOOK",
+      8
+     ],
+     [
+      "BAG",
+      3
+     ],
+     [
+      "BOTTLE",
+      6
+     ],
+     [
+      "LUNCH BOX",
+      9
+     ],
+     [
+      "UMBRELLA",
+      8
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "label"
+    ],
+    "rows": [
+     [
+      "Pen (Stationery)"
+     ],
+     [
+      "Notebook (Stationery)"
+     ],
+     [
+      "Bag (Travel)"
+     ],
+     [
+      "Bottle (Kitchen)"
+     ],
+     [
+      "Lunch box (Kitchen)"
+     ],
+     [
+      "Umbrella (Travel)"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "category"
+    ],
+    "rows": [
+     [
+      "Stationery"
+     ],
+     [
+      "Stationery"
+     ],
+     [
+      "Travel"
+     ],
+     [
+      "Kitchen"
+     ],
+     [
+      "Kitchen"
+     ],
+     [
+      "Travel"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "category"
+    ],
+    "rows": [
+     [
+      "Stationery"
+     ],
+     [
+      "Travel"
+     ],
+     [
+      "Kitchen"
+     ]
+    ]
+   }
+  ],
+  "printed": ""
+ },
+ "problems": [
+  {
+   "slug": "product-names",
+   "level": "easy",
+   "name": "What does the shop sell?",
+   "teaches": "One column from one table.",
+   "story": "A new customer asks what the shop sells. Show the `name` of every product. The products are in the table `products`.",
+   "because": "The table has six products, so six names appear, from Pen to Umbrella.",
+   "think": "Which word comes before the column, and which word comes before the table?",
+   "hints": [
+    "A query starts with `SELECT`.",
+    "The column is called `name`, the table is called `products`.",
+    "Write `SELECT name`, and then `FROM products`."
+   ],
+   "plan": [
+    "Choose the column `name`.",
+    "Say that it comes from `products`."
+   ],
+   "why": "`SELECT name` picks one column, and `FROM products` says in which table it stands. All rows come, because you did not filter anything.",
+   "tests": [
+    [
+     [
+      "Pen"
+     ],
+     [
+      "Notebook"
+     ],
+     [
+      "Bag"
+     ],
+     [
+      "Bottle"
+     ],
+     [
+      "Lunch box"
+     ],
+     [
+      "Umbrella"
+     ]
+    ],
+    [
+     [
+      "Pencil"
+     ],
+     [
+      "Marker"
+     ],
+     [
+      "Suitcase"
+     ],
+     [
+      "Plate"
+     ],
+     [
+      "Pan"
+     ],
+     [
+      "Map"
+     ],
+     [
+      "Eraser"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name\nFROM products;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You show the kind of product, not its name. Look at the column after `SELECT`.",
+     [
+      [
+       [
+        "Stationery"
+       ],
+       [
+        "Stationery"
+       ],
+       [
+        "Travel"
+       ],
+       [
+        "Kitchen"
+       ],
+       [
+        "Kitchen"
+       ],
+       [
+        "Travel"
+       ]
+      ],
+      [
+       [
+        "Stationery"
+       ],
+       [
+        "Stationery"
+       ],
+       [
+        "Travel"
+       ],
+       [
+        "Kitchen"
+       ],
+       [
+        "Kitchen"
+       ],
+       [
+        "Travel"
+       ],
+       [
+        "Stationery"
+       ]
+      ]
+     ]
+    ],
+    [
+     "These are the names of people. The customers have a column `name` too, so check the table after `FROM`.",
+     [
+      [
+       [
+        "Asha"
+       ],
+       [
+        "Ravi"
+       ],
+       [
+        "Meera"
+       ],
+       [
+        "John"
+       ],
+       [
+        "Zoya"
+       ],
+       [
+        "Kabir"
+       ]
+      ],
+      [
+       [
+        "Sunil"
+       ],
+       [
+        "Priya"
+       ],
+       [
+        "Omar"
+       ],
+       [
+        "Divya"
+       ],
+       [
+        "Rahul"
+       ],
+       [
+        "Tara"
+       ],
+       [
+        "Bela"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "price-list",
+   "level": "easy",
+   "name": "A price list",
+   "teaches": "Two columns with a comma between them.",
+   "story": "The shop wants to hang a price list on the wall. Show the `name` and the `price` of every product, the name first.",
+   "because": "Each product gives one row with two values. The first one is Pen with 10.",
+   "think": "What stands between two columns?",
+   "hints": [
+    "Both columns are in the table `products`.",
+    "Write the columns in the order you want to see them.",
+    "Put a comma between them: `name, price`."
+   ],
+   "plan": [
+    "Choose `name` and `price`.",
+    "Read them from `products`."
+   ],
+   "why": "The result has the columns in the same order as your list after `SELECT`.",
+   "tests": [
+    [
+     [
+      "Pen",
+      10
+     ],
+     [
+      "Notebook",
+      45
+     ],
+     [
+      "Bag",
+      650
+     ],
+     [
+      "Bottle",
+      220
+     ],
+     [
+      "Lunch box",
+      350
+     ],
+     [
+      "Umbrella",
+      350
+     ]
+    ],
+    [
+     [
+      "Pencil",
+      5
+     ],
+     [
+      "Marker",
+      30
+     ],
+     [
+      "Suitcase",
+      2400
+     ],
+     [
+      "Plate",
+      120
+     ],
+     [
+      "Pan",
+      900
+     ],
+     [
+      "Map",
+      80
+     ],
+     [
+      "Eraser",
+      5
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, price\nFROM products;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "Both columns are right, but they are the wrong way round. The name must come first.",
+     [
+      [
+       [
+        10,
+        "Pen"
+       ],
+       [
+        45,
+        "Notebook"
+       ],
+       [
+        650,
+        "Bag"
+       ],
+       [
+        220,
+        "Bottle"
+       ],
+       [
+        350,
+        "Lunch box"
+       ],
+       [
+        350,
+        "Umbrella"
+       ]
+      ],
+      [
+       [
+        5,
+        "Pencil"
+       ],
+       [
+        30,
+        "Marker"
+       ],
+       [
+        2400,
+        "Suitcase"
+       ],
+       [
+        120,
+        "Plate"
+       ],
+       [
+        900,
+        "Pan"
+       ],
+       [
+        80,
+        "Map"
+       ],
+       [
+        5,
+        "Eraser"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show how many pieces there are, not what they cost. The column for the money is `price`.",
+     [
+      [
+       [
+        "Pen",
+        200
+       ],
+       [
+        "Notebook",
+        80
+       ],
+       [
+        "Bag",
+        12
+       ],
+       [
+        "Bottle",
+        0
+       ],
+       [
+        "Lunch box",
+        15
+       ],
+       [
+        "Umbrella",
+        5
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        0
+       ],
+       [
+        "Marker",
+        60
+       ],
+       [
+        "Suitcase",
+        4
+       ],
+       [
+        "Plate",
+        40
+       ],
+       [
+        "Pan",
+        7
+       ],
+       [
+        "Map",
+        25
+       ],
+       [
+        "Eraser",
+        300
+       ]
+      ]
+     ]
+    ],
+    [
+     "The price is missing. Add it after the name, with a comma between them.",
+     [
+      [
+       [
+        "Pen"
+       ],
+       [
+        "Notebook"
+       ],
+       [
+        "Bag"
+       ],
+       [
+        "Bottle"
+       ],
+       [
+        "Lunch box"
+       ],
+       [
+        "Umbrella"
+       ]
+      ],
+      [
+       [
+        "Pencil"
+       ],
+       [
+        "Marker"
+       ],
+       [
+        "Suitcase"
+       ],
+       [
+        "Plate"
+       ],
+       [
+        "Pan"
+       ],
+       [
+        "Map"
+       ],
+       [
+        "Eraser"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "whole-register",
+   "level": "easy",
+   "name": "The whole customer list",
+   "teaches": "The star stands for all columns.",
+   "story": "You see the table `customers` for the first time and want to know what is inside. Show all its columns and all its rows.",
+   "because": "The table has the columns id, name, city and joined, and six customers. Nobody wrote down the city of Zoya, so it is empty (NULL).",
+   "think": "Is there a short sign for \"all columns\"?",
+   "hints": [
+    "You don't have to write the names of all columns.",
+    "One sign stands for all of them: the star.",
+    "Write `SELECT *`, and then `FROM customers`."
+   ],
+   "plan": [
+    "Ask for all columns with the star.",
+    "Read them from `customers`."
+   ],
+   "why": "The star is replaced by all columns of the table, in the order in which the table was made.",
+   "tests": [
+    [
+     [
+      1,
+      "Asha",
+      "Pune",
+      "2025-01-10"
+     ],
+     [
+      2,
+      "Ravi",
+      "Delhi",
+      "2025-02-03"
+     ],
+     [
+      3,
+      "Meera",
+      "Pune",
+      "2025-02-20"
+     ],
+     [
+      4,
+      "John",
+      "Chennai",
+      "2025-03-15"
+     ],
+     [
+      5,
+      "Zoya",
+      null,
+      "2025-04-01"
+     ],
+     [
+      6,
+      "Kabir",
+      "Delhi",
+      "2025-05-09"
+     ]
+    ],
+    [
+     [
+      1,
+      "Sunil",
+      "Mumbai",
+      "2025-01-05"
+     ],
+     [
+      2,
+      "Priya",
+      "Delhi",
+      "2025-01-25"
+     ],
+     [
+      3,
+      "Omar",
+      null,
+      "2025-03-02"
+     ],
+     [
+      4,
+      "Divya",
+      "Mumbai",
+      "2025-03-30"
+     ],
+     [
+      5,
+      "Rahul",
+      "Pune",
+      "2025-04-18"
+     ],
+     [
+      6,
+      "Tara",
+      "Pune",
+      "2025-06-11"
+     ],
+     [
+      7,
+      "Bela",
+      "Delhi",
+      "2025-06-12"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT *\nFROM customers;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The column `id` is missing. The story asks for all columns, so use the star.",
+     [
+      [
+       [
+        "Asha",
+        "Pune",
+        "2025-01-10"
+       ],
+       [
+        "Ravi",
+        "Delhi",
+        "2025-02-03"
+       ],
+       [
+        "Meera",
+        "Pune",
+        "2025-02-20"
+       ],
+       [
+        "John",
+        "Chennai",
+        "2025-03-15"
+       ],
+       [
+        "Zoya",
+        null,
+        "2025-04-01"
+       ],
+       [
+        "Kabir",
+        "Delhi",
+        "2025-05-09"
+       ]
+      ],
+      [
+       [
+        "Sunil",
+        "Mumbai",
+        "2025-01-05"
+       ],
+       [
+        "Priya",
+        "Delhi",
+        "2025-01-25"
+       ],
+       [
+        "Omar",
+        null,
+        "2025-03-02"
+       ],
+       [
+        "Divya",
+        "Mumbai",
+        "2025-03-30"
+       ],
+       [
+        "Rahul",
+        "Pune",
+        "2025-04-18"
+       ],
+       [
+        "Tara",
+        "Pune",
+        "2025-06-11"
+       ],
+       [
+        "Bela",
+        "Delhi",
+        "2025-06-12"
+       ]
+      ]
+     ]
+    ],
+    [
+     "These are the people who work in the shop. The people who buy are in `customers`.",
+     [
+      [
+       [
+        1,
+        "Neha",
+        "Office",
+        60000,
+        null
+       ],
+       [
+        2,
+        "Arjun",
+        "Sales",
+        35000,
+        1
+       ],
+       [
+        3,
+        "Fatima",
+        "Sales",
+        42000,
+        1
+       ],
+       [
+        4,
+        "David",
+        "Store",
+        28000,
+        1
+       ],
+       [
+        5,
+        "Lata",
+        "Store",
+        28000,
+        4
+       ],
+       [
+        6,
+        "Imran",
+        "Sales",
+        35000,
+        3
+       ]
+      ],
+      [
+       [
+        1,
+        "Anil",
+        "Office",
+        75000,
+        null
+       ],
+       [
+        2,
+        "Sana",
+        "Office",
+        52000,
+        1
+       ],
+       [
+        3,
+        "Vijay",
+        "Store",
+        30000,
+        1
+       ],
+       [
+        4,
+        "Rosy",
+        "Store",
+        33000,
+        3
+       ],
+       [
+        5,
+        "Karan",
+        "Sales",
+        52000,
+        1
+       ],
+       [
+        6,
+        "Mina",
+        "Sales",
+        39000,
+        5
+       ],
+       [
+        7,
+        "Dev",
+        "Store",
+        33000,
+        3
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "gift-wrap-price",
+   "level": "easy",
+   "name": "Price with gift paper",
+   "teaches": "A column can be a calculation.",
+   "story": "Gift paper costs 15 rupees for each product. Show the `name` of every product, and its price together with the gift paper. Call the new column `gift_price`.",
+   "because": "A pen costs 10. With gift paper it is 10 + 15 = 25.",
+   "think": "Can you write a small sum where a column name usually stands?",
+   "hints": [
+    "The database can calculate for you, row by row.",
+    "The sum is `price + 15`.",
+    "Give it a name with `AS`: `price + 15 AS gift_price`."
+   ],
+   "plan": [
+    "Choose `name`.",
+    "Add 15 to `price` and name the result `gift_price`.",
+    "Read from `products`."
+   ],
+   "why": "The database takes the price of each row and adds 15. The table itself does not change.",
+   "tests": [
+    [
+     [
+      "Pen",
+      25
+     ],
+     [
+      "Notebook",
+      60
+     ],
+     [
+      "Bag",
+      665
+     ],
+     [
+      "Bottle",
+      235
+     ],
+     [
+      "Lunch box",
+      365
+     ],
+     [
+      "Umbrella",
+      365
+     ]
+    ],
+    [
+     [
+      "Pencil",
+      20
+     ],
+     [
+      "Marker",
+      45
+     ],
+     [
+      "Suitcase",
+      2415
+     ],
+     [
+      "Plate",
+      135
+     ],
+     [
+      "Pan",
+      915
+     ],
+     [
+      "Map",
+      95
+     ],
+     [
+      "Eraser",
+      20
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, price + 15 AS gift_price\nFROM products;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You show the old price. The 15 rupees for the paper are missing.",
+     [
+      [
+       [
+        "Pen",
+        10
+       ],
+       [
+        "Notebook",
+        45
+       ],
+       [
+        "Bag",
+        650
+       ],
+       [
+        "Bottle",
+        220
+       ],
+       [
+        "Lunch box",
+        350
+       ],
+       [
+        "Umbrella",
+        350
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        5
+       ],
+       [
+        "Marker",
+        30
+       ],
+       [
+        "Suitcase",
+        2400
+       ],
+       [
+        "Plate",
+        120
+       ],
+       [
+        "Pan",
+        900
+       ],
+       [
+        "Map",
+        80
+       ],
+       [
+        "Eraser",
+        5
+       ]
+      ]
+     ]
+    ],
+    [
+     "You multiplied by 15. The paper is added once, so you need `+`.",
+     [
+      [
+       [
+        "Pen",
+        150
+       ],
+       [
+        "Notebook",
+        675
+       ],
+       [
+        "Bag",
+        9750
+       ],
+       [
+        "Bottle",
+        3300
+       ],
+       [
+        "Lunch box",
+        5250
+       ],
+       [
+        "Umbrella",
+        5250
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        75
+       ],
+       [
+        "Marker",
+        450
+       ],
+       [
+        "Suitcase",
+        36000
+       ],
+       [
+        "Plate",
+        1800
+       ],
+       [
+        "Pan",
+        13500
+       ],
+       [
+        "Map",
+        1200
+       ],
+       [
+        "Eraser",
+        75
+       ]
+      ]
+     ]
+    ],
+    [
+     "The price went down. Gift paper makes the product more expensive, so add it.",
+     [
+      [
+       [
+        "Pen",
+        -5
+       ],
+       [
+        "Notebook",
+        30
+       ],
+       [
+        "Bag",
+        635
+       ],
+       [
+        "Bottle",
+        205
+       ],
+       [
+        "Lunch box",
+        335
+       ],
+       [
+        "Umbrella",
+        335
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        -10
+       ],
+       [
+        "Marker",
+        15
+       ],
+       [
+        "Suitcase",
+        2385
+       ],
+       [
+        "Plate",
+        105
+       ],
+       [
+        "Pan",
+        885
+       ],
+       [
+        "Map",
+        65
+       ],
+       [
+        "Eraser",
+        -10
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "each-category-once",
+   "level": "easy",
+   "name": "Signs for the shelves",
+   "teaches": "DISTINCT shows equal rows once.",
+   "story": "The shop needs one sign for each kind of product. Show every `category` from the table `products`, but each one only once.",
+   "because": "There are six products, but only three different categories: Stationery, Travel and Kitchen.",
+   "think": "What happens if you show the column `category` in the normal way?",
+   "hints": [
+    "First write the query that shows all categories.",
+    "Equal rows should appear once. There is a word for this.",
+    "Write `DISTINCT` right after `SELECT`."
+   ],
+   "plan": [
+    "Choose the column `category`.",
+    "Remove the repeated rows with `DISTINCT`."
+   ],
+   "why": "`DISTINCT` compares the rows of the result and keeps one of each.",
+   "tests": [
+    [
+     [
+      "Stationery"
+     ],
+     [
+      "Travel"
+     ],
+     [
+      "Kitchen"
+     ]
+    ],
+    [
+     [
+      "Stationery"
+     ],
+     [
+      "Travel"
+     ],
+     [
+      "Kitchen"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT DISTINCT category\nFROM products;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "Some categories come more than once. Add `DISTINCT` after `SELECT`.",
+     [
+      [
+       [
+        "Stationery"
+       ],
+       [
+        "Stationery"
+       ],
+       [
+        "Travel"
+       ],
+       [
+        "Kitchen"
+       ],
+       [
+        "Kitchen"
+       ],
+       [
+        "Travel"
+       ]
+      ],
+      [
+       [
+        "Stationery"
+       ],
+       [
+        "Stationery"
+       ],
+       [
+        "Travel"
+       ],
+       [
+        "Kitchen"
+       ],
+       [
+        "Kitchen"
+       ],
+       [
+        "Travel"
+       ],
+       [
+        "Stationery"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show the products. The sign needs the kind of product, and that is `category`.",
+     [
+      [
+       [
+        "Pen"
+       ],
+       [
+        "Notebook"
+       ],
+       [
+        "Bag"
+       ],
+       [
+        "Bottle"
+       ],
+       [
+        "Lunch box"
+       ],
+       [
+        "Umbrella"
+       ]
+      ],
+      [
+       [
+        "Pencil"
+       ],
+       [
+        "Marker"
+       ],
+       [
+        "Suitcase"
+       ],
+       [
+        "Plate"
+       ],
+       [
+        "Pan"
+       ],
+       [
+        "Map"
+       ],
+       [
+        "Eraser"
+       ]
+      ]
+     ]
+    ],
+    [
+     "With the name in the row, every row is different, so nothing is removed. Show only the category.",
+     [
+      [
+       [
+        "Stationery",
+        "Pen"
+       ],
+       [
+        "Stationery",
+        "Notebook"
+       ],
+       [
+        "Travel",
+        "Bag"
+       ],
+       [
+        "Kitchen",
+        "Bottle"
+       ],
+       [
+        "Kitchen",
+        "Lunch box"
+       ],
+       [
+        "Travel",
+        "Umbrella"
+       ]
+      ],
+      [
+       [
+        "Stationery",
+        "Pencil"
+       ],
+       [
+        "Stationery",
+        "Marker"
+       ],
+       [
+        "Travel",
+        "Suitcase"
+       ],
+       [
+        "Kitchen",
+        "Plate"
+       ],
+       [
+        "Kitchen",
+        "Pan"
+       ],
+       [
+        "Travel",
+        "Map"
+       ],
+       [
+        "Stationery",
+        "Eraser"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "value-on-the-shelf",
+   "level": "medium",
+   "name": "Money on the shelf",
+   "teaches": "Calculate with two columns of the same row.",
+   "story": "The owner wants to know how much money stands on the shelf. For every product show the `name` and the price multiplied by the number of pieces in `stock`. Call this column `value`.",
+   "because": "There are 200 pens for 10 rupees each. 200 times 10 is 2000. No bottle is left, so its value is 0.",
+   "think": "Which two columns do you need for one product?",
+   "hints": [
+    "Both numbers stand in the same row: `price` and `stock`.",
+    "The sign for multiplying is `*`.",
+    "The second column is `price * stock AS value`."
+   ],
+   "plan": [
+    "Choose `name`.",
+    "Multiply `price` by `stock` and call it `value`.",
+    "Read from `products`."
+   ],
+   "why": "A calculation is done for each row with the values of that row, so every product gets its own result.",
+   "tests": [
+    [
+     [
+      "Pen",
+      2000
+     ],
+     [
+      "Notebook",
+      3600
+     ],
+     [
+      "Bag",
+      7800
+     ],
+     [
+      "Bottle",
+      0
+     ],
+     [
+      "Lunch box",
+      5250
+     ],
+     [
+      "Umbrella",
+      1750
+     ]
+    ],
+    [
+     [
+      "Pencil",
+      0
+     ],
+     [
+      "Marker",
+      1800
+     ],
+     [
+      "Suitcase",
+      9600
+     ],
+     [
+      "Plate",
+      4800
+     ],
+     [
+      "Pan",
+      6300
+     ],
+     [
+      "Map",
+      2000
+     ],
+     [
+      "Eraser",
+      1500
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, price * stock AS value\nFROM products;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You added rupees and pieces. 200 pens for 10 rupees are 200 times 10.",
+     [
+      [
+       [
+        "Pen",
+        210
+       ],
+       [
+        "Notebook",
+        125
+       ],
+       [
+        "Bag",
+        662
+       ],
+       [
+        "Bottle",
+        220
+       ],
+       [
+        "Lunch box",
+        365
+       ],
+       [
+        "Umbrella",
+        355
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        5
+       ],
+       [
+        "Marker",
+        90
+       ],
+       [
+        "Suitcase",
+        2404
+       ],
+       [
+        "Plate",
+        160
+       ],
+       [
+        "Pan",
+        907
+       ],
+       [
+        "Map",
+        105
+       ],
+       [
+        "Eraser",
+        305
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show the number of pieces. Multiply it by the price to get money.",
+     [
+      [
+       [
+        "Pen",
+        200
+       ],
+       [
+        "Notebook",
+        80
+       ],
+       [
+        "Bag",
+        12
+       ],
+       [
+        "Bottle",
+        0
+       ],
+       [
+        "Lunch box",
+        15
+       ],
+       [
+        "Umbrella",
+        5
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        0
+       ],
+       [
+        "Marker",
+        60
+       ],
+       [
+        "Suitcase",
+        4
+       ],
+       [
+        "Plate",
+        40
+       ],
+       [
+        "Pan",
+        7
+       ],
+       [
+        "Map",
+        25
+       ],
+       [
+        "Eraser",
+        300
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "price-tags",
+   "level": "medium",
+   "name": "Print the price tags",
+   "teaches": "Glue columns and fixed text together.",
+   "story": "Each product gets a small paper tag like this: `Pen: Rs 10`. Show one column with this text for every product. First the name, then a colon and a space, then `Rs`, a space and the price.",
+   "because": "The name is Pen and the price is 10. Between them stands the fixed text, so we get `Pen: Rs 10`.",
+   "think": "Which part of the tag is the same for all products?",
+   "hints": [
+    "Two straight lines `||` glue two pieces together.",
+    "The part in the middle is always the same: `': Rs '`. The spaces belong inside the quotes.",
+    "Write `name || ': Rs ' || price`."
+   ],
+   "plan": [
+    "Start with the name.",
+    "Glue the fixed text `': Rs '` to it.",
+    "Glue the price to the end."
+   ],
+   "why": "`||` makes one text out of several pieces. The number in `price` is turned into text by itself.",
+   "tests": [
+    [
+     [
+      "Pen: Rs 10"
+     ],
+     [
+      "Notebook: Rs 45"
+     ],
+     [
+      "Bag: Rs 650"
+     ],
+     [
+      "Bottle: Rs 220"
+     ],
+     [
+      "Lunch box: Rs 350"
+     ],
+     [
+      "Umbrella: Rs 350"
+     ]
+    ],
+    [
+     [
+      "Pencil: Rs 5"
+     ],
+     [
+      "Marker: Rs 30"
+     ],
+     [
+      "Suitcase: Rs 2400"
+     ],
+     [
+      "Plate: Rs 120"
+     ],
+     [
+      "Pan: Rs 900"
+     ],
+     [
+      "Map: Rs 80"
+     ],
+     [
+      "Eraser: Rs 5"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name || ': Rs ' || price AS tag\nFROM products;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The space before the price is missing. Spaces count, so put one before the closing quote.",
+     [
+      [
+       [
+        "Pen: Rs10"
+       ],
+       [
+        "Notebook: Rs45"
+       ],
+       [
+        "Bag: Rs650"
+       ],
+       [
+        "Bottle: Rs220"
+       ],
+       [
+        "Lunch box: Rs350"
+       ],
+       [
+        "Umbrella: Rs350"
+       ]
+      ],
+      [
+       [
+        "Pencil: Rs5"
+       ],
+       [
+        "Marker: Rs30"
+       ],
+       [
+        "Suitcase: Rs2400"
+       ],
+       [
+        "Plate: Rs120"
+       ],
+       [
+        "Pan: Rs900"
+       ],
+       [
+        "Map: Rs80"
+       ],
+       [
+        "Eraser: Rs5"
+       ]
+      ]
+     ]
+    ],
+    [
+     "The colon after the name is missing.",
+     [
+      [
+       [
+        "Pen Rs 10"
+       ],
+       [
+        "Notebook Rs 45"
+       ],
+       [
+        "Bag Rs 650"
+       ],
+       [
+        "Bottle Rs 220"
+       ],
+       [
+        "Lunch box Rs 350"
+       ],
+       [
+        "Umbrella Rs 350"
+       ]
+      ],
+      [
+       [
+        "Pencil Rs 5"
+       ],
+       [
+        "Marker Rs 30"
+       ],
+       [
+        "Suitcase Rs 2400"
+       ],
+       [
+        "Plate Rs 120"
+       ],
+       [
+        "Pan Rs 900"
+       ],
+       [
+        "Map Rs 80"
+       ],
+       [
+        "Eraser Rs 5"
+       ]
+      ]
+     ]
+    ],
+    [
+     "The number on your tag is the stock. The tag must show the price.",
+     [
+      [
+       [
+        "Pen: Rs 200"
+       ],
+       [
+        "Notebook: Rs 80"
+       ],
+       [
+        "Bag: Rs 12"
+       ],
+       [
+        "Bottle: Rs 0"
+       ],
+       [
+        "Lunch box: Rs 15"
+       ],
+       [
+        "Umbrella: Rs 5"
+       ]
+      ],
+      [
+       [
+        "Pencil: Rs 0"
+       ],
+       [
+        "Marker: Rs 60"
+       ],
+       [
+        "Suitcase: Rs 4"
+       ],
+       [
+        "Plate: Rs 40"
+       ],
+       [
+        "Pan: Rs 7"
+       ],
+       [
+        "Map: Rs 25"
+       ],
+       [
+        "Eraser: Rs 300"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "letters-on-the-sign",
+   "level": "medium",
+   "name": "Paint the names",
+   "teaches": "Use upper and length on a text.",
+   "story": "A painter writes the product names on a wall in big letters. He takes money for each letter. Show the name in capital letters, and then how many letters the name has. A space counts as one letter.",
+   "because": "Pen becomes PEN, and it has 3 letters. LUNCH BOX has 5 + 1 + 3 = 9 with the space.",
+   "think": "Which two ready tools do you need for the same column?",
+   "hints": [
+    "A tool like this is called a function. The column goes inside round brackets.",
+    "`upper(...)` makes capital letters and `length(...)` counts.",
+    "Write `upper(name), length(name)`."
+   ],
+   "plan": [
+    "Show `name` in capital letters.",
+    "Show the length of `name`.",
+    "Read from `products`."
+   ],
+   "why": "A function takes the value of each row and gives back a new value. The stored name stays as it was.",
+   "tests": [
+    [
+     [
+      "PEN",
+      3
+     ],
+     [
+      "NOTEBOOK",
+      8
+     ],
+     [
+      "BAG",
+      3
+     ],
+     [
+      "BOTTLE",
+      6
+     ],
+     [
+      "LUNCH BOX",
+      9
+     ],
+     [
+      "UMBRELLA",
+      8
+     ]
+    ],
+    [
+     [
+      "PENCIL",
+      6
+     ],
+     [
+      "MARKER",
+      6
+     ],
+     [
+      "SUITCASE",
+      8
+     ],
+     [
+      "PLATE",
+      5
+     ],
+     [
+      "PAN",
+      3
+     ],
+     [
+      "MAP",
+      3
+     ],
+     [
+      "ERASER",
+      6
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT upper(name) AS big_name, length(name) AS letters\nFROM products;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "Your letters are small. The opposite function makes them big.",
+     [
+      [
+       [
+        "pen",
+        3
+       ],
+       [
+        "notebook",
+        8
+       ],
+       [
+        "bag",
+        3
+       ],
+       [
+        "bottle",
+        6
+       ],
+       [
+        "lunch box",
+        9
+       ],
+       [
+        "umbrella",
+        8
+       ]
+      ],
+      [
+       [
+        "pencil",
+        6
+       ],
+       [
+        "marker",
+        6
+       ],
+       [
+        "suitcase",
+        8
+       ],
+       [
+        "plate",
+        5
+       ],
+       [
+        "pan",
+        3
+       ],
+       [
+        "map",
+        3
+       ],
+       [
+        "eraser",
+        6
+       ]
+      ]
+     ]
+    ],
+    [
+     "The names are not changed yet. Put the column inside `upper( )`.",
+     [
+      [
+       [
+        "Pen",
+        3
+       ],
+       [
+        "Notebook",
+        8
+       ],
+       [
+        "Bag",
+        3
+       ],
+       [
+        "Bottle",
+        6
+       ],
+       [
+        "Lunch box",
+        9
+       ],
+       [
+        "Umbrella",
+        8
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        6
+       ],
+       [
+        "Marker",
+        6
+       ],
+       [
+        "Suitcase",
+        8
+       ],
+       [
+        "Plate",
+        5
+       ],
+       [
+        "Pan",
+        3
+       ],
+       [
+        "Map",
+        3
+       ],
+       [
+        "Eraser",
+        6
+       ]
+      ]
+     ]
+    ],
+    [
+     "You count the letters of the category. The painter writes the name.",
+     [
+      [
+       [
+        "PEN",
+        10
+       ],
+       [
+        "NOTEBOOK",
+        10
+       ],
+       [
+        "BAG",
+        6
+       ],
+       [
+        "BOTTLE",
+        7
+       ],
+       [
+        "LUNCH BOX",
+        7
+       ],
+       [
+        "UMBRELLA",
+        6
+       ]
+      ],
+      [
+       [
+        "PENCIL",
+        10
+       ],
+       [
+        "MARKER",
+        10
+       ],
+       [
+        "SUITCASE",
+        6
+       ],
+       [
+        "PLATE",
+        7
+       ],
+       [
+        "PAN",
+        7
+       ],
+       [
+        "MAP",
+        6
+       ],
+       [
+        "ERASER",
+        10
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "pay-for-a-year",
+   "level": "medium",
+   "name": "Pay for one year",
+   "teaches": "A calculation with two steps.",
+   "story": "The table `staff` has the monthly `salary` of each person. Before Diwali everybody also gets 5000 rupees, once a year. Show the `name` and the money that the person gets in one whole year.",
+   "because": "Neha gets 60000 each month. 12 times 60000 is 720000, and 5000 more make 725000.",
+   "think": "Is the 5000 paid twelve times or once?",
+   "hints": [
+    "A year has 12 months, so multiply the salary by 12.",
+    "The Diwali money comes on top, one time.",
+    "Write `salary * 12 + 5000`."
+   ],
+   "plan": [
+    "Multiply `salary` by 12.",
+    "Add 5000 to the result.",
+    "Show it after the name."
+   ],
+   "why": "Like in school, `*` is done before `+`. So the salary counts twelve times and the 5000 only once.",
+   "tests": [
+    [
+     [
+      "Neha",
+      725000
+     ],
+     [
+      "Arjun",
+      425000
+     ],
+     [
+      "Fatima",
+      509000
+     ],
+     [
+      "David",
+      341000
+     ],
+     [
+      "Lata",
+      341000
+     ],
+     [
+      "Imran",
+      425000
+     ]
+    ],
+    [
+     [
+      "Anil",
+      905000
+     ],
+     [
+      "Sana",
+      629000
+     ],
+     [
+      "Vijay",
+      365000
+     ],
+     [
+      "Rosy",
+      401000
+     ],
+     [
+      "Karan",
+      629000
+     ],
+     [
+      "Mina",
+      473000
+     ],
+     [
+      "Dev",
+      401000
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, salary * 12 + 5000 AS year_pay\nFROM staff;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You paid the 5000 every month. It is paid only once, so add it after multiplying.",
+     [
+      [
+       [
+        "Neha",
+        780000
+       ],
+       [
+        "Arjun",
+        480000
+       ],
+       [
+        "Fatima",
+        564000
+       ],
+       [
+        "David",
+        396000
+       ],
+       [
+        "Lata",
+        396000
+       ],
+       [
+        "Imran",
+        480000
+       ]
+      ],
+      [
+       [
+        "Anil",
+        960000
+       ],
+       [
+        "Sana",
+        684000
+       ],
+       [
+        "Vijay",
+        420000
+       ],
+       [
+        "Rosy",
+        456000
+       ],
+       [
+        "Karan",
+        684000
+       ],
+       [
+        "Mina",
+        528000
+       ],
+       [
+        "Dev",
+        456000
+       ]
+      ]
+     ]
+    ],
+    [
+     "The 5000 rupees before Diwali are missing.",
+     [
+      [
+       [
+        "Neha",
+        720000
+       ],
+       [
+        "Arjun",
+        420000
+       ],
+       [
+        "Fatima",
+        504000
+       ],
+       [
+        "David",
+        336000
+       ],
+       [
+        "Lata",
+        336000
+       ],
+       [
+        "Imran",
+        420000
+       ]
+      ],
+      [
+       [
+        "Anil",
+        900000
+       ],
+       [
+        "Sana",
+        624000
+       ],
+       [
+        "Vijay",
+        360000
+       ],
+       [
+        "Rosy",
+        396000
+       ],
+       [
+        "Karan",
+        624000
+       ],
+       [
+        "Mina",
+        468000
+       ],
+       [
+        "Dev",
+        396000
+       ]
+      ]
+     ]
+    ],
+    [
+     "This is the money for one month with the extra 5000. A year has 12 salaries.",
+     [
+      [
+       [
+        "Neha",
+        65000
+       ],
+       [
+        "Arjun",
+        40000
+       ],
+       [
+        "Fatima",
+        47000
+       ],
+       [
+        "David",
+        33000
+       ],
+       [
+        "Lata",
+        33000
+       ],
+       [
+        "Imran",
+        40000
+       ]
+      ],
+      [
+       [
+        "Anil",
+        80000
+       ],
+       [
+        "Sana",
+        57000
+       ],
+       [
+        "Vijay",
+        35000
+       ],
+       [
+        "Rosy",
+        38000
+       ],
+       [
+        "Karan",
+        57000
+       ],
+       [
+        "Mina",
+        44000
+       ],
+       [
+        "Dev",
+        38000
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "who-leads-where",
+   "level": "medium",
+   "name": "Departments and their managers",
+   "teaches": "DISTINCT looks at the whole row.",
+   "story": "In the table `staff`, the column `manager_id` holds the number of the person's boss. Show every pair of `department` and `manager_id` that exists, but each pair only once. The top boss has no manager, so that value stays empty (NULL).",
+   "because": "Arjun and Fatima are both in Sales with manager 1, so this pair is shown once. Sales with manager 3 is a different pair.",
+   "think": "When are two rows equal, if each row has two values?",
+   "hints": [
+    "Show both columns first and look for equal rows.",
+    "You write `DISTINCT` only once, right after `SELECT`.",
+    "Write `SELECT DISTINCT department, manager_id`."
+   ],
+   "plan": [
+    "Choose both columns.",
+    "Remove the rows that are equal in both values."
+   ],
+   "why": "`DISTINCT` compares whole rows. A row is removed only if all its values were there before.",
+   "tests": [
+    [
+     [
+      "Office",
+      null
+     ],
+     [
+      "Sales",
+      1
+     ],
+     [
+      "Store",
+      1
+     ],
+     [
+      "Store",
+      4
+     ],
+     [
+      "Sales",
+      3
+     ]
+    ],
+    [
+     [
+      "Office",
+      null
+     ],
+     [
+      "Office",
+      1
+     ],
+     [
+      "Store",
+      1
+     ],
+     [
+      "Store",
+      3
+     ],
+     [
+      "Sales",
+      1
+     ],
+     [
+      "Sales",
+      5
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT DISTINCT department, manager_id\nFROM staff;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "One pair comes more than once. Add `DISTINCT` after `SELECT`.",
+     [
+      [
+       [
+        "Office",
+        null
+       ],
+       [
+        "Sales",
+        1
+       ],
+       [
+        "Sales",
+        1
+       ],
+       [
+        "Store",
+        1
+       ],
+       [
+        "Store",
+        4
+       ],
+       [
+        "Sales",
+        3
+       ]
+      ],
+      [
+       [
+        "Office",
+        null
+       ],
+       [
+        "Office",
+        1
+       ],
+       [
+        "Store",
+        1
+       ],
+       [
+        "Store",
+        3
+       ],
+       [
+        "Sales",
+        1
+       ],
+       [
+        "Sales",
+        5
+       ],
+       [
+        "Store",
+        3
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show the departments only. Each row needs the department and the manager.",
+     [
+      [
+       [
+        "Office"
+       ],
+       [
+        "Sales"
+       ],
+       [
+        "Store"
+       ]
+      ],
+      [
+       [
+        "Office"
+       ],
+       [
+        "Store"
+       ],
+       [
+        "Sales"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "full-boxes",
+   "level": "hard",
+   "name": "Pack twelve in a box",
+   "teaches": "Whole division and the rest.",
+   "story": "The shop packs its stock into boxes. 12 pieces of the same product fit into one box. For every product show the `name`, the number of full boxes, and the pieces that are left over.",
+   "because": "16 boxes hold 16 times 12 = 192 pens. There are 200 pens, so 8 pens are left over.",
+   "think": "If you share 200 pens into groups of 12, which two numbers do you get?",
+   "hints": [
+    "Dividing two whole numbers gives a whole number here. The part after the point is thrown away.",
+    "`%` gives the rest of a division.",
+    "You need `stock / 12` and `stock % 12`."
+   ],
+   "plan": [
+    "Show the name.",
+    "Divide the stock by 12 for the full boxes.",
+    "Take the rest of the same division for the loose pieces."
+   ],
+   "why": "`/` tells how many complete groups of 12 fit in, and `%` tells what does not fill a group.",
+   "tests": [
+    [
+     [
+      "Pen",
+      16,
+      8
+     ],
+     [
+      "Notebook",
+      6,
+      8
+     ],
+     [
+      "Bag",
+      1,
+      0
+     ],
+     [
+      "Bottle",
+      0,
+      0
+     ],
+     [
+      "Lunch box",
+      1,
+      3
+     ],
+     [
+      "Umbrella",
+      0,
+      5
+     ]
+    ],
+    [
+     [
+      "Pencil",
+      0,
+      0
+     ],
+     [
+      "Marker",
+      5,
+      0
+     ],
+     [
+      "Suitcase",
+      0,
+      4
+     ],
+     [
+      "Plate",
+      3,
+      4
+     ],
+     [
+      "Pan",
+      0,
+      7
+     ],
+     [
+      "Map",
+      2,
+      1
+     ],
+     [
+      "Eraser",
+      25,
+      0
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, stock / 12 AS boxes, stock % 12 AS loose\nFROM products;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You count one box too many. Only full boxes count, and the rest has its own column.",
+     [
+      [
+       [
+        "Pen",
+        17,
+        8
+       ],
+       [
+        "Notebook",
+        7,
+        8
+       ],
+       [
+        "Bag",
+        2,
+        0
+       ],
+       [
+        "Bottle",
+        1,
+        0
+       ],
+       [
+        "Lunch box",
+        2,
+        3
+       ],
+       [
+        "Umbrella",
+        1,
+        5
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        1,
+        0
+       ],
+       [
+        "Marker",
+        6,
+        0
+       ],
+       [
+        "Suitcase",
+        1,
+        4
+       ],
+       [
+        "Plate",
+        4,
+        4
+       ],
+       [
+        "Pan",
+        1,
+        7
+       ],
+       [
+        "Map",
+        3,
+        1
+       ],
+       [
+        "Eraser",
+        26,
+        0
+       ]
+      ]
+     ]
+    ],
+    [
+     "You took away only one box. Take the rest after all full boxes are packed, with `%`.",
+     [
+      [
+       [
+        "Pen",
+        16,
+        188
+       ],
+       [
+        "Notebook",
+        6,
+        68
+       ],
+       [
+        "Bag",
+        1,
+        0
+       ],
+       [
+        "Bottle",
+        0,
+        -12
+       ],
+       [
+        "Lunch box",
+        1,
+        3
+       ],
+       [
+        "Umbrella",
+        0,
+        -7
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        0,
+        -12
+       ],
+       [
+        "Marker",
+        5,
+        48
+       ],
+       [
+        "Suitcase",
+        0,
+        -8
+       ],
+       [
+        "Plate",
+        3,
+        28
+       ],
+       [
+        "Pan",
+        0,
+        -5
+       ],
+       [
+        "Map",
+        2,
+        13
+       ],
+       [
+        "Eraser",
+        25,
+        288
+       ]
+      ]
+     ]
+    ],
+    [
+     "The two numbers are the wrong way round. First the boxes, then the loose pieces.",
+     [
+      [
+       [
+        "Pen",
+        8,
+        16
+       ],
+       [
+        "Notebook",
+        8,
+        6
+       ],
+       [
+        "Bag",
+        0,
+        1
+       ],
+       [
+        "Bottle",
+        0,
+        0
+       ],
+       [
+        "Lunch box",
+        3,
+        1
+       ],
+       [
+        "Umbrella",
+        5,
+        0
+       ]
+      ],
+      [
+       [
+        "Pencil",
+        0,
+        0
+       ],
+       [
+        "Marker",
+        0,
+        5
+       ],
+       [
+        "Suitcase",
+        4,
+        0
+       ],
+       [
+        "Plate",
+        4,
+        3
+       ],
+       [
+        "Pan",
+        7,
+        0
+       ],
+       [
+        "Map",
+        1,
+        2
+       ],
+       [
+        "Eraser",
+        0,
+        25
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "staff-emails",
+   "level": "hard",
+   "name": "Email addresses for the staff",
+   "teaches": "Functions inside a glued text.",
+   "story": "Everybody in `staff` gets an email address made from the name, a dot, the department and `@shop.test`. All letters are small. Neha from the Office gets `neha.office@shop.test`. Show the `name` and the address.",
+   "because": "Neha becomes neha, Office becomes office, and the fixed parts `.` and `@shop.test` come between and after them.",
+   "think": "Of how many pieces is one address made, and which of them need small letters?",
+   "hints": [
+    "There are four pieces: name, dot, department, and the fixed end.",
+    "`lower(...)` makes small letters. You need it for two pieces.",
+    "Start with `lower(name) || '.' || lower(department)` and glue the end to it."
+   ],
+   "plan": [
+    "Show the name as it is.",
+    "Make the name and the department small.",
+    "Glue them together with the dot and the fixed end."
+   ],
+   "why": "A function can stand anywhere where a column can stand, so you can change each piece first and glue the results.",
+   "tests": [
+    [
+     [
+      "Neha",
+      "neha.office@shop.test"
+     ],
+     [
+      "Arjun",
+      "arjun.sales@shop.test"
+     ],
+     [
+      "Fatima",
+      "fatima.sales@shop.test"
+     ],
+     [
+      "David",
+      "david.store@shop.test"
+     ],
+     [
+      "Lata",
+      "lata.store@shop.test"
+     ],
+     [
+      "Imran",
+      "imran.sales@shop.test"
+     ]
+    ],
+    [
+     [
+      "Anil",
+      "anil.office@shop.test"
+     ],
+     [
+      "Sana",
+      "sana.office@shop.test"
+     ],
+     [
+      "Vijay",
+      "vijay.store@shop.test"
+     ],
+     [
+      "Rosy",
+      "rosy.store@shop.test"
+     ],
+     [
+      "Karan",
+      "karan.sales@shop.test"
+     ],
+     [
+      "Mina",
+      "mina.sales@shop.test"
+     ],
+     [
+      "Dev",
+      "dev.store@shop.test"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name, lower(name) || '.' || lower(department) || '@shop.test' AS email\nFROM staff;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The department still has a capital letter. Put it inside `lower( )` too.",
+     [
+      [
+       [
+        "Neha",
+        "neha.Office@shop.test"
+       ],
+       [
+        "Arjun",
+        "arjun.Sales@shop.test"
+       ],
+       [
+        "Fatima",
+        "fatima.Sales@shop.test"
+       ],
+       [
+        "David",
+        "david.Store@shop.test"
+       ],
+       [
+        "Lata",
+        "lata.Store@shop.test"
+       ],
+       [
+        "Imran",
+        "imran.Sales@shop.test"
+       ]
+      ],
+      [
+       [
+        "Anil",
+        "anil.Office@shop.test"
+       ],
+       [
+        "Sana",
+        "sana.Office@shop.test"
+       ],
+       [
+        "Vijay",
+        "vijay.Store@shop.test"
+       ],
+       [
+        "Rosy",
+        "rosy.Store@shop.test"
+       ],
+       [
+        "Karan",
+        "karan.Sales@shop.test"
+       ],
+       [
+        "Mina",
+        "mina.Sales@shop.test"
+       ],
+       [
+        "Dev",
+        "dev.Store@shop.test"
+       ]
+      ]
+     ]
+    ],
+    [
+     "The name in the address still has a capital letter. Use `lower( )` for it.",
+     [
+      [
+       [
+        "Neha",
+        "Neha.office@shop.test"
+       ],
+       [
+        "Arjun",
+        "Arjun.sales@shop.test"
+       ],
+       [
+        "Fatima",
+        "Fatima.sales@shop.test"
+       ],
+       [
+        "David",
+        "David.store@shop.test"
+       ],
+       [
+        "Lata",
+        "Lata.store@shop.test"
+       ],
+       [
+        "Imran",
+        "Imran.sales@shop.test"
+       ]
+      ],
+      [
+       [
+        "Anil",
+        "Anil.office@shop.test"
+       ],
+       [
+        "Sana",
+        "Sana.office@shop.test"
+       ],
+       [
+        "Vijay",
+        "Vijay.store@shop.test"
+       ],
+       [
+        "Rosy",
+        "Rosy.store@shop.test"
+       ],
+       [
+        "Karan",
+        "Karan.sales@shop.test"
+       ],
+       [
+        "Mina",
+        "Mina.sales@shop.test"
+       ],
+       [
+        "Dev",
+        "Dev.store@shop.test"
+       ]
+      ]
+     ]
+    ],
+    [
+     "The dot between the name and the department is missing.",
+     [
+      [
+       [
+        "Neha",
+        "nehaoffice@shop.test"
+       ],
+       [
+        "Arjun",
+        "arjunsales@shop.test"
+       ],
+       [
+        "Fatima",
+        "fatimasales@shop.test"
+       ],
+       [
+        "David",
+        "davidstore@shop.test"
+       ],
+       [
+        "Lata",
+        "latastore@shop.test"
+       ],
+       [
+        "Imran",
+        "imransales@shop.test"
+       ]
+      ],
+      [
+       [
+        "Anil",
+        "aniloffice@shop.test"
+       ],
+       [
+        "Sana",
+        "sanaoffice@shop.test"
+       ],
+       [
+        "Vijay",
+        "vijaystore@shop.test"
+       ],
+       [
+        "Rosy",
+        "rosystore@shop.test"
+       ],
+       [
+        "Karan",
+        "karansales@shop.test"
+       ],
+       [
+        "Mina",
+        "minasales@shop.test"
+       ],
+       [
+        "Dev",
+        "devstore@shop.test"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "missing-city",
+   "level": "hard",
+   "name": "A card for every customer",
+   "teaches": "Text glued to NULL becomes NULL.",
+   "story": "Show two columns for every row of `customers`: the `id`, and a text such as `Asha from Pune`. Some customers have no city. Leave their text empty (NULL). Look closely at what the database does with them by itself.",
+   "because": "Asha lives in Pune. The city of Zoya, number 5, is missing, so her text is missing too.",
+   "think": "If one piece is unknown, can the whole text be known?",
+   "hints": [
+    "Glue three pieces: the name, a fixed text and the city.",
+    "The fixed text is `' from '` with a space on both sides.",
+    "Write `name || ' from ' || city`. You need nothing extra for the missing city."
+   ],
+   "plan": [
+    "Show the id.",
+    "Glue name, `' from '` and city together.",
+    "Check the row of the customer without a city."
+   ],
+   "why": "NULL means unknown. Something known glued to something unknown is unknown, so the result is NULL. The same happens with `+` and `*`.",
+   "tests": [
+    [
+     [
+      1,
+      "Asha from Pune"
+     ],
+     [
+      2,
+      "Ravi from Delhi"
+     ],
+     [
+      3,
+      "Meera from Pune"
+     ],
+     [
+      4,
+      "John from Chennai"
+     ],
+     [
+      5,
+      null
+     ],
+     [
+      6,
+      "Kabir from Delhi"
+     ]
+    ],
+    [
+     [
+      1,
+      "Sunil from Mumbai"
+     ],
+     [
+      2,
+      "Priya from Delhi"
+     ],
+     [
+      3,
+      null
+     ],
+     [
+      4,
+      "Divya from Mumbai"
+     ],
+     [
+      5,
+      "Rahul from Pune"
+     ],
+     [
+      6,
+      "Tara from Pune"
+     ],
+     [
+      7,
+      "Bela from Delhi"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT id, name || ' from ' || city AS card\nFROM customers;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The spaces around `from` are missing. They belong inside the quotes.",
+     [
+      [
+       [
+        1,
+        "AshafromPune"
+       ],
+       [
+        2,
+        "RavifromDelhi"
+       ],
+       [
+        3,
+        "MeerafromPune"
+       ],
+       [
+        4,
+        "JohnfromChennai"
+       ],
+       [
+        5,
+        null
+       ],
+       [
+        6,
+        "KabirfromDelhi"
+       ]
+      ],
+      [
+       [
+        1,
+        "SunilfromMumbai"
+       ],
+       [
+        2,
+        "PriyafromDelhi"
+       ],
+       [
+        3,
+        null
+       ],
+       [
+        4,
+        "DivyafromMumbai"
+       ],
+       [
+        5,
+        "RahulfromPune"
+       ],
+       [
+        6,
+        "TarafromPune"
+       ],
+       [
+        7,
+        "BelafromDelhi"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Name and city are the wrong way round. The person comes first.",
+     [
+      [
+       [
+        1,
+        "Pune from Asha"
+       ],
+       [
+        2,
+        "Delhi from Ravi"
+       ],
+       [
+        3,
+        "Pune from Meera"
+       ],
+       [
+        4,
+        "Chennai from John"
+       ],
+       [
+        5,
+        null
+       ],
+       [
+        6,
+        "Delhi from Kabir"
+       ]
+      ],
+      [
+       [
+        1,
+        "Mumbai from Sunil"
+       ],
+       [
+        2,
+        "Delhi from Priya"
+       ],
+       [
+        3,
+        null
+       ],
+       [
+        4,
+        "Mumbai from Divya"
+       ],
+       [
+        5,
+        "Pune from Rahul"
+       ],
+       [
+        6,
+        "Pune from Tara"
+       ],
+       [
+        7,
+        "Delhi from Bela"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show only the name. The text needs the word `from` and the city too.",
+     [
+      [
+       [
+        1,
+        "Asha"
+       ],
+       [
+        2,
+        "Ravi"
+       ],
+       [
+        3,
+        "Meera"
+       ],
+       [
+        4,
+        "John"
+       ],
+       [
+        5,
+        "Zoya"
+       ],
+       [
+        6,
+        "Kabir"
+       ]
+      ],
+      [
+       [
+        1,
+        "Sunil"
+       ],
+       [
+        2,
+        "Priya"
+       ],
+       [
+        3,
+        "Omar"
+       ],
+       [
+        4,
+        "Divya"
+       ],
+       [
+        5,
+        "Rahul"
+       ],
+       [
+        6,
+        "Tara"
+       ],
+       [
+        7,
+        "Bela"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "months-with-orders",
+   "level": "hard",
+   "name": "In which months did we sell?",
+   "teaches": "Cut a part out of a text, then remove repeats.",
+   "story": "In the table `orders` the column `order_date` is a text such as `2025-05-01`: the year, the month and the day. Show each month in which there was an order, once, like this: `2025-05`.",
+   "because": "There are eight orders, four in May and four in June. So only two different months appear.",
+   "think": "How many signs of the date do you need, if you count from the left?",
+   "hints": [
+    "`substr(text, start, count)` cuts out a part. The first sign has number 1.",
+    "`2025-05` has 7 signs, and the line in the middle counts too.",
+    "Cut with `substr(order_date, 1, 7)`, and put `DISTINCT` before it."
+   ],
+   "plan": [
+    "Cut the year and the month out of the date.",
+    "Show each result only once."
+   ],
+   "why": "After cutting, all orders of one month give the same text, and `DISTINCT` keeps one of them.",
+   "tests": [
+    [
+     [
+      "2025-05"
+     ],
+     [
+      "2025-06"
+     ]
+    ],
+    [
+     [
+      "2025-04"
+     ],
+     [
+      "2025-05"
+     ],
+     [
+      "2025-06"
+     ],
+     [
+      "2025-07"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT DISTINCT substr(order_date, 1, 7) AS month\nFROM orders;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "The same month comes many times. Add `DISTINCT` after `SELECT`.",
+     [
+      [
+       [
+        "2025-05"
+       ],
+       [
+        "2025-05"
+       ],
+       [
+        "2025-05"
+       ],
+       [
+        "2025-05"
+       ],
+       [
+        "2025-06"
+       ],
+       [
+        "2025-06"
+       ],
+       [
+        "2025-06"
+       ],
+       [
+        "2025-06"
+       ]
+      ],
+      [
+       [
+        "2025-04"
+       ],
+       [
+        "2025-05"
+       ],
+       [
+        "2025-05"
+       ],
+       [
+        "2025-05"
+       ],
+       [
+        "2025-06"
+       ],
+       [
+        "2025-06"
+       ],
+       [
+        "2025-06"
+       ],
+       [
+        "2025-06"
+       ],
+       [
+        "2025-07"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You still see the day. Year and month together have only 7 signs.",
+     [
+      [
+       [
+        "2025-05-01"
+       ],
+       [
+        "2025-05-02"
+       ],
+       [
+        "2025-05-10"
+       ],
+       [
+        "2025-06-01"
+       ],
+       [
+        "2025-06-03"
+       ],
+       [
+        "2025-06-15"
+       ],
+       [
+        "2025-06-20"
+       ]
+      ],
+      [
+       [
+        "2025-04-28"
+       ],
+       [
+        "2025-05-03"
+       ],
+       [
+        "2025-05-21"
+       ],
+       [
+        "2025-06-02"
+       ],
+       [
+        "2025-06-09"
+       ],
+       [
+        "2025-06-30"
+       ],
+       [
+        "2025-07-01"
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show the month without the year. Start at the first sign and take 7 signs.",
+     [
+      [
+       [
+        "05"
+       ],
+       [
+        "06"
+       ]
+      ],
+      [
+       [
+        "04"
+       ],
+       [
+        "05"
+       ],
+       [
+        "06"
+       ],
+       [
+        "07"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "pay-per-day",
+   "level": "hard",
+   "name": "A sentence about the pay",
+   "teaches": "A calculation inside a text needs brackets.",
+   "story": "For every person in `staff` show one sentence, like this: `Neha earns 2000 rupees a day`. The pay for one day is the `salary` divided by 30, as a whole number. Throw away the part after the point.",
+   "because": "60000 divided by 30 is 2000. For Arjun, 35000 divided by 30 is 1166 and a bit, so 1166 is shown.",
+   "think": "What should the database do first: glue or divide?",
+   "hints": [
+    "First write the query that shows only `salary / 30`.",
+    "Then glue `' earns '` before it and `' rupees a day'` after it.",
+    "Put the division in brackets: `(salary / 30)`. Gluing is done before dividing if you leave them out."
+   ],
+   "plan": [
+    "Divide the salary by 30, in brackets.",
+    "Glue the name and `' earns '` before it.",
+    "Glue `' rupees a day'` after it."
+   ],
+   "why": "`||` is stronger than `/`. The brackets make sure that the number is ready before it is glued into the sentence.",
+   "tests": [
+    [
+     [
+      "Neha earns 2000 rupees a day"
+     ],
+     [
+      "Arjun earns 1166 rupees a day"
+     ],
+     [
+      "Fatima earns 1400 rupees a day"
+     ],
+     [
+      "David earns 933 rupees a day"
+     ],
+     [
+      "Lata earns 933 rupees a day"
+     ],
+     [
+      "Imran earns 1166 rupees a day"
+     ]
+    ],
+    [
+     [
+      "Anil earns 2500 rupees a day"
+     ],
+     [
+      "Sana earns 1733 rupees a day"
+     ],
+     [
+      "Vijay earns 1000 rupees a day"
+     ],
+     [
+      "Rosy earns 1100 rupees a day"
+     ],
+     [
+      "Karan earns 1733 rupees a day"
+     ],
+     [
+      "Mina earns 1300 rupees a day"
+     ],
+     [
+      "Dev earns 1100 rupees a day"
+     ]
+    ]
+   ],
+   "ordered": false,
+   "after": "",
+   "answer": {
+    "sql": "SELECT name || ' earns ' || (salary / 30) || ' rupees a day' AS sentence\nFROM staff;"
+   },
+   "start": {},
+   "slips": [
+    [
+     "You get 0 and no sentence. The database glued first and then tried to divide text. Put the division in brackets.",
+     [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ],
+       [
+        0
+       ],
+       [
+        0
+       ],
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0
+       ],
+       [
+        0
+       ],
+       [
+        0
+       ],
+       [
+        0
+       ],
+       [
+        0
+       ],
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    ],
+    [
+     "You show the pay for the whole month. Divide it by 30.",
+     [
+      [
+       [
+        "Neha earns 60000 rupees a day"
+       ],
+       [
+        "Arjun earns 35000 rupees a day"
+       ],
+       [
+        "Fatima earns 42000 rupees a day"
+       ],
+       [
+        "David earns 28000 rupees a day"
+       ],
+       [
+        "Lata earns 28000 rupees a day"
+       ],
+       [
+        "Imran earns 35000 rupees a day"
+       ]
+      ],
+      [
+       [
+        "Anil earns 75000 rupees a day"
+       ],
+       [
+        "Sana earns 52000 rupees a day"
+       ],
+       [
+        "Vijay earns 30000 rupees a day"
+       ],
+       [
+        "Rosy earns 33000 rupees a day"
+       ],
+       [
+        "Karan earns 52000 rupees a day"
+       ],
+       [
+        "Mina earns 39000 rupees a day"
+       ],
+       [
+        "Dev earns 33000 rupees a day"
+       ]
+      ]
+     ]
+    ],
+    [
+     "The space before the number is missing. Put it inside the quotes.",
+     [
+      [
+       [
+        "Neha earns2000 rupees a day"
+       ],
+       [
+        "Arjun earns1166 rupees a day"
+       ],
+       [
+        "Fatima earns1400 rupees a day"
+       ],
+       [
+        "David earns933 rupees a day"
+       ],
+       [
+        "Lata earns933 rupees a day"
+       ],
+       [
+        "Imran earns1166 rupees a day"
+       ]
+      ],
+      [
+       [
+        "Anil earns2500 rupees a day"
+       ],
+       [
+        "Sana earns1733 rupees a day"
+       ],
+       [
+        "Vijay earns1000 rupees a day"
+       ],
+       [
+        "Rosy earns1100 rupees a day"
+       ],
+       [
+        "Karan earns1733 rupees a day"
+       ],
+       [
+        "Mina earns1300 rupees a day"
+       ],
+       [
+        "Dev earns1100 rupees a day"
+       ]
+      ]
+     ]
+    ]
+   ]
+  }
+ ]
+}

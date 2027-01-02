@@ -9,15 +9,20 @@ import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.converter.BeanOutputConverter;
 import org.springframework.ai.openai.OpenAiChatOptions;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.json.JsonMapper;
 
+import java.time.Duration;
+import java.time.Instant;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Supplier;
 
 /**
  * The only class that talks to the AI. Every tool sends instructions plus the
@@ -39,11 +44,19 @@ public class AiClient {
 
             """;
 
-    private final ChatModel chatModel;
+    private final ChatModels chatModels;
     private final JsonMapper json;
-    private final List<String> models;
-    private final boolean ready;
-    private final String effort;
+    private final List<AiSettings.Service> services;
+    private final AiSettings settings;
+
+    /** One open connection for each service. */
+    private final Map<String, ChatModel> open = new ConcurrentHashMap<>();
+
+    /** Models whose free limit is used up, and until when we leave them alone. */
+    private final Map<String, Instant> resting = new ConcurrentHashMap<>();
+
+    /** Models that refuse the exact answer shape or the effort. Asking them the long way again would waste a request. */
+    private final Set<String> simple = ConcurrentHashMap.newKeySet();
 
     /** Answers that are the same for everyone, such as "explain loops in Hindi". The oldest drop out first. */
     private final Map<String, Object> shared = Collections.synchronizedMap(new LinkedHashMap<>(64, 0.75f, true) {
@@ -53,24 +66,34 @@ public class AiClient {
         }
     });
 
-    public AiClient(ChatModel chatModel,
-                    JsonMapper json,
-                    @Value("${code2job.ai.models}") List<String> models,
-                    @Value("${code2job.ai.reasoning-effort:}") String effort,
-                    @Value("${spring.ai.openai.api-key}") String apiKey) {
-        this.chatModel = chatModel;
+    public AiClient(ChatModels chatModels, JsonMapper json, AiSettings settings) {
+        this.chatModels = chatModels;
         this.json = json;
-        this.models = models;
-        this.effort = effort;
-        this.ready = !apiKey.isBlank() && !apiKey.equals("not-set");
+        this.settings = settings;
+        this.services = settings.inOrder();
+        if (services.isEmpty()) {
+            log.warn("No AI key. Questions get only sums, our own answers and Wikipedia. Put a free GOOGLE_API_KEY or GROQ_API_KEY into the file .env, see .env.example.");
+        } else {
+            log.info("AI services, in order: {}", services.stream().map(AiSettings.Service::name).toList());
+        }
     }
 
-    /** Asks once and reuses the answer for every visitor. Never pass a visitor's own text to this. */
+    /** False without a key. Then the pages use only our own answers. */
+    public boolean ready() {
+        return !services.isEmpty();
+    }
+
+    /** Asks once and reuses the answer for every visitor. Never pass anything personal to this. */
     public <T> T askShared(String instructions, String input, Class<T> answerType) {
+        return askShared(instructions, input, () -> "", answerType);
+    }
+
+    /** more is looked up only when nobody has asked this before. */
+    public <T> T askShared(String instructions, String input, Supplier<String> more, Class<T> answerType) {
         String key = instructions + '\n' + input;
         Object known = shared.get(key);
         if (known == null) {
-            known = ask(instructions, input, answerType);
+            known = ask(instructions, input + more.get(), answerType);
             shared.put(key, known);
         }
         return answerType.cast(known);
@@ -78,7 +101,7 @@ public class AiClient {
 
     public <T> T ask(String instructions, String input, Class<T> answerType) {
 
-        if (!ready) {
+        if (!ready()) {
             throw new AiException(HttpStatus.SERVICE_UNAVAILABLE,
                     "The AI is not connected yet. The site owner needs to add an AI key.", null);
         }
@@ -89,34 +112,56 @@ public class AiClient {
                         + AnswerShape.of(json.readTree(converter.getJsonSchema()))),
                 new UserMessage(input));
 
-        RuntimeException lastFailure = null;
+        record Choice(AiSettings.Service service, String model) {
+            String name() {
+                return service.name() + " " + model;
+            }
+        }
+        List<Choice> choices = services.stream().flatMap(s -> s.models().stream().map(m -> new Choice(s, m))).toList();
+        List<Choice> awake = choices.stream().filter(c -> !resting.getOrDefault(c.name(), Instant.MIN).isAfter(Instant.now())).toList();
 
-        for (String model : models) {
-            try {
-                var options = OpenAiChatOptions.builder()
-                        .model(model)
-                        .temperature(0.3)
-                        .outputSchema(converter.getJsonSchema());
-                // Less hidden "thinking" is faster and cheaper. Backup models get a plain request, in case the first refuses it.
-                if (!effort.isBlank() && model.equals(models.getFirst())) {
-                    options.reasoningEffort(effort);
+        RuntimeException lastFailure = null;
+        // When all of them rest, one try with the one that has rested longest. Knocking on every door again would only make the wait longer.
+        for (Choice choice : awake.isEmpty() ? choices.stream().sorted(Comparator.comparing(c -> resting.get(c.name()))).limit(1).toList() : awake) {
+            // Some models refuse the exact answer shape or the effort. Then they get a plain request: the shape is also in the text.
+            for (boolean plain : simple.contains(choice.name()) ? List.of(true) : List.of(false, true)) {
+                try {
+                    var options = OpenAiChatOptions.builder().model(choice.model());
+                    if (!plain) {
+                        options.temperature(0.3).outputSchema(converter.getJsonSchema());
+                        // Less hidden "thinking" is faster and cheaper.
+                        if (settings.reasoningEffort() != null && !settings.reasoningEffort().isBlank() && !choice.service().name().equals("ollama")) {
+                            options.reasoningEffort(settings.reasoningEffort());
+                        }
+                    }
+                    String text = open.computeIfAbsent(choice.service().name(), name -> chatModels.open(choice.service(), settings.timeout()))
+                            .call(new Prompt(List.copyOf(messages), options.build())).getResult().getOutput().getText();
+                    T answer = text == null || text.isBlank() ? null : converter.convert(text);
+                    if (answer != null) {
+                        return answer;
+                    }
+                    log.warn("{} returned an empty answer", choice.name());
+                    break;
+                } catch (RuntimeException failure) {
+                    // The visitor's text can appear in parser messages, so only the type and code are logged.
+                    int code = codeOf(failure);
+                    log.warn("{} failed: {} (code {})", choice.name(), failure.getClass().getSimpleName(), code);
+                    lastFailure = failure;
+                    if (code == 429 || code == 402) {
+                        resting.put(choice.name(), Instant.now().plus(REST));
+                    }
+                    if (code != 400) {
+                        break;
+                    }
+                    simple.add(choice.name());
                 }
-                String text = chatModel.call(new Prompt(List.copyOf(messages), options.build()))
-                        .getResult().getOutput().getText();
-                T answer = text == null || text.isBlank() ? null : converter.convert(text);
-                if (answer != null) {
-                    return answer;
-                }
-                log.warn("Model {} returned an empty answer", model);
-            } catch (RuntimeException failure) {
-                // The visitor's text can appear in parser messages, so only the type and code are logged.
-                log.warn("Model {} failed: {} (code {})", model, failure.getClass().getSimpleName(), codeOf(failure));
-                lastFailure = failure;
             }
         }
 
         throw explain(lastFailure);
     }
+
+    private static final Duration REST = Duration.ofMinutes(1);
 
     private static AiException explain(RuntimeException failure) {
         return switch (codeOf(failure)) {

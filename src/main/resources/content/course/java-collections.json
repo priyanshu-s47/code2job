@@ -1,0 +1,1438 @@
+{
+ "slug": "collections",
+ "langs": [
+  "java"
+ ],
+ "name": "Collections: lists, maps and sets",
+ "group": "Going deeper",
+ "words": "collections ArrayList HashMap HashSet generics Comparator sort iterator list map set growing list",
+ "line": "A collection is a ready-made box for many values. It grows when you put more in.",
+ "picture": "Think of three things at home. A shopping list on paper: you add a line at the end, cross one out, and the order stays. The contact list in your phone: you look for a name and get a number. A box of stamps where you keep only one of each kind. Java has all three ready for you. They are called `ArrayList`, `HashMap` and `HashSet`. An array has a fixed size. These three grow and shrink by themselves.",
+ "idea": [
+  "`ArrayList` keeps values in order. You use `add`, `get`, `remove` and `size`. The first place is 0.",
+  "`HashMap` keeps pairs of a key and a value, like name and number. You use `put` and `get`. A key can be there only once.",
+  "`HashSet` keeps every value only once. You use `add`, `contains` and `size`.",
+  "The type in `<` and `>` says what may go in: `ArrayList<String>` takes only text. This is called generics.",
+  "`list.sort(...)` puts a list in order. A `Comparator` is the rule that says which of two values comes first."
+ ],
+ "mistakes": [
+  [
+   "You write `ArrayList<int>` and Java does not accept it.",
+   "Collections need the big type names: `ArrayList<Integer>` for whole numbers."
+  ],
+  [
+   "You use `list[0]` or `list.length` as with an array.",
+   "A list has methods: `list.get(0)` and `list.size()`."
+  ],
+  [
+   "You remove from a list inside `for (String x : list)` and the program stops with an error.",
+   "Use an `Iterator` and its `remove()`, or put the values you want to keep into a new list."
+  ],
+  [
+   "You expect a `HashMap` or `HashSet` to keep the order in which you put things in.",
+   "They promise no order. Copy the keys into a list and sort it before you print."
+  ],
+  [
+   "You compare two values from a list with `==`.",
+   "`==` asks if it is the same object. Use `equals`, as in `a.equals(b)`."
+  ]
+ ],
+ "doubts": [
+  [
+   "Which one should I use?",
+   "Does the order matter, or may values repeat? Take an `ArrayList`. Do you look something up by a name? Take a `HashMap`. Do you only ask \"is it there?\" Take a `HashSet`."
+  ],
+  [
+   "When is an array still good?",
+   "When you know the size before you start and it never changes, such as the 7 days of a week."
+  ],
+  [
+   "What does `get` give when the key is not in the map?",
+   "It gives `null`, which means \"nothing\". With `getOrDefault(key, 0)` you choose what you get in that case."
+  ],
+  [
+   "What happens when I `put` the same key again?",
+   "The new value replaces the old one. The map still has this key only once."
+  ],
+  [
+   "`list.remove(5)`: does it remove place 5 or the number 5?",
+   "Place 5. To remove the number 5 from a list of numbers, write `list.remove(Integer.valueOf(5))`."
+  ],
+  [
+   "Why is there nothing between `<` and `>` in `new ArrayList<>()`?",
+   "Java already read the type on the left side of the `=`. You don't have to write it twice."
+  ],
+  [
+   "Is there a map that stays sorted?",
+   "Yes. `TreeMap` keeps its keys in order, and `LinkedHashMap` keeps the order in which you put them in. You use both like a `HashMap`."
+  ]
+ ],
+ "notes": {
+  "java": [
+   "`(a, b) -> a - b` is a small method without a name, called a lambda. As a sorting rule it gets two values. A result below 0 means `a` comes first, above 0 means `b` comes first, 0 means equal.",
+   "Compare texts with `a.compareTo(b)`. It is below 0 when `a` comes earlier in the alphabet.",
+   "To walk through a map, write `for (Map.Entry<String, Integer> pair : map.entrySet())`. Then `pair.getKey()` and `pair.getValue()` give you both parts.",
+   "To remove while walking, use `Iterator<Integer> walk = list.iterator();` with `walk.hasNext()`, `walk.next()` and `walk.remove()`.",
+   "In `class Box<T>` the letter `T` stands for a type that is chosen later. `Box<String>` holds text, `Box<Integer>` holds numbers. A method can have it too: `static <T> void show(ArrayList<T> list)`."
+  ]
+ },
+ "code": {
+  "java": "import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> price = new HashMap<>();\n        price.put(\"tea\", 10);\n        price.put(\"juice\", 30);\n        price.put(\"samosa\", 15);\n\n        ArrayList<String> names = new ArrayList<>(price.keySet());\n        names.sort((a, b) -> price.get(b) - price.get(a));\n\n        for (String name : names) {\n            System.out.println(name + \" \" + price.get(name));\n        }\n    }\n}"
+ },
+ "prints": "juice 30\nsamosa 15\ntea 10",
+ "demo": [
+  {
+   "say": "Make an empty list for text. It has no fixed size.",
+   "java": "ArrayList<String> fruits = new ArrayList<>();"
+  },
+  {
+   "say": "`add` puts a fruit at the end.",
+   "java": "fruits.add(\"mango\");"
+  },
+  {
+   "say": "The list grows by itself.",
+   "java": "fruits.add(\"apple\");"
+  },
+  {
+   "say": "A list may hold the same text twice.",
+   "java": "fruits.add(\"mango\");"
+  },
+  {
+   "say": "Make an empty map. The key is a fruit, the value is a number.",
+   "java": "HashMap<String, Integer> count = new HashMap<>();"
+  },
+  {
+   "say": "Take one fruit after the other out of the list.",
+   "java": "for (String fruit : fruits) {"
+  },
+  {
+   "say": "Get the old number, or 0 if the fruit is new. Add 1 and store it again.",
+   "java": "    count.put(fruit, count.getOrDefault(fruit, 0) + 1);\n}"
+  },
+  {
+   "say": "Put all fruits into a set. The second mango is not stored again.",
+   "java": "HashSet<String> kinds = new HashSet<>(fruits);"
+  },
+  {
+   "say": "Sort the list from A to Z.",
+   "java": "Collections.sort(fruits);"
+  },
+  {
+   "say": "Place 0 now holds the first fruit of the alphabet.",
+   "java": "System.out.println(fruits.get(0));"
+  },
+  {
+   "say": "The set knows how many different fruits there are.",
+   "java": "System.out.println(kinds.size());"
+  }
+ ],
+ "view": {
+  "draw": [
+   "fruits",
+   "count",
+   "kinds"
+  ],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "fruits": []
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "fruits": [
+      "mango"
+     ]
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "fruits": [
+      "mango",
+      "apple"
+     ]
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "fruits": [
+      "mango",
+      "apple",
+      "mango"
+     ]
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "fruits": [
+      "mango",
+      "apple",
+      "mango"
+     ],
+     "count": {
+      "$d": []
+     }
+    },
+    [],
+    0
+   ],
+   [
+    6,
+    {
+     "fruits": [
+      "mango",
+      "apple",
+      "mango"
+     ],
+     "count": {
+      "$d": []
+     },
+     "fruit": "mango"
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "fruits": [
+      "mango",
+      "apple",
+      "mango"
+     ],
+     "count": {
+      "$d": [
+       [
+        "mango",
+        1
+       ]
+      ]
+     },
+     "fruit": "mango"
+    },
+    [],
+    0
+   ],
+   [
+    6,
+    {
+     "fruits": [
+      "mango",
+      "apple",
+      "mango"
+     ],
+     "count": {
+      "$d": [
+       [
+        "mango",
+        1
+       ]
+      ]
+     },
+     "fruit": "apple"
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "fruits": [
+      "mango",
+      "apple",
+      "mango"
+     ],
+     "count": {
+      "$d": [
+       [
+        "mango",
+        1
+       ],
+       [
+        "apple",
+        1
+       ]
+      ]
+     },
+     "fruit": "apple"
+    },
+    [],
+    0
+   ],
+   [
+    6,
+    {
+     "fruits": [
+      "mango",
+      "apple",
+      "mango"
+     ],
+     "count": {
+      "$d": [
+       [
+        "mango",
+        1
+       ],
+       [
+        "apple",
+        1
+       ]
+      ]
+     },
+     "fruit": "mango"
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "fruits": [
+      "mango",
+      "apple",
+      "mango"
+     ],
+     "count": {
+      "$d": [
+       [
+        "mango",
+        2
+       ],
+       [
+        "apple",
+        1
+       ]
+      ]
+     },
+     "fruit": "mango"
+    },
+    [],
+    0
+   ],
+   [
+    7,
+    {
+     "fruits": [
+      "mango",
+      "apple",
+      "mango"
+     ],
+     "count": {
+      "$d": [
+       [
+        "mango",
+        2
+       ],
+       [
+        "apple",
+        1
+       ]
+      ]
+     },
+     "fruit": "mango"
+    },
+    [],
+    0
+   ],
+   [
+    8,
+    {
+     "fruits": [
+      "mango",
+      "apple",
+      "mango"
+     ],
+     "count": {
+      "$d": [
+       [
+        "mango",
+        2
+       ],
+       [
+        "apple",
+        1
+       ]
+      ]
+     },
+     "fruit": "mango",
+     "kinds": {
+      "$s": [
+       "apple",
+       "mango"
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    9,
+    {
+     "fruits": [
+      "apple",
+      "mango",
+      "mango"
+     ],
+     "count": {
+      "$d": [
+       [
+        "mango",
+        2
+       ],
+       [
+        "apple",
+        1
+       ]
+      ]
+     },
+     "fruit": "mango",
+     "kinds": {
+      "$s": [
+       "apple",
+       "mango"
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    10,
+    {
+     "fruits": [
+      "apple",
+      "mango",
+      "mango"
+     ],
+     "count": {
+      "$d": [
+       [
+        "mango",
+        2
+       ],
+       [
+        "apple",
+        1
+       ]
+      ]
+     },
+     "fruit": "mango",
+     "kinds": {
+      "$s": [
+       "apple",
+       "mango"
+      ]
+     }
+    },
+    [],
+    6
+   ],
+   [
+    -1,
+    {
+     "fruits": [
+      "apple",
+      "mango",
+      "mango"
+     ],
+     "count": {
+      "$d": [
+       [
+        "mango",
+        2
+       ],
+       [
+        "apple",
+        1
+       ]
+      ]
+     },
+     "fruit": "mango",
+     "kinds": {
+      "$s": [
+       "apple",
+       "mango"
+      ]
+     }
+    },
+    [],
+    8
+   ]
+  ],
+  "printed": "apple\n2\n"
+ },
+ "problems": [
+  {
+   "slug": "pack-the-tiffin",
+   "level": "easy",
+   "name": "Pack the tiffin",
+   "teaches": "Make a list, add to it and ask for its size.",
+   "story": "Mother has `n` dishes for your tiffin. Each dish is one word. The given part reads them into the array `dishes`. An array cannot grow, so put all dishes into an `ArrayList`. Then add `water` at the end. Print how many things are in the list now. Then print every thing on its own line.",
+   "because": "There are 3 dishes, and water is added as the fourth thing. So you print 4, then the three dishes and water.",
+   "think": "Which method makes the list longer, and which one tells you how long it is?",
+   "hints": [
+    "An empty list for text is `new ArrayList<String>()`.",
+    "Walk through `dishes` and call `add` for each one.",
+    "After the loop, call `tiffin.add(\"water\")`. Then print `tiffin.size()` and walk through `tiffin`."
+   ],
+   "plan": [
+    "Make an empty list.",
+    "Add every dish.",
+    "Add water.",
+    "Print the size, then every thing."
+   ],
+   "why": "`add` always puts the new value at the end, so the order stays and water comes last. `size` is asked after all adding is done, so it counts water too.",
+   "tests": [
+    [
+     "3\nroti\ndal\nrice",
+     "4\nroti\ndal\nrice\nwater"
+    ],
+    [
+     "1\nidli",
+     "2\nidli\nwater"
+    ],
+    [
+     "2\npoha\npoha",
+     "3\npoha\npoha\nwater"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] dishes = new String[n];\n        for (int i = 0; i < n; i++) {\n            dishes[i] = in.next();\n        }\n        ArrayList<String> tiffin = new ArrayList<>();\n        for (String dish : dishes) {\n            tiffin.add(dish);\n        }\n        tiffin.add(\"water\");\n        System.out.println(tiffin.size());\n        for (String thing : tiffin) {\n            System.out.println(thing);\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] dishes = new String[n];\n        for (int i = 0; i < n; i++) {\n            dishes[i] = in.next();\n        }\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "The water is missing. After the loop you need one more `add`.",
+     [
+      "3\nroti\ndal\nrice",
+      "1\nidli",
+      "2\npoha\npoha"
+     ]
+    ],
+    [
+     "You printed the number from the input. The list is one longer now, so ask the list for its size.",
+     [
+      "3\nroti\ndal\nrice\nwater",
+      "1\nidli\nwater",
+      "2\npoha\npoha\nwater"
+     ]
+    ],
+    [
+     "The water is at the front. `add` with a place puts it there. `add` with only the value puts it at the end.",
+     [
+      "4\nwater\nroti\ndal\nrice",
+      "2\nwater\nidli",
+      "3\nwater\npoha\npoha"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "bus-queue-moves",
+   "level": "easy",
+   "name": "The bus queue moves",
+   "teaches": "Remove from a place and add at a place.",
+   "story": "At least 2 people stand in a bus queue. The given part reads them into the list `queue`, and reads the name `guest`. Now two things happen. First, the person at the front gets on the bus and leaves the queue. Then `guest` arrives, and the people let her stand in the second place. Print the queue, one name per line.",
+   "because": "Amit leaves, so Bina and Chetan are left. Dadi goes to the second place, between them.",
+   "think": "Places in a list start at 0. Which number has the front, and which number has the second place?",
+   "hints": [
+    "`remove` with a place number takes that person out. Everybody behind moves up.",
+    "`add` can take two things: a place and a value.",
+    "Write `queue.remove(0);` and then `queue.add(1, guest);`."
+   ],
+   "plan": [
+    "Remove the person at place 0.",
+    "Put the guest at place 1.",
+    "Print every name."
+   ],
+   "why": "The list moves the other people by itself. After `remove(0)` everybody is one place further in front, and `add(1, guest)` pushes the people behind the guest one place back.",
+   "tests": [
+    [
+     "3\nAmit Bina Chetan\nDadi",
+     "Bina\nDadi\nChetan"
+    ],
+    [
+     "2\nOm Tara\nAsha",
+     "Tara\nAsha"
+    ],
+    [
+     "5\nA B C D E\nZ",
+     "B\nZ\nC\nD\nE"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        ArrayList<String> queue = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            queue.add(in.next());\n        }\n        String guest = in.next();\n        queue.remove(0);\n        queue.add(1, guest);\n        for (String name : queue) {\n            System.out.println(name);\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        ArrayList<String> queue = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            queue.add(in.next());\n        }\n        String guest = in.next();\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "The wrong person left. The front of the queue has the number 0, not 1.",
+     [
+      "Amit\nDadi\nChetan",
+      "Om\nAsha",
+      "A\nZ\nC\nD\nE"
+     ]
+    ],
+    [
+     "The guest stands at the end. Tell `add` the place too.",
+     [
+      "Bina\nChetan\nDadi",
+      "Tara\nAsha",
+      "B\nC\nD\nE\nZ"
+     ]
+    ],
+    [
+     "The guest stands at the front. The second place has the number 1.",
+     [
+      "Dadi\nBina\nChetan",
+      "Asha\nTara",
+      "Z\nB\nC\nD\nE"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "different-visitors",
+   "level": "easy",
+   "name": "Different visitors",
+   "teaches": "A set keeps every value only once.",
+   "story": "A library writes down a name for every visit. Some people come more than once. The given part reads all names into the array `visits`. First print how many different people came. On the next line, print how many visits were by somebody who had already been there before.",
+   "because": "Ravi, Sita and Meena are 3 different people. There were 5 visits, and 2 of them were Ravi coming again.",
+   "think": "If you put all 5 names into a box that keeps each name once, how many names are in the box?",
+   "hints": [
+    "Make a `HashSet<String>` and add every name.",
+    "The size of the set is the number of different people.",
+    "The second number is `visits.length - people.size()`."
+   ],
+   "plan": [
+    "Make an empty set.",
+    "Add all names.",
+    "Print the size of the set.",
+    "Print the number of visits minus that size."
+   ],
+   "why": "The set ignores a name it already has. So each person is counted once, and everything above that number is a repeated visit.",
+   "tests": [
+    [
+     "5\nRavi Sita Ravi Ravi Meena",
+     "3\n2"
+    ],
+    [
+     "3\nOm Anu Jia",
+     "3\n0"
+    ],
+    [
+     "4\nTara Tara Tara Tara",
+     "1\n3"
+    ],
+    [
+     "1\nAsha",
+     "1\n0"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] visits = new String[n];\n        for (int i = 0; i < n; i++) {\n            visits[i] = in.next();\n        }\n        HashSet<String> people = new HashSet<>();\n        for (String name : visits) {\n            people.add(name);\n        }\n        System.out.println(people.size());\n        System.out.println(visits.length - people.size());\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] visits = new String[n];\n        for (int i = 0; i < n; i++) {\n            visits[i] = in.next();\n        }\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "You counted every visit. A list keeps a name again and again. A set keeps it once.",
+     [
+      "5\n0",
+      "3\n0",
+      "4\n0",
+      "1\n0"
+     ]
+    ],
+    [
+     "The second number is below 0. Take the small number away from the big one: all visits minus the different people.",
+     [
+      "3\n-2",
+      "3\n0",
+      "1\n-3",
+      "1\n0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "newest-phone-number",
+   "level": "easy",
+   "name": "The newest phone number",
+   "teaches": "`put` replaces the old value of a key.",
+   "story": "You save phone numbers. When a name comes a second time, that person has a new number, and the old one is no longer used. The given part reads the arrays `names` and `numbers` (the numbers are text) and then the name `wanted`. Print the newest number of `wanted`. If this name was never saved, print `unknown`.",
+   "because": "Ravi was saved with 98111 and later with 98333. The later number is the right one.",
+   "think": "What does a `HashMap` do when you `put` a key that is already there?",
+   "hints": [
+    "The key is the name, the value is the number.",
+    "Call `put` for all pairs from first to last. The map keeps the last value of each name.",
+    "`getOrDefault(wanted, \"unknown\")` gives the number, or `unknown` when the name is not there."
+   ],
+   "plan": [
+    "Make an empty map.",
+    "Put in every name with its number.",
+    "Look up the wanted name and print what you get."
+   ],
+   "why": "A key is in the map only once. Each `put` with the same name writes over the old number, so at the end only the newest one is left.",
+   "tests": [
+    [
+     "3\nRavi 98111\nSita 98222\nRavi 98333\nRavi",
+     "98333"
+    ],
+    [
+     "1\nAsha 70001\nTina",
+     "unknown"
+    ],
+    [
+     "2\nAsha 70001\nTina 70002\nAsha",
+     "70001"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] names = new String[n];\n        String[] numbers = new String[n];\n        for (int i = 0; i < n; i++) {\n            names[i] = in.next();\n            numbers[i] = in.next();\n        }\n        String wanted = in.next();\n        HashMap<String, String> contacts = new HashMap<>();\n        for (int i = 0; i < n; i++) {\n            contacts.put(names[i], numbers[i]);\n        }\n        System.out.println(contacts.getOrDefault(wanted, \"unknown\"));\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] names = new String[n];\n        String[] numbers = new String[n];\n        for (int i = 0; i < n; i++) {\n            names[i] = in.next();\n            numbers[i] = in.next();\n        }\n        String wanted = in.next();\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "You got the oldest number. A name that comes again must replace the number that is already stored.",
+     [
+      "98111",
+      "unknown",
+      "70001"
+     ]
+    ],
+    [
+     "`null` means the name is not in the map. Choose the text for this case with `getOrDefault`.",
+     [
+      "98333",
+      "null",
+      "70001"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "marks-high-to-low",
+   "level": "easy",
+   "name": "Marks from high to low",
+   "teaches": "Sort a list with a ready-made rule.",
+   "story": "The teacher wants to read out the marks of a test, the best mark first. The given part reads the marks into the list `marks`. Sort them from the highest to the lowest and print one mark per line. Java has a ready rule for this: `Collections.reverseOrder()`.",
+   "because": "90 is the highest mark and comes twice. Then follow 67 and 45.",
+   "think": "Sorting normally puts the smallest first. Where do you tell Java that you want it the other way?",
+   "hints": [
+    "A list has the method `sort`. It takes a rule.",
+    "The rule `Collections.reverseOrder()` means from high to low.",
+    "Write `marks.sort(Collections.reverseOrder());` and print the list with a loop."
+   ],
+   "plan": [
+    "Sort the list with the reverse rule.",
+    "Print every mark."
+   ],
+   "why": "`sort` compares the marks with the rule you give. The reverse rule says that the bigger number comes first.",
+   "tests": [
+    [
+     "4\n45 90 67 90",
+     "90\n90\n67\n45"
+    ],
+    [
+     "1\n33",
+     "33"
+    ],
+    [
+     "5\n0 100 7 50 8",
+     "100\n50\n8\n7\n0"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        ArrayList<Integer> marks = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            marks.add(in.nextInt());\n        }\n        marks.sort(Collections.reverseOrder());\n        for (int mark : marks) {\n            System.out.println(mark);\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        ArrayList<Integer> marks = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            marks.add(in.nextInt());\n        }\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "The lowest mark comes first. Without a rule, Java sorts from small to big.",
+     [
+      "45\n67\n90\n90",
+      "33",
+      "0\n7\n8\n50\n100"
+     ]
+    ],
+    [
+     "`reverse` only reads the list from the back. It does not compare the marks. You need `sort` with a rule.",
+     [
+      "90\n67\n90\n45",
+      "33",
+      "8\n50\n7\n100\n0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "throw-out-empty-boxes",
+   "level": "medium",
+   "name": "Throw out the empty boxes",
+   "teaches": "Remove from a list safely while you walk through it.",
+   "story": "A shop has `n` boxes on a shelf. For each box you know how many things are inside. The given part reads these numbers into the list `boxes`. Remove every box with 0 things from the list. Then print the numbers that are left in one line, with one space between them. If no box is left, print `nothing left`.",
+   "because": "Three boxes have 0 things and go out. 5, 3 and 2 stay in the same order.",
+   "think": "When you remove place 1, the next box moves to place 1. What happens if your loop now goes on to place 2?",
+   "hints": [
+    "When a value is removed, all values behind it move up. A normal loop with `i++` then skips one.",
+    "An `Iterator` walks through the list and can remove the value it gave you last.",
+    "While `walk.hasNext()`: if `walk.next() == 0`, call `walk.remove()`."
+   ],
+   "plan": [
+    "Get an iterator from the list.",
+    "While there is a next box, look at it.",
+    "If it has 0 things, remove it.",
+    "Print the rest, or `nothing left`."
+   ],
+   "why": "The iterator always knows where it is, even after a removal. So no box is skipped, also when two empty boxes stand side by side.",
+   "tests": [
+    [
+     "6\n5 0 0 3 0 2",
+     "5 3 2"
+    ],
+    [
+     "4\n1 0 7 1",
+     "1 7 1"
+    ],
+    [
+     "3\n0 0 0",
+     "nothing left"
+    ],
+    [
+     "2\n4 6",
+     "4 6"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        ArrayList<Integer> boxes = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            boxes.add(in.nextInt());\n        }\n        Iterator<Integer> walk = boxes.iterator();\n        while (walk.hasNext()) {\n            if (walk.next() == 0) {\n                walk.remove();\n            }\n        }\n        if (boxes.isEmpty()) {\n            System.out.println(\"nothing left\");\n        } else {\n            String line = \"\";\n            for (int things : boxes) {\n                line += things + \" \";\n            }\n            System.out.println(line.trim());\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        ArrayList<Integer> boxes = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            boxes.add(in.nextInt());\n        }\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "An empty box is still there. After `remove` the next box moves up, and `i++` jumps over it. Walk with an `Iterator`.",
+     [
+      "5 0 3 2",
+      "1 7 1",
+      "0",
+      "4 6"
+     ]
+    ],
+    [
+     "You threw out boxes with 1 thing too. Only 0 means empty.",
+     [
+      "5 3 2",
+      "7",
+      "nothing left",
+      "4 6"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "came-on-both-days",
+   "level": "medium",
+   "name": "Who came on both days?",
+   "teaches": "Ask a set very fast if a value is there.",
+   "story": "A cricket camp has a list of names for Monday and one for Tuesday. On one day, no name comes twice. The given part reads the arrays `monday` and `tuesday`. Print the names of all who came on both days, one per line, in the order of the Tuesday list. If nobody came on both days, print `nobody`.",
+   "because": "Om and Ravi are on both lists. Om comes first on Tuesday. Tara came only on Tuesday.",
+   "think": "For each name of Tuesday you need one answer: was this name there on Monday? Which box answers this at once?",
+   "hints": [
+    "Put all Monday names into a `HashSet`.",
+    "Walk through Tuesday and ask `contains` for each name.",
+    "Count how many names you print. If the counter is still 0 at the end, print `nobody`."
+   ],
+   "plan": [
+    "Put the Monday names into a set.",
+    "Walk through the Tuesday names.",
+    "If the set has the name, print it and count it.",
+    "If you counted none, print `nobody`."
+   ],
+   "why": "`contains` of a set finds the answer without walking through all names. And because you walk through Tuesday, the output has the order of Tuesday.",
+   "tests": [
+    [
+     "4\nRavi Sita Meena Om\n3\nOm Tara Ravi",
+     "Om\nRavi"
+    ],
+    [
+     "2\nAnu Jia\n2\nTara Dev",
+     "nobody"
+    ],
+    [
+     "1\nAnu\n1\nAnu",
+     "Anu"
+    ],
+    [
+     "3\nA B C\n4\nC X B A",
+     "C\nB\nA"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.*;\n\nclass Main {\n    static String[] readNames(Scanner in) {\n        String[] names = new String[in.nextInt()];\n        for (int i = 0; i < names.length; i++) {\n            names[i] = in.next();\n        }\n        return names;\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String[] monday = readNames(in);\n        String[] tuesday = readNames(in);\n        HashSet<String> cameMonday = new HashSet<>();\n        for (String name : monday) {\n            cameMonday.add(name);\n        }\n        int found = 0;\n        for (String name : tuesday) {\n            if (cameMonday.contains(name)) {\n                System.out.println(name);\n                found++;\n            }\n        }\n        if (found == 0) {\n            System.out.println(\"nobody\");\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.*;\n\nclass Main {\n    static String[] readNames(Scanner in) {\n        String[] names = new String[in.nextInt()];\n        for (int i = 0; i < names.length; i++) {\n            names[i] = in.next();\n        }\n        return names;\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String[] monday = readNames(in);\n        String[] tuesday = readNames(in);\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "You printed the people who are new on Tuesday. You need those whose name is in the set.",
+     [
+      "Tara",
+      "Tara\nDev",
+      "nobody",
+      "X"
+     ]
+    ],
+    [
+     "`nobody` comes even after names. Count every name you print, so you know at the end if there was one.",
+     [
+      "Om\nRavi\nnobody",
+      "nobody",
+      "Anu\nnobody",
+      "C\nB\nA\nnobody"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "short-names-first",
+   "level": "medium",
+   "name": "Short names first",
+   "teaches": "Write your own sorting rule.",
+   "story": "You paint names on a wall, and the short names come first. The given part reads the names into the list `names`. Every name starts with a capital letter. Sort them by their length, the shortest first. Names with the same length are sorted from A to Z. Print one name per line.",
+   "because": "Om has 2 letters. Anu and Jia have 3, and A comes before J. Ravi and Sita have 4, and R comes before S.",
+   "think": "You hold two names in your hands. What do you look at first? And what do you look at when that is equal?",
+   "hints": [
+    "Give `sort` a lambda: `names.sort((a, b) -> { ... });`. It returns a number.",
+    "If the lengths differ, return `a.length() - b.length()`. This is below 0 when `a` is shorter.",
+    "If the lengths are equal, return `a.compareTo(b)`."
+   ],
+   "plan": [
+    "Call `sort` with your own rule.",
+    "In the rule, compare the lengths first.",
+    "For equal lengths, compare the alphabet.",
+    "Print the names."
+   ],
+   "why": "`sort` asks your rule about two names again and again. A result below 0 puts `a` first. The second question is only asked when the first one has no winner.",
+   "tests": [
+    [
+     "5\nSita Om Ravi Jia Anu",
+     "Om\nAnu\nJia\nRavi\nSita"
+    ],
+    [
+     "1\nAsha",
+     "Asha"
+    ],
+    [
+     "3\nZoya Amit Bina",
+     "Amit\nBina\nZoya"
+    ],
+    [
+     "3\nMeenakshi Raj Lakshmi",
+     "Raj\nLakshmi\nMeenakshi"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        ArrayList<String> names = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            names.add(in.next());\n        }\n        names.sort((a, b) -> {\n            if (a.length() != b.length()) {\n                return a.length() - b.length();\n            }\n            return a.compareTo(b);\n        });\n        for (String name : names) {\n            System.out.println(name);\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        ArrayList<String> names = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            names.add(in.next());\n        }\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "The longest name comes first. The rule must give a number below 0 when `a` is the shorter name.",
+     [
+      "Ravi\nSita\nAnu\nJia\nOm",
+      "Asha",
+      "Amit\nBina\nZoya",
+      "Meenakshi\nLakshmi\nRaj"
+     ]
+    ],
+    [
+     "Names of the same length are not in A to Z order. 0 means \"equal\", so Java leaves them as they were.",
+     [
+      "Om\nJia\nAnu\nSita\nRavi",
+      "Asha",
+      "Zoya\nAmit\nBina",
+      "Raj\nLakshmi\nMeenakshi"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "the-newest-three",
+   "level": "medium",
+   "name": "The newest three",
+   "teaches": "Write a class that works for every type.",
+   "story": "A phone shows your 3 newest searches, the newest first. Write the class `Recent<T>` that can do this for any type. `add(item)` stores a new item. When there are more than 3, the oldest one goes out. `show()` returns all stored items as one text, the newest first, with one space between them. The given `main` uses your class once for numbers and once for words, and prints both results.",
+   "because": "Of the five numbers, 50, 40 and 30 came last. There are only two words, so both are shown, the newest first.",
+   "think": "If the newest item is always at place 0, where is the oldest one?",
+   "hints": [
+    "Keep the items in a private `ArrayList<T>`. Write `T` in every place where the type would stand.",
+    "`items.add(0, item)` puts the newest item at the front.",
+    "If `items.size() > 3`, remove the last place, which is `items.size() - 1`."
+   ],
+   "plan": [
+    "Write `class Recent<T>` with a private list.",
+    "`add`: put the item at the front.",
+    "If there are more than 3, remove the last one.",
+    "`show`: join all items with spaces and return the text."
+   ],
+   "why": "`T` is filled in when the object is made: `Recent<Integer>` or `Recent<String>`. So you write the class once, and Java still checks that no word goes into the box for numbers.",
+   "tests": [
+    [
+     "5\n10 20 30 40 50\n2\ntea milk",
+     "50 40 30\nmilk tea"
+    ],
+    [
+     "1\n7\n4\na b c d",
+     "7\nd c b"
+    ],
+    [
+     "3\n1 1 2\n3\nx y z",
+     "2 1 1\nz y x"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.*;\n\nclass Recent<T> {\n    private ArrayList<T> items = new ArrayList<>();\n\n    void add(T item) {\n        items.add(0, item);\n        if (items.size() > 3) {\n            items.remove(items.size() - 1);\n        }\n    }\n\n    String show() {\n        String line = \"\";\n        for (T item : items) {\n            line += item + \" \";\n        }\n        return line.trim();\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        Recent<Integer> numbers = new Recent<>();\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            numbers.add(in.nextInt());\n        }\n        Recent<String> words = new Recent<>();\n        int m = in.nextInt();\n        for (int i = 0; i < m; i++) {\n            words.add(in.next());\n        }\n        System.out.println(numbers.show());\n        System.out.println(words.show());\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.*;\n\n// Write your code here\n\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        Recent<Integer> numbers = new Recent<>();\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            numbers.add(in.nextInt());\n        }\n        Recent<String> words = new Recent<>();\n        int m = in.nextInt();\n        for (int i = 0; i < m; i++) {\n            words.add(in.next());\n        }\n        System.out.println(numbers.show());\n        System.out.println(words.show());\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "You keep only 2 items. Remove one only when there are more than 3.",
+     [
+      "50 40\nmilk tea",
+      "7\nd c",
+      "2 1\nz y"
+     ]
+    ],
+    [
+     "You show the oldest items. The new one must go to the front, because the last one is removed.",
+     [
+      "10 20 30\ntea milk",
+      "7\na b c",
+      "1 1 2\nx y z"
+     ]
+    ],
+    [
+     "You removed the newest item. Place 0 is the newest, the last place is the oldest.",
+     [
+      "30 20 10\nmilk tea",
+      "7\nc b a",
+      "2 1 1\nz y x"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "who-sits-where",
+   "level": "medium",
+   "name": "Who sits where?",
+   "teaches": "Walk through a map and turn key and value around.",
+   "story": "The cinema has a map `seatOf`: the key is a name, the value is the seat number of this person. The given part fills it. No seat is given to two people. The man at the door needs it the other way: he sees a seat and wants the name. Print one line for each seat from 1 to `total`: the seat number, a space, and the name. Print `free` when nobody has this seat.",
+   "because": "Sita has seat 1, Om has seat 2 and Ravi has seat 4. Nobody has the seats 3 and 5.",
+   "think": "A map can only look up its key. What must be the key if you want to ask for a seat?",
+   "hints": [
+    "Make a second map `nameAt` with a number as key and a name as value.",
+    "Walk through `seatOf.entrySet()`. Every pair has `getKey()` and `getValue()`.",
+    "Call `nameAt.put(pair.getValue(), pair.getKey())`. Then go from 1 to `total` with `getOrDefault(seat, \"free\")`."
+   ],
+   "plan": [
+    "Make an empty map from seat to name.",
+    "Walk through all pairs of the first map.",
+    "Put each pair in the other way round.",
+    "For each seat from 1 to `total`, look up the name."
+   ],
+   "why": "Looking up by key is fast, looking for a value is slow. One walk through the pairs builds a second map in which the seat is the key.",
+   "tests": [
+    [
+     "3\nRavi 4\nSita 1\nOm 2\n5",
+     "1 Sita\n2 Om\n3 free\n4 Ravi\n5 free"
+    ],
+    [
+     "1\nAnu 1\n1",
+     "1 Anu"
+    ],
+    [
+     "1\nTara 3\n3",
+     "1 free\n2 free\n3 Tara"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        HashMap<String, Integer> seatOf = new HashMap<>();\n        for (int i = 0; i < n; i++) {\n            String name = in.next();\n            int seat = in.nextInt();\n            seatOf.put(name, seat);\n        }\n        int total = in.nextInt();\n        HashMap<Integer, String> nameAt = new HashMap<>();\n        for (Map.Entry<String, Integer> pair : seatOf.entrySet()) {\n            nameAt.put(pair.getValue(), pair.getKey());\n        }\n        for (int seat = 1; seat <= total; seat++) {\n            System.out.println(seat + \" \" + nameAt.getOrDefault(seat, \"free\"));\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        HashMap<String, Integer> seatOf = new HashMap<>();\n        for (int i = 0; i < n; i++) {\n            String name = in.next();\n            int seat = in.nextInt();\n            seatOf.put(name, seat);\n        }\n        int total = in.nextInt();\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "The last seat is missing. The loop must also run for `total` itself.",
+     [
+      "1 Sita\n2 Om\n3 free\n4 Ravi",
+      "",
+      "1 free\n2 free"
+     ]
+    ],
+    [
+     "`null` means nobody has this seat. Choose the word `free` for this case with `getOrDefault`.",
+     [
+      "1 Sita\n2 Om\n3 null\n4 Ravi\n5 null",
+      "1 Anu",
+      "1 null\n2 null\n3 Tara"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "class-lists",
+   "level": "hard",
+   "name": "A list for every class",
+   "teaches": "A map can hold a whole list for each key.",
+   "story": "The school has one long list of students. The given part reads the arrays `names` and `rooms`: the student `names[i]` is in the class `rooms[i]`. Print one line for each class: the class, a colon, and then its students, each with one space in front. Sort the classes from A to Z, and sort the students inside a class from A to Z too.",
+   "because": "Jia and Sita are in 6A. Anu, Om and Ravi are in 6B. Both the classes and the names are in A to Z order.",
+   "think": "For the key `6A` you want to store many names. What kind of value can hold many names?",
+   "hints": [
+    "Use `HashMap<String, ArrayList<String>>`. The value of each class is a list.",
+    "When you meet a class for the first time, put a new empty list into the map. Then `get` the list and `add` the name.",
+    "Make a list from `groups.keySet()` and sort it. For each class, sort its list with `Collections.sort` and print it."
+   ],
+   "plan": [
+    "Make an empty map from class to list.",
+    "For each student, make the list of the class if it is not there yet, and add the name.",
+    "Sort the classes.",
+    "For each class, sort the names and print the line."
+   ],
+   "why": "`get` does not give a copy. It gives the list that is stored in the map, so `add` changes it right there. The map has no order of its own, so you sort the keys before printing.",
+   "tests": [
+    [
+     "5\nRavi 6B\nSita 6A\nOm 6B\nAnu 6B\nJia 6A",
+     "6A: Jia Sita\n6B: Anu Om Ravi"
+    ],
+    [
+     "1\nTara 9C",
+     "9C: Tara"
+    ],
+    [
+     "3\nZoya 7B\nDev 7A\nBina 7C",
+     "7A: Dev\n7B: Zoya\n7C: Bina"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] names = new String[n];\n        String[] rooms = new String[n];\n        for (int i = 0; i < n; i++) {\n            names[i] = in.next();\n            rooms[i] = in.next();\n        }\n        HashMap<String, ArrayList<String>> groups = new HashMap<>();\n        for (int i = 0; i < n; i++) {\n            if (!groups.containsKey(rooms[i])) {\n                groups.put(rooms[i], new ArrayList<>());\n            }\n            groups.get(rooms[i]).add(names[i]);\n        }\n        ArrayList<String> sortedRooms = new ArrayList<>(groups.keySet());\n        Collections.sort(sortedRooms);\n        for (String room : sortedRooms) {\n            ArrayList<String> students = groups.get(room);\n            Collections.sort(students);\n            String line = room + \":\";\n            for (String student : students) {\n                line += \" \" + student;\n            }\n            System.out.println(line);\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] names = new String[n];\n        String[] rooms = new String[n];\n        for (int i = 0; i < n; i++) {\n            names[i] = in.next();\n            rooms[i] = in.next();\n        }\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "Each class has only its last student. You make a new empty list every time. Make it only when the class is not in the map yet.",
+     [
+      "6A: Jia\n6B: Anu",
+      "9C: Tara",
+      "7A: Dev\n7B: Zoya\n7C: Bina"
+     ]
+    ],
+    [
+     "The students are in the order of the input. Each list in the map must be sorted too, not only the classes.",
+     [
+      "6A: Sita Jia\n6B: Ravi Om Anu",
+      "9C: Tara",
+      "7A: Dev\n7B: Zoya\n7C: Bina"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "friends-in-common",
+   "level": "hard",
+   "name": "Friends in common",
+   "teaches": "Keep a set for each person and find what two sets share.",
+   "story": "You get `n` pairs of friends. If Ravi is a friend of Sita, then Sita is a friend of Ravi too. The given part reads the arrays `left` and `right`: `left[i]` and `right[i]` are friends. It also reads two names, `first` and `second`. Print all people who are friends of both, from A to Z, one per line. If there is nobody, print `none`. It can happen that `first` or `second` has no friends at all.",
+   "because": "Ravi's friends are Sita, Om and Tara. Sita's friends are Ravi, Om and Tara. Om and Tara are in both groups.",
+   "think": "One pair of friends tells you two things. Which two?",
+   "hints": [
+    "Use `HashMap<String, HashSet<String>>`: for each name a set of friends. Write a helper method that adds `b` to the friends of `a`.",
+    "Call the helper two times for each pair, the second time with the names swapped.",
+    "Copy the first set into a new one. `shared.retainAll(otherSet)` keeps only what is in the other set too. Then make a list from it and sort it."
+   ],
+   "plan": [
+    "Make a map from name to set of friends.",
+    "Store each pair in both directions.",
+    "Copy the friends of `first`, and keep only the friends of `second`.",
+    "Sort and print them, or print `none`."
+   ],
+   "why": "A set ignores a pair that is given twice. `retainAll` is the overlap of two groups. You work on a copy, so the sets in the map stay as they are.",
+   "tests": [
+    [
+     "5\nRavi Sita\nSita Om\nRavi Om\nTara Ravi\nTara Sita\nRavi Sita",
+     "Om\nTara"
+    ],
+    [
+     "2\nAnu Bina\nChitra Deepa\nAnu Deepa",
+     "none"
+    ],
+    [
+     "3\nAnu Bina\nBina Chitra\nAnu Bina\nAnu Chitra",
+     "Bina"
+    ],
+    [
+     "1\nAnu Bina\nAnu Zoya",
+     "none"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.*;\n\nclass Main {\n    static void connect(HashMap<String, HashSet<String>> friends, String a, String b) {\n        if (!friends.containsKey(a)) {\n            friends.put(a, new HashSet<>());\n        }\n        friends.get(a).add(b);\n    }\n\n    static void printShared(String[] left, String[] right, String first, String second) {\n        HashMap<String, HashSet<String>> friends = new HashMap<>();\n        for (int i = 0; i < left.length; i++) {\n            connect(friends, left[i], right[i]);\n            connect(friends, right[i], left[i]);\n        }\n        HashSet<String> shared = new HashSet<>(friends.getOrDefault(first, new HashSet<>()));\n        shared.retainAll(friends.getOrDefault(second, new HashSet<>()));\n        ArrayList<String> sorted = new ArrayList<>(shared);\n        Collections.sort(sorted);\n        for (String name : sorted) {\n            System.out.println(name);\n        }\n        if (sorted.isEmpty()) {\n            System.out.println(\"none\");\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] left = new String[n];\n        String[] right = new String[n];\n        for (int i = 0; i < n; i++) {\n            left[i] = in.next();\n            right[i] = in.next();\n        }\n        String first = in.next();\n        String second = in.next();\n        printShared(left, right, first, second);\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.*;\n\nclass Main {\n    // Write your code here\n\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] left = new String[n];\n        String[] right = new String[n];\n        for (int i = 0; i < n; i++) {\n            left[i] = in.next();\n            right[i] = in.next();\n        }\n        String first = in.next();\n        String second = in.next();\n        printShared(left, right, first, second);\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "Some friends are missing. Friendship goes both ways, so each pair must be stored for both people.",
+     [
+      "Om",
+      "none",
+      "none",
+      "none"
+     ]
+    ],
+    [
+     "You printed the friends of one or the other. `addAll` puts two groups together. `retainAll` keeps only those who are in both.",
+     [
+      "Om\nRavi\nSita\nTara",
+      "Bina\nChitra",
+      "Bina",
+      "Bina"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "undo-and-redo",
+   "level": "hard",
+   "name": "Undo and redo",
+   "teaches": "Two lists that hand their last value to each other.",
+   "story": "A small editor knows three commands. `type` adds a word at the end. `undo` takes the last word away. `redo` brings back the word that was taken away last. When you type a new word after an `undo`, the words taken away are lost, and `redo` has nothing to bring back. `undo` or `redo` without anything to do changes nothing. The given part reads the arrays `commands` and `words` (`words[i]` is empty for `undo` and `redo`). Print the final words in one line with one space between them, or `empty` if there are none.",
+   "because": "`morning` is taken away. Then `night` is typed, so `morning` is lost and `redo` does nothing. At the end comes `all`.",
+   "think": "Where can you keep a word that `undo` took away, so that `redo` can find it?",
+   "hints": [
+    "Use two lists: `text` for the words you see and `undone` for the words taken away.",
+    "`undo` moves the last word from `text` to `undone`. `redo` moves the last word from `undone` back to `text`. First check that the list is not empty.",
+    "`list.remove(list.size() - 1)` removes the last word and also gives it to you. After `type`, call `undone.clear()`."
+   ],
+   "plan": [
+    "Make two empty lists.",
+    "For `type`, add the word and empty the second list.",
+    "For `undo`, move the last word to the second list.",
+    "For `redo`, move the last word back.",
+    "Print the words or `empty`."
+   ],
+   "why": "The word taken away last is the one you want back first. That is why both lists work only at their end. A list used like this is called a stack, like a pile of plates.",
+   "tests": [
+    [
+     "6\ntype good\ntype morning\nundo\ntype night\nredo\ntype all",
+     "good night all"
+    ],
+    [
+     "6\ntype a\ntype b\ntype c\nundo\nundo\nredo",
+     "a b"
+    ],
+    [
+     "3\nundo\nredo\ntype hi",
+     "hi"
+    ],
+    [
+     "2\ntype hi\nundo",
+     "empty"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] commands = new String[n];\n        String[] words = new String[n];\n        for (int i = 0; i < n; i++) {\n            commands[i] = in.next();\n            words[i] = commands[i].equals(\"type\") ? in.next() : \"\";\n        }\n        ArrayList<String> text = new ArrayList<>();\n        ArrayList<String> undone = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            if (commands[i].equals(\"type\")) {\n                text.add(words[i]);\n                undone.clear();\n            } else if (commands[i].equals(\"undo\") && !text.isEmpty()) {\n                undone.add(text.remove(text.size() - 1));\n            } else if (commands[i].equals(\"redo\") && !undone.isEmpty()) {\n                text.add(undone.remove(undone.size() - 1));\n            }\n        }\n        if (text.isEmpty()) {\n            System.out.println(\"empty\");\n        } else {\n            System.out.println(String.join(\" \", text));\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        String[] commands = new String[n];\n        String[] words = new String[n];\n        for (int i = 0; i < n; i++) {\n            commands[i] = in.next();\n            words[i] = commands[i].equals(\"type\") ? in.next() : \"\";\n        }\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "`redo` brought back a word that was lost already. When a new word is typed, the list for `redo` must be emptied.",
+     [
+      "good night morning all",
+      "a b",
+      "hi",
+      "empty"
+     ]
+    ],
+    [
+     "`redo` brought back the wrong word. It must be the one taken away last, and that one is at the end of the list.",
+     [
+      "good night all",
+      "a c",
+      "hi",
+      "empty"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "points-table",
+   "level": "hard",
+   "name": "The points table",
+   "teaches": "Sort objects with three questions, one after the other.",
+   "story": "After a cricket cup you make the points table. The class `Team` is given: it has a `name`, its `points` and its `runs` (runs made minus runs given away, this can be below 0). The given part reads all teams into the list `teams`. The team with more points comes first. With equal points, the team with more `runs` comes first. If that is equal too, the names decide, from A to Z. Print the place, a space and the name for each team.",
+   "because": "Tigers have 8 points. Three teams have 6 points, and Eagles have the most runs of them. Bears and Lions are equal in both, so B comes before L.",
+   "think": "When do you need to look at the runs? And when do you need to look at the names?",
+   "hints": [
+    "Call `teams.sort((a, b) -> { ... });` and use `a.points`, `b.points` and so on.",
+    "For \"more comes first\" turn it round: `b.points - a.points` is below 0 when `a` has more.",
+    "If the points differ, return that. If the runs differ, return `b.runs - a.runs`. At the end return `a.name.compareTo(b.name)`."
+   ],
+   "plan": [
+    "Sort with your own rule.",
+    "In the rule, ask for points, then runs, then names.",
+    "Print the place, which is the index plus 1, and the name."
+   ],
+   "why": "Each question is asked only when the one before found no winner. This is the same as how you would compare two teams by hand.",
+   "tests": [
+    [
+     "4\nLions 6 20\nTigers 8 -5\nEagles 6 35\nBears 6 20",
+     "1 Tigers\n2 Eagles\n3 Bears\n4 Lions"
+    ],
+    [
+     "1\nStars 0 0",
+     "1 Stars"
+    ],
+    [
+     "3\nReds 2 -30\nBlues 2 -10\nGreens 4 -90",
+     "1 Greens\n2 Blues\n3 Reds"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.*;\n\nclass Team {\n    String name;\n    int points;\n    int runs;\n\n    Team(String name, int points, int runs) {\n        this.name = name;\n        this.points = points;\n        this.runs = runs;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        ArrayList<Team> teams = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            teams.add(new Team(in.next(), in.nextInt(), in.nextInt()));\n        }\n        teams.sort((a, b) -> {\n            if (a.points != b.points) {\n                return b.points - a.points;\n            }\n            if (a.runs != b.runs) {\n                return b.runs - a.runs;\n            }\n            return a.name.compareTo(b.name);\n        });\n        for (int i = 0; i < teams.size(); i++) {\n            System.out.println((i + 1) + \" \" + teams.get(i).name);\n        }\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.*;\n\nclass Team {\n    String name;\n    int points;\n    int runs;\n\n    Team(String name, int points, int runs) {\n        this.name = name;\n        this.points = points;\n        this.runs = runs;\n    }\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        ArrayList<Team> teams = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            teams.add(new Team(in.next(), in.nextInt(), in.nextInt()));\n        }\n        // Write your code here\n\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "The team with the fewest points is on top. Turn the two around, so that more points give a number below 0.",
+     [
+      "1 Eagles\n2 Bears\n3 Lions\n4 Tigers",
+      "1 Stars",
+      "1 Blues\n2 Reds\n3 Greens"
+     ]
+    ],
+    [
+     "With equal points, the team with fewer runs comes first. More runs must win.",
+     [
+      "1 Tigers\n2 Bears\n3 Lions\n4 Eagles",
+      "1 Stars",
+      "1 Greens\n2 Reds\n3 Blues"
+     ]
+    ],
+    [
+     "Teams that are equal in points and runs stay in the order of the input. Compare their names as the last question.",
+     [
+      "1 Tigers\n2 Eagles\n3 Lions\n4 Bears",
+      "1 Stars",
+      "1 Greens\n2 Blues\n3 Reds"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "best-three-of-anything",
+   "level": "hard",
+   "name": "The best three of anything",
+   "teaches": "A method that takes any type, and the sorting rule too.",
+   "story": "Write one method that finds the best three in any list: `static <T> ArrayList<T> bestThree(ArrayList<T> all, Comparator<T> order)`. The rule `order` says which value is better: the better one comes first. Return a new list with the first three values in this order, or with all values if there are fewer than three. The list `all` must stay as it was. The given `main` uses your method for marks (high marks are better) and for words (A to Z). It prints the best marks, then all marks again, then the best words.",
+   "because": "90, 70 and 60 are the best marks. The second line shows that the list of marks is still in its old order. There are only two words, so both come, sorted.",
+   "think": "`sort` changes the list it works on. How can you sort without changing the list `all`?",
+   "hints": [
+    "`new ArrayList<>(all)` makes a copy. Sort the copy.",
+    "You don't write a rule here. Pass the one you got: `sorted.sort(order)`.",
+    "Walk from 0 while `i < 3 && i < sorted.size()` and add each value to the result."
+   ],
+   "plan": [
+    "Copy the list.",
+    "Sort the copy with the given rule.",
+    "Take the first three, or fewer if the list is short.",
+    "Return the new list."
+   ],
+   "why": "The method does not know if it holds marks or words, and it does not need to. The type `T` and the rule come from outside, so one method works for everything you can compare.",
+   "tests": [
+    [
+     "5\n40 90 10 70 60\n2\nrice dal",
+     "90 70 60\n40 90 10 70 60\ndal rice"
+    ],
+    [
+     "1\n55\n4\nd c b a",
+     "55\n55\na b c"
+    ],
+    [
+     "3\n1 2 3\n3\nfan bat cup",
+     "3 2 1\n1 2 3\nbat cup fan"
+    ]
+   ],
+   "answer": {
+    "java": "import java.util.*;\n\nclass Main {\n    static <T> ArrayList<T> bestThree(ArrayList<T> all, Comparator<T> order) {\n        ArrayList<T> sorted = new ArrayList<>(all);\n        sorted.sort(order);\n        ArrayList<T> best = new ArrayList<>();\n        for (int i = 0; i < 3 && i < sorted.size(); i++) {\n            best.add(sorted.get(i));\n        }\n        return best;\n    }\n\n    static <T> void show(ArrayList<T> list) {\n        String line = \"\";\n        for (T item : list) {\n            line += item + \" \";\n        }\n        System.out.println(line.trim());\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        ArrayList<Integer> marks = new ArrayList<>();\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            marks.add(in.nextInt());\n        }\n        ArrayList<String> words = new ArrayList<>();\n        int m = in.nextInt();\n        for (int i = 0; i < m; i++) {\n            words.add(in.next());\n        }\n        show(bestThree(marks, (a, b) -> b - a));\n        show(marks);\n        show(bestThree(words, (a, b) -> a.compareTo(b)));\n    }\n}"
+   },
+   "start": {
+    "java": "import java.util.*;\n\nclass Main {\n    // Write your code here\n\n\n    static <T> void show(ArrayList<T> list) {\n        String line = \"\";\n        for (T item : list) {\n            line += item + \" \";\n        }\n        System.out.println(line.trim());\n    }\n\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        ArrayList<Integer> marks = new ArrayList<>();\n        int n = in.nextInt();\n        for (int i = 0; i < n; i++) {\n            marks.add(in.nextInt());\n        }\n        ArrayList<String> words = new ArrayList<>();\n        int m = in.nextInt();\n        for (int i = 0; i < m; i++) {\n            words.add(in.next());\n        }\n        show(bestThree(marks, (a, b) -> b - a));\n        show(marks);\n        show(bestThree(words, (a, b) -> a.compareTo(b)));\n    }\n}\n"
+   },
+   "slips": [
+    [
+     "The second line is sorted too. With `=` both names mean the same list. Make a copy with `new ArrayList<>(all)`.",
+     [
+      "90 70 60\n90 70 60 40 10\ndal rice",
+      "55\n55\na b c",
+      "3 2 1\n3 2 1\nbat cup fan"
+     ]
+    ],
+    [
+     "You return four values. The places 0, 1 and 2 are already three.",
+     [
+      "90 70 60 40\n40 90 10 70 60\ndal rice",
+      "55\n55\na b c d",
+      "3 2 1\n1 2 3\nbat cup fan"
+     ]
+    ]
+   ]
+  }
+ ]
+}

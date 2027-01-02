@@ -33,29 +33,21 @@
             say: "Good, everyone starts here. Answer three short questions and get your first step.", links: [["/learn", "Find my starting point"], ["/tutor", "Write my first program"]]}
     ];
 
-    const need = $("#need");
-    const reply = $("#reply");
+    /** A question wants an answer, "make my resume" wants the right page. */
+    const QUESTION = /[?？؟]|\b(what|why|how|when|where|who|which|explain|difference|kya|kyu|kyun|kyon|kaise|kab|kahan|kaun|kitna|matlab|batao|samjhao|qué|cómo|cuál|cuándo|quién)\b|क्या|क्यों|कैसे|कब|कौन|काय|कसे|কী|কেন|কীভাবে|ఏమిటి|ఎలా|ఎందుకు|என்ன|எப்படி|ஏன்|શું|કેવી|કેમ/iu;
 
-    function answer() {
-        const text = need.value.trim();
-        if (!text) { need.focus(); return; }
-        const way = WAYS.find(w => w.words.test(text));
-        const ask = el("button", {class: way ? "link" : "button", type: "button", onclick: () => {
-            // Handed over inside this browser tab, not in the address, because people write personal things.
-            try { sessionStorage.setItem("c2j-question", text); } catch { /* the mentor page just opens empty */ }
-            location.href = link("/mentor");
-        }}, way ? "Ask the mentor instead" : "Ask the mentor");
-        reply.replaceChildren(el("div", {class: "bubble mentor"},
-            el("p", {}, way ? way.say : "That's a question for the mentor. You get an answer in the language you wrote in."),
-            el("div", {class: "actions"}, way?.links.map(([href, label], i) => el("a", {class: i ? "button quiet" : "button", href}, label)), ask)));
-        reply.hidden = false;
+    /** Writes the way to the right page on the board. Returns false when the words are a real question. */
+    function showWay(text, say) {
+        const way = !QUESTION.test(text) && WAYS.find(w => w.words.test(text));
+        if (!way) return false;
+        say("mentor", el("p", {class: "text"}, way.say),
+            el("div", {class: "actions"}, way.links.map(([href, label], i) => el("a", {class: i ? "button quiet" : "button", href}, label)),
+                el("button", {class: "link", type: "button", onclick: event => { event.target.remove(); ask(text + "?"); }}, "Ask the mentor instead")));
+        return true;
     }
 
-    $("#askForm").addEventListener("submit", event => { event.preventDefault(); answer(); });
-    need.addEventListener("keydown", event => {
-        if (event.key === "Enter" && !event.shiftKey && !event.isComposing) { event.preventDefault(); answer(); }
-    });
-    $$(".say button").forEach(button => button.addEventListener("click", () => { need.value = button.textContent; answer(); }));
+    const ask = C2JAsk({board: $("#board"), first: showWay});
+    $$(".say button").forEach(button => button.addEventListener("click", () => ask(button.textContent)));
 
     $$("[data-say]").forEach(button => button.addEventListener("click", () => {
         $$("[data-say]").forEach(other => other.setAttribute("aria-pressed", other === button));

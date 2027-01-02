@@ -1,0 +1,1413 @@
+{
+ "slug": "input",
+ "langs": [
+  "python",
+  "javascript",
+  "java",
+  "c",
+  "cpp"
+ ],
+ "name": "Input and numbers",
+ "group": "First steps",
+ "words": "input read scanner prompt scanf cin getline number integer convert parse add minus multiply divide remainder modulo decimal lena padhna jodna guna bhag",
+ "line": "Input is what the program gets from outside. You read it, turn it into numbers and calculate.",
+ "picture": "You go to a shop and say: `3 packets of milk`. The shopkeeper listens, keeps the number 3 in his head, looks at the price and calculates. Then he tells you the answer. A program does the same: it reads the input, keeps it in variables, calculates and prints. One more thing: a 3 on a piece of paper is only a sign. To calculate with it, you must first understand it as a number.",
+ "idea": [
+  "Each read takes the next piece of input. Store it in a variable, or it is lost.",
+  "Typed digits like `17` arrive as text. Turn the text into a number before you calculate. In some languages the read command does this for you.",
+  "`+`, `-` and `*` add, take away and multiply. Multiplying comes before adding, and brackets come first of all.",
+  "Whole division says how often something fits: 17 divided by 5 is 3. The remainder `17 % 5` is what stays over: 2.",
+  "For money and averages you often print exactly two digits after the point, like `66.33`."
+ ],
+ "mistakes": [
+  [
+   "Calculating with text. Then 12 and 5 become 125.",
+   "Turn the text into a number when you read it, not later."
+  ],
+  [
+   "Printing a question such as `Enter a number`.",
+   "Here the output must be exactly what the story says. Read silently and print only the result."
+  ],
+  [
+   "Reading the values in the wrong order.",
+   "The input comes line by line, from top to bottom. Read in the same order as in the story."
+  ],
+  [
+   "Forgetting brackets, as in `2 * a + b`.",
+   "Multiplying is done before adding. Put brackets around what must be done first."
+  ],
+  [
+   "Using whole division when you need an exact result.",
+   "Whole division throws away everything after the point. For an average or a percentage use decimal division."
+  ]
+ ],
+ "doubts": [
+  [
+   "What is the difference between 17 as text and 17 as a number?",
+   "As text it is two signs, a 1 and a 7, like on a piece of paper. As a number it is an amount that you can add, divide and compare."
+  ],
+  [
+   "What does % do?",
+   "It gives the remainder, the part that stays over when you share. 17 sweets for 5 children: each gets 3, and `17 % 5` says that 2 stay over. Here it has nothing to do with percent."
+  ],
+  [
+   "Do I always have to turn the input into a number?",
+   "Only when you want to calculate with it or compare it as a number. A name, a city or a phone number can stay text."
+  ],
+  [
+   "How do I know how many values I must read?",
+   "The story tells you. One value in each line means one read for each line."
+  ],
+  [
+   "What happens when I divide by 0?",
+   "There is no answer, so never do it. Some languages stop with an error, and JavaScript gives a strange value. In this topic the input never leads to it."
+  ],
+  [
+   "Why is the remainder 0 sometimes?",
+   "Because nothing stays over. 20 sweets for 5 children can be shared fully, so `20 % 5` is 0."
+  ]
+ ],
+ "notes": {
+  "python": [
+   "`name = input()` reads one whole line as text.",
+   "`age = int(input())` reads one line and turns it into a whole number.",
+   "Two numbers in one line: `a, b = map(int, input().split())`. It cuts the line at the spaces and turns both pieces into numbers.",
+   "`17 // 5` is 3 and `17 % 5` is 2. A single `/` gives a decimal number: `17 / 5` is 3.4.",
+   "Two digits after the point: `print(f\"{price:.2f}\")`."
+  ],
+  "javascript": [
+   "`let name = prompt();` reads one whole line as text. Leave the brackets empty.",
+   "`let age = Number(prompt());` reads one line and turns it into a number. Without `Number`, `+` glues texts: `\"2\" + \"3\"` is `\"23\"`.",
+   "Two numbers in one line: `let [a, b] = prompt().split(\" \");` cuts the line at the space. Then use `Number(a)` and `Number(b)`.",
+   "`/` always gives the exact result. `Math.floor(17 / 5)` cuts it to 3. `17 % 5` is the remainder 2.",
+   "Two digits after the point: `price.toFixed(2)`."
+  ],
+  "java": [
+   "The line with `Scanner in` is already there. `in.nextLine()` reads a whole line of text, `in.nextInt()` reads the next whole number, in the same line or the next one.",
+   "After `in.nextInt()` the end of that line is still waiting. If a text line comes next, read the number with `Integer.parseInt(in.nextLine())` instead.",
+   "`17 / 5` is 3 when both are `int`. `17 % 5` is the remainder 2.",
+   "For a decimal result one side must be decimal: `17 / 5.0` is 3.4. Store it in a `double`.",
+   "Two digits after the point: `System.out.printf(\"%.2f%n\", price);`. `%n` ends the line."
+  ],
+  "c": [
+   "First make the variable, then read: `int age; scanf(\"%d\", &age);`. Don't forget the `&` before the name of a number. `scanf` turns the digits into a number for you.",
+   "A line of text: `char name[100]; scanf(\" %99[^\\n]\", name);`. Here is no `&`. The space at the start skips the end of the line before.",
+   "`17 / 5` is 3 when both are `int`. `17 % 5` is the remainder 2.",
+   "For a decimal result one side must be decimal: `17 / 5.0` is 3.4. Store it in a `double` and print it with `%.2f` to get two digits after the point.",
+   "In the demo, `atoi` from `stdlib.h` turns a text into a number. When you read a number with `scanf`, you don't need it."
+  ],
+  "cpp": [
+   "First make the variable, then read: `int age; cin >> age;`. `cin` turns the digits into a number for you. It skips spaces and line ends.",
+   "`cin >> name` reads only one word. `getline(cin, name);` reads the whole line.",
+   "If a number was read before the text, write `getline(cin >> ws, name);`. The `ws` skips the end of the old line.",
+   "`17 / 5` is 3 when both are `int`, and `17 % 5` is the remainder 2. `17 / 5.0` is 3.4, store it in a `double`.",
+   "Two digits after the point: `cout << fixed << setprecision(2) << price << endl;`. It needs `#include <iomanip>`, which is given."
+  ],
+  "csharp": [
+   "`Console.ReadLine()` reads one whole line as text. Use it once for every line of the input.",
+   "`int.Parse(...)` turns a text into a whole number: `int age = int.Parse(Console.ReadLine());`.",
+   "Two numbers in one line, such as `6 4`: cut the line with `string[] parts = Console.ReadLine().Split();`. Then `int.Parse(parts[0])` is 6 and `int.Parse(parts[1])` is 4.",
+   "`17 / 5` is 3 when both are `int`. `17 % 5` is the remainder 2. For a decimal result write `17 / 5.0` and store it in a `double`.",
+   "Two digits after the point: `Console.WriteLine(price.ToString(\"F2\"));`. Inside a text it is `$\"To pay: {price:F2}\"`."
+  ],
+  "go": [
+   "Go reads lines with a scanner. Make it once, above `main`: `var in = bufio.NewScanner(os.Stdin)`. Then `in.Scan()` goes to the next line and `in.Text()` gives you its text. The imports are `bufio` and `os`.",
+   "The starter code packs this into two helpers: `line := input()` for a line of text, `n := inputNumber()` for a line with one whole number.",
+   "Two numbers in one line, such as `6 4`: make the variables with `var length, width int`, then `fmt.Sscan(input(), &length, &width)`. The `&` lets `Sscan` put the values into your variables.",
+   "`17 / 5` is 3 when both are whole numbers. `17 % 5` is the remainder 2. For a decimal result change the kind first: `float64(total) / 5`.",
+   "Two digits after the point: `fmt.Printf(\"%.2f\\n\", average)`. `%.2f` is for decimal numbers only."
+  ],
+  "php": [
+   "`$name = trim(fgets(STDIN));` reads one line of text. `trim` takes away the line end.",
+   "`$age = (int) trim(fgets(STDIN));` reads one line and turns it into a whole number. Use it once for every line.",
+   "Two numbers in one line: `[$a, $b] = array_map('intval', explode(\" \", trim(fgets(STDIN))));`. `explode` cuts the line at the spaces, `intval` makes whole numbers.",
+   "`intdiv(17, 5)` is 3 and `17 % 5` is 2. A single `/` can give a decimal number: `17 / 5` is 3.4.",
+   "Two digits after the point: `printf(\"%.2f\\n\", $price);`. With words around it: `printf(\"To pay: %.2f\\n\", $price);`."
+  ],
+  "ruby": [
+   "`name = gets.chomp` reads one line of text. `chomp` cuts off the line end.",
+   "`age = gets.to_i` reads one line and turns it into a whole number. Use it once for every line.",
+   "Two numbers in one line: `a, b = gets.split.map(&:to_i)`. `split` cuts the line at the spaces, `map(&:to_i)` turns every piece into a whole number.",
+   "With whole numbers `17 / 5` is 3 and `17 % 5` is 2. For a decimal number write `17 / 5.0` or `total.to_f / count`.",
+   "Two digits after the point: `puts format(\"%.2f\", price)`. With words around it: `puts format(\"To pay: %.2f\", price)`."
+  ],
+  "rust": [
+   "The starter code has a function `input()`. Each time you use it, you get the next line as text, without the line end. Leave it above `main`.",
+   "`parse()` turns a text into a number and `unwrap()` takes the number out: `let age: i32 = input().parse().unwrap();`. If the text is not a number, the program stops there.",
+   "Two numbers in one line, such as `6 4`: `let parts: Vec<i32> = input().split_whitespace().map(|x| x.parse().unwrap()).collect();`. Then `parts[0]` is 6 and `parts[1]` is 4.",
+   "`17 / 5` is 3 for whole numbers, and `17 % 5` is the remainder 2. For a decimal result write `total as f64 / 5.0`. Both sides must be decimal.",
+   "Two digits after the point: `println!(\"{:.2}\", average);`. With a word before it: `println!(\"To pay: {:.2}\", price);`."
+  ],
+  "swift": [
+   "`let name = readLine()!` reads one line of text. The `!` says: I am sure there is a line.",
+   "`let age = Int(readLine()!)!` reads one line and turns it into a whole number. Use it once for every line.",
+   "Two numbers in one line: `let parts = readLine()!.split(separator: \" \").map { Int($0)! }`. The numbers are `parts[0]` and `parts[1]`.",
+   "With whole numbers `17 / 5` is 3 and `17 % 5` is 2. For a decimal number, change both first: `Double(a) / Double(b)`.",
+   "Two digits after the point: `print(String(format: \"%.2f\", price))`. The value must be a `Double`, and the first line of the program must be `import Foundation`."
+  ],
+  "typescript": [
+   "The first lines of the starter code read the whole input and cut it into lines. Each time you write `input()`, you get the next line as text. Leave those lines as they are.",
+   "`Number(...)` turns a text into a number: `const age: number = Number(input());`. Without it, `+` joins two texts and does not add.",
+   "Two numbers in one line, such as `6 4`: `const parts: number[] = input().split(\" \").map(Number);`. Then `parts[0]` is 6 and `parts[1]` is 4.",
+   "`17 / 5` is 3.4. For whole sweets or buses, cut the rest off with `Math.floor(17 / 5)`, which is 3. `17 % 5` is the remainder 2.",
+   "Two digits after the point: `console.log(average.toFixed(2));`. The result of `toFixed` is a text, so use it only for printing."
+  ]
+ },
+ "code": {
+  "python": "# To read a whole number:   price = int(input())\n# To read a line of text:   name = input()\nprice = 12\ncount = 4\ntotal = price * count\nprint(total)\nprint(total // 5)\nprint(total % 5)\naverage = total / 5\nprint(f\"{average:.2f}\")",
+  "javascript": "// To read a whole number:   let price = Number(prompt());\n// To read a line of text:   let name = prompt();\nlet price = 12;\nlet count = 4;\nlet total = price * count;\nconsole.log(total);\nconsole.log(Math.floor(total / 5));\nconsole.log(total % 5);\nlet average = total / 5;\nconsole.log(average.toFixed(2));",
+  "java": "class Main {\n    public static void main(String[] args) {\n        // To read a whole number:   int price = in.nextInt();\n        // To read a line of text:   String name = in.nextLine();\n        int price = 12;\n        int count = 4;\n        int total = price * count;\n        System.out.println(total);\n        System.out.println(total / 5);\n        System.out.println(total % 5);\n        double average = total / 5.0;\n        System.out.printf(\"%.2f%n\", average);\n    }\n}",
+  "c": "#include <stdio.h>\n\nint main() {\n    // To read a whole number:   int price; scanf(\"%d\", &price);\n    // To read a line of text:   char name[100]; scanf(\" %99[^\\n]\", name);\n    int price = 12;\n    int count = 4;\n    int total = price * count;\n    printf(\"%d\\n\", total);\n    printf(\"%d\\n\", total / 5);\n    printf(\"%d\\n\", total % 5);\n    double average = total / 5.0;\n    printf(\"%.2f\\n\", average);\n    return 0;\n}",
+  "cpp": "#include <iostream>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    // To read a whole number:   int price; cin >> price;\n    // To read a line of text:   string name; getline(cin, name);\n    int price = 12;\n    int count = 4;\n    int total = price * count;\n    cout << total << endl;\n    cout << total / 5 << endl;\n    cout << total % 5 << endl;\n    double average = total / 5.0;\n    cout << fixed << setprecision(2) << average << endl;\n    return 0;\n}",
+  "csharp": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        // To read a whole number:   int price = int.Parse(Console.ReadLine());\n        // To read a line of text:   string name = Console.ReadLine();\n        int price = 12;\n        int count = 4;\n        int total = price * count;\n        Console.WriteLine(total);\n        Console.WriteLine(total / 5);\n        Console.WriteLine(total % 5);\n        double average = total / 5.0;\n        Console.WriteLine(average.ToString(\"F2\"));\n    }\n}\n",
+  "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t// The starter code has two helpers for reading.\n\t// To read a whole number:   price := inputNumber()\n\t// To read a line of text:   name := input()\n\tprice := 12\n\tcount := 4\n\ttotal := price * count\n\tfmt.Println(total)\n\tfmt.Println(total / 5)\n\tfmt.Println(total % 5)\n\taverage := float64(total) / 5\n\tfmt.Printf(\"%.2f\\n\", average)\n}\n",
+  "php": "<?php\n// To read a whole number:   $price = (int) trim(fgets(STDIN));\n// To read a line of text:   $name = trim(fgets(STDIN));\n$price = 12;\n$count = 4;\n$total = $price * $count;\necho $total . \"\\n\";\necho intdiv($total, 5) . \"\\n\";\necho $total % 5 . \"\\n\";\n$average = $total / 5;\nprintf(\"%.2f\\n\", $average);\n",
+  "ruby": "# To read a whole number:   price = gets.to_i\n# To read a line of text:   name = gets.chomp\nprice = 12\ncount = 4\ntotal = price * count\nputs total\nputs total / 5\nputs total % 5\naverage = total / 5.0\nputs format(\"%.2f\", average)\n",
+  "rust": "fn main() {\n    // The starter code has a helper called input().\n    // To read a whole number:   let price: i32 = input().parse().unwrap();\n    // To read a line of text:   let name = input();\n    let price = 12;\n    let count = 4;\n    let total = price * count;\n    println!(\"{}\", total);\n    println!(\"{}\", total / 5);\n    println!(\"{}\", total % 5);\n    let average = total as f64 / 5.0;\n    println!(\"{:.2}\", average);\n}\n",
+  "swift": "import Foundation\n\n// To read a whole number:   let price = Int(readLine()!)!\n// To read a line of text:   let name = readLine()!\nlet price = 12\nlet count = 4\nlet total = price * count\nprint(total)\nprint(total / 5)\nprint(total % 5)\nlet average = Double(total) / 5\nprint(String(format: \"%.2f\", average))\n",
+  "typescript": "// The starter code has a helper called input().\n// To read a whole number:   const price: number = Number(input());\n// To read a line of text:   const name: string = input();\nconst price: number = 12;\nconst count: number = 4;\nconst total: number = price * count;\nconsole.log(total);\nconsole.log(Math.floor(total / 5));\nconsole.log(total % 5);\nconst average: number = total / 5;\nconsole.log(average.toFixed(2));\n"
+ },
+ "prints": "48\n9\n3\n9.60",
+ "demo": [
+  {
+   "say": "These two signs came from the keyboard. For the computer they are text.",
+   "python": "typed = \"17\"",
+   "javascript": "let typed = \"17\";",
+   "java": "String typed = \"17\";",
+   "c": "char typed[] = \"17\";",
+   "cpp": "string typed = \"17\";"
+  },
+  {
+   "say": "Turn the text into a real number. Now we can calculate.",
+   "python": "sweets = int(typed)",
+   "javascript": "let sweets = Number(typed);",
+   "java": "int sweets = Integer.parseInt(typed);",
+   "c": "int sweets = atoi(typed);",
+   "cpp": "int sweets = stoi(typed);"
+  },
+  {
+   "say": "There are 5 children.",
+   "python": "children = 5",
+   "javascript": "let children = 5;",
+   "java": "int children = 5;",
+   "c": "int children = 5;",
+   "cpp": "int children = 5;"
+  },
+  {
+   "say": "How many sweets does each child get? Whole division: 5 fits 3 times into 17.",
+   "python": "each = sweets // children",
+   "javascript": "let each = Math.floor(sweets / children);",
+   "java": "int each = sweets / children;",
+   "c": "int each = sweets / children;",
+   "cpp": "int each = sweets / children;"
+  },
+  {
+   "say": "How many sweets stay over? That is the remainder.",
+   "python": "rest = sweets % children",
+   "javascript": "let rest = sweets % children;",
+   "java": "int rest = sweets % children;",
+   "c": "int rest = sweets % children;",
+   "cpp": "int rest = sweets % children;"
+  },
+  {
+   "say": "Check it: 3 sweets for 5 children, plus the rest, must be 17 again.",
+   "python": "check = each * children + rest",
+   "javascript": "let check = each * children + rest;",
+   "java": "int check = each * children + rest;",
+   "c": "int check = each * children + rest;",
+   "cpp": "int check = each * children + rest;"
+  },
+  {
+   "say": "Print what each child gets.",
+   "python": "print(each)",
+   "javascript": "console.log(each);",
+   "java": "System.out.println(each);",
+   "c": "printf(\"%d\\n\", each);",
+   "cpp": "cout << each << endl;"
+  },
+  {
+   "say": "Print what stays over.",
+   "python": "print(rest)",
+   "javascript": "console.log(rest);",
+   "java": "System.out.println(rest);",
+   "c": "printf(\"%d\\n\", rest);",
+   "cpp": "cout << rest << endl;"
+  }
+ ],
+ "view": {
+  "draw": [
+   "typed"
+  ],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "typed": "17"
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "typed": "17",
+     "sweets": 17
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "typed": "17",
+     "sweets": 17,
+     "children": 5
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "typed": "17",
+     "sweets": 17,
+     "children": 5,
+     "each": 3
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "typed": "17",
+     "sweets": 17,
+     "children": 5,
+     "each": 3,
+     "rest": 2
+    },
+    [],
+    0
+   ],
+   [
+    6,
+    {
+     "typed": "17",
+     "sweets": 17,
+     "children": 5,
+     "each": 3,
+     "rest": 2,
+     "check": 17
+    },
+    [],
+    0
+   ],
+   [
+    7,
+    {
+     "typed": "17",
+     "sweets": 17,
+     "children": 5,
+     "each": 3,
+     "rest": 2,
+     "check": 17
+    },
+    [],
+    2
+   ],
+   [
+    -1,
+    {
+     "typed": "17",
+     "sweets": 17,
+     "children": 5,
+     "each": 3,
+     "rest": 2,
+     "check": 17
+    },
+    [],
+    4
+   ]
+  ],
+  "printed": "3\n2\n"
+ },
+ "problems": [
+  {
+   "slug": "send-it-back",
+   "level": "easy",
+   "name": "Send it back",
+   "teaches": "Reading one whole line of text and using it.",
+   "story": "You get one line of text. It can have several words. Print the same text with `You said: ` in front of it.",
+   "because": "The line was good morning. Both words come back after the label.",
+   "think": "Where does the text live after you have read it?",
+   "hints": [
+    "First read one line and store it in a variable.",
+    "Look in the notes: one way reads a whole line, another way may read only one word.",
+    "Read the line into `line`, then print `\"You said: \"` joined with `line`."
+   ],
+   "plan": [
+    "Read the whole line into a variable.",
+    "Print the label and the variable in one line."
+   ],
+   "why": "Reading brings the text into your program. From then on it is a normal variable, like in the topic before.",
+   "tests": [
+    [
+     "good morning",
+     "You said: good morning"
+    ],
+    [
+     "Namaste",
+     "You said: Namaste"
+    ],
+    [
+     "the bus is late again",
+     "You said: the bus is late again"
+    ]
+   ],
+   "answer": {
+    "python": "line = input()\nprint(f\"You said: {line}\")",
+    "javascript": "let line = prompt();\nconsole.log(\"You said: \" + line);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String line = in.nextLine();\n        System.out.println(\"You said: \" + line);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    char line[200];\n    scanf(\" %199[^\\n]\", line);\n    printf(\"You said: %s\\n\", line);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string line;\n    getline(cin, line);\n    cout << \"You said: \" << line << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n",
+    "javascript": "// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Only the first word came back. Your read command stops at a space. Use the one that reads the whole line.",
+     [
+      "You said: good",
+      "You said: Namaste",
+      "You said: the"
+     ]
+    ],
+    [
+     "The text came back, but the label `You said: ` is missing in front of it.",
+     [
+      "good morning",
+      "Namaste",
+      "the bus is late again"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "next-token",
+   "level": "easy",
+   "name": "The next token number",
+   "teaches": "Turning typed digits into a number.",
+   "story": "In a bank every person gets a paper with a number, called a token. You get the number of the last token. Print the number of the next one.",
+   "because": "After token 41 comes token 42.",
+   "think": "Is what you have read already a number, or is it still text?",
+   "hints": [
+    "Read one line and turn it into a whole number. The notes show how.",
+    "The next number is the old one plus 1.",
+    "Read into `number`, then print `number + 1`."
+   ],
+   "plan": [
+    "Read a whole number.",
+    "Print the number plus 1."
+   ],
+   "why": "As a number, 41 is an amount, and the computer can add 1 to it. As text it would only be the signs 4 and 1.",
+   "tests": [
+    [
+     "41",
+     "42"
+    ],
+    [
+     "99",
+     "100"
+    ],
+    [
+     "0",
+     "1"
+    ],
+    [
+     "1209",
+     "1210"
+    ]
+   ],
+   "answer": {
+    "python": "number = int(input())\nprint(number + 1)",
+    "javascript": "let number = Number(prompt());\nconsole.log(number + 1);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int number = in.nextInt();\n        System.out.println(number + 1);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int number;\n    scanf(\"%d\", &number);\n    printf(\"%d\\n\", number + 1);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int number;\n    cin >> number;\n    cout << number + 1 << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n",
+    "javascript": "// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The digit 1 was glued to the end. You have text, not a number. Turn the input into a number before you add.",
+     [
+      "411",
+      "991",
+      "01",
+      "12091"
+     ]
+    ],
+    [
+     "This is the last token again. Add 1 to get the next one.",
+     [
+      "41",
+      "99",
+      "0",
+      "1209"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "two-plates",
+   "level": "easy",
+   "name": "Two plates of food",
+   "teaches": "Two inputs need two variables.",
+   "story": "You and a friend eat at a small restaurant. The first line is the price of your plate, the second line is the price of your friend's plate. Print how much you pay together.",
+   "because": "60 rupees and 85 rupees are 145 rupees.",
+   "think": "How many values come in, and where will you keep each of them?",
+   "hints": [
+    "You must read two times, once for each line.",
+    "Use two different variables, such as `first` and `second`.",
+    "Read both as whole numbers and print `first + second`."
+   ],
+   "plan": [
+    "Read the first price.",
+    "Read the second price.",
+    "Print the sum."
+   ],
+   "why": "Every read takes the next line. With two variables both values are kept, and then they can be added.",
+   "tests": [
+    [
+     "60\n85",
+     "145"
+    ],
+    [
+     "40\n40",
+     "80"
+    ],
+    [
+     "0\n120",
+     "120"
+    ]
+   ],
+   "answer": {
+    "python": "first = int(input())\nsecond = int(input())\nprint(first + second)",
+    "javascript": "let first = Number(prompt());\nlet second = Number(prompt());\nconsole.log(first + second);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int first = in.nextInt();\n        int second = in.nextInt();\n        System.out.println(first + second);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int first, second;\n    scanf(\"%d\", &first);\n    scanf(\"%d\", &second);\n    printf(\"%d\\n\", first + second);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int first, second;\n    cin >> first;\n    cin >> second;\n    cout << first + second << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n",
+    "javascript": "// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The two prices stand side by side. They were joined as text. Turn both inputs into numbers, then add them.",
+     [
+      "6085",
+      "4040",
+      "0120"
+     ]
+    ],
+    [
+     "The second price was counted two times and the first one is lost. Keep each input in its own variable.",
+     [
+      "170",
+      "80",
+      "240"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "packets-of-milk",
+   "level": "easy",
+   "name": "Packets of milk",
+   "teaches": "Multiplying with the star sign.",
+   "story": "The first line is the price of one packet of milk. The second line says how many packets you buy. Print the price of all packets together.",
+   "because": "One packet costs 28 rupees. Three packets cost 28 + 28 + 28, and that is 84.",
+   "think": "If you buy 3 packets, how often do you pay the price of one?",
+   "hints": [
+    "Read two whole numbers: the price and the number of packets.",
+    "Paying the same price many times is multiplying.",
+    "The sign for multiplying is `*`: print `price * count`."
+   ],
+   "plan": [
+    "Read the price.",
+    "Read the number of packets.",
+    "Print the price times the number."
+   ],
+   "why": "Multiplying is a short way to add the same number again and again.",
+   "tests": [
+    [
+     "28\n3",
+     "84"
+    ],
+    [
+     "30\n1",
+     "30"
+    ],
+    [
+     "25\n0",
+     "0"
+    ],
+    [
+     "12\n100",
+     "1200"
+    ]
+   ],
+   "answer": {
+    "python": "price = int(input())\ncount = int(input())\nprint(price * count)",
+    "javascript": "let price = Number(prompt());\nlet count = Number(prompt());\nconsole.log(price * count);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int price = in.nextInt();\n        int count = in.nextInt();\n        System.out.println(price * count);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int price, count;\n    scanf(\"%d\", &price);\n    scanf(\"%d\", &count);\n    printf(\"%d\\n\", price * count);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int price, count;\n    cin >> price;\n    cin >> count;\n    cout << price * count << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n",
+    "javascript": "// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You added the number of packets to the price. Each packet costs the full price, so you must multiply.",
+     [
+      "31",
+      "31",
+      "25",
+      "112"
+     ]
+    ],
+    [
+     "This is the price of one packet only. Use the second number too.",
+     [
+      "28",
+      "30",
+      "25",
+      "12"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "age-next-year",
+   "level": "easy",
+   "name": "Age next year",
+   "teaches": "Reading a text and a number, and using both in one line.",
+   "story": "The first line is the name of a person, it can have a space. The second line is the age. Print a sentence about next year, like this: `Asha will be 16.`",
+   "because": "Asha is 15 now, so next year she will be 16.",
+   "think": "Which of the two lines do you need as a number, and which one stays text?",
+   "hints": [
+    "Read the name as a whole line of text. Read the age as a whole number.",
+    "Work out the new age first and store it. Then build the sentence.",
+    "The sentence has four parts: name, `\" will be \"`, the new age, `\".\"`."
+   ],
+   "plan": [
+    "Read the name as text.",
+    "Read the age as a number.",
+    "Add 1 to the age.",
+    "Print the sentence."
+   ],
+   "why": "You only turn into a number what you calculate with. The name stays as it came in.",
+   "tests": [
+    [
+     "Asha\n15",
+     "Asha will be 16."
+    ],
+    [
+     "Mohan Lal\n69",
+     "Mohan Lal will be 70."
+    ],
+    [
+     "Baby Tia\n0",
+     "Baby Tia will be 1."
+    ]
+   ],
+   "answer": {
+    "python": "name = input()\nage = int(input()) + 1\nprint(f\"{name} will be {age}.\")",
+    "javascript": "let name = prompt();\nlet age = Number(prompt()) + 1;\nconsole.log(name + \" will be \" + age + \".\");",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String name = in.nextLine();\n        int age = in.nextInt() + 1;\n        System.out.println(name + \" will be \" + age + \".\");\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    char name[100];\n    int age;\n    scanf(\" %99[^\\n]\", name);\n    scanf(\"%d\", &age);\n    age = age + 1;\n    printf(\"%s will be %d.\\n\", name, age);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string name;\n    int age;\n    getline(cin, name);\n    cin >> age;\n    age = age + 1;\n    cout << name << \" will be \" << age << \".\" << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n",
+    "javascript": "// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "This is the age now. The sentence is about next year, so add 1 before you print.",
+     [
+      "Asha will be 15.",
+      "Mohan Lal will be 69.",
+      "Baby Tia will be 0."
+     ]
+    ],
+    [
+     "The sentence has no full stop at the end. Add the `.` directly after the age.",
+     [
+      "Asha will be 16",
+      "Mohan Lal will be 70",
+      "Baby Tia will be 1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "share-the-sweets",
+   "level": "medium",
+   "name": "Share the sweets",
+   "teaches": "Whole division and the remainder belong together.",
+   "story": "The first line is the number of sweets, the second line is the number of children (at least 1). Every child gets the same number of whole sweets, as many as possible. Print two lines: how many each child gets, and how many sweets are left.\n`Each: 3`\n`Left: 2`",
+   "because": "5 children with 3 sweets each take 15 sweets. From 17 sweets, 2 are left.",
+   "think": "You give one sweet to every child, again and again. When do you have to stop?",
+   "hints": [
+    "How often 5 fits into 17 is whole division. What stays over is the remainder.",
+    "The remainder has its own sign: `%`.",
+    "Each child gets the whole part of `sweets` divided by `children`. Left is `sweets % children`."
+   ],
+   "plan": [
+    "Read both numbers.",
+    "Work out the whole division.",
+    "Work out the remainder.",
+    "Print both lines."
+   ],
+   "why": "Whole division counts the full rounds of giving. The remainder is what is too small for one more round.",
+   "tests": [
+    [
+     "17\n5",
+     "Each: 3\nLeft: 2"
+    ],
+    [
+     "12\n4",
+     "Each: 3\nLeft: 0"
+    ],
+    [
+     "3\n5",
+     "Each: 0\nLeft: 3"
+    ],
+    [
+     "8\n1",
+     "Each: 8\nLeft: 0"
+    ]
+   ],
+   "answer": {
+    "python": "sweets = int(input())\nchildren = int(input())\neach = sweets // children\nleft = sweets % children\nprint(f\"Each: {each}\")\nprint(f\"Left: {left}\")",
+    "javascript": "let sweets = Number(prompt());\nlet children = Number(prompt());\nlet each = Math.floor(sweets / children);\nlet left = sweets % children;\nconsole.log(\"Each: \" + each);\nconsole.log(\"Left: \" + left);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int sweets = in.nextInt();\n        int children = in.nextInt();\n        int each = sweets / children;\n        int left = sweets % children;\n        System.out.println(\"Each: \" + each);\n        System.out.println(\"Left: \" + left);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int sweets, children;\n    scanf(\"%d\", &sweets);\n    scanf(\"%d\", &children);\n    int each = sweets / children;\n    int left = sweets % children;\n    printf(\"Each: %d\\n\", each);\n    printf(\"Left: %d\\n\", left);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int sweets, children;\n    cin >> sweets;\n    cin >> children;\n    int each = sweets / children;\n    int left = sweets % children;\n    cout << \"Each: \" << each << endl;\n    cout << \"Left: \" << left << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n",
+    "javascript": "// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The two numbers changed places. Division tells how many each child gets, and `%` tells what is left.",
+     [
+      "Each: 2\nLeft: 3",
+      "Each: 0\nLeft: 3",
+      "Each: 3\nLeft: 0",
+      "Each: 0\nLeft: 8"
+     ]
+    ],
+    [
+     "You took the number of children away only once. That is right only when each child gets one sweet. Use the remainder.",
+     [
+      "Each: 3\nLeft: 12",
+      "Each: 3\nLeft: 8",
+      "Each: 0\nLeft: -2",
+      "Each: 8\nLeft: 7"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "fence-around-garden",
+   "level": "medium",
+   "name": "A fence around the garden",
+   "teaches": "Two numbers in one line, and brackets that are worked out first.",
+   "story": "A garden has four sides, like a sheet of paper. This time both numbers stand in one line with a space between them: the length and the width in metres. Print how many metres of fence you need to go around the whole garden.",
+   "because": "You walk 6, then 4, then 6, then 4 metres. Together that is 20 metres.",
+   "think": "When you walk around the garden, how often do you walk the length, and how often the width?",
+   "hints": [
+    "The notes show how to read two numbers from one line.",
+    "There are two long sides and two short sides.",
+    "Add length and width first, in brackets, then multiply by 2."
+   ],
+   "plan": [
+    "Read both numbers from the line.",
+    "Add them inside brackets.",
+    "Multiply by 2 and print."
+   ],
+   "why": "Length plus width is half of the way. Brackets make sure that the computer adds first and doubles after that.",
+   "tests": [
+    [
+     "6 4",
+     "20"
+    ],
+    [
+     "5 5",
+     "20"
+    ],
+    [
+     "100 1",
+     "202"
+    ],
+    [
+     "12 30",
+     "84"
+    ]
+   ],
+   "answer": {
+    "python": "length, width = map(int, input().split())\nprint(2 * (length + width))",
+    "javascript": "let [length, width] = prompt().split(\" \");\nconsole.log(2 * (Number(length) + Number(width)));",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int length = in.nextInt();\n        int width = in.nextInt();\n        System.out.println(2 * (length + width));\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int length, width;\n    scanf(\"%d %d\", &length, &width);\n    printf(\"%d\\n\", 2 * (length + width));\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int length, width;\n    cin >> length >> width;\n    cout << 2 * (length + width) << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n",
+    "javascript": "// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Only the length was doubled. The computer multiplies before it adds. Put brackets around the sum.",
+     [
+      "16",
+      "15",
+      "201",
+      "54"
+     ]
+    ],
+    [
+     "This is how much grass fits inside the garden. The fence goes around it, so add the sides.",
+     [
+      "24",
+      "25",
+      "100",
+      "360"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "roll-number-and-name",
+   "level": "medium",
+   "name": "Roll number, then name",
+   "teaches": "Reading a whole line of text after a number.",
+   "story": "The first line is the roll number of a student. The second line is the full name. Print both in one line, with the name first: `Asha Devi (12)`",
+   "because": "The input has 12 first and Asha Devi second. The output starts with the name.",
+   "think": "You read in one order and print in another. Why is this no problem?",
+   "hints": [
+    "Read the number first, because it comes first. Keep it in a variable.",
+    "In some languages the end of the first line is still waiting after you read a number. The notes show the safe way.",
+    "Print four parts: the name, `\" (\"`, the roll number, `\")\"`."
+   ],
+   "plan": [
+    "Read the roll number.",
+    "Read the whole next line as the name.",
+    "Print the name and the number in brackets."
+   ],
+   "why": "Variables keep the values, so you can use them in any order you like.",
+   "tests": [
+    [
+     "12\nAsha Devi",
+     "Asha Devi (12)"
+    ],
+    [
+     "7\nKabir",
+     "Kabir (7)"
+    ],
+    [
+     "105\nS K Nair",
+     "S K Nair (105)"
+    ]
+   ],
+   "answer": {
+    "python": "roll = int(input())\nname = input()\nprint(f\"{name} ({roll})\")",
+    "javascript": "let roll = Number(prompt());\nlet name = prompt();\nconsole.log(name + \" (\" + roll + \")\");",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int roll = Integer.parseInt(in.nextLine());\n        String name = in.nextLine();\n        System.out.println(name + \" (\" + roll + \")\");\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int roll;\n    char name[100];\n    scanf(\"%d\", &roll);\n    scanf(\" %99[^\\n]\", name);\n    printf(\"%s (%d)\\n\", name, roll);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    int roll;\n    string name;\n    cin >> roll;\n    getline(cin >> ws, name);\n    cout << name << \" (\" << roll << \")\" << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n",
+    "javascript": "// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Only the first word of the name is there. Use the command that reads the whole line.",
+     [
+      "Asha (12)",
+      "Kabir (7)",
+      "S (105)"
+     ]
+    ],
+    [
+     "The name is empty. Your program read only the end of the line with the number. Look in the notes for the way to read text after a number.",
+     [
+      " (12)",
+      " (7)",
+      " (105)"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "money-back",
+   "level": "medium",
+   "name": "Money back at the counter",
+   "teaches": "Using one result to work out the next one.",
+   "story": "You buy some notebooks. Three numbers come in, one per line: the price of one notebook, how many you buy, and how much money you give to the shopkeeper. You always give enough. Print the total price and the money you get back:\n`Total: 120`\n`Back: 80`",
+   "because": "3 notebooks for 40 rupees cost 120. You gave 200, so you get 80 back.",
+   "think": "Can you work out the money back before you know the total?",
+   "hints": [
+    "Read three whole numbers in the order of the story.",
+    "First work out the total and store it in a variable.",
+    "The money back is `paid - total`."
+   ],
+   "plan": [
+    "Read price, count and paid money.",
+    "Total is price times count.",
+    "Back is paid money minus total.",
+    "Print both lines."
+   ],
+   "why": "The total is needed two times: for the first line and for the second calculation. In a variable it is ready for both.",
+   "tests": [
+    [
+     "40\n3\n200",
+     "Total: 120\nBack: 80"
+    ],
+    [
+     "25\n4\n100",
+     "Total: 100\nBack: 0"
+    ],
+    [
+     "15\n1\n500",
+     "Total: 15\nBack: 485"
+    ]
+   ],
+   "answer": {
+    "python": "price = int(input())\ncount = int(input())\npaid = int(input())\ntotal = price * count\nback = paid - total\nprint(f\"Total: {total}\")\nprint(f\"Back: {back}\")",
+    "javascript": "let price = Number(prompt());\nlet count = Number(prompt());\nlet paid = Number(prompt());\nlet total = price * count;\nlet back = paid - total;\nconsole.log(\"Total: \" + total);\nconsole.log(\"Back: \" + back);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int price = in.nextInt();\n        int count = in.nextInt();\n        int paid = in.nextInt();\n        int total = price * count;\n        int back = paid - total;\n        System.out.println(\"Total: \" + total);\n        System.out.println(\"Back: \" + back);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int price, count, paid;\n    scanf(\"%d\", &price);\n    scanf(\"%d\", &count);\n    scanf(\"%d\", &paid);\n    int total = price * count;\n    int back = paid - total;\n    printf(\"Total: %d\\n\", total);\n    printf(\"Back: %d\\n\", back);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int price, count, paid;\n    cin >> price;\n    cin >> count;\n    cin >> paid;\n    int total = price * count;\n    int back = paid - total;\n    cout << \"Total: \" << total << endl;\n    cout << \"Back: \" << back << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n",
+    "javascript": "// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You paid for one notebook only. Take away the price of all notebooks, which is the total.",
+     [
+      "Total: 120\nBack: 160",
+      "Total: 100\nBack: 75",
+      "Total: 15\nBack: 485"
+     ]
+    ],
+    [
+     "The money back is below 0. Turn the two around: start with the money you gave, and take the total away.",
+     [
+      "Total: 120\nBack: -80",
+      "Total: 100\nBack: 0",
+      "Total: 15\nBack: -485"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "average-of-three",
+   "level": "medium",
+   "name": "The average of three marks",
+   "teaches": "Exact division and two digits after the point.",
+   "story": "You get the marks of a student in three exams, one per line. Print the average: add the three marks and divide by 3. Print it with exactly two digits after the point, like `66.33`.",
+   "because": "70 + 65 + 64 is 199. Divided by 3 this is 66.333 and so on. With two digits we print 66.33.",
+   "think": "Must the result be a whole number here, or can it have a part after the point?",
+   "hints": [
+    "Add the three marks first and store the sum.",
+    "You need the exact division, not the whole division. The notes show how.",
+    "Divide the sum by 3, store it in `average`, then print it with two digits after the point."
+   ],
+   "plan": [
+    "Read three whole numbers.",
+    "Add them.",
+    "Divide the sum by 3 with decimal division.",
+    "Print with two digits after the point."
+   ],
+   "why": "The sum is shared equally between three exams. A mark can't always be shared into whole parts, so we need the digits after the point.",
+   "tests": [
+    [
+     "70\n65\n64",
+     "66.33"
+    ],
+    [
+     "50\n50\n50",
+     "50.00"
+    ],
+    [
+     "10\n20\n20",
+     "16.67"
+    ],
+    [
+     "0\n0\n1",
+     "0.33"
+    ]
+   ],
+   "answer": {
+    "python": "first = int(input())\nsecond = int(input())\nthird = int(input())\ntotal = first + second + third\naverage = total / 3\nprint(f\"{average:.2f}\")",
+    "javascript": "let first = Number(prompt());\nlet second = Number(prompt());\nlet third = Number(prompt());\nlet total = first + second + third;\nlet average = total / 3;\nconsole.log(average.toFixed(2));",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int first = in.nextInt();\n        int second = in.nextInt();\n        int third = in.nextInt();\n        int total = first + second + third;\n        double average = total / 3.0;\n        System.out.printf(\"%.2f%n\", average);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int first, second, third;\n    scanf(\"%d\", &first);\n    scanf(\"%d\", &second);\n    scanf(\"%d\", &third);\n    int total = first + second + third;\n    double average = total / 3.0;\n    printf(\"%.2f\\n\", average);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    int first, second, third;\n    cin >> first;\n    cin >> second;\n    cin >> third;\n    int total = first + second + third;\n    double average = total / 3.0;\n    cout << fixed << setprecision(2) << average << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n",
+    "javascript": "// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The digits after the point are all 0. Whole division threw them away. Use decimal division.",
+     [
+      "66.00",
+      "50.00",
+      "16.00",
+      "0.00"
+     ]
+    ],
+    [
+     "There is only one digit after the point. The story asks for exactly two.",
+     [
+      "66.3",
+      "50.0",
+      "16.7",
+      "0.3"
+     ]
+    ],
+    [
+     "Only the last mark was divided by 3. Dividing is done before adding. Add all three marks first, then divide the whole sum.",
+     [
+      "156.33",
+      "116.67",
+      "36.67",
+      "0.33"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "notes-from-the-machine",
+   "level": "hard",
+   "name": "Notes from the machine",
+   "teaches": "Work on with the remainder, step by step.",
+   "story": "A money machine has notes of 500, 100 and 10 rupees. You get an amount that ends with 0. The machine gives as many 500 notes as possible, then as many 100 notes as possible, and the rest in 10 notes. Print how many notes of each kind come out:\n`500: 3`\n`100: 2`\n`10: 4`",
+   "because": "3 notes of 500 are 1500, so 240 is left. 2 notes of 100 are 200, so 40 is left. That is 4 notes of 10.",
+   "think": "After the 500 notes are on the table, how much money is still missing?",
+   "hints": [
+    "Whole division tells how many notes fit. The remainder tells how much is still missing.",
+    "After each kind of note, go on with the remainder, not with the first amount.",
+    "500 notes: `amount` divided by 500. `rest` is `amount % 500`. 100 notes: `rest` divided by 100. Then make `rest` smaller again with `rest % 100`."
+   ],
+   "plan": [
+    "Read the amount.",
+    "Work out the 500 notes and the rest.",
+    "Work out the 100 notes from the rest, and the new rest.",
+    "Work out the 10 notes from the last rest.",
+    "Print three lines."
+   ],
+   "why": "Each kind of note makes the missing amount smaller. The remainder is always the part that the bigger notes could not pay.",
+   "tests": [
+    [
+     "1740",
+     "500: 3\n100: 2\n10: 4"
+    ],
+    [
+     "500",
+     "500: 1\n100: 0\n10: 0"
+    ],
+    [
+     "490",
+     "500: 0\n100: 4\n10: 9"
+    ],
+    [
+     "10",
+     "500: 0\n100: 0\n10: 1"
+    ]
+   ],
+   "answer": {
+    "python": "amount = int(input())\nfive_hundreds = amount // 500\nrest = amount % 500\nhundreds = rest // 100\nrest = rest % 100\ntens = rest // 10\nprint(f\"500: {five_hundreds}\")\nprint(f\"100: {hundreds}\")\nprint(f\"10: {tens}\")",
+    "javascript": "let amount = Number(prompt());\nlet fiveHundreds = Math.floor(amount / 500);\nlet rest = amount % 500;\nlet hundreds = Math.floor(rest / 100);\nrest = rest % 100;\nlet tens = Math.floor(rest / 10);\nconsole.log(\"500: \" + fiveHundreds);\nconsole.log(\"100: \" + hundreds);\nconsole.log(\"10: \" + tens);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int amount = in.nextInt();\n        int fiveHundreds = amount / 500;\n        int rest = amount % 500;\n        int hundreds = rest / 100;\n        rest = rest % 100;\n        int tens = rest / 10;\n        System.out.println(\"500: \" + fiveHundreds);\n        System.out.println(\"100: \" + hundreds);\n        System.out.println(\"10: \" + tens);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int amount;\n    scanf(\"%d\", &amount);\n    int five_hundreds = amount / 500;\n    int rest = amount % 500;\n    int hundreds = rest / 100;\n    rest = rest % 100;\n    int tens = rest / 10;\n    printf(\"500: %d\\n\", five_hundreds);\n    printf(\"100: %d\\n\", hundreds);\n    printf(\"10: %d\\n\", tens);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int amount;\n    cin >> amount;\n    int five_hundreds = amount / 500;\n    int rest = amount % 500;\n    int hundreds = rest / 100;\n    rest = rest % 100;\n    int tens = rest / 10;\n    cout << \"500: \" << five_hundreds << endl;\n    cout << \"100: \" << hundreds << endl;\n    cout << \"10: \" << tens << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n",
+    "javascript": "// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "There are too many 100 notes. You divided the first amount again. A part of it is already paid with 500 notes, so use the rest.",
+     [
+      "500: 3\n100: 17\n10: 4",
+      "500: 1\n100: 5\n10: 0",
+      "500: 0\n100: 4\n10: 9",
+      "500: 0\n100: 0\n10: 1"
+     ]
+    ],
+    [
+     "There are too many 10 notes. Only the money that is still missing must be paid with them, so use the last rest.",
+     [
+      "500: 3\n100: 2\n10: 174",
+      "500: 1\n100: 0\n10: 50",
+      "500: 0\n100: 4\n10: 49",
+      "500: 0\n100: 0\n10: 1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "festival-discount",
+   "level": "hard",
+   "name": "The festival discount",
+   "teaches": "Percent: a part of 100, with exact money.",
+   "story": "A shop makes things cheaper for a festival. The first line is the price in whole rupees, the second line is the discount in percent. 10 percent means: 10 rupees less for every 100 rupees. Print the discount and the price you pay, both with exactly two digits after the point:\n`Discount: 24.90`\n`To pay: 224.10`",
+   "because": "249 times 10 is 2490, divided by 100 this is 24.90. And 249 minus 24.90 is 224.10.",
+   "think": "How much is 10 percent of 200 rupees? What did you calculate in your head?",
+   "hints": [
+    "Percent means: out of 100. So you multiply by the percent and divide by 100.",
+    "Use exact division, because there can be digits after the point.",
+    "The discount is `price * percent` divided by 100. To pay is `price - discount`."
+   ],
+   "plan": [
+    "Read the price and the percent.",
+    "Multiply them and divide by 100 exactly.",
+    "Take the discount away from the price.",
+    "Print both with two digits after the point."
+   ],
+   "why": "Dividing by 100 gives the value of one percent. Multiplying gives you as many percent as you need, and the order of the two does not matter.",
+   "tests": [
+    [
+     "249\n10",
+     "Discount: 24.90\nTo pay: 224.10"
+    ],
+    [
+     "500\n50",
+     "Discount: 250.00\nTo pay: 250.00"
+    ],
+    [
+     "99\n5",
+     "Discount: 4.95\nTo pay: 94.05"
+    ],
+    [
+     "80\n0",
+     "Discount: 0.00\nTo pay: 80.00"
+    ]
+   ],
+   "answer": {
+    "python": "price = int(input())\npercent = int(input())\ndiscount = price * percent / 100\nto_pay = price - discount\nprint(f\"Discount: {discount:.2f}\")\nprint(f\"To pay: {to_pay:.2f}\")",
+    "javascript": "let price = Number(prompt());\nlet percent = Number(prompt());\nlet discount = price * percent / 100;\nlet toPay = price - discount;\nconsole.log(\"Discount: \" + discount.toFixed(2));\nconsole.log(\"To pay: \" + toPay.toFixed(2));",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int price = in.nextInt();\n        int percent = in.nextInt();\n        double discount = price * percent / 100.0;\n        double toPay = price - discount;\n        System.out.printf(\"Discount: %.2f%n\", discount);\n        System.out.printf(\"To pay: %.2f%n\", toPay);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int price, percent;\n    scanf(\"%d\", &price);\n    scanf(\"%d\", &percent);\n    double discount = price * percent / 100.0;\n    double to_pay = price - discount;\n    printf(\"Discount: %.2f\\n\", discount);\n    printf(\"To pay: %.2f\\n\", to_pay);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    int price, percent;\n    cin >> price;\n    cin >> percent;\n    double discount = price * percent / 100.0;\n    double to_pay = price - discount;\n    cout << fixed << setprecision(2);\n    cout << \"Discount: \" << discount << endl;\n    cout << \"To pay: \" << to_pay << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n",
+    "javascript": "// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You took the percent as rupees. 10 percent is 10 rupees only when the price is 100. Work with the price too.",
+     [
+      "Discount: 10.00\nTo pay: 239.00",
+      "Discount: 50.00\nTo pay: 450.00",
+      "Discount: 5.00\nTo pay: 94.00",
+      "Discount: 0.00\nTo pay: 80.00"
+     ]
+    ],
+    [
+     "The digits after the point are all 0. Whole division threw them away. Use decimal division for money.",
+     [
+      "Discount: 24.00\nTo pay: 225.00",
+      "Discount: 250.00\nTo pay: 250.00",
+      "Discount: 4.00\nTo pay: 95.00",
+      "Discount: 0.00\nTo pay: 80.00"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "when-does-the-film-end",
+   "level": "hard",
+   "name": "When does the film end?",
+   "teaches": "Change everything into the small unit, calculate, and change it back.",
+   "story": "A film starts at a time of the day, given as an hour from 0 to 23 and a minute from 0 to 59. The third line is the length of the film in minutes. Print the hour and the minute when it ends. After 23 comes hour 0 of the next day.\n`Hour: 19`\n`Minute: 20`",
+   "because": "At 18:30 you wait 30 minutes until 19:00. Then 20 of the 50 minutes are left, so it ends at 19:20.",
+   "think": "How many minutes have passed since midnight when the film starts?",
+   "hints": [
+    "Don't work with hours and minutes at the same time. Turn the start into minutes: one hour is 60 minutes.",
+    "Add the length. Then whole division by 60 gives the hour, and the remainder gives the minute.",
+    "The hour can become 24 or more. `% 24` brings it back: 24 becomes 0, 25 becomes 1."
+   ],
+   "plan": [
+    "Read the three numbers.",
+    "Turn the start into minutes and add the length.",
+    "Divide by 60 to get the hour, and use `% 24`.",
+    "The remainder by 60 is the minute.",
+    "Print both lines."
+   ],
+   "why": "In minutes the whole calculation is one plus. The remainder by 24 works like a clock: after the last hour it starts at 0 again.",
+   "tests": [
+    [
+     "18\n30\n50",
+     "Hour: 19\nMinute: 20"
+    ],
+    [
+     "22\n30\n105",
+     "Hour: 0\nMinute: 15"
+    ],
+    [
+     "10\n0\n60",
+     "Hour: 11\nMinute: 0"
+    ],
+    [
+     "23\n59\n1",
+     "Hour: 0\nMinute: 0"
+    ]
+   ],
+   "answer": {
+    "python": "hour = int(input())\nminute = int(input())\nlength = int(input())\ntotal = hour * 60 + minute + length\nend_hour = (total // 60) % 24\nend_minute = total % 60\nprint(f\"Hour: {end_hour}\")\nprint(f\"Minute: {end_minute}\")",
+    "javascript": "let hour = Number(prompt());\nlet minute = Number(prompt());\nlet length = Number(prompt());\nlet total = hour * 60 + minute + length;\nlet endHour = Math.floor(total / 60) % 24;\nlet endMinute = total % 60;\nconsole.log(\"Hour: \" + endHour);\nconsole.log(\"Minute: \" + endMinute);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int hour = in.nextInt();\n        int minute = in.nextInt();\n        int length = in.nextInt();\n        int total = hour * 60 + minute + length;\n        int endHour = (total / 60) % 24;\n        int endMinute = total % 60;\n        System.out.println(\"Hour: \" + endHour);\n        System.out.println(\"Minute: \" + endMinute);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int hour, minute, length;\n    scanf(\"%d\", &hour);\n    scanf(\"%d\", &minute);\n    scanf(\"%d\", &length);\n    int total = hour * 60 + minute + length;\n    int end_hour = (total / 60) % 24;\n    int end_minute = total % 60;\n    printf(\"Hour: %d\\n\", end_hour);\n    printf(\"Minute: %d\\n\", end_minute);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int hour, minute, length;\n    cin >> hour;\n    cin >> minute;\n    cin >> length;\n    int total = hour * 60 + minute + length;\n    int end_hour = (total / 60) % 24;\n    int end_minute = total % 60;\n    cout << \"Hour: \" << end_hour << endl;\n    cout << \"Minute: \" << end_minute << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n",
+    "javascript": "// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "After midnight your hour is 24 or more. A day has only the hours 0 to 23. The remainder by 24 brings it back to 0.",
+     [
+      "Hour: 19\nMinute: 20",
+      "Hour: 24\nMinute: 15",
+      "Hour: 11\nMinute: 0",
+      "Hour: 24\nMinute: 0"
+     ]
+    ],
+    [
+     "You forgot the minutes of the start time. The film does not always start at a full hour.",
+     [
+      "Hour: 18\nMinute: 50",
+      "Hour: 23\nMinute: 45",
+      "Hour: 11\nMinute: 0",
+      "Hour: 23\nMinute: 1"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "buses-for-the-trip",
+   "level": "hard",
+   "name": "Buses for the trip",
+   "teaches": "Rounding up with whole division.",
+   "story": "A school goes on a trip. The first line is the number of people (at least 1), the second line is the number of seats in one bus. Everybody needs a seat. Print how many buses the school must order. The last bus may have empty seats.",
+   "because": "Two buses have 40 seats. 5 people would stay at home, so a third bus is needed.",
+   "think": "45 divided by 20 is 2 with a rest. What does the rest mean for the people?",
+   "hints": [
+    "Whole division always rounds down. Here you need to round up.",
+    "If you add something to the people before you divide, the result can jump to the next number. But with exactly 40 people it must stay 2.",
+    "Add one less than the seats of a bus: `people + seats - 1`. Then divide by `seats`, as whole division."
+   ],
+   "plan": [
+    "Read both numbers.",
+    "Add `seats - 1` to the people.",
+    "Divide by `seats` without the rest and print it."
+   ],
+   "why": "If one or more people are left over, the added number fills one more bus. If nobody is left over, `seats - 1` is one too small for another bus.",
+   "tests": [
+    [
+     "45\n20",
+     "3"
+    ],
+    [
+     "40\n20",
+     "2"
+    ],
+    [
+     "1\n50",
+     "1"
+    ],
+    [
+     "41\n20",
+     "3"
+    ]
+   ],
+   "answer": {
+    "python": "people = int(input())\nseats = int(input())\nbuses = (people + seats - 1) // seats\nprint(buses)",
+    "javascript": "let people = Number(prompt());\nlet seats = Number(prompt());\nlet buses = Math.floor((people + seats - 1) / seats);\nconsole.log(buses);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int people = in.nextInt();\n        int seats = in.nextInt();\n        int buses = (people + seats - 1) / seats;\n        System.out.println(buses);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int people, seats;\n    scanf(\"%d\", &people);\n    scanf(\"%d\", &seats);\n    int buses = (people + seats - 1) / seats;\n    printf(\"%d\\n\", buses);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int people, seats;\n    cin >> people;\n    cin >> seats;\n    int buses = (people + seats - 1) / seats;\n    cout << buses << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n",
+    "javascript": "// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Some people have no seat. Whole division rounds down, but a bus that is only a little full is needed too.",
+     [
+      "2",
+      "2",
+      "0",
+      "2"
+     ]
+    ],
+    [
+     "When all buses are exactly full, you order one too many. Try it on paper with 40 people and 20 seats.",
+     [
+      "3",
+      "3",
+      "1",
+      "3"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "turn-the-number-around",
+   "level": "hard",
+   "name": "Turn the number around",
+   "teaches": "Taking a number apart into digits and building a new one.",
+   "story": "You get a whole number with exactly three digits. Build the number that has the same digits from back to front, and print it. It is a real number, so there is no 0 at the start: 120 becomes 21.",
+   "because": "The digits of 472 are 4, 7 and 2. From back to front they are 2, 7 and 4, and that is 274.",
+   "think": "What is the remainder when you divide 472 by 10?",
+   "hints": [
+    "The remainder by 10 is the last digit. Whole division by 10 cuts the last digit off.",
+    "First digit: divide by 100. Middle digit: divide by 10, then take the remainder by 10. Last digit: remainder by 10.",
+    "The new number is `last * 100 + middle * 10 + first`."
+   ],
+   "plan": [
+    "Read the number.",
+    "Get the first, the middle and the last digit.",
+    "Multiply the last digit by 100 and the middle digit by 10.",
+    "Add everything and print it."
+   ],
+   "why": "The place of a digit gives it its value. The 2 was worth 2 at the end, and at the start it is worth 200.",
+   "tests": [
+    [
+     "472",
+     "274"
+    ],
+    [
+     "120",
+     "21"
+    ],
+    [
+     "505",
+     "505"
+    ],
+    [
+     "900",
+     "9"
+    ]
+   ],
+   "answer": {
+    "python": "number = int(input())\nfirst = number // 100\nmiddle = (number // 10) % 10\nlast = number % 10\nprint(last * 100 + middle * 10 + first)",
+    "javascript": "let number = Number(prompt());\nlet first = Math.floor(number / 100);\nlet middle = Math.floor(number / 10) % 10;\nlet last = number % 10;\nconsole.log(last * 100 + middle * 10 + first);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int number = in.nextInt();\n        int first = number / 100;\n        int middle = (number / 10) % 10;\n        int last = number % 10;\n        System.out.println(last * 100 + middle * 10 + first);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int number;\n    scanf(\"%d\", &number);\n    int first = number / 100;\n    int middle = (number / 10) % 10;\n    int last = number % 10;\n    printf(\"%d\\n\", last * 100 + middle * 10 + first);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int number;\n    cin >> number;\n    int first = number / 100;\n    int middle = (number / 10) % 10;\n    int last = number % 10;\n    cout << last * 100 + middle * 10 + first << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "# Write your code here\n",
+    "javascript": "// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You added the digits. The place of a digit counts too: the digit in front is worth 100 times as much.",
+     [
+      "13",
+      "3",
+      "10",
+      "9"
+     ]
+    ],
+    [
+     "The middle part still has two digits. After you cut off the last digit, take the remainder by 10 to keep only one.",
+     [
+      "674",
+      "121",
+      "1005",
+      "909"
+     ]
+    ]
+   ]
+  }
+ ]
+}

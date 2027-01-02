@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${ {'/js/runner.js','/js/coder.js','/js/dsa-code.js','/js/explain.js','/js/helper.js','/js/topic.js','/js/dsa-practice.js'} })}"></head>
+<body>
+<th:block th:replace="~{layout :: header}"></th:block>
+<main id="main" class="dsa" th:attr="data-topic=${topic.slug}">
+    <section class="wrap intro short">
+        <nav class="crumbs" aria-label="You are here"><a href="/dsa">DSA</a> <a th:href="${'/dsa/' + topic.slug}" th:text="${topic.name}">Arrays</a></nav>
+        <h1 th:text="${problem.name}">Problem</h1>
+        <p class="problem-meta"><span th:class="${'level ' + problem.level}" th:text="${problem.level == 'easy' ? 'Easy' : problem.level == 'medium' ? 'Medium' : 'Hard'}">Easy</span>
+            <span th:text="${'Problem ' + number + ' of 15'}">Problem 1 of 15</span> <span id="solved" hidden>You solved this one.</span></p>
+    </section>
+
+    <div class="wrap practice" id="problem" th:attr="data-javascript=@{/runner/javascript.js},data-python=@{/runner/python.js}">
+        <div class="practice-side">
+            <p class="story" th:text="${problem.story}">story</p>
+            <div class="example">
+                <h2>Example</h2>
+                <table><tr th:each="e : ${example}"><th translate="no" th:text="${e[0]}">nums</th><td translate="no" th:text="${e[1]}">[1, 2]</td></tr>
+                    <tr class="sum"><th>Answer</th><td translate="no" th:text="${answer}">3</td></tr></table>
+                <div id="exampleDrawing"></div>
+                <p th:text="${problem.because}">because</p>
+            </div>
+            <div class="bubble mentor"><p><strong>Think first</strong></p><p th:text="${problem.think}">think</p></div>
+            <ol id="hints" class="hints" aria-live="polite"><li th:each="h : ${problem.hints}" hidden th:text="${h}">hint</li></ol>
+            <details><summary>The plan in words</summary><ol class="plain-steps"><li th:each="s : ${problem.plan}" th:text="${s}">step</li></ol></details>
+            <details id="solution"><summary>Show the answer</summary>
+                <p>Read it, close it, and write it yourself. Copying teaches nothing.</p>
+                <div class="choices" role="tablist" aria-label="Choose a language">
+                    <button type="button" role="tab" data-tab="python" aria-selected="true">Python</button>
+                    <button type="button" role="tab" data-tab="java" aria-selected="false">Java</button>
+                </div>
+                <pre class="code-block" tabindex="0" data-code="python" th:text="${problem.python}">code</pre>
+                <pre class="code-block" tabindex="0" data-code="java" hidden th:text="${problem.java}">code</pre>
+                <h3>Why it works</h3><p th:text="${problem.why}">why</p>
+                <h3>How fast is it?</h3><p th:text="${problem.cost}">cost</p>
+            </details>
+        </div>
+
+        <div class="practice-main">
+            <p id="nextStep" class="bubble mentor next-step" role="status"></p>
+            <div class="coder">
+                <div class="coder-bar">
+                    <label for="code">Your code</label>
+                    <div class="inline-field"><label class="sr" for="lang">Language</label><select id="lang"><option value="python">Python</option><option value="java">Java</option><option value="cpp">C++</option><option value="javascript">JavaScript</option></select></div>
+                </div>
+                <div class="editor">
+                    <div class="gutter" aria-hidden="true">1</div>
+                    <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="12000" wrap="off"></textarea>
+                </div>
+                <div class="actions">
+                    <button class="button" type="button" id="check">Check my code</button>
+                    <button class="button quiet" type="button" id="hint">Give me a hint</button>
+                    <button class="link" type="button" id="watch">Watch it step by step</button>
+                    <button class="link" type="button" id="reset">Start over</button>
+                </div>
+                <p class="error" role="alert" id="error"></p>
+                <div id="output" class="output" aria-live="polite"><p>Write the function, then press Check. We try it with several inputs.</p></div>
+                <p id="lines" class="lines-box"></p>
+                <div id="linesBox"></div>
+                <p class="help" id="where"></p>
+            </div>
+            <div th:insert="~{dsa-topic :: askbox}"></div>
+        </div>
+    </div>
+    <script type="application/json" id="data" th:utext="${data}"></script>
+
+    <nav class="wrap dsa-pager" aria-label="Problems">
+        <a th:href="${'/dsa/' + topic.slug + '#practice'}"><span>All 15 problems</span><strong th:text="${topic.name}">topic</strong></a>
+        <a th:if="${next}" id="nextProblem" th:href="${'/dsa/' + topic.slug + '/' + next.slug}"><span>Next problem</span><strong th:text="${next.name}">next</strong></a>
+    </nav>
+    <th:block th:replace="~{layout :: faq}"></th:block>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

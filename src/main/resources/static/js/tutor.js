@@ -1,12 +1,12 @@
 (async () => {
-    const {$, el, t, post, postOnce, known, busy, store} = C2J;
+    const {$, el, t, post, postOnce, busy, store} = C2J;
+    const tutorSays = C2JHelper.says;
 
     const root = $("#tutor");
     const files = {...root.dataset};
     const lang = $("#lang");
     const explainIn = $("#explainIn");
     const code = $("#code");
-    const gutter = $(".gutter");
     const input = $("#input");
     const output = $("#output");
     const error = $("#error");
@@ -14,40 +14,8 @@
 
     const LOCAL = ["python", "javascript", "sql", "html"];
     const FREE_START = {
-        html: "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body { font-family: sans-serif; padding: 2rem; }\n    h1 { color: darkgreen; }\n  </style>\n</head>\n<body>\n  <h1>My first page</h1>\n  <p>Change this text and press Run.</p>\n</body>\n</html>\n",
-        typescript: "const name: string = \"Asha\";\nconsole.log(`Hi ${name}`);\n",
-        csharp: "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        Console.WriteLine(\"Hi\");\n    }\n}\n",
-        go: "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(\"Hi\")\n}\n",
-        rust: "fn main() {\n    println!(\"Hi\");\n}\n",
-        php: "<?php\necho \"Hi\\n\";\n",
-        ruby: "puts \"Hi\"\n",
-        swift: "print(\"Hi\")\n"
+        html: "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body { font-family: sans-serif; padding: 2rem; }\n    h1 { color: darkgreen; }\n  </style>\n</head>\n<body>\n  <h1>My first page</h1>\n  <p>Change this text and press Run.</p>\n</body>\n</html>\n"
     };
-
-    /* Common beginner errors in plain words. Most visitors never need the AI for these. */
-    const ERRORS = [
-        [/NameError: name '(\w+)'/, m => `Python doesn't know the name ${m[1]}. Check the spelling, or give it a value before you use it.`],
-        [/IndentationError|TabError/, () => "The spaces at the start of a line are off. Lines that belong together need the same number of spaces."],
-        [/EOFError|NoSuchElementException/, () => "The program asked for input, but there was none left. Open \"Input for the program\" and add one value per line."],
-        [/invalid literal for int\(\)|NumberFormatException|InputMismatchException/, () => "The program tried to turn text into a number, but the text is not a whole number."],
-        [/TypeError: can only concatenate str|unsupported operand type/, () => "You mixed text and a number. Turn one of them into the other type first, for example with int() or str()."],
-        [/IndexError|ArrayIndexOutOfBounds|IndexOutOfBounds|out_of_range/, () => "You asked for a position that doesn't exist. Counting starts at 0, so the last position is the length minus 1."],
-        [/KeyError/, () => "That key is not in the dictionary. Check it first, or use .get(key, 0)."],
-        [/ZeroDivisionError|\/ by zero/, () => "Something was divided by zero. Check the number before you divide."],
-        [/NullPointerException/, () => "A variable holds nothing (null), and you tried to use it. The message names which one."],
-        [/StackOverflowError|RecursionError|Maximum call stack/, () => "A function keeps calling itself and never stops. It needs a case where it just returns."],
-        [/ReferenceError: (\S+) is not defined/, m => `JavaScript doesn't know ${m[1]}. Check the spelling, or create it with let or const first.`],
-        [/Assignment to constant/, () => "You tried to change a const. Use let for values that change."],
-        [/is not a function/, () => "You used ( ) on something that is not a function. Check the name before the brackets."],
-        [/cannot find symbol|was not declared in this scope|undeclared/, () => "The compiler doesn't know one of the names. Check the spelling and capital letters, and declare it before you use it."],
-        [/';' expected|expected ';'/, () => "A semicolon is missing. It is usually at the end of the line in the message, or the line above it."],
-        [/incompatible types|cannot convert/, () => "The value doesn't match the type of the variable, such as text in an int."],
-        [/reached end of file while parsing|expected '\}'|expected declaration or statement at end|Unexpected end of input|was never closed/, () => "A bracket was opened and never closed. Count the { } and ( ) pairs."],
-        [/no such column: (\S+)/, m => `There is no column called ${m[1]}. Text values need single quotes, like 'Pune'.`],
-        [/no such table: (\S+)/, m => `There is no table called ${m[1]}. Here you have students and payments.`],
-        [/SyntaxError|syntax error|error: expected/i, () => "Something is written in a way the language can't read. Look at the line in the message and the one above it: a missing bracket, quote or colon is the usual reason."],
-        [/too long|never ends|Stopped/, () => "Check your loop. Does the value in its condition change each time, so that it can end?"]
-    ];
 
     const state = {lang: "python", lesson: {}, done: {}, code: {}, explainIn: "", ...store.get("tutor")};
     const lessons = await fetch(files.lessons).then(r => r.json()).catch(() => []);
@@ -62,11 +30,6 @@
     let misses = 0;
 
     /* ---------- drawing ---------- */
-
-    function drawGutter() {
-        gutter.textContent = Array.from({length: code.value.split("\n").length}, (_, i) => i + 1).join("\n");
-        gutter.scrollTop = code.scrollTop;
-    }
 
     /** The mentor's line above the editor: always one clear thing to do. */
     function guide(text, label, action) {
@@ -99,6 +62,7 @@
         const box = $("#lesson");
         box.className = lesson ? "lesson" : "lesson free";
         box.replaceChildren(...(lesson ? drawLesson(lesson) : [el("div", {}, el("h2", {}, "Free practice"),
+            lang.selectedOptions[0].dataset.starter && !list.length ? el("p", {}, el("a", {href: "/learn/" + state.lang}, "Learn it from zero, topic by topic")) : null,
             el("p", {}, state.lang === "sql" ? "Ask your own questions. The tables are students(id, name, city, marks) and payments(id, student_id, amount)." : "Write anything you like and run it."))]));
 
         code.value = state.code[key()] ?? starter();
@@ -124,7 +88,9 @@
         const example = lesson.example[state.lang];
         const problem = el("p", {class: "error", role: "alert"});
         const more = el("div", {"aria-live": "polite"});
-        const explain = el("button", {class: "link", type: "button"}, "Explain it in my language");
+        // Every lesson has a whole topic with a moving picture and 15 problems.
+        const topic = {print: "variables", maps: "counting", project: "projects"}[lesson.id] || (lesson.id === "errors" ? {python: "errors", java: "exceptions"}[state.lang] : lesson.id);
+        const explain = el("button", {class: "link", type: "button", hidden: !C2J.ai}, "Explain it in my language");
         explain.addEventListener("click", () => busy(explain, "Thinking", problem, async () => {
             const reply = await postOnce("/api/tutor/explain", {lesson: lesson.id, language: state.lang, explainIn: explainIn.value});
             more.replaceChildren(tutorSays(reply));
@@ -139,14 +105,10 @@
         }}, "Put the example in the editor");
         return [
             el("div", {}, el("h2", {}, lesson.title), el("p", {}, lesson.idea),
-                el("p", {class: "task"}, el("strong", {}, "Your task: "), lesson.task), explain, problem, more),
+                el("p", {class: "task"}, el("strong", {}, "Your task: "), lesson.task), explain, problem, more,
+                topic ? el("p", {}, el("a", {href: `/learn/${state.lang}/${topic}`}, "Learn this topic fully, with 15 problems")) : null),
             el("div", {}, el("pre", {class: "code-block", tabIndex: 0}, example), tryIt)];
     }
-
-    const tutorSays = reply => el("div", {class: "bubble mentor stack"},
-        el("p", {class: "text"}, reply.answer),
-        reply.example ? el("pre", {class: "code-block", tabIndex: 0}, reply.example) : null,
-        reply.next ? el("p", {}, el("strong", {}, "Next: "), reply.next) : null);
 
     /* ---------- running and checking ---------- */
 
@@ -160,18 +122,17 @@
 
     const runWith = (text, say) => C2JRun.run(state.lang, code.value, LOCAL.includes(state.lang) ? text : text && text + "\n", files, say);
     const waiting = text => output.replaceChildren(el("p", {}, text));
-    const explainError = text => { for (const [pattern, say] of ERRORS) { const m = pattern.exec(text); if (m) return say(m); } return ""; };
 
     function showRun(result) {
         lastOutput = [result.output, result.error].filter(Boolean).join("\n").slice(-2500);
-        const help = result.error && explainError(result.error);
+        const help = result.error && C2JCoder.explain(result.error);
         output.replaceChildren(...[
             result.tables?.length ? result.tables.map(t => el("table", {}, el("thead", {}, el("tr", {}, t.columns.map(c => el("th", {}, c)))),
                 el("tbody", {}, t.rows.map(row => el("tr", {}, row.map(v => el("td", {}, v === null ? "NULL" : String(v)))))))) : result.output ? el("pre", {}, result.output) : null,
             result.error ? el("pre", {class: result.ok ? "" : "bad"}, result.error) : null,
             help ? el("p", {class: "said"}, help) : null,
             result.ok && !result.output && !result.error && !result.tables?.length ? el("p", {}, "It ran without an error, but printed nothing.") : null,
-            !result.ok ? askAboutError() : null
+            !result.ok && C2J.ai ? askAboutError() : null
         ].flat().filter(Boolean));
     }
 
@@ -282,6 +243,8 @@
                 given ? el("p", {}, "With this input: ", el("strong", {}, given.split("\n").join(", "))) : "",
                 el("div", {class: "compare"}, el("div", {}, el("strong", {}, "Expected"), el("pre", {}, want)),
                     el("div", {}, el("strong", {}, "Your program printed"), el("pre", {}, results[wrong].output || "nothing"))));
+            const said = C2JHelper.differ([{input: given, want: same(want), got: same(results[wrong].output), ok: false}]);
+            if (said) output.append(el("p", {class: "said"}, said));
             guide(misses < 2 ? "Close. Compare the two boxes letter by letter, then change one thing."
                 : "Take a hint. Needing one is part of learning.", misses < 2 ? "" : "Give me a hint", () => $("#hint").click());
         } else guide("The program stopped with an error. Read the yellow note and fix that line first.");
@@ -310,7 +273,9 @@
             guide(`Hint: ${lesson.hints[shown]}`);
             return;
         }
-        // Our own hints are used up. Only now ask the AI, which looks at the visitor's code.
+        // Our own hints are used up. First we look at the code ourselves, and only then the AI does.
+        const seen = C2JHelper.look(code.value, state.lang)[0];
+        if (seen || !C2J.ai) return guide(seen ? `Line ${seen[0]}: ${t(seen[1])}` : "You have seen all hints. Read the example again and change one thing at a time.");
         busy($("#hint"), "Looking at your code", error, async () => {
             const reply = await help("hint");
             guide(reply.answer + (reply.next ? " " + reply.next : ""));
@@ -319,30 +284,10 @@
 
     /* ---------- editor ---------- */
 
-    function changed() {
-        drawGutter();
+    const {draw: drawGutter, changed} = C2JCoder.editor(code, $(".gutter"), () => {
         state.code[key()] = code.value;
         save();
-    }
-    code.addEventListener("input", changed);
-    code.addEventListener("scroll", () => gutter.scrollTop = code.scrollTop);
-
-    // Tab indents, Enter keeps the indent, Ctrl+Enter runs. Escape then Tab leaves the editor.
-    let leaving = false;
-    code.addEventListener("keydown", event => {
-        if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) { event.preventDefault(); $("#run").click(); return; }
-        if (event.key === "Tab" && !event.shiftKey && !leaving) {
-            event.preventDefault();
-            code.setRangeText("    ", code.selectionStart, code.selectionEnd, "end");
-            changed();
-        } else if (event.key === "Enter" && !event.isComposing) {
-            event.preventDefault();
-            const line = code.value.slice(0, code.selectionStart).split("\n").pop();
-            code.setRangeText("\n" + /^\s*/.exec(line)[0] + (/[{:(\[]\s*$/.test(line) ? "    " : ""), code.selectionStart, code.selectionEnd, "end");
-            changed();
-        }
-        leaving = event.key === "Escape";
-    });
+    }, () => $("#run").click());
 
     $("#reset").addEventListener("click", () => {
         if (code.value.trim() !== starter().trim() && !confirm(t("Clear your code for this lesson?"))) return;
@@ -350,6 +295,8 @@
         save();
         draw();
     });
+
+    $("#lines").append(C2JHelper.linesButton(() => code.value, () => state.lang, $("#linesBox")));
 
     /* ---------- questions ---------- */
 
@@ -359,16 +306,7 @@
         const question = $("#question").value.trim();
         if (!question) { $("#question").focus(); return; }
         busy($("button", ask), "Thinking", $(".error", ask), async () => {
-            const ready = await known(question, state.lang);
-            const box = el("div", {class: "stack"}, el("p", {translate: "no"}, el("strong", {}, question)));
-            const askAi = async () => box.append(tutorSays(await help("question", question)));
-            if (ready) {
-                const problem = el("p", {class: "error", role: "alert"});
-                const more = el("button", {class: "link", type: "button"}, "That's not it, ask the AI tutor");
-                more.addEventListener("click", () => busy(more, "Thinking", problem, async () => { await askAi(); more.remove(); }));
-                box.append(tutorSays({answer: ready.answer, example: ready.code}), more, problem);
-            } else await askAi();
-            $("#answers").prepend(box);
+            $("#answers").prepend(await C2JHelper.answer(question, state.lang, () => help("question", question)));
             $("#question").value = "";
         });
     });
@@ -386,14 +324,17 @@
     addEventListener("hashchange", fromAddress);
 
     // A program sent here from another page opens in free practice.
+    let sentInput = "";
     try {
         const sent = JSON.parse(sessionStorage.getItem("c2j-code"));
         sessionStorage.removeItem("c2j-code");
         if (sent && [...lang.options].some(o => o.value === sent.lang)) {
             state.lesson[sent.lang] = "free";
             state.code[`${sent.lang}/free`] = sent.code;
+            sentInput = sent.input || "";
             history.replaceState(null, "", "#" + sent.lang);
         }
     } catch { /* open as usual */ }
     fromAddress();
+    if (sentInput) { input.value = sentInput; $("#inputBox").open = true; }
 })();

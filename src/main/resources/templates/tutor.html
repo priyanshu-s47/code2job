@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{layout :: head(${ {'/js/runner.js','/js/tutor.js'} })}"></head>
+<head th:replace="~{layout :: head(${ {'/js/runner.js','/js/coder.js','/js/explain.js','/js/helper.js','/js/tutor.js'} })}"></head>
 <body>
 <th:block th:replace="~{layout :: header}"></th:block>
 <main id="main">
@@ -15,10 +15,7 @@
                 <label for="lang">I'm learning</label>
                 <select id="lang">
                     <optgroup label="Lessons and practice"><option th:each="g : ${guides}" th:value="${g.slug}" th:text="${g.name}" th:attr="data-starter=${g.starter}">Python</option></optgroup>
-                    <optgroup label="Free practice">
-                        <option value="html">HTML and CSS</option><option value="typescript">TypeScript</option><option value="csharp">C#</option><option value="go">Go</option>
-                        <option value="rust">Rust</option><option value="php">PHP</option><option value="ruby">Ruby</option><option value="swift">Swift</option>
-                    </optgroup>
+                    <optgroup label="Free practice"><option value="html">HTML and CSS</option></optgroup>
                 </select>
             </div>
             <div class="field">
@@ -58,6 +55,8 @@
                 <p class="error" role="alert" id="error"></p>
                 <div id="output" class="output" aria-live="polite"><p>Press Run to see what your code does.</p></div>
                 <div id="steps" class="watch" hidden></div>
+                <p id="lines" class="lines-box"></p>
+                <div id="linesBox"></div>
                 <p class="help" id="where"></p>
             </div>
 

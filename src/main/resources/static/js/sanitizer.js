@@ -78,6 +78,12 @@ public class MarksReport {
         event.preventDefault();
         busy($("[type=submit]", form), "Reading your code", error, async () => {
             const source = code.value;
+            if (!C2J.ai) {
+                if (!source.trim()) throw new Error("Write or paste some code first.");
+                result.replaceChildren(ownReview());
+                result.scrollIntoView({block: "start"});
+                return;
+            }
             const language = explainIn.value;
             const review = await postOnce("/api/sanitizer/analyze", {
                 code: source, goal: form.goal.value, explainIn: language, deep: form.depth.value === "deep"
@@ -217,59 +223,23 @@ public class MarksReport {
         ["c", /#include\s*<\w+\.h>|\bprintf\s*\(/], ["java", /\b(public|private|protected|static)\s+[\w<>\[\]]+\s+\w+\s*\(|System\.out|import java|public class/], ["go", /^package \w+|\bfunc \w+\(.*\)\s*\w*\s*\{|fmt\./m],
         ["rust", /\bfn \w+|println!/], ["swift", /\bimport (Foundation|UIKit|SwiftUI)|\bguard let\b/], ["sql", /^\s*(select|insert|update|delete|create table|with)\b/i],
         ["typescript", /:\s*(string|number|boolean)\b|\binterface \w+ \{/], ["javascript", /\b(const|let|var)\s+\w+|=>|console\.log|function\s*\w*\(/], ["ruby", /^\s*(puts |def \w+\s*$|end\s*$)/m], ["python", /^\s*(def |import |from \w+ import|print\(|for \w+ in |if .*:\s*$|class \w+.*:\s*$|\w+ = )/m]];
-    const languageOf = text => SIGNS.find(([, sign]) => sign.test(text))?.[0] || "";
+    const noticed = found => found.length ? [el("p", {}, "We noticed this right away:"), el("ul", {}, found.slice(0, 6).map(([line, say]) => el("li", {}, lineButton(line), " ", el("span", {}, say))))]
+        : el("p", {}, "No common mistake at first sight.");
 
-    const CHECKS = [
-        ["*", /(password|passwd|secret|api_?key|token)\w*\s*[:=]\s*["'][^"'\s]{4,}["']/i, "A password or key is written in the code. Read it from a setting outside the code."],
-        ["java", /[=!]=\s*"|"\s*[=!]=/, "Text is compared with ==. In Java use .equals()."],
-        ["java javascript typescript csharp cpp c", /<=\s*\w+\.(length|size|Count|Length)\b/, "This loop goes one step too far. The last position is the length minus 1, so use < and not <=."],
-        ["java csharp javascript typescript", /catch\s*\([^)]*\)\s*\{\s*\}/, "An empty catch hides the error. At least write it to the log."],
-        ["java", /new\s+(FileReader|FileInputStream|BufferedReader|FileWriter|Scanner\s*\(\s*new\s+File)/, "This file must be closed. Open it in try ( ... ) and Java closes it for you.", /try\s*\(/],
-        ["java", /(Integer\.parseInt|Double\.parseDouble)\s*\(/, "This stops with NumberFormatException when the text is not a number.", /NumberFormatException|catch\s*\(\s*(Exception|RuntimeException|IllegalArgumentException)/],
-        ["java python javascript typescript php csharp", /["'][^"'\n]*\b(SELECT|INSERT INTO|UPDATE|DELETE FROM)\b[^"'\n]*["']\s*(\+|%|\.)\s*\$?\w/i, "SQL is glued together with text. Someone can type SQL into it. Use parameters."],
-        ["python", /^\s*except\s*:/m, "except without a name catches everything, even a typo. Name the error, such as except ValueError."],
-        ["python", /def \w+\([^)]*=\s*(\[\]|\{\})/, "A list or dictionary as default is shared by all calls. Use None and create it inside."],
-        ["python", /[=!]=\s*None\b/, "Compare with None by using is None."],
-        ["python", /^\s*(if|elif|else|for|while|def|class|try|except|finally)\b[^#:\n]*$/m, "This line should end with a colon."],
-        ["python", /(int|float)?\binput\([^)]*\)\s*[<>+\-*\/]/, "input() gives text. Put int( ) around it before you calculate.", /(int|float)\(\s*input/],
-        ["javascript typescript", /[^=!]==[^=]|!=[^=]/, "== changes the types before it compares. Use ===."],
-        ["javascript typescript", /\bvar\s+\w+/, "Use let or const. var ignores blocks and surprises people."],
-        ["javascript typescript", /\.innerHTML\s*\+?=\s*(?!["'`]{2})/, "innerHTML runs whatever is inside. For plain text use textContent."],
-        ["c cpp", /\bgets\s*\(/, "gets() can write past the end of the array. Use fgets()."],
-        ["c", /scanf\s*\(\s*"[^"]*%(d|f|c|lf)[^"]*"\s*,\s*[a-zA-Z]/, "scanf needs the address of the variable. Put & in front of it."],
-        ["c cpp", /\bmalloc\s*\(/, "This memory is never given back. Call free() when you are done.", /\bfree\s*\(/],
-        ["c cpp java javascript csharp", /\bif\s*\(\s*\w+\s*=\s*[\w"']+\s*\)/, "One = stores a value. To compare, write ==."],
-        ["c cpp java javascript csharp", /\b(for|while)\s*\([^;{}]*(;[^;]*;[^)]*)?\)\s*;\s*(\n|\{)/, "There is a semicolon right after the loop, so the loop does nothing."],
-        ["sql", /^\s*(delete\s+from|update)\b(?![\s\S]*\bwhere\b)/i, "There is no WHERE, so this changes every row."],
-        ["sql", /=\s*null\b/i, "Nothing is ever = NULL. Write IS NULL."]
-    ];
-
-    /** The line of a bracket without a partner, or null. Text and comments don't count. */
-    function openBracket(text, lang) {
-        const clean = text.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, " ")).replace(lang === "python" || lang === "ruby" ? /#.*/g : /\/\/.*/g, "").replace(/(["'`])(?:\\.|(?!\1)[^\\\n])*\1/g, "");
-        const pairs = {")": "(", "]": "[", "}": "{"}, open = [];
-        let line = 1;
-        for (const sign of clean) {
-            if (sign === "\n") line++;
-            else if ("([{".includes(sign)) open.push([sign, line]);
-            else if (pairs[sign]) { if (open.at(-1)?.[0] !== pairs[sign]) return [sign, line]; open.pop(); }
-        }
-        return open.at(-1) || null;
+    /** What we can say about the code without an AI: common mistakes, and what each line does. */
+    function ownReview() {
+        const lang = languageOf(code.value);
+        return el("div", {class: "stack"}, el("h2", {}, NAMES[lang] || "Your code"), noticed(C2JHelper.look(code.value, lang)),
+            el("h3", {}, "What does each line do?"), C2JHelper.explained(code.value, lang));
     }
+
+    const languageOf = text => SIGNS.find(([, sign]) => sign.test(text))?.[0] || "";
 
     function quickLook() {
         const text = code.value, lang = languageOf(text), box = $("#quick");
         $("#run").hidden = Boolean(text.trim()) && !NAMES[lang];
         if (text.trim().length < 15) { box.replaceChildren(el("p", {class: "help"}, "Any programming language works. Don't paste real passwords, keys or private company code.")); return; }
-        const lineOf = at => text.slice(0, at).split("\n").length;
-        const found = [];
-        const bracket = lang !== "html" && openBracket(text, lang);
-        if (bracket) found.push([bracket[1], `The bracket ${bracket[0]} has no partner.`]);
-        for (const [langs, sign, say, unless] of CHECKS) {
-            if (langs !== "*" && !langs.split(" ").includes(lang)) continue;
-            const match = sign.exec(text);
-            if (match && !unless?.test(text)) found.push([lineOf(match.index + match[0].search(/\S/)), say]);
-        }
+        const found = C2JHelper.look(text, lang);
         box.replaceChildren(
             el("p", {}, el("strong", {}, lang ? `${NAMES[lang]}, ${text.trimEnd().split("\n").length} lines.` : `${text.trimEnd().split("\n").length} lines.`), " ",
                 el("span", {}, found.length ? "We noticed this right away:" : "No common mistake at first sight.")),
@@ -289,7 +259,8 @@ public class MarksReport {
         output.hidden = false;
         output.replaceChildren(...[result.output && el("pre", {}, result.output), result.error && el("pre", {class: result.ok ? "" : "bad"}, result.error),
             !result.output && !result.error && el("p", {}, "It ran without an error, but printed nothing."),
-            result.error && !result.ok && el("button", {class: "button quiet small", type: "button", onclick: () => ask("Explain this error and how to fix it: " + result.error.slice(-600), "What does this error mean?")}, "Explain this error")].filter(Boolean));
+            result.error && !result.ok && C2JCoder.explain(result.error) && el("p", {class: "said"}, C2JCoder.explain(result.error)),
+            C2J.ai && result.error && !result.ok && el("button", {class: "button quiet small", type: "button", onclick: () => ask("Explain this error and how to fix it: " + result.error.slice(-600), "What does this error mean?")}, "Explain this error")].filter(Boolean));
     }));
 
     /* ---------- ask anything ---------- */
@@ -312,20 +283,23 @@ public class MarksReport {
             if (!text.trim()) { question.focus(); return; }
             // "What is a constructor?" is answered from our own notes. Only questions about this code go to the AI.
             const ready = shown === question.value.trim() && !marked() ? await known(text, languageOf(code.value)) : null;
-            if (!ready && !code.value.trim()) throw new Error("Paste your code first. Then ask about it.");
+            if (!ready && !code.value.trim()) { C2J.ask(text); return; } // without code it is a question like any other
             const mine = el("div", {class: "bubble me"}, shown + marked());
             talk.append(mine);
+            if (!C2J.ai && shown !== question.value.trim()) {
+                const lang = languageOf(code.value), lines = text.startsWith("Explain this code line");
+                talk.append(el("div", {class: "bubble mentor stack"}, lines ? C2JHelper.explained(code.value, lang) : noticed(C2JHelper.look(code.value, lang))));
+                if (!lines) $("#run").click();
+                return;
+            }
             const askAi = async () => {
                 const reply = await post("/api/sanitizer/ask", {code: code.value, question: text + marked(), explainIn: explainIn.value, previousQuestion: last?.question, previousAnswer: last?.answer});
                 last = {question: text.slice(0, 900), answer: reply.answer.slice(0, 1500)};
                 answer(reply);
             };
             try {
-                if (ready) {
-                    const more = el("button", {class: "link", type: "button"}, "That's not it, ask the AI");
-                    more.addEventListener("click", () => busy(more, "Thinking", $("#askError"), async () => { await askAi(); more.remove(); }));
-                    answer({answer: ready.answer, example: ready.code}, more);
-                } else await askAi();
+                if (ready) answer({answer: ready.answer, example: ready.code}, C2JHelper.more(text, languageOf(code.value), ready, askAi));
+                else try { if (!C2J.ai) throw new Error("no AI here"); await askAi(); } catch (problem) { await C2JHelper.near(text, languageOf(code.value), box => talk.append(el("div", {class: "bubble mentor stack"}, box)), C2J.ai ? problem : null); }
                 question.value = "";
                 question.placeholder = t("Ask more about this, or something new");
             } catch (problem) { mine.remove(); throw problem; }
@@ -345,6 +319,9 @@ public class MarksReport {
         if (event.key === "Enter" && !event.shiftKey && !event.isComposing) { event.preventDefault(); ask(question.value.trim()); }
     });
     $$("#ideas button").forEach(button => button.addEventListener("click", () => ask(button.dataset.ask, button.textContent)));
+
+    // These two we can do ourselves. The others need an AI.
+    if (!C2J.ai) $$("#ideas button").forEach(button => button.hidden = !/^(Explain this code line|Why does this code)/.test(button.dataset.ask));
 
     quickLook();
 })();

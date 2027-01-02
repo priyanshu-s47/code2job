@@ -1,0 +1,542 @@
+{
+ "in-hand-salary": {
+  "how": [
+   "From the yearly CTC we take away the company's PF share and the gratuity. What is left, divided by 12, is your monthly salary before deductions.",
+   "From that we take away your own PF, professional tax and income tax."
+  ],
+  "head": [
+   "Yearly CTC",
+   "Income tax a month",
+   "In your hand"
+  ],
+  "rows": [
+   [
+    "₹3,00,000",
+    "₹0",
+    "₹21,199"
+   ],
+   [
+    "₹4,00,000",
+    "₹0",
+    "₹28,332"
+   ],
+   [
+    "₹5,00,000",
+    "₹0",
+    "₹35,465"
+   ],
+   [
+    "₹6,00,000",
+    "₹0",
+    "₹42,598"
+   ],
+   [
+    "₹7,00,000",
+    "₹0",
+    "₹50,731"
+   ],
+   [
+    "₹8,00,000",
+    "₹0",
+    "₹58,864"
+   ],
+   [
+    "₹10,00,000",
+    "₹0",
+    "₹75,130"
+   ],
+   [
+    "₹12,00,000",
+    "₹0",
+    "₹91,396"
+   ],
+   [
+    "₹15,00,000",
+    "₹7,188",
+    "₹1,08,607"
+   ],
+   [
+    "₹18,00,000",
+    "₹11,193",
+    "₹1,29,002"
+   ],
+   [
+    "₹20,00,000",
+    "₹14,576",
+    "₹1,41,884"
+   ],
+   [
+    "₹25,00,000",
+    "₹24,460",
+    "₹1,72,666"
+   ],
+   [
+    "₹30,00,000",
+    "₹36,839",
+    "₹2,00,951"
+   ]
+  ],
+  "note": "For basic pay of 50%, PF up to the limit, professional tax of ₹200 and no bonus."
+ },
+ "cgpa-to-percentage": {
+  "how": [
+   "CGPA × 9.5 is the CBSE rule. Example: 8 × 9.5 = 76%.",
+   "(CGPA − 0.75) × 10 is used by many engineering colleges. Example: (8 − 0.75) × 10 = 72.5%."
+  ],
+  "head": [
+   "CGPA",
+   "CGPA × 9.5",
+   "CGPA × 10",
+   "(CGPA − 0.75) × 10"
+  ],
+  "rows": [
+   [
+    "10",
+    "95%",
+    "100%",
+    "92.5%"
+   ],
+   [
+    "9.5",
+    "90.25%",
+    "95%",
+    "87.5%"
+   ],
+   [
+    "9",
+    "85.5%",
+    "90%",
+    "82.5%"
+   ],
+   [
+    "8.5",
+    "80.75%",
+    "85%",
+    "77.5%"
+   ],
+   [
+    "8",
+    "76%",
+    "80%",
+    "72.5%"
+   ],
+   [
+    "7.5",
+    "71.25%",
+    "75%",
+    "67.5%"
+   ],
+   [
+    "7",
+    "66.5%",
+    "70%",
+    "62.5%"
+   ],
+   [
+    "6.5",
+    "61.75%",
+    "65%",
+    "57.5%"
+   ],
+   [
+    "6",
+    "57%",
+    "60%",
+    "52.5%"
+   ],
+   [
+    "5.5",
+    "52.25%",
+    "55%",
+    "47.5%"
+   ],
+   [
+    "5",
+    "47.5%",
+    "50%",
+    "42.5%"
+   ]
+  ],
+  "note": null
+ },
+ "salary-hike": {
+  "how": [
+   "Take the old salary away from the new one, divide by the old one, and multiply by 100."
+  ],
+  "head": [
+   "Hike",
+   "New salary from ₹5 lakh",
+   "New salary from ₹10 lakh"
+  ],
+  "rows": [
+   [
+    "10%",
+    "₹5,50,000",
+    "₹11,00,000"
+   ],
+   [
+    "15%",
+    "₹5,75,000",
+    "₹11,50,000"
+   ],
+   [
+    "20%",
+    "₹6,00,000",
+    "₹12,00,000"
+   ],
+   [
+    "30%",
+    "₹6,50,000",
+    "₹13,00,000"
+   ],
+   [
+    "40%",
+    "₹7,00,000",
+    "₹14,00,000"
+   ],
+   [
+    "50%",
+    "₹7,50,000",
+    "₹15,00,000"
+   ],
+   [
+    "100%",
+    "₹10,00,000",
+    "₹20,00,000"
+   ]
+  ],
+  "note": null
+ },
+ "notice-period": {
+  "how": [
+   "Count the day you resign as day one and add the notice days. Leave or buyout days make it shorter."
+  ],
+  "head": [
+   "You resign on",
+   "30 days",
+   "60 days",
+   "90 days"
+  ],
+  "rows": [
+   [
+    "01-01-2027",
+    "30-01-2027",
+    "01-03-2027",
+    "31-03-2027"
+   ],
+   [
+    "15-02-2027",
+    "16-03-2027",
+    "15-04-2027",
+    "15-05-2027"
+   ],
+   [
+    "01-04-2027",
+    "30-04-2027",
+    "30-05-2027",
+    "29-06-2027"
+   ],
+   [
+    "01-07-2027",
+    "30-07-2027",
+    "29-08-2027",
+    "28-09-2027"
+   ],
+   [
+    "01-10-2027",
+    "30-10-2027",
+    "29-11-2027",
+    "29-12-2027"
+   ]
+  ],
+  "note": null
+ },
+ "experience": {
+  "how": [
+   "Count full years and months from the first to the last day of each job. Then add the jobs together."
+  ],
+  "head": [
+   "Months",
+   "In a form"
+  ],
+  "rows": [
+   [
+    "1",
+    "0.1"
+   ],
+   [
+    "2",
+    "0.2"
+   ],
+   [
+    "3",
+    "0.3"
+   ],
+   [
+    "4",
+    "0.3"
+   ],
+   [
+    "5",
+    "0.4"
+   ],
+   [
+    "6",
+    "0.5"
+   ],
+   [
+    "7",
+    "0.6"
+   ],
+   [
+    "8",
+    "0.7"
+   ],
+   [
+    "9",
+    "0.8"
+   ],
+   [
+    "10",
+    "0.8"
+   ],
+   [
+    "11",
+    "0.9"
+   ]
+  ],
+  "note": null
+ },
+ "attendance": {
+  "how": [
+   "Divide the classes you attended by the classes held and multiply by 100."
+  ],
+  "head": [
+   "Classes held",
+   "You need for 75%",
+   "You can miss"
+  ],
+  "rows": [
+   [
+    "40",
+    "30",
+    "10"
+   ],
+   [
+    "60",
+    "45",
+    "15"
+   ],
+   [
+    "80",
+    "60",
+    "20"
+   ],
+   [
+    "100",
+    "75",
+    "25"
+   ],
+   [
+    "120",
+    "90",
+    "30"
+   ],
+   [
+    "140",
+    "105",
+    "35"
+   ],
+   [
+    "160",
+    "120",
+    "40"
+   ]
+  ],
+  "note": null
+ },
+ "percentage": {
+  "how": [
+   "Divide your marks by the total marks and multiply by 100. Example: 412 ÷ 500 × 100 = 82.4%."
+  ],
+  "head": [
+   "Percentage",
+   "Out of 500",
+   "Out of 600",
+   "Out of 1000"
+  ],
+  "rows": [
+   [
+    "95%",
+    "475",
+    "570",
+    "950"
+   ],
+   [
+    "90%",
+    "450",
+    "540",
+    "900"
+   ],
+   [
+    "85%",
+    "425",
+    "510",
+    "850"
+   ],
+   [
+    "80%",
+    "400",
+    "480",
+    "800"
+   ],
+   [
+    "75%",
+    "375",
+    "450",
+    "750"
+   ],
+   [
+    "70%",
+    "350",
+    "420",
+    "700"
+   ],
+   [
+    "65%",
+    "325",
+    "390",
+    "650"
+   ],
+   [
+    "60%",
+    "300",
+    "360",
+    "600"
+   ],
+   [
+    "50%",
+    "250",
+    "300",
+    "500"
+   ],
+   [
+    "40%",
+    "200",
+    "240",
+    "400"
+   ],
+   [
+    "33%",
+    "165",
+    "198",
+    "330"
+   ]
+  ],
+  "note": null
+ },
+ "sgpa-to-cgpa": {
+  "how": [
+   "If all semesters have the same credits, add the SGPAs and divide by the number of semesters. Example: (7.8 + 8.1 + 8.4) ÷ 3 = 8.1.",
+   "If the credits differ, multiply each SGPA by its credits, add everything and divide by all credits."
+  ],
+  "head": [
+   "Semester",
+   "SGPA",
+   "Credits",
+   "SGPA × credits"
+  ],
+  "rows": [
+   [
+    "1",
+    "7.8",
+    "20",
+    "156"
+   ],
+   [
+    "2",
+    "8.1",
+    "22",
+    "178.2"
+   ],
+   [
+    "3",
+    "8.4",
+    "24",
+    "201.6"
+   ],
+   [
+    "CGPA",
+    "8.12",
+    "66",
+    "535.8"
+   ]
+  ],
+  "note": null
+ },
+ "age": {
+  "how": [
+   "Count full years first, then full months, then the days that are left. Your birthday itself already counts as one more year."
+  ],
+  "head": [],
+  "rows": [],
+  "note": null
+ },
+ "gratuity": {
+  "how": [
+   "Last monthly basic pay and DA × 15 ÷ 26 × years of service. A month has 26 working days in this rule.",
+   "More than six months count as a full year."
+  ],
+  "head": [
+   "Years of service",
+   "₹25,000",
+   "₹50,000",
+   "₹1,00,000"
+  ],
+  "rows": [
+   [
+    "5",
+    "₹72,115",
+    "₹1,44,231",
+    "₹2,88,462"
+   ],
+   [
+    "7",
+    "₹1,00,962",
+    "₹2,01,923",
+    "₹4,03,846"
+   ],
+   [
+    "10",
+    "₹1,44,231",
+    "₹2,88,462",
+    "₹5,76,923"
+   ],
+   [
+    "15",
+    "₹2,16,346",
+    "₹4,32,692",
+    "₹8,65,385"
+   ],
+   [
+    "20",
+    "₹2,88,462",
+    "₹5,76,923",
+    "₹11,53,846"
+   ],
+   [
+    "25",
+    "₹3,60,577",
+    "₹7,21,154",
+    "₹14,42,308"
+   ],
+   [
+    "30",
+    "₹4,32,692",
+    "₹8,65,385",
+    "₹17,30,769"
+   ]
+  ],
+  "note": null
+ }
+}

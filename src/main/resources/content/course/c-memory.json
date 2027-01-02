@@ -1,0 +1,1569 @@
+{
+ "slug": "memory",
+ "langs": [
+  "c"
+ ],
+ "name": "Memory: malloc and free",
+ "group": "Going deeper",
+ "words": "malloc free realloc calloc heap dynamic memory allocation leak sizeof growing array linked list",
+ "line": "With malloc you ask for memory while the program runs, and with free you give it back.",
+ "picture": "You plan a wedding and rent chairs. You don't know the number of guests when you start, so you don't buy 1000 chairs. You count the guests and rent exactly as many as you need. If more guests come, you rent a larger set. After the party you give the chairs back. `malloc` rents memory, `realloc` changes the size, and `free` gives it back.",
+ "idea": [
+  "`malloc(n * sizeof(int))` asks for room for `n` numbers. `sizeof(int)` is the size of one `int` in bytes.",
+  "You get the address of the first box, so you keep it in a pointer: `int *list = malloc(...)`. Then use `list[i]` as always.",
+  "`list = realloc(list, newSize)` gives you more room and keeps the old values.",
+  "`free(list)` gives the memory back. Each `malloc` needs one `free`.",
+  "This part of memory is called the heap. It stays yours after a function ends, until you call `free`."
+ ],
+ "mistakes": [
+  [
+   "Writing `malloc(n)` for `n` numbers.",
+   "`malloc` counts bytes, not numbers. Write `malloc(n * sizeof(int))`."
+  ],
+  [
+   "Forgetting `free`.",
+   "The program still prints the right thing, but it keeps memory it doesn't need. This is called a memory leak. Write the `free` as soon as you write the `malloc`."
+  ],
+  [
+   "Using the memory after `free`, or calling `free` two times.",
+   "After `free` the boxes are not yours any more. The program may crash or show strange values."
+  ],
+  [
+   "Returning the address of a normal array from a function.",
+   "A normal array disappears when its function ends. Memory from `malloc` stays, so return that."
+  ]
+ ],
+ "doubts": [
+  [
+   "Why not make a very large array and be done?",
+   "Sometimes that is fine. But too large wastes memory, and too small breaks the program. With `malloc` the size fits."
+  ],
+  [
+   "What is the difference between heap and stack?",
+   "Normal variables live on the stack and disappear when their function ends. Memory from `malloc` lives on the heap until you call `free`."
+  ],
+  [
+   "How do I know how long a malloc array is?",
+   "The pointer doesn't know it. Keep the length in your own variable, such as `n` or `size`."
+  ],
+  [
+   "Why double the room and not add one box each time?",
+   "`realloc` may have to copy all old values. If you double the room, this happens only a few times, even for many values."
+  ],
+  [
+   "What happens to the memory if I forget free and the program ends?",
+   "The computer takes all of it back at the end. The problem is a program that runs for days and never gives anything back."
+  ],
+  [
+   "Do I need a cast, like `(int *) malloc(...)`?",
+   "No, not in C. You see it in C++ code and in old books."
+  ]
+ ],
+ "notes": {
+  "c": [
+   "`malloc`, `calloc`, `realloc` and `free` need `#include <stdlib.h>`.",
+   "New memory from `malloc` holds random old values. `calloc(n, sizeof(int))` gives you the same room filled with zeros.",
+   "`realloc` may move everything to another place. So always keep the address it returns: `list = realloc(list, ...)`.",
+   "A text needs one box more than its letters, for the end sign: `malloc(strlen(text) + 1)`.",
+   "If there is no memory left, `malloc` returns `NULL`. Large programs check this. Our small ones don't need it."
+  ]
+ },
+ "code": {
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int n = 3;\n    int *list = malloc(n * sizeof(int));\n    for (int i = 0; i < n; i++) {\n        list[i] = (i + 1) * 10;\n    }\n\n    n = 4;\n    list = realloc(list, n * sizeof(int));\n    list[3] = 99;\n\n    for (int i = 0; i < n; i++) {\n        printf(\"%d\\n\", list[i]);\n    }\n    free(list);\n    return 0;\n}"
+ },
+ "prints": "10\n20\n30\n99",
+ "demo": [
+  {
+   "say": "We want to store marks, but we don't know how many will come. We start with room for 2. `size` tells how many are in use.",
+   "c": "int room = 2;\nint size = 0;"
+  },
+  {
+   "say": "Rent memory for 2 numbers. A `?` means: nobody has put a value here yet.",
+   "c": "int *marks = malloc(room * sizeof(int));"
+  },
+  {
+   "say": "The values 10, 20, 30, 40 and 50 come one after the other.",
+   "c": "for (int value = 10; value <= 50; value += 10) {"
+  },
+  {
+   "say": "Is every box in use?",
+   "c": "    if (size == room) {"
+  },
+  {
+   "say": "Yes, it is full. Plan two times as much room.",
+   "c": "        room = room * 2;"
+  },
+  {
+   "say": "Rent the larger set. The old values are still there, and new empty boxes stand behind them.",
+   "c": "        marks = realloc(marks, room * sizeof(int));\n    }"
+  },
+  {
+   "say": "There is a free box now. Put the value into it.",
+   "c": "    marks[size] = value;"
+  },
+  {
+   "say": "One more box is in use.",
+   "c": "    size++;\n}"
+  },
+  {
+   "say": "5 values are stored, and there is room for 8.",
+   "c": "printf(\"%d of %d\\n\", size, room);"
+  },
+  {
+   "say": "The party is over, so give everything back. After this line you must not use `marks[0]` any more.",
+   "c": "free(marks);"
+  }
+ ],
+ "view": {
+  "draw": [
+   "marks"
+  ],
+  "marks": {
+   "marks": [
+    "size"
+   ]
+  },
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "room": 2,
+     "size": 0
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "room": 2,
+     "size": 0,
+     "marks": [
+      "?",
+      "?"
+     ]
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "room": 2,
+     "size": 0,
+     "marks": [
+      "?",
+      "?"
+     ],
+     "value": 10
+    },
+    [],
+    0
+   ],
+   [
+    6,
+    {
+     "room": 2,
+     "size": 0,
+     "marks": [
+      "?",
+      "?"
+     ],
+     "value": 10
+    },
+    [],
+    0
+   ],
+   [
+    7,
+    {
+     "room": 2,
+     "size": 0,
+     "marks": [
+      10,
+      "?"
+     ],
+     "value": 10
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "room": 2,
+     "size": 1,
+     "marks": [
+      10,
+      "?"
+     ],
+     "value": 10
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "room": 2,
+     "size": 1,
+     "marks": [
+      10,
+      "?"
+     ],
+     "value": 20
+    },
+    [],
+    0
+   ],
+   [
+    6,
+    {
+     "room": 2,
+     "size": 1,
+     "marks": [
+      10,
+      "?"
+     ],
+     "value": 20
+    },
+    [],
+    0
+   ],
+   [
+    7,
+    {
+     "room": 2,
+     "size": 1,
+     "marks": [
+      10,
+      20
+     ],
+     "value": 20
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "room": 2,
+     "size": 2,
+     "marks": [
+      10,
+      20
+     ],
+     "value": 20
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "room": 2,
+     "size": 2,
+     "marks": [
+      10,
+      20
+     ],
+     "value": 30
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "room": 2,
+     "size": 2,
+     "marks": [
+      10,
+      20
+     ],
+     "value": 30
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "room": 4,
+     "size": 2,
+     "marks": [
+      10,
+      20
+     ],
+     "value": 30
+    },
+    [],
+    0
+   ],
+   [
+    6,
+    {
+     "room": 4,
+     "size": 2,
+     "marks": [
+      10,
+      20,
+      "?",
+      "?"
+     ],
+     "value": 30
+    },
+    [],
+    0
+   ],
+   [
+    7,
+    {
+     "room": 4,
+     "size": 2,
+     "marks": [
+      10,
+      20,
+      30,
+      "?"
+     ],
+     "value": 30
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "room": 4,
+     "size": 3,
+     "marks": [
+      10,
+      20,
+      30,
+      "?"
+     ],
+     "value": 30
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "room": 4,
+     "size": 3,
+     "marks": [
+      10,
+      20,
+      30,
+      "?"
+     ],
+     "value": 40
+    },
+    [],
+    0
+   ],
+   [
+    6,
+    {
+     "room": 4,
+     "size": 3,
+     "marks": [
+      10,
+      20,
+      30,
+      "?"
+     ],
+     "value": 40
+    },
+    [],
+    0
+   ],
+   [
+    7,
+    {
+     "room": 4,
+     "size": 3,
+     "marks": [
+      10,
+      20,
+      30,
+      40
+     ],
+     "value": 40
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "room": 4,
+     "size": 4,
+     "marks": [
+      10,
+      20,
+      30,
+      40
+     ],
+     "value": 40
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "room": 4,
+     "size": 4,
+     "marks": [
+      10,
+      20,
+      30,
+      40
+     ],
+     "value": 50
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "room": 4,
+     "size": 4,
+     "marks": [
+      10,
+      20,
+      30,
+      40
+     ],
+     "value": 50
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "room": 8,
+     "size": 4,
+     "marks": [
+      10,
+      20,
+      30,
+      40
+     ],
+     "value": 50
+    },
+    [],
+    0
+   ],
+   [
+    6,
+    {
+     "room": 8,
+     "size": 4,
+     "marks": [
+      10,
+      20,
+      30,
+      40,
+      "?",
+      "?",
+      "?",
+      "?"
+     ],
+     "value": 50
+    },
+    [],
+    0
+   ],
+   [
+    7,
+    {
+     "room": 8,
+     "size": 4,
+     "marks": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      "?",
+      "?",
+      "?"
+     ],
+     "value": 50
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "room": 8,
+     "size": 5,
+     "marks": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      "?",
+      "?",
+      "?"
+     ],
+     "value": 50
+    },
+    [],
+    0
+   ],
+   [
+    8,
+    {
+     "room": 8,
+     "size": 5,
+     "marks": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      "?",
+      "?",
+      "?"
+     ],
+     "value": 50
+    },
+    [],
+    0
+   ],
+   [
+    9,
+    {
+     "room": 8,
+     "size": 5,
+     "marks": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      "?",
+      "?",
+      "?"
+     ],
+     "value": 50
+    },
+    [],
+    7
+   ],
+   [
+    -1,
+    {
+     "room": 8,
+     "size": 5,
+     "marks": [],
+     "value": 50
+    },
+    [],
+    7
+   ]
+  ],
+  "printed": "5 of 8\n"
+ },
+ "problems": [
+  {
+   "slug": "rent-one-box",
+   "level": "easy",
+   "name": "Rent one box",
+   "teaches": "Ask for room for one number and give it back.",
+   "story": "A field is a square. You get the length of one side in metres. Ask with `malloc` for room for one `int` and keep the address in a pointer `area`. Put the area (side times side) there, print it, and free the memory.",
+   "because": "6 times 6 is 36.",
+   "think": "The new box has no name. How do you reach it?",
+   "hints": [
+    "`int *area = malloc(sizeof(int));` gives you one box.",
+    "Put the value there with the star: `*area = side * side;`.",
+    "Print `*area`, and after that write `free(area);`."
+   ],
+   "plan": [
+    "Ask for one box.",
+    "Put the area into it.",
+    "Print the value in the box.",
+    "Give the box back."
+   ],
+   "why": "`malloc` only gives you an address. With the star you use the box like any other variable.",
+   "tests": [
+    [
+     "6",
+     "36"
+    ],
+    [
+     "1",
+     "1"
+    ],
+    [
+     "100",
+     "10000"
+    ],
+    [
+     "2",
+     "4"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int side;\n    scanf(\"%d\", &side);\n    int *area = malloc(sizeof(int));\n    *area = side * side;\n    printf(\"%d\\n\", *area);\n    free(area);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int side;\n    scanf(\"%d\", &side);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You took the side times 2. The area is the side times itself.",
+     [
+      "12",
+      "2",
+      "200",
+      "4"
+     ]
+    ],
+    [
+     "This is the way around the field. The area is the side times itself.",
+     [
+      "24",
+      "4",
+      "400",
+      "8"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "as-many-as-needed",
+   "level": "easy",
+   "name": "Exactly as many as you need",
+   "teaches": "Make an array whose size is known only when the program runs.",
+   "story": "A bus ticket costs `price` rupees. You get `n` and `price`. Make an array with `malloc` that has room for exactly `n` numbers. Fill it with the cost of 1 ticket, 2 tickets, and so on up to `n` tickets. The line that prints the array and the `free` are given. Name your array `costs`.",
+   "because": "One ticket costs 5 rupees, two cost 10, three cost 15 and four cost 20.",
+   "think": "`malloc` wants a number of bytes. How many bytes do `n` numbers need?",
+   "hints": [
+    "`int *costs = malloc(n * sizeof(int));`",
+    "Now use `costs` like a normal array with a loop from 0 to `n - 1`.",
+    "The box 0 holds the cost of 1 ticket, so `costs[i] = (i + 1) * price;`."
+   ],
+   "plan": [
+    "Ask for room for `n` numbers.",
+    "Go through all boxes.",
+    "Put the cost of `i + 1` tickets into box `i`."
+   ],
+   "why": "The array has no fixed size in the code. It is as long as the input says.",
+   "tests": [
+    [
+     "4 5",
+     "5 10 15 20"
+    ],
+    [
+     "1 30",
+     "30"
+    ],
+    [
+     "3 12",
+     "12 24 36"
+    ],
+    [
+     "6 1",
+     "1 2 3 4 5 6"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int n, price;\n    scanf(\"%d %d\", &n, &price);\n    int *costs = malloc(n * sizeof(int));\n    for (int i = 0; i < n; i++) {\n        costs[i] = (i + 1) * price;\n    }\n    for (int i = 0; i < n; i++) {\n        printf(\"%d \", costs[i]);\n    }\n    printf(\"\\n\");\n    free(costs);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int n, price;\n    scanf(\"%d %d\", &n, &price);\n    // Write your code here\n\n    for (int i = 0; i < n; i++) {\n        printf(\"%d \", costs[i]);\n    }\n    printf(\"\\n\");\n    free(costs);\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Your list starts with 0. Box 0 is for one ticket, so use `i + 1`.",
+     [
+      "0 5 10 15",
+      "0",
+      "0 12 24",
+      "0 1 2 3 4 5"
+     ]
+    ],
+    [
+     "You added the price. For more tickets you need times.",
+     [
+      "6 7 8 9",
+      "31",
+      "13 14 15",
+      "2 3 4 5 6 7"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "countdown-from-a-function",
+   "level": "easy",
+   "name": "A function that makes an array",
+   "teaches": "Memory from malloc stays after the function ends.",
+   "story": "A rocket starts and somebody counts down. Write the function `makeCountdown`. It gets `n`, makes an array with `malloc`, fills it with `n`, `n - 1` and so on down to 1, and returns it. `main` is given: it prints the array and frees it.",
+   "because": "The count starts at 5 and ends at 1.",
+   "think": "A normal array disappears when the function ends. Which memory stays?",
+   "hints": [
+    "The function starts with `int *makeCountdown(int n)`.",
+    "Box 0 needs `n`, box 1 needs `n - 1`. So box `i` needs `n - i`.",
+    "At the end write `return list;`. Don't free it here, because `main` still needs it."
+   ],
+   "plan": [
+    "Ask for room for `n` numbers.",
+    "Put `n - i` into box `i`.",
+    "Return the address."
+   ],
+   "why": "The function gives the address to `main`. From then on `main` must take care of the memory and free it.",
+   "tests": [
+    [
+     "5",
+     "5 4 3 2 1"
+    ],
+    [
+     "1",
+     "1"
+    ],
+    [
+     "3",
+     "3 2 1"
+    ],
+    [
+     "10",
+     "10 9 8 7 6 5 4 3 2 1"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n\nint *makeCountdown(int n) {\n    int *list = malloc(n * sizeof(int));\n    for (int i = 0; i < n; i++) {\n        list[i] = n - i;\n    }\n    return list;\n}\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int *numbers = makeCountdown(n);\n    for (int i = 0; i < n; i++) {\n        printf(\"%d \", numbers[i]);\n    }\n    printf(\"\\n\");\n    free(numbers);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n\n// Write your code here\n\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int *numbers = makeCountdown(n);\n    for (int i = 0; i < n; i++) {\n        printf(\"%d \", numbers[i]);\n    }\n    printf(\"\\n\");\n    free(numbers);\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You count up. The first box needs the largest number.",
+     [
+      "1 2 3 4 5",
+      "1",
+      "1 2 3",
+      "1 2 3 4 5 6 7 8 9 10"
+     ]
+    ],
+    [
+     "The count is one too low and ends at 0. Box 0 needs `n` itself.",
+     [
+      "4 3 2 1 0",
+      "0",
+      "2 1 0",
+      "9 8 7 6 5 4 3 2 1 0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "old-and-new-prices",
+   "level": "easy",
+   "name": "Old prices, new prices",
+   "teaches": "Make a changed copy and leave the old array alone.",
+   "story": "A shop makes everything `extra` rupees more expensive, but it wants to keep the old price list too. Write the function `raisePrices`. It gets the old prices, `n` and `extra`, and returns a new array from `malloc` with the new prices. The old array must not change. `main` is given and prints the old prices, then the new ones.",
+   "because": "The old list stays 10 25 40. In the new list every price is 5 higher.",
+   "think": "How many arrays are there at the end: one or two?",
+   "hints": [
+    "Ask for room for `n` new numbers: `int *raised = malloc(n * sizeof(int));`.",
+    "Read from `prices[i]`, and write to `raised[i]`.",
+    "`raised[i] = prices[i] + extra;`, and at the end `return raised;`."
+   ],
+   "plan": [
+    "Ask for a new array of the same length.",
+    "Put old price plus extra into each new box.",
+    "Return the new array."
+   ],
+   "why": "The new array has its own memory, so writing into it can't change the old one.",
+   "tests": [
+    [
+     "3\n10 25 40\n5",
+     "10 25 40\n15 30 45"
+    ],
+    [
+     "1\n99\n1",
+     "99\n100"
+    ],
+    [
+     "4\n5 5 5 5\n0",
+     "5 5 5 5\n5 5 5 5"
+    ],
+    [
+     "2\n100 200\n50",
+     "100 200\n150 250"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n\nint *raisePrices(int *prices, int n, int extra) {\n    int *raised = malloc(n * sizeof(int));\n    for (int i = 0; i < n; i++) {\n        raised[i] = prices[i] + extra;\n    }\n    return raised;\n}\n\nvoid printList(int *list, int n) {\n    for (int i = 0; i < n; i++) {\n        printf(\"%d \", list[i]);\n    }\n    printf(\"\\n\");\n}\n\nint main() {\n    int n, extra;\n    int prices[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &prices[i]);\n    }\n    scanf(\"%d\", &extra);\n    int *newPrices = raisePrices(prices, n, extra);\n    printList(prices, n);\n    printList(newPrices, n);\n    free(newPrices);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n\n// Write your code here\n\n\nvoid printList(int *list, int n) {\n    for (int i = 0; i < n; i++) {\n        printf(\"%d \", list[i]);\n    }\n    printf(\"\\n\");\n}\n\nint main() {\n    int n, extra;\n    int prices[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &prices[i]);\n    }\n    scanf(\"%d\", &extra);\n    int *newPrices = raisePrices(prices, n, extra);\n    printList(prices, n);\n    printList(newPrices, n);\n    free(newPrices);\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The old prices changed too. Only read from the old array, and write into the new one.",
+     [
+      "15 30 45\n15 30 45",
+      "100\n100",
+      "5 5 5 5\n5 5 5 5",
+      "150 250\n150 250"
+     ]
+    ],
+    [
+     "Both lists are the same. Add the extra rupees to each new price.",
+     [
+      "10 25 40\n10 25 40",
+      "99\n99",
+      "5 5 5 5\n5 5 5 5",
+      "100 200\n100 200"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "a-greeting-that-fits",
+   "level": "easy",
+   "name": "A greeting that fits",
+   "teaches": "A text on the heap needs one extra byte for the end sign.",
+   "story": "You get a name. Build the text `Hello Asha!` with this name in memory from `malloc`. Ask for exactly as many bytes as the text needs, with the end sign `'\\0'`. Print the text, and on the next line the number of bytes you asked for.",
+   "because": "`Hello ` has 6 letters with the space, `Asha` has 4, and `!` is 1. That is 11, plus 1 for the end sign makes 12.",
+   "think": "Count all parts of the text. Which part do you not see on the screen?",
+   "hints": [
+    "The length of the name is `strlen(name)`.",
+    "All the rest is always the same: 6 for `Hello `, 1 for `!`, 1 for the end sign.",
+    "`strcpy(text, \"Hello \");` starts the text. Then `strcat` adds the name and the `!` at the end."
+   ],
+   "plan": [
+    "Work out the number of bytes.",
+    "Ask for this memory.",
+    "Copy the first part, then add the name and the `!`.",
+    "Print text and number, then free the memory."
+   ],
+   "why": "`strcpy` and `strcat` also write the end sign. So the memory must have a place for it.",
+   "tests": [
+    [
+     "Asha",
+     "Hello Asha!\n12"
+    ],
+    [
+     "Jo",
+     "Hello Jo!\n10"
+    ],
+    [
+     "Meenakshi",
+     "Hello Meenakshi!\n17"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main() {\n    char name[50];\n    scanf(\"%49s\", name);\n    int bytes = strlen(name) + 8;\n    char *text = malloc(bytes);\n    strcpy(text, \"Hello \");\n    strcat(text, name);\n    strcat(text, \"!\");\n    printf(\"%s\\n\", text);\n    printf(\"%d\\n\", bytes);\n    free(text);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main() {\n    char name[50];\n    scanf(\"%49s\", name);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "One byte is missing. A text needs a place for the end sign `'\\0'`, and you don't see it on the screen.",
+     [
+      "Hello Asha!\n11",
+      "Hello Jo!\n9",
+      "Hello Meenakshi!\n16"
+     ]
+    ],
+    [
+     "The word Hello is gone. `strcpy` starts from the beginning again. To add something at the end, use `strcat`.",
+     [
+      "Asha!\n12",
+      "Jo!\n10",
+      "Meenakshi!\n17"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "only-who-passed",
+   "level": "medium",
+   "name": "Only who passed",
+   "teaches": "Count first, then ask for exactly this much memory.",
+   "story": "You get the marks of `n` students. 35 or more means passed, and at least one student passed. Write the function `onlyPassed`. It gets the marks, `n` and a pointer `count`. It returns a new array from `malloc` with only the marks that passed, in the same order, and puts their number behind `count`. `main` is given and prints the number, then the marks.",
+   "because": "35, 80 and 50 are 35 or more. That makes 3 marks.",
+   "think": "How can you know the size of the new array before you ask for it?",
+   "hints": [
+    "Go through the marks two times. The first time, only count the ones that passed.",
+    "Then ask for room: `malloc(*count * sizeof(int))`.",
+    "The second time, copy them. Use an own variable `place` for the next free box, and move it only after you copied something."
+   ],
+   "plan": [
+    "Count the marks that passed.",
+    "Ask for room for this many numbers.",
+    "Go through the marks again and copy those that passed.",
+    "Return the new array."
+   ],
+   "why": "The first walk tells the size, the second one fills the boxes. No box is wasted and none is missing.",
+   "tests": [
+    [
+     "6\n20 35 80 10 34 50",
+     "3\n35 80 50"
+    ],
+    [
+     "1\n90",
+     "1\n90"
+    ],
+    [
+     "3\n40 50 60",
+     "3\n40 50 60"
+    ],
+    [
+     "4\n0 34 35 36",
+     "2\n35 36"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n\nint *onlyPassed(int *marks, int n, int *count) {\n    int limit = 35;\n    *count = 0;\n    for (int i = 0; i < n; i++) {\n        if (marks[i] >= limit) {\n            *count = *count + 1;\n        }\n    }\n    int *passed = malloc(*count * sizeof(int));\n    int place = 0;\n    for (int i = 0; i < n; i++) {\n        if (marks[i] >= limit) {\n            passed[place] = marks[i];\n            place++;\n        }\n    }\n    return passed;\n}\n\nint main() {\n    int n, count;\n    int marks[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &marks[i]);\n    }\n    int *passed = onlyPassed(marks, n, &count);\n    printf(\"%d\\n\", count);\n    for (int i = 0; i < count; i++) {\n        printf(\"%d \", passed[i]);\n    }\n    printf(\"\\n\");\n    free(passed);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n\n// Write your code here\n\n\nint main() {\n    int n, count;\n    int marks[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &marks[i]);\n    }\n    int *passed = onlyPassed(marks, n, &count);\n    printf(\"%d\\n\", count);\n    for (int i = 0; i < count; i++) {\n        printf(\"%d \", passed[i]);\n    }\n    printf(\"\\n\");\n    free(passed);\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "A student with 35 marks is missing. 35 is enough to pass, so use `>=` and the limit 35.",
+     [
+      "2\n80 50",
+      "1\n90",
+      "3\n40 50 60",
+      "1\n36"
+     ]
+    ],
+    [
+     "You stored the number of the box, not the marks. Copy `marks[i]`.",
+     [
+      "3\n1 2 5",
+      "1\n0",
+      "3\n0 1 2",
+      "2\n2 3"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "numbers-until-zero",
+   "level": "medium",
+   "name": "Numbers until zero",
+   "teaches": "Make an array longer with realloc.",
+   "story": "A machine sends numbers, and nobody knows how many. The number 0 means: the end. It does not belong to the numbers. At least one number comes before it. Keep all numbers in an array that grows by one box for each number. Then print them from the last one to the first one, on one line with spaces. The first number is already read into `value`.",
+   "because": "The numbers 3, 8 and 5 came in. From the end they are 5, 8, 3.",
+   "think": "You have room for 3 numbers, and a fourth one comes. What do you need before you can store it?",
+   "hints": [
+    "Start with `int *list = NULL;` and `int size = 0;`. `realloc` with `NULL` works like `malloc`.",
+    "For each number: `size++;`, then `list = realloc(list, size * sizeof(int));`.",
+    "The new box is the last one: `list[size - 1] = value;`. Then read the next number."
+   ],
+   "plan": [
+    "Start with no boxes.",
+    "While the number is not 0, get one more box, store the number and read the next one.",
+    "Print the array from the last box to box 0.",
+    "Free the memory."
+   ],
+   "why": "`realloc` keeps all old numbers and adds one free box at the end, exactly when you need it.",
+   "tests": [
+    [
+     "3 8 5 0",
+     "5 8 3"
+    ],
+    [
+     "7 0",
+     "7"
+    ],
+    [
+     "1 2 3 4 5 6 0",
+     "6 5 4 3 2 1"
+    ],
+    [
+     "-4 9 0",
+     "9 -4"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int value;\n    scanf(\"%d\", &value);\n    int *list = NULL;\n    int size = 0;\n    while (value != 0) {\n        size++;\n        list = realloc(list, size * sizeof(int));\n        list[size - 1] = value;\n        scanf(\"%d\", &value);\n    }\n    for (int i = size - 1; i >= 0; i--) {\n        printf(\"%d \", list[i]);\n    }\n    printf(\"\\n\");\n    free(list);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int value;\n    scanf(\"%d\", &value);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The first number is missing. Box 0 must be printed too.",
+     [
+      "5 8",
+      "",
+      "6 5 4 3 2",
+      "9"
+     ]
+    ],
+    [
+     "You print from the first to the last. Start at the last box and go back.",
+     [
+      "3 8 5",
+      "7",
+      "1 2 3 4 5 6",
+      "-4 9"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "count-the-votes",
+   "level": "medium",
+   "name": "Count the votes",
+   "teaches": "calloc gives you boxes that start at 0.",
+   "story": "A village votes. You get the number of candidates `n` and the number of votes `m`, then the `m` votes. Each vote is the number of a candidate from 1 to `n`. Print how many votes each candidate has, one number per line, candidate 1 first. Use `calloc` for the counters.",
+   "because": "Candidate 1 was named two times, candidate 2 one time, and candidate 3 three times.",
+   "think": "Each candidate needs a counter. What value must it have before the first vote?",
+   "hints": [
+    "`int *votes = calloc(n, sizeof(int));` makes `n` counters, all 0.",
+    "Boxes start at 0 and candidates start at 1, so candidate 1 uses box 0.",
+    "For each vote: `votes[vote - 1] = votes[vote - 1] + 1;`."
+   ],
+   "plan": [
+    "Ask for `n` counters that start at 0.",
+    "Read each vote and add 1 to the right counter.",
+    "Print all counters.",
+    "Free the memory."
+   ],
+   "why": "With `malloc` the counters would start with random values. `calloc` cleans them first.",
+   "tests": [
+    [
+     "3 6\n1 3 3 2 3 1",
+     "2\n1\n3"
+    ],
+    [
+     "1 2\n1 1",
+     "2"
+    ],
+    [
+     "4 1\n2",
+     "0\n1\n0\n0"
+    ],
+    [
+     "2 5\n2 2 2 2 2",
+     "0\n5"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int n, m;\n    scanf(\"%d %d\", &n, &m);\n    int *votes = calloc(n, sizeof(int));\n    for (int i = 0; i < m; i++) {\n        int vote;\n        scanf(\"%d\", &vote);\n        votes[vote - 1] = votes[vote - 1] + 1;\n    }\n    for (int i = 0; i < n; i++) {\n        printf(\"%d\\n\", votes[i]);\n    }\n    free(votes);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int n, m;\n    scanf(\"%d %d\", &n, &m);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "No candidate has more than one vote. Add 1 to the counter, don't set it to 1.",
+     [
+      "1\n1\n1",
+      "1",
+      "0\n1\n0\n0",
+      "0\n1"
+     ]
+    ],
+    [
+     "All counts moved one line down. Candidate 1 belongs to box 0, so use `vote - 1`.",
+     [
+      "0\n2\n1",
+      "0",
+      "0\n0\n1\n0",
+      "0\n0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "say-it-again",
+   "level": "medium",
+   "name": "Say it again",
+   "teaches": "Work out the size of a text before you build it.",
+   "story": "Write the function `repeatWord`. It gets a word and a number `times`, which is 1 or more. It returns a new text from `malloc` in which the word stands `times` times, without spaces. `main` is given: it prints the text and frees it.",
+   "because": "The word `ha` stands there three times.",
+   "think": "The word has 2 letters and comes 3 times. How many bytes do you need in all?",
+   "hints": [
+    "You need `strlen(word) * times + 1` bytes. The 1 is for the end sign.",
+    "New memory holds random letters. Make it an empty text first: `text[0] = '\\0';`.",
+    "Then use a loop and add the word each time: `strcat(text, word);`."
+   ],
+   "plan": [
+    "Ask for enough room.",
+    "Make the new text empty.",
+    "Add the word `times` times.",
+    "Return the text."
+   ],
+   "why": "`strcat` looks for the end sign and writes behind it. That is why the text must be empty at the start, not random.",
+   "tests": [
+    [
+     "ha 3",
+     "hahaha"
+    ],
+    [
+     "bye 1",
+     "bye"
+    ],
+    [
+     "tuk 2",
+     "tuktuk"
+    ],
+    [
+     "a 5",
+     "aaaaa"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nchar *repeatWord(char *word, int times) {\n    char *text = malloc(strlen(word) * times + 1);\n    text[0] = '\\0';\n    for (int i = 0; i < times; i++) {\n        strcat(text, word);\n    }\n    return text;\n}\n\nint main() {\n    char word[50];\n    int times;\n    scanf(\"%49s %d\", word, &times);\n    char *text = repeatWord(word, times);\n    printf(\"%s\\n\", text);\n    free(text);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n// Write your code here\n\n\nint main() {\n    char word[50];\n    int times;\n    scanf(\"%49s %d\", word, &times);\n    char *text = repeatWord(word, times);\n    printf(\"%s\\n\", text);\n    free(text);\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The word is there only one time. `strcpy` always starts from the beginning. Use `strcat` to add at the end.",
+     [
+      "ha",
+      "bye",
+      "tuk",
+      "a"
+     ]
+    ],
+    [
+     "One word is missing. The loop must run exactly `times` times.",
+     [
+      "haha",
+      "",
+      "tuk",
+      "aaaa"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "better-than-average",
+   "level": "medium",
+   "name": "Better than the average",
+   "teaches": "An array of structs on the heap.",
+   "story": "You get `n` and then `n` students with name and marks. Store them in an array of structs from `malloc` and read them with a loop. The average is the sum of all marks divided by `n`, as a whole number. Print the names of all students with more marks than the average, one per line, and then how many they are.",
+   "because": "The sum is 240 and the average is 60. Ravi (90) and Meena (70) have more.",
+   "think": "Why can't you decide about Asha while you read her marks?",
+   "hints": [
+    "Ask for the array: `struct Student *students = malloc(n * sizeof(struct Student));`.",
+    "Read with `scanf(\"%19s %d\", students[i].name, &students[i].marks);` and add up the marks in the same loop.",
+    "Work out `total / n`. Then go through all students again and compare."
+   ],
+   "plan": [
+    "Ask for room for `n` students.",
+    "Read all of them and add up the marks.",
+    "Work out the average.",
+    "Go through them again, print and count the better ones.",
+    "Print the count and free the memory."
+   ],
+   "why": "The average is known only after the last student. So all students must be stored until then.",
+   "tests": [
+    [
+     "4\nAsha 50\nRavi 90\nMeena 70\nKiran 30",
+     "Ravi\nMeena\n2"
+    ],
+    [
+     "2\nAnu 40\nBala 40",
+     "0"
+    ],
+    [
+     "3\nDev 0\nEsha 0\nFarhan 3",
+     "Farhan\n1"
+    ],
+    [
+     "1\nGita 88",
+     "0"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Student {\n    char name[20];\n    int marks;\n};\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    struct Student *students = malloc(n * sizeof(struct Student));\n    int total = 0;\n    for (int i = 0; i < n; i++) {\n        scanf(\"%19s %d\", students[i].name, &students[i].marks);\n        total = total + students[i].marks;\n    }\n    int average = total / n;\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        if (students[i].marks > average) {\n            printf(\"%s\\n\", students[i].name);\n            count++;\n        }\n    }\n    printf(\"%d\\n\", count);\n    free(students);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Student {\n    char name[20];\n    int marks;\n};\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "A student with exactly the average is in your list. The story says more than the average, so use `>`.",
+     [
+      "Ravi\nMeena\n2",
+      "Anu\nBala\n2",
+      "Farhan\n1",
+      "Gita\n1"
+     ]
+    ],
+    [
+     "Your average is wrong, because the sum only has the last student. Add to the old total.",
+     [
+      "Asha\nRavi\nMeena\nKiran\n4",
+      "Anu\nBala\n2",
+      "Farhan\n1",
+      "0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "double-the-room",
+   "level": "hard",
+   "name": "Double the room",
+   "teaches": "Grow an array only a few times, by doubling it.",
+   "story": "Numbers come in until -1, which is the end and does not count. Your array starts with room for 1 number. When it is full and another number comes, make the room two times as large. Print on one line: how many numbers are stored, the room at the end, and how often the array had to grow. On the next line print the numbers. The start and the printing are given.",
+   "because": "The room goes from 1 to 2, from 2 to 4 and from 4 to 8. That is 3 times. 5 numbers are stored in 8 boxes.",
+   "think": "When exactly is the array full? Compare `size` and `room`.",
+   "hints": [
+    "Before you store a number, check `if (size == room)`.",
+    "If it is full: `room = room * 2;`, then `list = realloc(list, room * sizeof(int));`, and count it in `grown`.",
+    "After the `if`, there is a free box in any case: `list[size] = value;`, then `size++;`."
+   ],
+   "plan": [
+    "While the number is not -1, go on.",
+    "If the array is full, double the room with `realloc` and count it.",
+    "Store the number, add 1 to `size`, and read the next number."
+   ],
+   "why": "Doubling gives many free boxes at once. For 1000 numbers the array grows only 10 times and not 999 times.",
+   "tests": [
+    [
+     "4 8 2 9 5 -1",
+     "5 8 3\n4 8 2 9 5"
+    ],
+    [
+     "7 -1",
+     "1 1 0\n7"
+    ],
+    [
+     "-1",
+     "0 1 0"
+    ],
+    [
+     "1 2 3 4 -1",
+     "4 4 2\n1 2 3 4"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int room = 1;\n    int size = 0;\n    int grown = 0;\n    int *list = malloc(room * sizeof(int));\n    int value;\n    scanf(\"%d\", &value);\n    while (value != -1) {\n        if (size == room) {\n            room = room * 2;\n            list = realloc(list, room * sizeof(int));\n            grown++;\n        }\n        list[size] = value;\n        size++;\n        scanf(\"%d\", &value);\n    }\n    printf(\"%d %d %d\\n\", size, room, grown);\n    for (int i = 0; i < size; i++) {\n        printf(\"%d \", list[i]);\n    }\n    printf(\"\\n\");\n    free(list);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int room = 1;\n    int size = 0;\n    int grown = 0;\n    int *list = malloc(room * sizeof(int));\n    int value;\n    scanf(\"%d\", &value);\n    // Write your code here\n\n    printf(\"%d %d %d\\n\", size, room, grown);\n    for (int i = 0; i < size; i++) {\n        printf(\"%d \", list[i]);\n    }\n    printf(\"\\n\");\n    free(list);\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The array grew too early, when one box was still free. It is full when `size` is the same as `room`.",
+     [
+      "5 8 3\n4 8 2 9 5",
+      "1 2 1\n7",
+      "0 1 0",
+      "4 8 3\n1 2 3 4"
+     ]
+    ],
+    [
+     "You added one box each time, so the array grows too often. Make the room two times as large.",
+     [
+      "5 5 4\n4 8 2 9 5",
+      "1 1 0\n7",
+      "0 1 0",
+      "4 4 3\n1 2 3 4"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "list-with-undo",
+   "level": "hard",
+   "name": "A list with undo",
+   "teaches": "Keep a growing array and its size together in a struct.",
+   "story": "A shop assistant types prices and sometimes makes a mistake. `add 5` puts 5 at the end of the list, and `undo` takes the last number away. An `undo` on an empty list does nothing. The struct `List` has `items`, `size` (boxes in use) and `room` (boxes you have). Write the functions `addItem` and `undoItem`. When the list is full, double the room. `main` is given and prints the list at the end, or `empty`.",
+   "because": "5 and 7 are added, then 7 is taken away. After that 9 and 1 come in.",
+   "think": "To take the last number away, must you delete something in memory, or is it enough to change one number?",
+   "hints": [
+    "Both functions get a pointer, so use arrows: `void addItem(struct List *list, int value)` and `void undoItem(struct List *list)`.",
+    "In `addItem`, if `list->size == list->room`, double `list->room` and use `realloc` on `list->items`. Then store at `list->items[list->size]` and add 1 to the size.",
+    "`undoItem` only makes `list->size` one smaller, and only if it is larger than 0."
+   ],
+   "plan": [
+    "`addItem`: if the list is full, get more room.",
+    "`addItem`: put the value into the next free box and add 1 to the size.",
+    "`undoItem`: if the list is not empty, take 1 from the size."
+   ],
+   "why": "Only the boxes before `size` count. An old value behind them does no harm, and the next `addItem` writes over it.",
+   "tests": [
+    [
+     "5\nadd 5\nadd 7\nundo\nadd 9\nadd 1",
+     "5 9 1"
+    ],
+    [
+     "3\nadd 4\nundo\nundo",
+     "empty"
+    ],
+    [
+     "3\nadd 1\nadd 2\nadd 3",
+     "1 2 3"
+    ],
+    [
+     "1\nundo",
+     "empty"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nstruct List {\n    int *items;\n    int size;\n    int room;\n};\n\nvoid addItem(struct List *list, int value) {\n    if (list->size == list->room) {\n        list->room = list->room * 2;\n        list->items = realloc(list->items, list->room * sizeof(int));\n    }\n    list->items[list->size] = value;\n    list->size = list->size + 1;\n}\n\nvoid undoItem(struct List *list) {\n    if (list->size > 0) {\n        list->size = list->size - 1;\n    }\n}\n\nint main() {\n    struct List prices;\n    prices.size = 0;\n    prices.room = 2;\n    prices.items = malloc(prices.room * sizeof(int));\n    int n;\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        char command[10];\n        scanf(\"%9s\", command);\n        if (strcmp(command, \"add\") == 0) {\n            int value;\n            scanf(\"%d\", &value);\n            addItem(&prices, value);\n        } else {\n            undoItem(&prices);\n        }\n    }\n    if (prices.size == 0) {\n        printf(\"empty\\n\");\n    } else {\n        for (int i = 0; i < prices.size; i++) {\n            printf(\"%d \", prices.items[i]);\n        }\n        printf(\"\\n\");\n    }\n    free(prices.items);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nstruct List {\n    int *items;\n    int size;\n    int room;\n};\n\n// Write your code here\n\n\nint main() {\n    struct List prices;\n    prices.size = 0;\n    prices.room = 2;\n    prices.items = malloc(prices.room * sizeof(int));\n    int n;\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        char command[10];\n        scanf(\"%9s\", command);\n        if (strcmp(command, \"add\") == 0) {\n            int value;\n            scanf(\"%d\", &value);\n            addItem(&prices, value);\n        } else {\n            undoItem(&prices);\n        }\n    }\n    if (prices.size == 0) {\n        printf(\"empty\\n\");\n    } else {\n        for (int i = 0; i < prices.size; i++) {\n            printf(\"%d \", prices.items[i]);\n        }\n        printf(\"\\n\");\n    }\n    free(prices.items);\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "An `undo` on an empty list made the size smaller than 0. Check first that there is something to take away.",
+     [
+      "5 9 1",
+      "",
+      "1 2 3",
+      ""
+     ]
+    ],
+    [
+     "One `undo` deleted the whole list. Take away only the last number.",
+     [
+      "9 1",
+      "empty",
+      "1 2 3",
+      "empty"
+     ]
+    ],
+    [
+     "Your list is always empty. After you store a number, one more box is in use, so add 1 to the size.",
+     [
+      "empty",
+      "empty",
+      "empty",
+      "empty"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "turn-the-table",
+   "level": "hard",
+   "name": "Turn the table",
+   "teaches": "Keep a table in one piece of memory and work out the place.",
+   "story": "You get the number of `rows` and `columns`, then the numbers of a table row by row. Print the table turned: each column of the old table becomes one line. The numbers are already read into `table`, one row behind the other in one long piece of memory.",
+   "because": "The first column of the table is 1 and 4, so the first line is `1 4`.",
+   "think": "The memory holds 1 2 3 4 5 6 in a row. At which place does the second row of the table start?",
+   "hints": [
+    "A full row has `columns` numbers. So row `row` starts at place `row * columns`.",
+    "The number in this row and column is `table[row * columns + column]`.",
+    "Each output line is one column. So the outer loop goes over the columns, and the inner loop over the rows."
+   ],
+   "plan": [
+    "Go through the columns.",
+    "For each column go through all rows and print the number of this place.",
+    "End the line after each column."
+   ],
+   "why": "Memory is one long line of boxes. With `row * columns + column` you can find any place of the table in it.",
+   "tests": [
+    [
+     "2 3\n1 2 3\n4 5 6",
+     "1 4\n2 5\n3 6"
+    ],
+    [
+     "1 4\n7 8 9 10",
+     "7\n8\n9\n10"
+    ],
+    [
+     "2 2\n1 2\n3 4",
+     "1 3\n2 4"
+    ],
+    [
+     "2 4\n1 2 3 4\n5 6 7 8",
+     "1 5\n2 6\n3 7\n4 8"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int rows, columns;\n    scanf(\"%d %d\", &rows, &columns);\n    int *table = malloc(rows * columns * sizeof(int));\n    for (int i = 0; i < rows * columns; i++) {\n        scanf(\"%d\", &table[i]);\n    }\n    for (int column = 0; column < columns; column++) {\n        for (int row = 0; row < rows; row++) {\n            printf(\"%d \", table[row * columns + column]);\n        }\n        printf(\"\\n\");\n    }\n    free(table);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int rows, columns;\n    scanf(\"%d %d\", &rows, &columns);\n    int *table = malloc(rows * columns * sizeof(int));\n    for (int i = 0; i < rows * columns; i++) {\n        scanf(\"%d\", &table[i]);\n    }\n    // Write your code here\n\n    free(table);\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You jump by the wrong length. One full row has `columns` numbers, so go `row * columns` forward.",
+     [
+      "1 3\n2 4\n3 5",
+      "7\n8\n9\n10",
+      "1 3\n2 4",
+      "1 3\n2 4\n3 5\n4 6"
+     ]
+    ],
+    [
+     "The table is the same as before. Each line must show one column, so the loop over the columns is outside.",
+     [
+      "1 2 3\n4 5 6",
+      "7 8 9 10",
+      "1 2\n3 4",
+      "1 2 3 4\n5 6 7 8"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "guest-list",
+   "level": "hard",
+   "name": "The guest list",
+   "teaches": "An array of texts, each text with its own memory.",
+   "story": "You get `n` names of guests, each one word that starts with a capital letter. Each name should get memory of exactly the right size. Then sort the names by the alphabet and print them, one per line. The array `names` is given. Each of its boxes can hold the address of one text, so its type is `char **`, a pointer to pointers. Write the reading and the sorting. The printing and the `free` lines are given.",
+   "because": "A comes before B, B before M, and M before R.",
+   "think": "To swap two names, must you copy all letters, or is it enough to swap two addresses?",
+   "hints": [
+    "Read each word into a normal array `char word[50];`. Then `names[i] = malloc(strlen(word) + 1);` and `strcpy(names[i], word);`.",
+    "`strcmp(a, b) > 0` means that `a` comes after `b` in the alphabet.",
+    "Go through all neighbours `n - 1` times. If they are in the wrong order, swap the addresses with `char *keep = names[i];`."
+   ],
+   "plan": [
+    "Read each name, ask for memory that fits, and copy the name there.",
+    "Repeat `n - 1` times: compare all neighbours.",
+    "If two neighbours are in the wrong order, swap their addresses."
+   ],
+   "why": "The letters never move. Only the addresses in `names` get a new order, and this is fast even for long texts.",
+   "tests": [
+    [
+     "4\nRavi Asha Meena Bala",
+     "Asha\nBala\nMeena\nRavi"
+    ],
+    [
+     "1\nAnu",
+     "Anu"
+    ],
+    [
+     "3\nRavindra Ravi Rani",
+     "Rani\nRavi\nRavindra"
+    ],
+    [
+     "3\nDev Dev Anu",
+     "Anu\nDev\nDev"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    char **names = malloc(n * sizeof(char *));\n    for (int i = 0; i < n; i++) {\n        char word[50];\n        scanf(\"%49s\", word);\n        names[i] = malloc(strlen(word) + 1);\n        strcpy(names[i], word);\n    }\n    for (int round = 1; round < n; round++) {\n        for (int i = 0; i < n - 1; i++) {\n            if (strcmp(names[i], names[i + 1]) > 0) {\n                char *keep = names[i];\n                names[i] = names[i + 1];\n                names[i + 1] = keep;\n            }\n        }\n    }\n    for (int i = 0; i < n; i++) {\n        printf(\"%s\\n\", names[i]);\n        free(names[i]);\n    }\n    free(names);\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    char **names = malloc(n * sizeof(char *));\n    // Write your code here\n\n    for (int i = 0; i < n; i++) {\n        printf(\"%s\\n\", names[i]);\n        free(names[i]);\n    }\n    free(names);\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The names go from Z to A. Swap when the left name comes after the right one.",
+     [
+      "Ravi\nMeena\nBala\nAsha",
+      "Anu",
+      "Ravindra\nRavi\nRani",
+      "Dev\nDev\nAnu"
+     ]
+    ],
+    [
+     "Going through the names only one time is not enough. Repeat it `n - 1` times.",
+     [
+      "Asha\nMeena\nBala\nRavi",
+      "Anu",
+      "Ravi\nRani\nRavindra",
+      "Dev\nAnu\nDev"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "doctor-queue",
+   "level": "hard",
+   "name": "The queue at the doctor",
+   "teaches": "A linked list: every person has own memory and knows the next one.",
+   "story": "People wait at a doctor. `join Asha` puts Asha at the end of the queue. `serve` calls the first person: print the name, or `nobody` if the queue is empty. Each person is a struct from `malloc` with a name and a pointer `next`. The last one has `NULL` there. Write two functions. `joinQueue` adds a person at the end. `serveNext` prints and frees the first person. Both get the first person and return who is first after that. `main` is given.",
+   "because": "Asha came first, so she is called first. Ravi is next. Meena still waits at the end.",
+   "think": "When you free the first person, her pointer `next` is gone too. What must you save before?",
+   "hints": [
+    "In `joinQueue`: make the new person with `malloc`, copy the name, set `next` to `NULL`. If `first` is `NULL`, return the new person.",
+    "Else walk to the end: start at `first` and go on while `last->next != NULL`. Then `last->next = person;` and `return first;`.",
+    "In `serveNext`: print the name, save `struct Person *next = first->next;`, then `free(first);` and `return next;`."
+   ],
+   "plan": [
+    "`joinQueue`: make a new person without a next one.",
+    "If the queue is empty, this person is the first. Else go to the last person and connect the new one there.",
+    "`serveNext`: for an empty queue print `nobody` and return `NULL`.",
+    "Else print the first name, save the next person, free the first and return the saved one."
+   ],
+   "why": "Each person has own memory, so the queue can be as long as you like, and nobody has to move when the first one leaves.",
+   "tests": [
+    [
+     "5\njoin Asha\njoin Ravi\nserve\njoin Meena\nserve",
+     "Asha\nRavi"
+    ],
+    [
+     "2\nserve\njoin Anu",
+     "nobody"
+    ],
+    [
+     "4\njoin Bala\nserve\nserve\njoin Dev",
+     "Bala\nnobody"
+    ],
+    [
+     "6\njoin Esha\njoin Farhan\njoin Gita\nserve\nserve\nserve",
+     "Esha\nFarhan\nGita"
+    ]
+   ],
+   "answer": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nstruct Person {\n    char name[20];\n    struct Person *next;\n};\n\nstruct Person *joinQueue(struct Person *first, char *name) {\n    struct Person *person = malloc(sizeof(struct Person));\n    strcpy(person->name, name);\n    person->next = NULL;\n    if (first == NULL) {\n        return person;\n    }\n    struct Person *last = first;\n    while (last->next != NULL) {\n        last = last->next;\n    }\n    last->next = person;\n    return first;\n}\n\nstruct Person *serveNext(struct Person *first) {\n    if (first == NULL) {\n        printf(\"nobody\\n\");\n        return NULL;\n    }\n    printf(\"%s\\n\", first->name);\n    struct Person *next = first->next;\n    free(first);\n    return next;\n}\n\nint main() {\n    struct Person *first = NULL;\n    int n;\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        char command[10];\n        scanf(\"%9s\", command);\n        if (strcmp(command, \"join\") == 0) {\n            char name[20];\n            scanf(\"%19s\", name);\n            first = joinQueue(first, name);\n        } else {\n            first = serveNext(first);\n        }\n    }\n    // give the memory of everybody who still waits back\n    while (first != NULL) {\n        struct Person *next = first->next;\n        free(first);\n        first = next;\n    }\n    return 0;\n}"
+   },
+   "start": {
+    "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nstruct Person {\n    char name[20];\n    struct Person *next;\n};\n\n// Write your code here\n\n\nint main() {\n    struct Person *first = NULL;\n    int n;\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        char command[10];\n        scanf(\"%9s\", command);\n        if (strcmp(command, \"join\") == 0) {\n            char name[20];\n            scanf(\"%19s\", name);\n            first = joinQueue(first, name);\n        } else {\n            first = serveNext(first);\n        }\n    }\n    // give the memory of everybody who still waits back\n    while (first != NULL) {\n        struct Person *next = first->next;\n        free(first);\n        first = next;\n    }\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The new person went to the front of the queue. People must wait at the end.",
+     [
+      "Ravi\nMeena",
+      "nobody",
+      "Bala\nnobody",
+      "Gita\nFarhan\nEsha"
+     ]
+    ],
+    [
+     "People got lost. After somebody joins at the end, the first person is still the same.",
+     [
+      "Ravi\nMeena",
+      "nobody",
+      "Bala\nnobody",
+      "Gita\nnobody\nnobody"
+     ]
+    ],
+    [
+     "For an empty queue you printed nothing. The story wants the word `nobody`.",
+     [
+      "Asha\nRavi",
+      "",
+      "Bala",
+      "Esha\nFarhan\nGita"
+     ]
+    ]
+   ]
+  }
+ ]
+}

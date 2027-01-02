@@ -43,21 +43,36 @@ const C2JRun = (() => {
         });
     }
 
+    /* The same program with the same input gives the same output. So nobody waits twice for it. */
+    const seen = new Map();
+
     /** files maps a language to its worker file. Returns {ok, output, error, tables}. */
     async function run(language, code, input, files, onWait) {
         if (files[language]) return inBrowser(language, files[language], code, input, onWait);
+        const key = JSON.stringify([language, code, input]);
+        if (seen.has(key)) return seen.get(key);
         if (language === "go" || language === "rust") onWait?.("This language can take up to a minute on the free compiler.");
         else onWait?.("Sending it to the compiler. This takes a few seconds.");
         const result = await C2J.post("/api/run", {language, code, input});
-        return result.ask ? askCompiler(result.ask) : result;
+        const answer = result.ask ? await askCompiler(result.ask, onWait) : result;
+        seen.set(key, answer);
+        return answer;
     }
 
     /** Runs Python and writes down every step: the line, the variables and what was printed so far. */
     const watch = (code, input, files, onWait) => inBrowser("python", files.python, code, input, onWait, true);
 
     /** Our server was over its limit, so this browser sends the program to the same free compiler itself. */
-    async function askCompiler({url, body}) {
-        const reply = await fetch(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)}).catch(() => null);
+    async function askCompiler({url, body}, onWait) {
+        const send = () => fetch(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)}).catch(() => null);
+        let reply = await send();
+        // The free compiler takes only a few programs a minute from one person. Wait a little and ask again.
+        for (const seconds of [8, 16, 30]) {
+            if (reply?.ok || reply && reply.status < 429) break;
+            onWait?.(`The free compiler is busy. We ask again in ${seconds} seconds.`);
+            await new Promise(next => setTimeout(next, seconds * 1000));
+            reply = await send();
+        }
         if (!reply?.ok) {
             throw new Error("The free compiler is busy. Your code is safe here. Wait a minute and press Run again, or practise Python, JavaScript or SQL, which never wait.");
         }

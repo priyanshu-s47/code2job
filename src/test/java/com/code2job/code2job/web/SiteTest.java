@@ -1,8 +1,12 @@
 package com.code2job.code2job.web;
 
+import com.code2job.code2job.ai.AiClient;
+import com.code2job.code2job.ai.AiSettings;
+import com.code2job.code2job.ai.ChatModels;
 import com.code2job.code2job.learn.Content;
 import com.openai.core.http.Headers;
 import com.openai.errors.UnexpectedStatusCodeException;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -14,19 +18,26 @@ import org.springframework.ai.chat.model.Generation;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import tools.jackson.databind.json.JsonMapper;
 
+import java.time.Duration;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Stream;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.times;
@@ -38,9 +49,11 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@SpringBootTest(properties = {"spring.ai.openai.api-key=test", "code2job.site-url=https://site.test/",
-        "code2job.ai.models=first,second", "code2job.requests-per-minute=1000"})
-@AutoConfigureMockMvc
+@SpringBootTest(properties = {"code2job.site-url=https://site.test/", "code2job.requests-per-minute=1000", "code2job.wikipedia-url=", "code2job.google-site-verification=",
+        "code2job.ai.provider=", "code2job.ai.models=", "code2job.ai.services[0].name=one", "code2job.ai.services[0].url=http://nowhere.test", "code2job.ai.services[0].key=test",
+        "code2job.ai.services[0].models=first", "code2job.ai.services[1].name=two", "code2job.ai.services[1].url=http://nowhere.test", "code2job.ai.services[1].key=test",
+        "code2job.ai.services[1].models=second"})
+@AutoConfigureMockMvc(print = org.springframework.boot.webmvc.test.autoconfigure.MockMvcPrint.NONE) // Printing a failed page would print the whole course with it.
 class SiteTest {
 
     private static final String DESIGN = """
@@ -55,6 +68,30 @@ class SiteTest {
     JsonMapper json;
     @MockitoBean
     ChatModel model;
+
+    /** Every AI service opens the same fake model. */
+    @TestConfiguration
+    static class FakeAi {
+        @Bean
+        @Primary
+        ChatModels fakeModels(ChatModel model) {
+            return new ChatModels() {
+                @Override
+                public ChatModel open(AiSettings.Service service, Duration timeout) {
+                    return model;
+                }
+            };
+        }
+    }
+
+    /** A used-up limit is remembered for two minutes. The next test starts fresh. */
+    @BeforeEach
+    void everyModelIsAwake() {
+        ((Map<?, ?>) ReflectionTestUtils.getField(ai, "resting")).clear();
+    }
+
+    @Autowired
+    AiClient ai;
 
     static Stream<SitePage> pages() {
         return SitePage.ALL.stream();
@@ -138,6 +175,70 @@ class SiteTest {
     }
 
     @Test
+    void aUsedUpModelRestsAndAStrictOneGetsAPlainRequest() throws Exception {
+        when(model.call(any(Prompt.class)))
+                .thenThrow(refused(429)).thenThrow(refused(400)).thenReturn(reply("{\"answer\": \"Jupiter\"}")).thenReturn(reply("{\"answer\": \"Mercury\"}"));
+        send("/api/mentor/ask", "{\"question\": \"Which planet is the biggest?\"}").andExpect(status().isOk()).andExpect(jsonPath("$.answer").value("Jupiter"));
+        send("/api/mentor/ask", "{\"question\": \"Which planet is the smallest?\"}").andExpect(status().isOk()).andExpect(jsonPath("$.answer").value("Mercury"));
+        // The same question again costs nothing.
+        send("/api/mentor/ask", "{\"question\": \"Which planet is the biggest?\"}").andExpect(status().isOk()).andExpect(jsonPath("$.answer").value("Jupiter"));
+        var sent = ArgumentCaptor.forClass(Prompt.class);
+        verify(model, times(4)).call(sent.capture());
+        assertEquals(List.of("first", "second", "second", "second"), sent.getAllValues().stream().map(p -> p.getOptions().getModel()).toList());
+        String rules = sent.getAllValues().getFirst().getContents();
+        assertTrue(rules.contains("whatever the subject") && rules.contains("exactly the language"), rules);
+    }
+
+    @Test
+    void ownAnswersComeInTheLanguageOfTheQuestionOrNotAtAll() {
+        assertEquals("hinglish", Words.languageOf("loop kya hota hai", "en"));
+        assertEquals("hi", Words.languageOf("लूप क्या है", "en"));
+        assertEquals("mr", Words.languageOf("लूप म्हणजे काय", "mr"));
+        assertEquals("ta", Words.languageOf("loop என்றால் என்ன", "en"));
+        assertEquals("en", Words.languageOf("what is a loop", "hi"));
+        assertEquals("es", Words.languageOf("¿qué es un bucle?", "en"));
+        assertEquals("gu", Words.languageOf("loop", "gu"));
+        assertEquals("mr", Words.languageOf("शिवाजी महाराज कोण होते", "en"));
+        assertEquals("fr", Words.languageOf("Pourquoi le ciel est-il bleu ?", "en"));
+        assertEquals("ar", Words.languageOf("كم عدد الكواكب", "en"));
+        assertEquals("ur", Words.languageOf("یہ کیا ہے", "en"));
+    }
+
+    @Test
+    void sumsAreCalculatedAndNotGuessed() throws Exception {
+        for (var sum : Map.of("17% of 2450 kitna hota hai", "2450 × 17 ÷ 100 = 416.5", "१२ + ५ × ३ कितना है", "12 + 5 × 3 = 27", "(3+4)*2", "(3 + 4) × 2 = 14",
+                "1,00,000 / 7 = ?", "100000 ÷ 7 ≈ 14285.714286", "24/7 kitna hota hai", "24 ÷ 7 ≈ 3.428571", "2^10", "2^10 = 1024").entrySet()) {
+            web.perform(get("/api/known").param("q", sum.getKey())).andExpect(status().isOk()).andExpect(jsonPath("$.answer").value(sum.getValue()));
+        }
+        for (String other : List.of("what is 24/7", "5/0", "I am 25-30 years old", "I had 5 + 3 apples and ate 2", "9^999")) {
+            web.perform(get("/api/known").param("q", other)).andExpect(status().isNoContent());
+        }
+    }
+
+    @Test
+    void withAnAiOwnAnswersComeOnlyForExactlyOurQuestion() throws Exception {
+        web.perform(get("/api/known").param("q", "what is a constructor")).andExpect(status().isOk());
+        web.perform(get("/api/known").param("q", "Is a constructor inherited?")).andExpect(status().isNoContent());
+        web.perform(get("/api/known").param("q", "Why do I need a constructor?")).andExpect(status().isNoContent());
+    }
+
+    @Test
+    void anAnswerInTheWrongLettersIsAskedForAgain() throws Exception {
+        when(model.call(any(Prompt.class))).thenReturn(reply("{\"answer\": \"Madurai is in Tamil Nadu.\"}")).thenReturn(reply("{\"answer\": \"மதுரை தமிழ்நாட்டில் உள்ளது.\"}"));
+        send("/api/mentor/ask", "{\"question\": \"மதுரை எங்கே உள்ளது?\"}").andExpect(status().isOk()).andExpect(jsonPath("$.answer").value("மதுரை தமிழ்நாட்டில் உள்ளது."));
+        verify(model, times(2)).call(any(Prompt.class));
+
+        assertEquals("Roman", Words.lettersOf("chai kaise banate hain", "hinglish"));
+        assertEquals("Devanagari", Words.lettersOf("loop क्या है", "hi"));
+        assertNull(Words.lettersOf("Pourquoi le ciel est bleu", "fr"));
+        assertTrue(Words.writtenIn("Roman", "Pani ko ubalo."));
+        assertFalse(Words.writtenIn("Roman", "पानी को उबालो।"));
+        assertTrue(Words.writtenIn("Devanagari", "HashMap एक टेबल है जिसमें key और value रहते हैं।"));
+        assertFalse(Words.writtenIn("Bengali", "মানক বায়ুমণ্ডلیয় চাপে পানি ফোটে।"));
+        assertTrue(Words.writtenIn(null, "Parce que."));
+    }
+
+    @Test
     void aiProblemsAreExplainedToTheVisitor() throws Exception {
         when(model.call(any(Prompt.class))).thenThrow(refused(429));
         send("/api/roadmap", "{\"current\": \"Java\", \"role\": \"Dev\", \"weeks\": 4, \"hoursPerWeek\": 5}")
@@ -170,7 +271,7 @@ class SiteTest {
         for (var guide : content.guides()) {
             String html = web.perform(get("/learn/" + guide.slug())).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
             assertEquals(1, html.split("<h1").length - 1, guide.slug());
-            assertTrue(html.split("Your turn: ").length > 5, guide.slug());
+            assertTrue(html.split("href=\"/learn/" + guide.slug() + "/").length > 5, guide.slug());
             assertTrue(guide.title().length() <= 70 && guide.description().length() <= 170, guide.slug());
             assertTrue(sitemap.contains("https://site.test/learn/" + guide.slug()));
         }
@@ -196,6 +297,71 @@ class SiteTest {
         }
         verify(model, times(1)).call(any(Prompt.class));
         send("/api/tutor/explain", "{\"lesson\": \"join\", \"language\": \"java\"}").andExpect(status().isUnprocessableContent());
+    }
+
+    @Test
+    void calculatorsAndLettersCanBeFoundAndRead() throws Exception {
+        for (SitePage page : SitePage.CALCULATORS) {
+            var counted = content.counted().get(page.path().substring("/calculators/".length()));
+            for (var row : counted.rows()) {
+                assertEquals(counted.head().size(), row.size(), page.path());
+            }
+            web.perform(get(page.path())).andExpect(status().isOk()).andExpect(content().string(containsString("<form class=\"panel\"")))
+                    .andExpect(content().string(containsString(page.path().endsWith("/experience") ? "id=\"jobs\"" : "class=\"field\""))).andExpect(content().string(containsString("How it is counted")));
+        }
+        for (var letter : content.letters()) {
+            String example = PageController.filled(letter, letter.subject() + "\n" + letter.body());
+            assertFalse(example.contains("{") || example.contains("|"), example);
+        }
+        String sitemap = web.perform(get("/sitemap.xml")).andReturn().getResponse().getContentAsString();
+        assertTrue(sitemap.contains("https://site.test/hi/letters/resignation-letter<") && sitemap.contains("https://site.test/es/calculators/gratuity<"));
+        web.perform(get("/hi/calculators/gratuity"))
+                .andExpect(content().string(containsString("hreflang=\"x-default\" href=\"https://site.test/calculators/gratuity\"")))
+                .andExpect(content().string(containsString("\"item\":\"https://site.test/hi/calculators/gratuity\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(containsString("google-site-verification"))));
+    }
+
+    @Test
+    void dsaPagesTeachAndPractise() throws Exception {
+        web.perform(get("/dsa/stack")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("href=\"/dsa/stack/valid-brackets\"")))
+                .andExpect(content().string(containsString("</html>")));
+        String problem = web.perform(get("/dsa/sliding-window/max-sum-of-k")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("</html>"))).andReturn().getResponse().getContentAsString();
+        assertTrue(problem.contains("<code>k</code> overs"), problem);
+        web.perform(get("/dsa/stack/nope")).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void coursePagesTeachAndPractise() throws Exception {
+        for (var guide : content.guides()) {
+            for (String path : List.of("/learn/" + guide.slug(), "/learn/" + guide.slug() + "/" + content.course(guide.slug()).getFirst().slug(),
+                    "/learn/" + guide.slug() + "/" + content.course(guide.slug()).getLast().slug() + "/" + content.course(guide.slug()).getLast().problems().getFirst().slug())) {
+                web.perform(get(path)).andExpect(status().isOk()).andExpect(content().string(containsString("</html>")));
+            }
+        }
+        web.perform(get("/learn/java/loops")).andExpect(content().string(containsString("<title>Loops in Java, in simple words, with 15 practice problems")));
+        web.perform(get("/hinglish/learn/java/loops")).andExpect(content().string(containsString("lang=\"hi-Latn\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(containsString("in simple words, with 15"))));
+        // A page that only repeats another one names the original, so search engines show the one with the answer.
+        web.perform(get("/learn/rust/loops/how-many-passed")).andExpect(content().string(containsString("rel=\"canonical\" href=\"https://site.test/learn/python/loops/how-many-passed\"")));
+        web.perform(get("/learn/java/select")).andExpect(status().isNotFound());
+        web.perform(get("/learn/sql/group/nope")).andExpect(status().isNotFound());
+        web.perform(get("/api/known/near").param("q", "what is an infinite loop").param("topic", "learn/java/loops"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$[0].path").value("/learn/java/loops"));
+    }
+
+    @Test
+    void dsaHelpKnowsTheProblemAndTheCode() throws Exception {
+        answer("{\"answer\": \"Look at the top.\", \"example\": \"\", \"next\": \"Try it.\"}");
+        send("/api/topic/help", """
+                {"help": "question", "topic": "stack", "problem": "valid-brackets", "language": "Python", "code": "def f(s): pass", "question": "Kahan se shuru karu?", "explainIn": "Hinglish"}""")
+                .andExpect(status().isOk()).andExpect(jsonPath("$.answer").value("Look at the top."));
+        var sent = ArgumentCaptor.forClass(Prompt.class);
+        verify(model).call(sent.capture());
+        String prompt = sent.getValue().getContents();
+        assertTrue(prompt.contains("Problem: ") && prompt.contains("def f(s): pass") && prompt.contains("Kahan se shuru karu?") && prompt.contains("Hinglish"), prompt);
+        send("/api/topic/explain", "{\"topic\": \"nope\"}").andExpect(status().isUnprocessableContent());
     }
 
     @Test

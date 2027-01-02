@@ -1,0 +1,1621 @@
+{
+ "slug": "classes",
+ "langs": [
+  "python"
+ ],
+ "name": "Classes and objects",
+ "group": "Going deeper",
+ "words": "class object self method __init__ inheritance super oop vastu",
+ "line": "Keep the data of one thing and the work it can do together in an object.",
+ "picture": "A school prints empty student cards. Each card has a place for the name and a place for the marks. The empty form is the class. When you fill one card for Asha and one for Ravi, you have two objects. Both cards have the same places, but each has its own values. If Asha gets new marks, Ravi's card does not change. A class also says what you can do with a card, such as adding marks.",
+ "idea": [
+  "`class Student:` describes what every student has and can do. `asha = Student(\"Asha\")` makes one object from it.",
+  "`__init__` runs by itself when an object is made. There you store the first values, such as `self.name = name`.",
+  "`self` is the object you are working with. `self.marks` is the value that belongs to this one object.",
+  "A function inside a class is called a method. You call it with a dot: `asha.add(40)`. Python puts `asha` into `self` for you.",
+  "`class Dog(Animal):` takes over everything from `Animal`. You write only what is new or different. This is called inheritance."
+ ],
+ "mistakes": [
+  [
+   "Writing `name = name` in `__init__`. The value is gone when the method ends.",
+   "Write `self.name = name`, so the object keeps it."
+  ],
+  [
+   "Forgetting `self` in the brackets of a method.",
+   "Start every method with `def method(self, ...)`."
+  ],
+  [
+   "Forgetting the round brackets when you call a method: `room.area`.",
+   "Write `room.area()`. Without brackets you get the method itself, not its result."
+  ],
+  [
+   "Writing a list directly under `class` and not in `__init__`. Then all objects share one list.",
+   "Write `self.songs = []` inside `__init__`."
+  ]
+ ],
+ "doubts": [
+  [
+   "What is the difference between a class and an object?",
+   "The class is the plan, the object is one real thing made from it. From one class you can make as many objects as you like."
+  ],
+  [
+   "What does self mean?",
+   "It is the object in front of the dot. In `asha.add(40)`, `self` is `asha`."
+  ],
+  [
+   "Why not use a dictionary?",
+   "For plain data a dictionary is fine. A class is better when the data also has its own work to do, because values and methods stay in one place."
+  ],
+  [
+   "Must every class have `__init__`?",
+   "No. But nearly every object needs first values, so you will write it most of the time."
+  ],
+  [
+   "When do I use inheritance?",
+   "When one thing is a special kind of another thing. A truck is a vehicle, so `Truck` can take over from `Vehicle`. A bus has seats but it is not a seat, so there you only store the seats in the bus."
+  ],
+  [
+   "What happens if both classes have the same method?",
+   "The method of the object's own class wins. With `super()` you can still call the one from the class above."
+  ]
+ ],
+ "notes": {
+  "python": [
+   "Two underscores stand on each side of `__init__`. With only one, Python does not run it by itself.",
+   "Every method has `self` as its first parameter. When you call the method, you don't write it: `asha.add(40)`.",
+   "If a class has a method `__str__` that returns a text, `print(asha)` prints this text.",
+   "`super().__init__(name)` runs the `__init__` of the class above. `super().pay()` runs its method `pay`.",
+   "You can sort objects with a key: `sorted(students, key=lambda student: student.marks)`."
+  ]
+ },
+ "code": {
+  "python": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def sound(self):\n        return \"nothing\"\n\n    def __str__(self):\n        return self.name + \" says \" + self.sound()\n\n\nclass Cow(Animal):\n    def sound(self):\n        return \"moo\"\n\n\nanimals = [Cow(\"Gauri\"), Animal(\"Fish\")]\nfor animal in animals:\n    print(animal)"
+ },
+ "prints": "Gauri says moo\nFish says nothing",
+ "demo": [
+  {
+   "say": "The form for a student. This part runs each time we make a new one.",
+   "python": "class Student:\n    def __init__(self, name):"
+  },
+  {
+   "say": "Write the name on this card.",
+   "python": "        self.name = name"
+  },
+  {
+   "say": "Every new student starts with 0 marks.",
+   "python": "        self.marks = 0"
+  },
+  {
+   "say": "A method: something a student object can do. `self` is the card we work on.",
+   "python": "    def add(self, points):"
+  },
+  {
+   "say": "Change the marks on this one card.",
+   "python": "        self.marks += points"
+  },
+  {
+   "say": "Make the first object.",
+   "python": "asha = Student(\"Asha\")"
+  },
+  {
+   "say": "Make a second object from the same class.",
+   "python": "ravi = Student(\"Ravi\")"
+  },
+  {
+   "say": "Asha gets 40 points. Ravi stays at 0.",
+   "python": "asha.add(40)"
+  },
+  {
+   "say": "Now Ravi gets 25. Look which card changes.",
+   "python": "ravi.add(25)"
+  },
+  {
+   "say": "Asha gets 15 more.",
+   "python": "asha.add(15)"
+  },
+  {
+   "say": "Each object kept its own marks.",
+   "python": "print(asha.marks, ravi.marks)"
+  }
+ ],
+ "view": {
+  "draw": [
+   "self",
+   "asha",
+   "ravi"
+  ],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    3,
+    {},
+    [],
+    0
+   ],
+   [
+    5,
+    {},
+    [],
+    0
+   ],
+   [
+    0,
+    {
+     "name": "Asha"
+    },
+    [
+     "Student(Asha)"
+    ],
+    0
+   ],
+   [
+    1,
+    {
+     "name": "Asha",
+     "self": {
+      "$d": []
+     }
+    },
+    [
+     "Student(Asha)"
+    ],
+    0
+   ],
+   [
+    2,
+    {
+     "name": "Asha",
+     "self": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ]
+      ]
+     }
+    },
+    [
+     "Student(Asha)"
+    ],
+    0
+   ],
+   [
+    2,
+    {
+     "name": "Asha",
+     "self": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        0
+       ]
+      ]
+     }
+    },
+    [
+     "Student(Asha)"
+    ],
+    0
+   ],
+   [
+    6,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        0
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    0,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        0
+       ]
+      ]
+     },
+     "name": "Ravi"
+    },
+    [
+     "Student(Ravi)"
+    ],
+    0
+   ],
+   [
+    1,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        0
+       ]
+      ]
+     },
+     "name": "Ravi",
+     "self": {
+      "$d": []
+     }
+    },
+    [
+     "Student(Ravi)"
+    ],
+    0
+   ],
+   [
+    2,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        0
+       ]
+      ]
+     },
+     "name": "Ravi",
+     "self": {
+      "$d": [
+       [
+        "name",
+        "Ravi"
+       ]
+      ]
+     }
+    },
+    [
+     "Student(Ravi)"
+    ],
+    0
+   ],
+   [
+    2,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        0
+       ]
+      ]
+     },
+     "name": "Ravi",
+     "self": {
+      "$d": [
+       [
+        "name",
+        "Ravi"
+       ],
+       [
+        "marks",
+        0
+       ]
+      ]
+     }
+    },
+    [
+     "Student(Ravi)"
+    ],
+    0
+   ],
+   [
+    7,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        0
+       ]
+      ]
+     },
+     "ravi": {
+      "$d": [
+       [
+        "name",
+        "Ravi"
+       ],
+       [
+        "marks",
+        0
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        0
+       ]
+      ]
+     },
+     "ravi": {
+      "$d": [
+       [
+        "name",
+        "Ravi"
+       ],
+       [
+        "marks",
+        0
+       ]
+      ]
+     },
+     "self": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        0
+       ]
+      ]
+     },
+     "points": 40
+    },
+    [
+     "add(self, 40)"
+    ],
+    0
+   ],
+   [
+    8,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        40
+       ]
+      ]
+     },
+     "ravi": {
+      "$d": [
+       [
+        "name",
+        "Ravi"
+       ],
+       [
+        "marks",
+        0
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        40
+       ]
+      ]
+     },
+     "ravi": {
+      "$d": [
+       [
+        "name",
+        "Ravi"
+       ],
+       [
+        "marks",
+        0
+       ]
+      ]
+     },
+     "self": {
+      "$d": [
+       [
+        "name",
+        "Ravi"
+       ],
+       [
+        "marks",
+        0
+       ]
+      ]
+     },
+     "points": 25
+    },
+    [
+     "add(self, 25)"
+    ],
+    0
+   ],
+   [
+    9,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        40
+       ]
+      ]
+     },
+     "ravi": {
+      "$d": [
+       [
+        "name",
+        "Ravi"
+       ],
+       [
+        "marks",
+        25
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        40
+       ]
+      ]
+     },
+     "ravi": {
+      "$d": [
+       [
+        "name",
+        "Ravi"
+       ],
+       [
+        "marks",
+        25
+       ]
+      ]
+     },
+     "self": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        40
+       ]
+      ]
+     },
+     "points": 15
+    },
+    [
+     "add(self, 15)"
+    ],
+    0
+   ],
+   [
+    10,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        55
+       ]
+      ]
+     },
+     "ravi": {
+      "$d": [
+       [
+        "name",
+        "Ravi"
+       ],
+       [
+        "marks",
+        25
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    -1,
+    {
+     "asha": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "marks",
+        55
+       ]
+      ]
+     },
+     "ravi": {
+      "$d": [
+       [
+        "name",
+        "Ravi"
+       ],
+       [
+        "marks",
+        25
+       ]
+      ]
+     }
+    },
+    [],
+    6
+   ]
+  ],
+  "printed": "55 25\n"
+ },
+ "problems": [
+  {
+   "slug": "student-card",
+   "level": "easy",
+   "name": "A student card",
+   "teaches": "Store values in an object with `__init__`.",
+   "story": "Write the class `Student`. Its `__init__` gets a name and marks and stores them in the object as `name` and `marks`. The given lines read a name and the marks, make one student and print a sentence about this student.",
+   "because": "The object keeps the name Asha and the marks 72, and the last line prints both.",
+   "think": "How does the object remember a value after `__init__` has ended?",
+   "hints": [
+    "Start with `class Student:` and inside it `def __init__(self, name, marks):`.",
+    "A value stays in the object when you store it in `self` with a dot.",
+    "You need two lines: `self.name = name` and the same for `marks`."
+   ],
+   "plan": [
+    "Write the line with `class`.",
+    "Write `__init__` with `self`, `name` and `marks`.",
+    "Store both values in `self`."
+   ],
+   "why": "`name` is a variable that lives only during `__init__`. `self.name` belongs to the object, so you can read it later as `student.name`.",
+   "tests": [
+    [
+     "Asha\n72",
+     "Asha has 72 marks"
+    ],
+    [
+     "Om\n0",
+     "Om has 0 marks"
+    ],
+    [
+     "Ravi Kumar\n100",
+     "Ravi Kumar has 100 marks"
+    ]
+   ],
+   "answer": {
+    "python": "class Student:\n    def __init__(self, name, marks):\n        self.name = name\n        self.marks = marks\n\n\nname = input()\nmarks = int(input())\nstudent = Student(name, marks)\nprint(student.name, \"has\", student.marks, \"marks\")"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\n\nname = input()\nmarks = int(input())\nstudent = Student(name, marks)\nprint(student.name, \"has\", student.marks, \"marks\")\n"
+   },
+   "slips": [
+    [
+     "Every student has 0 marks. Store the value that came in through the brackets.",
+     [
+      "Asha has 0 marks",
+      "Om has 0 marks",
+      "Ravi Kumar has 0 marks"
+     ]
+    ],
+    [
+     "With quotes it is the word `name`. Without quotes it is the variable with the real name.",
+     [
+      "name has 72 marks",
+      "name has 0 marks",
+      "name has 100 marks"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "tiles-for-a-room",
+   "level": "easy",
+   "name": "Tiles for a room",
+   "teaches": "A method calculates with the values of the object.",
+   "story": "A room has a `length` and a `width` in metres, and one tile covers exactly one square metre. The class `Room` stores both values already. Add the method `tiles()`. It returns how many tiles the floor needs.",
+   "because": "4 rows with 5 tiles each are 20 tiles.",
+   "think": "The method gets no numbers in its brackets. Where are length and width?",
+   "hints": [
+    "A method is a function inside the class. Its first parameter is `self`.",
+    "The values are in the object: `self.length` and `self.width`.",
+    "Return the one times the other."
+   ],
+   "plan": [
+    "Write `def tiles(self):` inside the class.",
+    "Return length times width of this object."
+   ],
+   "why": "The object knows its own size. So the caller only asks `room.tiles()` and does not have to give the numbers again.",
+   "tests": [
+    [
+     "5\n4",
+     "20"
+    ],
+    [
+     "1\n1",
+     "1"
+    ],
+    [
+     "12\n3",
+     "36"
+    ]
+   ],
+   "answer": {
+    "python": "class Room:\n    def __init__(self, length, width):\n        self.length = length\n        self.width = width\n\n    def tiles(self):\n        return self.length * self.width\n\n\nlength = int(input())\nwidth = int(input())\nroom = Room(length, width)\nprint(room.tiles())"
+   },
+   "start": {
+    "python": "class Room:\n    def __init__(self, length, width):\n        self.length = length\n        self.width = width\n\n    # Write your code here\n    \n\n\nlength = int(input())\nwidth = int(input())\nroom = Room(length, width)\nprint(room.tiles())\n"
+   },
+   "slips": [
+    [
+     "You added the two sides. The number of tiles is one side times the other.",
+     [
+      "9",
+      "2",
+      "15"
+     ]
+    ],
+    [
+     "There is an extra `None`. The method must return the value, because the last line already prints it.",
+     [
+      "20\nNone",
+      "1\nNone",
+      "36\nNone"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "people-in-the-bus",
+   "level": "easy",
+   "name": "People in the bus",
+   "teaches": "A method can change the object.",
+   "story": "Write the class `Bus`. A new bus is empty: its value `people` is 0. The method `get_on(count)` adds `count` people. You get the number of stops `n` and a line with how many people get on at each stop. The given lines call your method and print `people` at the end.",
+   "because": "The bus starts with 0 people. 4 + 2 + 5 makes 11.",
+   "think": "Which value must the bus remember from one stop to the next?",
+   "hints": [
+    "This `__init__` needs only `self` in its brackets.",
+    "Store the first value: `self.people = 0`.",
+    "In `get_on`, write `self.people += count`."
+   ],
+   "plan": [
+    "In `__init__`, set `self.people` to 0.",
+    "Write the method `get_on` with `self` and `count`.",
+    "Add `count` to the people of this bus."
+   ],
+   "why": "`self.people` stays in the object between two calls. That is how the bus remembers the people from the stops before.",
+   "tests": [
+    [
+     "3\n4 2 5",
+     "11"
+    ],
+    [
+     "1\n0",
+     "0"
+    ],
+    [
+     "4\n10 0 0 1",
+     "11"
+    ],
+    [
+     "2\n30 12",
+     "42"
+    ]
+   ],
+   "answer": {
+    "python": "class Bus:\n    def __init__(self):\n        self.people = 0\n\n    def get_on(self, count):\n        self.people += count\n\n\nn = int(input())\nstops = list(map(int, input().split()))\nbus = Bus()\nfor count in stops:\n    bus.get_on(count)\nprint(bus.people)"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\n\nn = int(input())\nstops = list(map(int, input().split()))\nbus = Bus()\nfor count in stops:\n    bus.get_on(count)\nprint(bus.people)\n"
+   },
+   "slips": [
+    [
+     "Only the people from the last stop are in the bus. Add them to the ones who are already inside.",
+     [
+      "5",
+      "0",
+      "1",
+      "12"
+     ]
+    ],
+    [
+     "There is one person too many. A new bus is empty, and we don't count the driver.",
+     [
+      "12",
+      "1",
+      "12",
+      "43"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "phone-battery",
+   "level": "easy",
+   "name": "The phone battery",
+   "teaches": "A method takes care that the value always makes sense.",
+   "story": "The class `Phone` stores its `charge` in percent. Add the method `use(percent)`. It makes the charge smaller by this number, but the charge never goes below 0. You get the charge at the start, the number of uses `n`, and a line with `n` numbers. The given lines print the charge after each use.",
+   "because": "50 becomes 30, then 10. The last use needs 20, but only 10 are there, so the phone is at 0.",
+   "think": "What does the charge look like after you take away more than there is?",
+   "hints": [
+    "First take the percent away from `self.charge`.",
+    "Then look at the result: can it be right?",
+    "If `self.charge` is smaller than 0, set it to 0."
+   ],
+   "plan": [
+    "Make the charge smaller.",
+    "If it fell below 0, set it back to 0."
+   ],
+   "why": "Everybody changes the charge through this one method. So the rule stands in one place and no part of the program can break it.",
+   "tests": [
+    [
+     "50\n3\n20 20 20",
+     "30\n10\n0"
+    ],
+    [
+     "100\n1\n100",
+     "0"
+    ],
+    [
+     "10\n2\n15 5",
+     "0\n0"
+    ],
+    [
+     "80\n2\n0 30",
+     "80\n50"
+    ]
+   ],
+   "answer": {
+    "python": "class Phone:\n    def __init__(self, charge):\n        self.charge = charge\n\n    def use(self, percent):\n        self.charge -= percent\n        if self.charge < 0:\n            self.charge = 0\n\n\nphone = Phone(int(input()))\nn = int(input())\nuses = list(map(int, input().split()))\nfor percent in uses:\n    phone.use(percent)\n    print(phone.charge)"
+   },
+   "start": {
+    "python": "class Phone:\n    def __init__(self, charge):\n        self.charge = charge\n\n    # Write your code here\n    \n\n\nphone = Phone(int(input()))\nn = int(input())\nuses = list(map(int, input().split()))\nfor percent in uses:\n    phone.use(percent)\n    print(phone.charge)\n"
+   },
+   "slips": [
+    [
+     "The charge became negative. After taking away, check if it is below 0 and set it to 0.",
+     [
+      "30\n10\n-10",
+      "0",
+      "-5\n-10",
+      "80\n50"
+     ]
+    ],
+    [
+     "You ignore a use that is too big. The phone still uses what is left, so the charge becomes 0.",
+     [
+      "30\n10\n10",
+      "0",
+      "10\n5",
+      "80\n50"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "book-label",
+   "level": "easy",
+   "name": "A label for a book",
+   "teaches": "`__str__` says what `print` shows for an object.",
+   "story": "The class `Book` stores a `title` and the number of `pages`. Add the method `__str__` so that `print(book)` shows a label like `Village Stories (120 pages)`. You get the title on one line and the pages on the next.",
+   "because": "First comes the title, then a space and the pages in round brackets.",
+   "think": "Should this method print something or give something back?",
+   "hints": [
+    "The method has only `self` in its brackets and returns one text.",
+    "`pages` is a number. Use `str(self.pages)` before you join it to a text.",
+    "Join the title, `\" (\"`, the pages and `\" pages)\"` with `+`."
+   ],
+   "plan": [
+    "Write `def __str__(self):` inside the class.",
+    "Join the title, the bracket, the pages and the last word.",
+    "Return this text."
+   ],
+   "why": "When you print an object, Python looks for `__str__` and prints the text it returns. You write the label once and can print any book.",
+   "tests": [
+    [
+     "Village Stories\n120",
+     "Village Stories (120 pages)"
+    ],
+    [
+     "Maths\n300",
+     "Maths (300 pages)"
+    ],
+    [
+     "My First Poems\n48",
+     "My First Poems (48 pages)"
+    ]
+   ],
+   "answer": {
+    "python": "class Book:\n    def __init__(self, title, pages):\n        self.title = title\n        self.pages = pages\n\n    def __str__(self):\n        return self.title + \" (\" + str(self.pages) + \" pages)\"\n\n\ntitle = input()\npages = int(input())\nbook = Book(title, pages)\nprint(book)"
+   },
+   "start": {
+    "python": "class Book:\n    def __init__(self, title, pages):\n        self.title = title\n        self.pages = pages\n\n    # Write your code here\n    \n\n\ntitle = input()\npages = int(input())\nbook = Book(title, pages)\nprint(book)\n"
+   },
+   "slips": [
+    [
+     "There is no space between the title and the bracket. Put it inside the quotes: `\" (\"`.",
+     [
+      "Village Stories(120 pages)",
+      "Maths(300 pages)",
+      "My First Poems(48 pages)"
+     ]
+    ],
+    [
+     "The word `pages` is missing in the label. It belongs into the last piece of text.",
+     [
+      "Village Stories (120)",
+      "Maths (300)",
+      "My First Poems (48)"
+     ]
+    ],
+    [
+     "With quotes it is the word `title`. Use `self.title` to get the title of this book.",
+     [
+      "title (120 pages)",
+      "title (300 pages)",
+      "title (48 pages)"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "give-some-money",
+   "level": "medium",
+   "name": "Give some money",
+   "teaches": "A method can get another object and change both.",
+   "story": "Asha and Ravi each have a `Purse` with `money`. Add the method `give(other, amount)`. It moves the amount from this purse to the purse `other`. If there is not enough money, nothing changes. You get Asha's money, Ravi's money and the amount that Asha gives. The given lines print both purses.",
+   "because": "Asha gives 30 of her 100 rupees and keeps 70. Ravi has 20 and 30, that is 50.",
+   "think": "In `asha.give(ravi, 30)`, which object is `self` and which one is `other`?",
+   "hints": [
+    "`self` is the purse in front of the dot, `other` is the purse in the brackets.",
+    "First ask if `self.money` is enough for the amount.",
+    "Then make `self.money` smaller and `other.money` bigger by the same amount."
+   ],
+   "plan": [
+    "Check if this purse has enough.",
+    "Take the amount out of this purse.",
+    "Put it into the other purse."
+   ],
+   "why": "An object in the brackets is the real object, not a copy. So a change to `other.money` is seen outside the method too.",
+   "tests": [
+    [
+     "100\n20\n30",
+     "Asha 70\nRavi 50"
+    ],
+    [
+     "10\n5\n11",
+     "Asha 10\nRavi 5"
+    ],
+    [
+     "40\n0\n40",
+     "Asha 0\nRavi 40"
+    ]
+   ],
+   "answer": {
+    "python": "class Purse:\n    def __init__(self, money):\n        self.money = money\n\n    def give(self, other, amount):\n        if amount <= self.money:\n            self.money -= amount\n            other.money += amount\n\n\nasha = Purse(int(input()))\nravi = Purse(int(input()))\namount = int(input())\nasha.give(ravi, amount)\nprint(\"Asha\", asha.money)\nprint(\"Ravi\", ravi.money)"
+   },
+   "start": {
+    "python": "class Purse:\n    def __init__(self, money):\n        self.money = money\n\n    # Write your code here\n    \n\n\nasha = Purse(int(input()))\nravi = Purse(int(input()))\namount = int(input())\nasha.give(ravi, amount)\nprint(\"Asha\", asha.money)\nprint(\"Ravi\", ravi.money)\n"
+   },
+   "slips": [
+    [
+     "Ravi lost the money he had before. Add the amount to it.",
+     [
+      "Asha 70\nRavi 30",
+      "Asha 10\nRavi 5",
+      "Asha 0\nRavi 40"
+     ]
+    ],
+    [
+     "The money went back into the same purse. The second change belongs to `other`.",
+     [
+      "Asha 100\nRavi 20",
+      "Asha 10\nRavi 5",
+      "Asha 40\nRavi 0"
+     ]
+    ],
+    [
+     "Asha may give everything she has. The same amount is still enough, so use `<=`.",
+     [
+      "Asha 70\nRavi 50",
+      "Asha 10\nRavi 5",
+      "Asha 40\nRavi 0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "bikes-for-service",
+   "level": "medium",
+   "name": "Bikes that need service",
+   "teaches": "Keep objects in a list and ask each one a question.",
+   "story": "A bike needs service when it has run 3000 km or more since the last one. The class `Bike` stores `name` and `km`. Add the method `needs_service()`, which returns `True` or `False`. You get `n` and then `n` lines with a name and the km. The given lines put the bikes into the list `bikes`. Print the names of all bikes that need service, one per line, or `All fine` if there is none.",
+   "because": "Red has run 3500 km and Green exactly 3000 km. Blue has run only 1200 km.",
+   "think": "Who should know the rule about 3000 km: the loop or the bike?",
+   "hints": [
+    "The method can return the comparison itself: `return self.km >= 3000`.",
+    "Walk through `bikes` and ask `if bike.needs_service():`.",
+    "Count the names you print. If the counter is still 0 after the loop, print `All fine`."
+   ],
+   "plan": [
+    "Write the method with the rule.",
+    "Walk through the list of bikes.",
+    "Print the name of each bike that says yes, and count it.",
+    "If none said yes, print `All fine`."
+   ],
+   "why": "A list can hold objects like any other value. The loop only asks, and each bike answers with its own km.",
+   "tests": [
+    [
+     "3\nRed 3500\nBlue 1200\nGreen 3000",
+     "Red\nGreen"
+    ],
+    [
+     "2\nOld 2999\nNew 10",
+     "All fine"
+    ],
+    [
+     "1\nTaxi 9000",
+     "Taxi"
+    ]
+   ],
+   "answer": {
+    "python": "class Bike:\n    def __init__(self, name, km):\n        self.name = name\n        self.km = km\n\n    def needs_service(self):\n        return self.km >= 3000\n\n\nn = int(input())\nbikes = []\nfor i in range(n):\n    name, km = input().split()\n    bikes.append(Bike(name, int(km)))\ncount = 0\nfor bike in bikes:\n    if bike.needs_service():\n        print(bike.name)\n        count += 1\nif count == 0:\n    print(\"All fine\")"
+   },
+   "start": {
+    "python": "class Bike:\n    def __init__(self, name, km):\n        self.name = name\n        self.km = km\n\n    # Write your code here\n    \n\n\nn = int(input())\nbikes = []\nfor i in range(n):\n    name, km = input().split()\n    bikes.append(Bike(name, int(km)))\n# Write your code here\n"
+   },
+   "slips": [
+    [
+     "A bike with exactly 3000 km is missing. 3000 or more means `>=`.",
+     [
+      "Red",
+      "All fine",
+      "Taxi"
+     ]
+    ],
+    [
+     "You printed the km. The name is in `bike.name`.",
+     [
+      "3500\n3000",
+      "All fine",
+      "9000"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "first-three-runners",
+   "level": "medium",
+   "name": "The first three runners",
+   "teaches": "Sort a list of objects by one of their values.",
+   "story": "After a school race you have a list of `Runner` objects with `name` and `seconds`. You get `n`, which is 3 or more, and then `n` lines with a name and the seconds. All times are different. Print the three fastest runners as place and name, such as `1 Om`, the fastest first.",
+   "because": "58 seconds is the shortest time, then 60, then 65.",
+   "think": "Is the best time the smallest or the biggest number?",
+   "hints": [
+    "`sorted` can't compare two runners by itself. Give it a key.",
+    "The key gets one runner and gives back `runner.seconds`.",
+    "Then loop with `for i in range(3)` and print `i + 1` and the name of the runner at position `i`."
+   ],
+   "plan": [
+    "Sort the runners by their seconds.",
+    "Go through the positions 0, 1 and 2.",
+    "Print the place and the name."
+   ],
+   "why": "The key tells `sorted` which value of the object to compare. The whole objects are moved, so each name stays with its time.",
+   "tests": [
+    [
+     "4\nAsha 65\nOm 58\nTara 71\nRavi 60",
+     "1 Om\n2 Ravi\n3 Asha"
+    ],
+    [
+     "3\nDev 90\nAli 80\nZoya 70",
+     "1 Zoya\n2 Ali\n3 Dev"
+    ],
+    [
+     "5\nA 9\nB 100\nC 20\nD 30\nE 10",
+     "1 A\n2 E\n3 C"
+    ]
+   ],
+   "answer": {
+    "python": "class Runner:\n    def __init__(self, name, seconds):\n        self.name = name\n        self.seconds = seconds\n\n\nn = int(input())\nrunners = []\nfor i in range(n):\n    name, seconds = input().split()\n    runners.append(Runner(name, int(seconds)))\nfastest = sorted(runners, key=lambda runner: runner.seconds)\nfor i in range(3):\n    print(i + 1, fastest[i].name)"
+   },
+   "start": {
+    "python": "class Runner:\n    def __init__(self, name, seconds):\n        self.name = name\n        self.seconds = seconds\n\n\nn = int(input())\nrunners = []\nfor i in range(n):\n    name, seconds = input().split()\n    runners.append(Runner(name, int(seconds)))\n# Write your code here\n"
+   },
+   "slips": [
+    [
+     "You sorted by name. The place depends on the time, so the key must give back the seconds.",
+     [
+      "1 Asha\n2 Om\n3 Ravi",
+      "1 Ali\n2 Dev\n3 Zoya",
+      "1 A\n2 B\n3 C"
+     ]
+    ],
+    [
+     "The slowest runners come first. A small time is good here, so no `reverse`.",
+     [
+      "1 Tara\n2 Asha\n3 Ravi",
+      "1 Dev\n2 Ali\n3 Zoya",
+      "1 B\n2 D\n3 C"
+     ]
+    ],
+    [
+     "The places start at 0. Positions in a list start at 0, but the winner has place 1.",
+     [
+      "0 Om\n1 Ravi\n2 Asha",
+      "0 Zoya\n1 Ali\n2 Dev",
+      "0 A\n1 E\n2 C"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "two-playlists",
+   "level": "medium",
+   "name": "Two playlists",
+   "teaches": "Every object needs its own list.",
+   "story": "Write the class `Playlist`. Each playlist has its own list `songs` with the length of its songs in seconds. `add(seconds)` puts one song in, and `total()` returns the length of all songs together. The given lines make the playlists `morning` and `evening`. They read `n` and then `n` lines such as `morning 200`, and print both totals.",
+   "because": "The morning list has 200 and 100, that is 300. The evening list has only the song with 180.",
+   "think": "Where must you make the empty list, so that each playlist gets a new one?",
+   "hints": [
+    "`__init__` runs once for every new object. Make the empty list there.",
+    "Write `self.songs = []`, then use `self.songs.append(seconds)` in `add`.",
+    "`sum(self.songs)` is the total. It is 0 for an empty list."
+   ],
+   "plan": [
+    "In `__init__`, give the object an empty list.",
+    "In `add`, append the seconds to this list.",
+    "In `total`, return the sum of the list."
+   ],
+   "why": "Because the list is made in `__init__`, two objects have two lists. A song in one playlist never appears in the other.",
+   "tests": [
+    [
+     "3\nmorning 200\nevening 180\nmorning 100",
+     "morning 300\nevening 180"
+    ],
+    [
+     "1\nevening 240",
+     "morning 0\nevening 240"
+    ],
+    [
+     "2\nmorning 10\nmorning 15",
+     "morning 25\nevening 0"
+    ]
+   ],
+   "answer": {
+    "python": "class Playlist:\n    def __init__(self):\n        self.songs = []\n\n    def add(self, seconds):\n        self.songs.append(seconds)\n\n    def total(self):\n        return sum(self.songs)\n\n\nmorning = Playlist()\nevening = Playlist()\nn = int(input())\nfor i in range(n):\n    name, seconds = input().split()\n    if name == \"morning\":\n        morning.add(int(seconds))\n    else:\n        evening.add(int(seconds))\nprint(\"morning\", morning.total())\nprint(\"evening\", evening.total())"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\n\nmorning = Playlist()\nevening = Playlist()\nn = int(input())\nfor i in range(n):\n    name, seconds = input().split()\n    if name == \"morning\":\n        morning.add(int(seconds))\n    else:\n        evening.add(int(seconds))\nprint(\"morning\", morning.total())\nprint(\"evening\", evening.total())\n"
+   },
+   "slips": [
+    [
+     "Both totals are the same, because both objects share one list. Make the list in `__init__` with `self.songs = []`.",
+     [
+      "morning 480\nevening 480",
+      "morning 240\nevening 240",
+      "morning 25\nevening 25"
+     ]
+    ],
+    [
+     "You counted the songs. The total is the sum of their seconds.",
+     [
+      "morning 2\nevening 1",
+      "morning 0\nevening 1",
+      "morning 2\nevening 0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "toll-gate",
+   "level": "medium",
+   "name": "At the toll gate",
+   "teaches": "A class takes over another class and changes one method.",
+   "story": "At a toll gate every `Vehicle` pays 50 rupees. A truck is also a vehicle, but it pays 200. The class `Vehicle` is given. Write the class `Truck` that takes over everything from `Vehicle` and has its own method `toll()`. You get `n` and then `n` lines with `car` or `truck` and the number plate. The given lines print plate and toll for each one.",
+   "because": "The two cars pay 50 rupees each, and the truck pays 200.",
+   "think": "Do you have to write `__init__` again for a truck?",
+   "hints": [
+    "Put the name of the other class in round brackets: `class Truck(Vehicle):`.",
+    "The plate is stored by the `__init__` of `Vehicle`. You need only one method.",
+    "Write `def toll(self):` again and return 200."
+   ],
+   "plan": [
+    "Write a class `Truck` that takes over from `Vehicle`.",
+    "Give it its own `toll` that returns 200."
+   ],
+   "why": "Python looks for a method in the object's own class first. It finds the new `toll` there. For `__init__` it finds nothing in `Truck`, so it uses the one from `Vehicle`.",
+   "tests": [
+    [
+     "3\ncar MH12\ntruck DL05\ncar KA09",
+     "MH12 50\nDL05 200\nKA09 50"
+    ],
+    [
+     "1\ntruck UP70",
+     "UP70 200"
+    ],
+    [
+     "2\ntruck GJ01\ntruck GJ02",
+     "GJ01 200\nGJ02 200"
+    ]
+   ],
+   "answer": {
+    "python": "class Vehicle:\n    def __init__(self, plate):\n        self.plate = plate\n\n    def toll(self):\n        return 50\n\n\nclass Truck(Vehicle):\n    def toll(self):\n        return 200\n\n\nn = int(input())\nfor i in range(n):\n    kind, plate = input().split()\n    if kind == \"truck\":\n        vehicle = Truck(plate)\n    else:\n        vehicle = Vehicle(plate)\n    print(vehicle.plate, vehicle.toll())"
+   },
+   "start": {
+    "python": "class Vehicle:\n    def __init__(self, plate):\n        self.plate = plate\n\n    def toll(self):\n        return 50\n\n\n# Write your code here\n\n\n\nn = int(input())\nfor i in range(n):\n    kind, plate = input().split()\n    if kind == \"truck\":\n        vehicle = Truck(plate)\n    else:\n        vehicle = Vehicle(plate)\n    print(vehicle.plate, vehicle.toll())\n"
+   },
+   "slips": [
+    [
+     "Trucks still pay 50. To replace a method, the new one must have exactly the same name: `toll`.",
+     [
+      "MH12 50\nDL05 50\nKA09 50",
+      "UP70 50",
+      "GJ01 50\nGJ02 50"
+     ]
+    ],
+    [
+     "You added the 50 rupees of a normal vehicle. A truck pays 200 in total.",
+     [
+      "MH12 50\nDL05 250\nKA09 50",
+      "UP70 250",
+      "GJ01 250\nGJ02 250"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "pay-day",
+   "level": "hard",
+   "name": "Pay day",
+   "teaches": "Use `super()` to build on the class above.",
+   "story": "The class `Worker` stores a name, the pay for one day and the days of work, and `pay()` returns the pay for all days. A driver is a worker who also gets 50 rupees for every trip. Write the class `Driver(Worker)`. Its `__init__` gets name, daily pay, days and trips. You get `n` and lines such as `worker Asha 500 6` or `driver Om 400 5 8`. The given lines put all of them into `team`. Print name and pay of each one, and then `Total` and the sum.",
+   "because": "Asha gets 500 times 6, that is 3000. Om gets 400 times 5 and 8 trips with 50 rupees: 2000 + 400.",
+   "think": "Which part of the work for a driver does `Worker` do already?",
+   "hints": [
+    "In the `__init__` of `Driver`, call `super().__init__(name, daily, days)` and then store the trips.",
+    "`super().pay()` gives the normal pay. Add 50 for each trip to it.",
+    "For the end, walk through `team` and call `person.pay()`. You don't need to ask what kind of worker it is."
+   ],
+   "plan": [
+    "Write `class Driver(Worker)` and let `super()` store the first three values.",
+    "Store the trips.",
+    "Write `pay` as the normal pay plus the money for the trips.",
+    "Walk through the team, print name and pay, and add up.",
+    "Print the total."
+   ],
+   "why": "The rule for the normal pay stays in `Worker` and is used by both. The loop says `person.pay()`, and each object uses its own version.",
+   "tests": [
+    [
+     "2\nworker Asha 500 6\ndriver Om 400 5 8",
+     "Asha 3000\nOm 2400\nTotal 5400"
+    ],
+    [
+     "1\ndriver Raj 600 2 0",
+     "Raj 1200\nTotal 1200"
+    ],
+    [
+     "3\ndriver Ali 300 1 1\nworker Mira 700 0\ndriver Dev 100 10 3",
+     "Ali 350\nMira 0\nDev 1150\nTotal 1500"
+    ]
+   ],
+   "answer": {
+    "python": "class Worker:\n    def __init__(self, name, daily, days):\n        self.name = name\n        self.daily = daily\n        self.days = days\n\n    def pay(self):\n        return self.daily * self.days\n\n\nclass Driver(Worker):\n    def __init__(self, name, daily, days, trips):\n        super().__init__(name, daily, days)\n        self.trips = trips\n\n    def pay(self):\n        return super().pay() + self.trips * 50\n\n\nn = int(input())\nteam = []\nfor i in range(n):\n    parts = input().split()\n    if parts[0] == \"driver\":\n        team.append(Driver(parts[1], int(parts[2]), int(parts[3]), int(parts[4])))\n    else:\n        team.append(Worker(parts[1], int(parts[2]), int(parts[3])))\ntotal = 0\nfor person in team:\n    print(person.name, person.pay())\n    total += person.pay()\nprint(\"Total\", total)"
+   },
+   "start": {
+    "python": "class Worker:\n    def __init__(self, name, daily, days):\n        self.name = name\n        self.daily = daily\n        self.days = days\n\n    def pay(self):\n        return self.daily * self.days\n\n\n# Write your code here\n\n\n\nn = int(input())\nteam = []\nfor i in range(n):\n    parts = input().split()\n    if parts[0] == \"driver\":\n        team.append(Driver(parts[1], int(parts[2]), int(parts[3]), int(parts[4])))\n    else:\n        team.append(Worker(parts[1], int(parts[2]), int(parts[3])))\n# Write your code here\n"
+   },
+   "slips": [
+    [
+     "The driver gets only the trip money. Add the normal pay with `super().pay()`.",
+     [
+      "Asha 3000\nOm 400\nTotal 3400",
+      "Raj 0\nTotal 0",
+      "Ali 50\nMira 0\nDev 150\nTotal 200"
+     ]
+    ],
+    [
+     "You paid one trip only. Multiply 50 by the number of trips.",
+     [
+      "Asha 3000\nOm 2050\nTotal 5050",
+      "Raj 1250\nTotal 1250",
+      "Ali 350\nMira 0\nDev 1050\nTotal 1400"
+     ]
+    ],
+    [
+     "Each trip gives 50 rupees, not 1. Multiply the trips by 50.",
+     [
+      "Asha 3000\nOm 2008\nTotal 5008",
+      "Raj 1200\nTotal 1200",
+      "Ali 301\nMira 0\nDev 1003\nTotal 1304"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "village-library",
+   "level": "hard",
+   "name": "The village library",
+   "teaches": "Objects that remember their state and answer with a message.",
+   "story": "Each `Book` has a `title` and a `borrower`, which is an empty text while the book is in the library. Write two methods that return a message. `lend(person)`: if the book is free, the person gets it and the message is `Atlas goes to Ravi`. If not, the message says who has it: `Atlas is with Ravi`. `give_back()`: `Atlas is back`, or `Atlas was here` if nobody had it. You get `n`, a line with `n` titles, then `m` lines such as `lend Atlas Ravi` or `back Atlas`.",
+   "because": "Ravi takes the Atlas first. Om has to wait until it is back.",
+   "think": "How can a book know if it is free?",
+   "hints": [
+    "The book is free when `self.borrower == \"\"`.",
+    "In `lend`, store the person in `self.borrower` when the book is free. Otherwise use the stored name in the message.",
+    "In `give_back`, set `self.borrower` back to an empty text, but only if somebody had the book."
+   ],
+   "plan": [
+    "In `lend`, ask if somebody has the book. If yes, return who it is.",
+    "If not, store the person and return the message.",
+    "In `give_back`, ask if nobody has the book and return that message.",
+    "Otherwise make the borrower empty and return the other message."
+   ],
+   "why": "All the program must know is stored in `borrower`. Each method reads it first and changes it only when the action is allowed.",
+   "tests": [
+    [
+     "2\nAtlas Poems\n4\nlend Atlas Ravi\nlend Atlas Om\nback Atlas\nlend Atlas Om",
+     "Atlas goes to Ravi\nAtlas is with Ravi\nAtlas is back\nAtlas goes to Om"
+    ],
+    [
+     "1\nMaths\n2\nback Maths\nlend Maths Tara",
+     "Maths was here\nMaths goes to Tara"
+    ],
+    [
+     "2\nSun Moon\n3\nlend Sun Ali\nlend Moon Ali\nback Sun",
+     "Sun goes to Ali\nMoon goes to Ali\nSun is back"
+    ]
+   ],
+   "answer": {
+    "python": "class Book:\n    def __init__(self, title):\n        self.title = title\n        self.borrower = \"\"\n\n    def lend(self, person):\n        if self.borrower != \"\":\n            return self.title + \" is with \" + self.borrower\n        self.borrower = person\n        return self.title + \" goes to \" + person\n\n    def give_back(self):\n        if self.borrower == \"\":\n            return self.title + \" was here\"\n        self.borrower = \"\"\n        return self.title + \" is back\"\n\n\nn = int(input())\nbooks = {}\nfor title in input().split():\n    books[title] = Book(title)\nm = int(input())\nfor i in range(m):\n    parts = input().split()\n    book = books[parts[1]]\n    if parts[0] == \"lend\":\n        print(book.lend(parts[2]))\n    else:\n        print(book.give_back())"
+   },
+   "start": {
+    "python": "class Book:\n    def __init__(self, title):\n        self.title = title\n        self.borrower = \"\"\n\n    # Write your code here\n    \n\n\nn = int(input())\nbooks = {}\nfor title in input().split():\n    books[title] = Book(title)\nm = int(input())\nfor i in range(m):\n    parts = input().split()\n    book = books[parts[1]]\n    if parts[0] == \"lend\":\n        print(book.lend(parts[2]))\n    else:\n        print(book.give_back())\n"
+   },
+   "slips": [
+    [
+     "The book goes to everybody. Store the person in `self.borrower`, or the book forgets that it was taken.",
+     [
+      "Atlas goes to Ravi\nAtlas goes to Om\nAtlas was here\nAtlas goes to Om",
+      "Maths was here\nMaths goes to Tara",
+      "Sun goes to Ali\nMoon goes to Ali\nSun was here"
+     ]
+    ],
+    [
+     "The book never becomes free again. Set the borrower back to an empty text in `give_back`.",
+     [
+      "Atlas goes to Ravi\nAtlas is with Ravi\nAtlas is back\nAtlas is with Ravi",
+      "Maths was here\nMaths goes to Tara",
+      "Sun goes to Ali\nMoon goes to Ali\nSun is back"
+     ]
+    ],
+    [
+     "You named the person who asks now. The message must name the one who has the book, and that is `self.borrower`.",
+     [
+      "Atlas goes to Ravi\nAtlas is with Om\nAtlas is back\nAtlas goes to Om",
+      "Maths was here\nMaths goes to Tara",
+      "Sun goes to Ali\nMoon goes to Ali\nSun is back"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "notepad-with-undo",
+   "level": "hard",
+   "name": "A notepad with undo",
+   "teaches": "An object can keep its own history.",
+   "story": "Write the class `Notepad` with a list `words` and four actions. `add(word)` puts a word at the end. `clear()` removes all words. `undo()` takes back the last `add` or `clear` that is not taken back yet. If there is nothing to take back, it does nothing. You get `n` and then `n` lines: `add` with a word, `clear` or `undo`. The given lines call your methods and print the words at the end, or `empty`. You may add a small helper method such as `save()`.",
+   "because": "tea and milk are added, then milk is taken back. After that sugar is added.",
+   "think": "What must you keep before each change, so that you can go back?",
+   "hints": [
+    "Give the object a second list `history`. Before each change, put a copy of `words` into it.",
+    "Write the copying once in the method `save()` and call it with `self.save()` in `add` and in `clear`. Use `self.words.copy()`.",
+    "`undo` takes the last copy out with `self.history.pop()` and stores it in `self.words`, if the history is not empty."
+   ],
+   "plan": [
+    "In `__init__`, start with no words and no history.",
+    "`save` appends a copy of the words to the history.",
+    "`add` and `clear` save first and then change the words.",
+    "`undo` gets the last copy back, if there is one."
+   ],
+   "why": "The history is a pile of old versions. Each undo takes the top one away, so you can go back several steps. It must be copies, because one list with many names always looks the same.",
+   "tests": [
+    [
+     "4\nadd tea\nadd milk\nundo\nadd sugar",
+     "tea sugar"
+    ],
+    [
+     "4\nadd rice\nadd dal\nclear\nundo",
+     "rice dal"
+    ],
+    [
+     "4\nadd sun\nadd moon\nundo\nundo",
+     "empty"
+    ],
+    [
+     "2\nundo\nadd hello",
+     "hello"
+    ],
+    [
+     "3\nadd a\nclear\nadd b",
+     "b"
+    ]
+   ],
+   "answer": {
+    "python": "class Notepad:\n    def __init__(self):\n        self.words = []\n        self.history = []\n\n    def save(self):\n        self.history.append(self.words.copy())\n\n    def add(self, word):\n        self.save()\n        self.words.append(word)\n\n    def clear(self):\n        self.save()\n        self.words = []\n\n    def undo(self):\n        if self.history:\n            self.words = self.history.pop()\n\n\nn = int(input())\nnotepad = Notepad()\nfor i in range(n):\n    parts = input().split()\n    if parts[0] == \"add\":\n        notepad.add(parts[1])\n    elif parts[0] == \"clear\":\n        notepad.clear()\n    else:\n        notepad.undo()\nif notepad.words:\n    print(*notepad.words)\nelse:\n    print(\"empty\")"
+   },
+   "start": {
+    "python": "# Write your code here\n\n\n\nn = int(input())\nnotepad = Notepad()\nfor i in range(n):\n    parts = input().split()\n    if parts[0] == \"add\":\n        notepad.add(parts[1])\n    elif parts[0] == \"clear\":\n        notepad.clear()\n    else:\n        notepad.undo()\nif notepad.words:\n    print(*notepad.words)\nelse:\n    print(\"empty\")\n"
+   },
+   "slips": [
+    [
+     "Undo does not work as it should. Without `.copy()` the history holds the same list, and it changes together with `words`.",
+     [
+      "tea milk sugar",
+      "rice dal",
+      "sun moon",
+      "hello",
+      "b"
+     ]
+    ],
+    [
+     "After `clear` an undo goes back too far. `clear` is a change too, so save before it.",
+     [
+      "tea sugar",
+      "rice",
+      "empty",
+      "hello",
+      "b"
+     ]
+    ],
+    [
+     "The second undo gives the same version again. `pop()` takes the version out of the history, reading with `[-1]` leaves it there.",
+     [
+      "tea sugar",
+      "rice dal",
+      "sun",
+      "hello",
+      "b"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "toy-robot",
+   "level": "hard",
+   "name": "The toy robot",
+   "teaches": "Several values in one object work together.",
+   "story": "A toy robot stands at `x` 0 and `y` 0 and looks north. You get one line of letters. `F`: one step forward. `L`: turn left. `R`: turn right. Turning does not move the robot. A step to the north makes `y` bigger, to the south smaller. A step to the east makes `x` bigger, to the west smaller. Write the methods `right()`, `left()` and `forward()`. `facing` is a position in the list `DIRECTIONS`. The given lines print `x`, `y` and the direction at the end.",
+   "because": "Two steps north make `y` 2. Then the robot turns right to the east, and one step makes `x` 1.",
+   "think": "The four directions stand in a circle. What comes after west when you turn right?",
+   "hints": [
+    "A turn to the right is one position further in the list. A turn to the left is the same as three turns to the right.",
+    "After position 3 comes position 0 again. `(self.facing + 1) % 4` does that.",
+    "In `forward`, get the word with `DIRECTIONS[self.facing]`. Then one `if` for each direction changes `x` or `y` by 1."
+   ],
+   "plan": [
+    "In `right`, go one position further and start again after 3.",
+    "In `left`, go three positions further in the same way.",
+    "In `forward`, find out which direction the robot looks.",
+    "Change `x` or `y` so that it fits this direction."
+   ],
+   "why": "The robot remembers where it stands and where it looks. A turn changes only `facing`, a step changes only `x` or `y`. The remainder keeps `facing` between 0 and 3.",
+   "tests": [
+    [
+     "FFRF",
+     "1 2 east"
+    ],
+    [
+     "L",
+     "0 0 west"
+    ],
+    [
+     "FLFLFLF",
+     "0 0 east"
+    ],
+    [
+     "RRFFLF",
+     "1 -2 east"
+    ]
+   ],
+   "answer": {
+    "python": "DIRECTIONS = [\"north\", \"east\", \"south\", \"west\"]\n\n\nclass Robot:\n    def __init__(self):\n        self.x = 0\n        self.y = 0\n        self.facing = 0\n\n    def right(self):\n        self.facing = (self.facing + 1) % 4\n\n    def left(self):\n        self.facing = (self.facing + 3) % 4\n\n    def forward(self):\n        direction = DIRECTIONS[self.facing]\n        if direction == \"north\":\n            self.y += 1\n        elif direction == \"east\":\n            self.x += 1\n        elif direction == \"south\":\n            self.y -= 1\n        else:\n            self.x -= 1\n\n\nrobot = Robot()\nfor letter in input():\n    if letter == \"F\":\n        robot.forward()\n    elif letter == \"L\":\n        robot.left()\n    else:\n        robot.right()\nprint(robot.x, robot.y, DIRECTIONS[robot.facing])"
+   },
+   "start": {
+    "python": "DIRECTIONS = [\"north\", \"east\", \"south\", \"west\"]\n\n\nclass Robot:\n    def __init__(self):\n        self.x = 0\n        self.y = 0\n        self.facing = 0\n\n    # Write your code here\n    \n\n\nrobot = Robot()\nfor letter in input():\n    if letter == \"F\":\n        robot.forward()\n    elif letter == \"L\":\n        robot.left()\n    else:\n        robot.right()\nprint(robot.x, robot.y, DIRECTIONS[robot.facing])\n"
+   },
+   "slips": [
+    [
+     "Your robot turns right when it should turn left. One turn to the left is three positions further in the list.",
+     [
+      "1 2 east",
+      "0 0 east",
+      "0 0 west",
+      "-1 -2 west"
+     ]
+    ],
+    [
+     "The robot always walks north. Before each step, look where it is facing now.",
+     [
+      "0 3 east",
+      "0 0 west",
+      "0 4 east",
+      "0 3 east"
+     ]
+    ],
+    [
+     "Going south moves the robot up. A step to the south makes `y` smaller.",
+     [
+      "1 2 east",
+      "0 0 west",
+      "0 2 east",
+      "1 2 east"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "league-table",
+   "level": "hard",
+   "name": "The cricket league",
+   "teaches": "Two classes work together: a table that holds teams.",
+   "story": "You get the number of matches `n` and then `n` lines such as `Tigers 150 Lions 140`: a team, its runs, the other team, its runs. The team with more runs gets 2 points. With equal runs both get 1. Write `add_result(own, other)` in `Team`. In `Table` write `play(first_name, first_runs, second_name, second_runs)` and `show()`. `find(name)` is given: it returns the team and makes a new one if needed. `show` prints name, matches played and points of each team. Most points first, equal points in alphabet order.",
+   "because": "Eagles have a draw and a win, that is 3 points. Tigers won once and lost once. Lions have only the draw.",
+   "think": "One match changes two teams. What does each of them need to know about it?",
+   "hints": [
+    "`add_result` counts the match and compares `own` with `other`. It changes only this one team.",
+    "`play` finds both teams and calls `add_result` on each. For the second team the runs change places.",
+    "In `show`, sort `self.teams.values()` with the key `(-team.points, team.name)`."
+   ],
+   "plan": [
+    "In `Team`, count the match and add 2 points or 1 point.",
+    "In `play`, find both teams.",
+    "Tell each team its own runs first and then the runs of the other.",
+    "In `show`, sort the teams by minus points, then by name.",
+    "Print one line for each team."
+   ],
+   "why": "A team knows only its own numbers, and the table knows all teams. Each class has one small job, so each method stays short.",
+   "tests": [
+    [
+     "3\nTigers 150 Lions 140\nLions 120 Eagles 120\nTigers 99 Eagles 130",
+     "Eagles 2 3\nTigers 2 2\nLions 2 1"
+    ],
+    [
+     "1\nStars 80 Kings 80",
+     "Kings 1 1\nStars 1 1"
+    ],
+    [
+     "2\nReds 50 Blues 60\nReds 70 Blues 90",
+     "Blues 2 4\nReds 2 0"
+    ]
+   ],
+   "answer": {
+    "python": "class Team:\n    def __init__(self, name):\n        self.name = name\n        self.played = 0\n        self.points = 0\n\n    def add_result(self, own, other):\n        self.played += 1\n        if own > other:\n            self.points += 2\n        elif own == other:\n            self.points += 1\n\n\nclass Table:\n    def __init__(self):\n        self.teams = {}\n\n    def find(self, name):\n        if name not in self.teams:\n            self.teams[name] = Team(name)\n        return self.teams[name]\n\n    def play(self, first_name, first_runs, second_name, second_runs):\n        first = self.find(first_name)\n        second = self.find(second_name)\n        first.add_result(first_runs, second_runs)\n        second.add_result(second_runs, first_runs)\n\n    def show(self):\n        for team in sorted(self.teams.values(), key=lambda team: (-team.points, team.name)):\n            print(team.name, team.played, team.points)\n\n\ntable = Table()\nn = int(input())\nfor i in range(n):\n    first_name, first_runs, second_name, second_runs = input().split()\n    table.play(first_name, int(first_runs), second_name, int(second_runs))\ntable.show()"
+   },
+   "start": {
+    "python": "class Team:\n    def __init__(self, name):\n        self.name = name\n        self.played = 0\n        self.points = 0\n\n    # Write your code here\n    \n\n\nclass Table:\n    def __init__(self):\n        self.teams = {}\n\n    def find(self, name):\n        if name not in self.teams:\n            self.teams[name] = Team(name)\n        return self.teams[name]\n\n    # Write your code here\n    \n\n\ntable = Table()\nn = int(input())\nfor i in range(n):\n    first_name, first_runs, second_name, second_runs = input().split()\n    table.play(first_name, int(first_runs), second_name, int(second_runs))\ntable.show()\n"
+   },
+   "slips": [
+    [
+     "Both teams win the same match. For the second team, its own runs must come first.",
+     [
+      "Lions 2 3\nTigers 2 2\nEagles 2 1",
+      "Kings 1 1\nStars 1 1",
+      "Blues 2 0\nReds 2 0"
+     ]
+    ],
+    [
+     "With equal runs each team gets only 1 point.",
+     [
+      "Eagles 2 4\nLions 2 2\nTigers 2 2",
+      "Kings 1 2\nStars 1 2",
+      "Blues 2 4\nReds 2 0"
+     ]
+    ],
+    [
+     "The weakest team is on top. Put a minus in front of the points.",
+     [
+      "Lions 2 1\nTigers 2 2\nEagles 2 3",
+      "Kings 1 1\nStars 1 1",
+      "Reds 2 0\nBlues 2 4"
+     ]
+    ],
+    [
+     "Every team has played only one match in your table. Add 1 for each match with `+=`.",
+     [
+      "Eagles 1 3\nTigers 1 2\nLions 1 1",
+      "Kings 1 1\nStars 1 1",
+      "Blues 1 4\nReds 1 0"
+     ]
+    ]
+   ]
+  }
+ ]
+}

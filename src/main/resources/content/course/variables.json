@@ -1,0 +1,1324 @@
+{
+ "slug": "variables",
+ "langs": [
+  "python",
+  "javascript",
+  "java",
+  "c",
+  "cpp"
+ ],
+ "name": "Print and variables",
+ "group": "First steps",
+ "words": "variable print output store value text string number assign change join naam dabba likhna chhapna shuru first program",
+ "line": "A variable is a name for a value. You can print the value, change it and use it again.",
+ "picture": "Think of the steel boxes in a kitchen. One has the label `sugar`, one has the label `rice`. The label stays the same, but what is inside can change. When you need sugar, you look for the label and take what is inside now. A variable is such a box: a name outside, a value inside. Printing means: show the value on the screen.",
+ "idea": [
+  "Write a name, then `=`, then a value: `score = 40` puts 40 into the box `score`.",
+  "Text stands in quote marks, like `\"Asha\"`. A variable name has no quote marks.",
+  "`score = score + 5` takes the old value, adds 5 and puts the result back into the same box.",
+  "`old = score` copies the value. If `score` changes later, `old` stays as it is.",
+  "The computer does the lines from top to bottom, one after the other."
+ ],
+ "mistakes": [
+  [
+   "Putting quote marks around a variable name. Then the computer prints the name, not the value.",
+   "Quote marks are for your own text. A variable stands outside the text, or in the special place your language has for it."
+  ],
+  [
+   "Using a variable before it has a value.",
+   "The computer reads from top to bottom. Give the value first, use it in a later line."
+  ],
+  [
+   "Calculating something and not storing it.",
+   "Write the name and `=` in front: `score = score + 5`. Without this the box keeps the old value."
+  ],
+  [
+   "A missing space or a small letter where a capital letter must be.",
+   "The output must be exactly the same. Compare your line with the expected line letter by letter."
+  ]
+ ],
+ "doubts": [
+  [
+   "How can score = score + 5 be true?",
+   "It is not a question and not maths from school. It is a command: work out the right side first, then put the result into the box on the left."
+  ],
+  [
+   "Which names can I use for a variable?",
+   "Letters, digits and the sign `_`, and the name can't start with a digit. No spaces. Choose a name that says what is inside, such as `price`."
+  ],
+  [
+   "Are Name and name the same variable?",
+   "No. Capital and small letters make different names. Write the name the same way everywhere."
+  ],
+  [
+   "What happens to the old value when I change a variable?",
+   "It is gone. If you need it later, copy it into another variable before the change."
+  ],
+  [
+   "Why does text need quote marks?",
+   "So that the computer can see where your text starts and ends. Without them it looks for a variable with this name."
+  ],
+  [
+   "If I copy a number into a second variable, are the two connected now?",
+   "No. The second box gets its own copy of the number. Changing one does not change the other."
+  ]
+ ],
+ "notes": {
+  "python": [
+   "`print(name)` shows the value in the box. `print(\"name\")` shows the word name.",
+   "Put an `f` before the quote marks and you can write variables in curly brackets: `print(f\"Hello, {name}!\")`.",
+   "You make a variable by giving it a value: `score = 40`. No extra word is needed.",
+   "To print quote marks, use single ones outside: `print(f'{name} said: \"Hi\"')`.",
+   "The line with `input()` is given to you in this topic. It puts the value into a variable. The next topic explains it."
+  ],
+  "javascript": [
+   "`let score = 40;` makes a new variable. To change it later, write `score = 50;` without `let`.",
+   "`console.log(name)` prints a value and ends the line.",
+   "`+` joins text and values: `\"Hello, \" + name + \"!\"`. Write the spaces you need inside the quote marks.",
+   "To print a quote mark, put a backslash before it: `\"He said \\\"Hi\\\"\"`.",
+   "The line with `prompt()` is given to you in this topic. It puts the value into a variable. The next topic explains it."
+  ],
+  "java": [
+   "Say what kind of value goes into the box: `int` for a whole number, `String` for text. Do this only once, when you make it.",
+   "`System.out.println(name);` prints a value and ends the line. Every command ends with a semicolon.",
+   "`+` joins text and values: `\"Hello, \" + name + \"!\"`. Add numbers first and store the sum, then join it to a text.",
+   "To print a quote mark, put a backslash before it: `\"He said \\\"Hi\\\"\"`.",
+   "The lines with `Scanner` and `in` are given to you in this topic. They put the values into variables."
+  ],
+  "c": [
+   "`int score = 40;` is a box for a whole number. `char name[100];` is a box for a text with up to 99 letters.",
+   "`printf(\"Runs: %d\\n\", runs);` prints text with a value in it. `%d` is the place for a whole number, `%s` the place for a text.",
+   "`\\n` ends the line. Without it, the next print goes on in the same line.",
+   "To print a quote mark, put a backslash before it: `\\\"`.",
+   "The lines with `scanf` are given to you in this topic. They put the values into variables."
+  ],
+  "cpp": [
+   "Say what kind of value goes into the box: `int` for a whole number, `string` for text. Do this only once, when you make it.",
+   "`cout << name << endl;` prints a value. `endl` ends the line.",
+   "You can print many things in a row: `cout << \"Hello, \" << name << \"!\" << endl;`.",
+   "To print a quote mark, put a backslash before it: `\"He said \\\"Hi\\\"\"`.",
+   "The lines with `cin` and `getline` are given to you in this topic. They put the values into variables."
+  ],
+  "csharp": [
+   "Say the kind of value when you make a variable: `int runs = 45;` for a whole number, `string name = \"Ravi\";` for text. Later you write only the name: `runs = 50;`.",
+   "`Console.WriteLine(name);` prints a value and ends the line. Every command ends with a semicolon.",
+   "Read a text with `string name = Console.ReadLine();` and a whole number with `int runs = int.Parse(Console.ReadLine());`. Each one takes one line.",
+   "`+` joins text and values: `\"Hello, \" + name + \"!\"`. You can also write `$\"Hello, {name}!\"` with a `$` in front.",
+   "To print a quote mark, put a backslash before it: `\"He said \\\"Hi\\\"\"`."
+  ],
+  "go": [
+   "`runs := 45` makes a new variable, and Go sees by itself that it is a whole number. To change it later, use `=` without the colon: `runs = runs + 6`.",
+   "`fmt.Println(name)` prints a value and ends the line. With commas it puts a space between the parts: `fmt.Println(\"Runs:\", runs)`.",
+   "When you don't want those spaces, use `fmt.Printf(\"%s-%d\\n\", city, bus)`. `%s` is the place for a text, `%d` for a whole number, and `\\n` ends the line.",
+   "The starter code has two helpers: `name := input()` reads a line of text, `runs := inputNumber()` reads a line with a whole number.",
+   "To print a quote mark, put a backslash before it: `\"He said \\\"Hi\\\"\"`. A variable that you make but never use is an error in Go."
+  ],
+  "php": [
+   "A PHP program starts with `<?php`. Every variable starts with a dollar sign, and every command ends with a semicolon: `$score = 40;`.",
+   "`echo $name . \"\\n\";` shows the value. `echo` does not end the line by itself. The `\"\\n\"` does that, and it needs double quotes.",
+   "In double quotes you can write a variable inside the text: `echo \"Hello, $name!\\n\";`. In single quotes you would see the word `$name`.",
+   "A dot joins texts: `echo \"Runs: \" . $runs . \"\\n\";`. Put a calculation in brackets: `\"Next: \" . ($runs + 1)`.",
+   "To print quote marks, put a backslash in front of them: `echo \"$name said: \\\"Hi\\\"\\n\";`."
+  ],
+  "ruby": [
+   "`puts name` shows the value in the box and ends the line. `puts \"name\"` shows the word name.",
+   "Write a variable inside a text with `#{ }`: `puts \"Hello, #{name}!\"`. This works only in double quotes.",
+   "You make a variable by giving it a value: `score = 40`. No extra word and no semicolon is needed.",
+   "`+` joins two texts, but not a text and a number. `\"Runs: #{runs}\"` works for both.",
+   "To print quote marks, put a backslash in front of them: `puts \"#{name} said: \\\"Hi\\\"\"`."
+  ],
+  "rust": [
+   "`let name = \"Ravi\";` makes a variable. It can't change. If the value must change later, add `mut`: `let mut runs = 45;`.",
+   "`println!(\"{}\", name);` prints a value and ends the line. The `!` belongs to the command, and every command ends with a semicolon.",
+   "Each `{}` is a free place for a value. They are filled from left to right: `println!(\"{}-{}\", city, bus);`.",
+   "The starter code has a helper called `input()`. `let name = input();` reads a line of text, `let runs: i32 = input().parse().unwrap();` reads a whole number. `i32` is the type for whole numbers.",
+   "To print a quote mark, put a backslash before it: `println!(\"He said \\\"Hi\\\"\");`."
+  ],
+  "swift": [
+   "`var score = 40` makes a variable you can change. `let name = \"Asha\"` makes a value that stays the same.",
+   "To change a variable, write `score = 50` without `var` in front.",
+   "`print(name)` shows the value in the box. `print(\"name\")` shows the word name. Each `print` ends the line.",
+   "Write a variable inside a text with a backslash and brackets: `print(\"Hello, \\(name)!\")`. This works for texts and numbers.",
+   "To print quote marks, put a backslash in front of them: `print(\"\\(name) said: \\\"Hi\\\"\")`."
+  ],
+  "typescript": [
+   "`let runs: number = 45;` makes a variable that can change. `const name: string = \"Ravi\";` makes one that stays the same. After the colon comes the type: `number` or `string`.",
+   "`console.log(name);` prints a value and ends the line.",
+   "`+` joins text and values: `\"Hello, \" + name + \"!\"`. Add numbers first and store the sum, then join it to a text.",
+   "The starter code has a helper called `input()`. `const name: string = input();` reads a line of text, `const runs: number = Number(input());` reads a whole number.",
+   "Keep the line `export {};` at the top. Without it, names such as `name` and `length` are already taken by the browser. To print a quote mark, write `\\\"` inside the text."
+  ]
+ },
+ "code": {
+  "python": "name = \"Ravi\"\nruns = 45\nprint(name)\nprint(f\"Runs: {runs}\")\nruns = runs + 6\nprint(f\"{name} now has {runs} runs.\")",
+  "javascript": "let name = \"Ravi\";\nlet runs = 45;\nconsole.log(name);\nconsole.log(\"Runs: \" + runs);\nruns = runs + 6;\nconsole.log(name + \" now has \" + runs + \" runs.\");",
+  "java": "class Main {\n    public static void main(String[] args) {\n        String name = \"Ravi\";\n        int runs = 45;\n        System.out.println(name);\n        System.out.println(\"Runs: \" + runs);\n        runs = runs + 6;\n        System.out.println(name + \" now has \" + runs + \" runs.\");\n    }\n}",
+  "c": "#include <stdio.h>\n\nint main() {\n    char name[] = \"Ravi\";\n    int runs = 45;\n    printf(\"%s\\n\", name);\n    printf(\"Runs: %d\\n\", runs);\n    runs = runs + 6;\n    printf(\"%s now has %d runs.\\n\", name, runs);\n    return 0;\n}",
+  "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string name = \"Ravi\";\n    int runs = 45;\n    cout << name << endl;\n    cout << \"Runs: \" << runs << endl;\n    runs = runs + 6;\n    cout << name << \" now has \" << runs << \" runs.\" << endl;\n    return 0;\n}",
+  "csharp": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        string name = \"Ravi\";\n        int runs = 45;\n        Console.WriteLine(name);\n        Console.WriteLine(\"Runs: \" + runs);\n        runs = runs + 6;\n        Console.WriteLine(name + \" now has \" + runs + \" runs.\");\n    }\n}\n",
+  "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tname := \"Ravi\"\n\truns := 45\n\tfmt.Println(name)\n\tfmt.Println(\"Runs:\", runs)\n\truns = runs + 6\n\tfmt.Println(name, \"now has\", runs, \"runs.\")\n}\n",
+  "php": "<?php\n$name = \"Ravi\";\n$runs = 45;\necho $name . \"\\n\";\necho \"Runs: $runs\\n\";\n$runs = $runs + 6;\necho \"$name now has $runs runs.\\n\";\n",
+  "ruby": "name = \"Ravi\"\nruns = 45\nputs name\nputs \"Runs: #{runs}\"\nruns = runs + 6\nputs \"#{name} now has #{runs} runs.\"\n",
+  "rust": "fn main() {\n    let name = \"Ravi\";\n    let mut runs = 45;\n    println!(\"{}\", name);\n    println!(\"Runs: {}\", runs);\n    runs = runs + 6;\n    println!(\"{} now has {} runs.\", name, runs);\n}\n",
+  "swift": "let name = \"Ravi\"\nvar runs = 45\nprint(name)\nprint(\"Runs: \\(runs)\")\nruns = runs + 6\nprint(\"\\(name) now has \\(runs) runs.\")\n",
+  "typescript": "export {};\n\nconst name: string = \"Ravi\";\nlet runs: number = 45;\nconsole.log(name);\nconsole.log(\"Runs: \" + runs);\nruns = runs + 6;\nconsole.log(name + \" now has \" + runs + \" runs.\");\n"
+ },
+ "prints": "Ravi\nRuns: 45\nRavi now has 51 runs.",
+ "demo": [
+  {
+   "say": "Make a box with the label `name` and put a text into it.",
+   "python": "name = \"Asha\"",
+   "javascript": "let name = \"Asha\";",
+   "java": "String name = \"Asha\";",
+   "c": "char name[] = \"Asha\";",
+   "cpp": "string name = \"Asha\";"
+  },
+  {
+   "say": "Make a second box. This one holds a number.",
+   "python": "score = 40",
+   "javascript": "let score = 40;",
+   "java": "int score = 40;",
+   "c": "int score = 40;",
+   "cpp": "int score = 40;"
+  },
+  {
+   "say": "Print both values together with a word of our own.",
+   "python": "print(f\"{name} has {score}\")",
+   "javascript": "console.log(name + \" has \" + score);",
+   "java": "System.out.println(name + \" has \" + score);",
+   "c": "printf(\"%s has %d\\n\", name, score);",
+   "cpp": "cout << name << \" has \" << score << endl;"
+  },
+  {
+   "say": "Take the value of `score`, add 5 and store the result in `score` again. The 40 is gone.",
+   "python": "score = score + 5",
+   "javascript": "score = score + 5;",
+   "java": "score = score + 5;",
+   "c": "score = score + 5;",
+   "cpp": "score = score + 5;"
+  },
+  {
+   "say": "Copy the value into a new box `old`, so that we don't lose it.",
+   "python": "old = score",
+   "javascript": "let old = score;",
+   "java": "int old = score;",
+   "c": "int old = score;",
+   "cpp": "int old = score;"
+  },
+  {
+   "say": "Change `score` again. Look at `old`: it does not move.",
+   "python": "score = score + 10",
+   "javascript": "score = score + 10;",
+   "java": "score = score + 10;",
+   "c": "score = score + 10;",
+   "cpp": "score = score + 10;"
+  },
+  {
+   "say": "Print the copy.",
+   "python": "print(old)",
+   "javascript": "console.log(old);",
+   "java": "System.out.println(old);",
+   "c": "printf(\"%d\\n\", old);",
+   "cpp": "cout << old << endl;"
+  },
+  {
+   "say": "Print the value that is in `score` now.",
+   "python": "print(score)",
+   "javascript": "console.log(score);",
+   "java": "System.out.println(score);",
+   "c": "printf(\"%d\\n\", score);",
+   "cpp": "cout << score << endl;"
+  }
+ ],
+ "view": {
+  "draw": [],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "name": "Asha"
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "name": "Asha",
+     "score": 40
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "name": "Asha",
+     "score": 40
+    },
+    [],
+    12
+   ],
+   [
+    4,
+    {
+     "name": "Asha",
+     "score": 45
+    },
+    [],
+    12
+   ],
+   [
+    5,
+    {
+     "name": "Asha",
+     "score": 45,
+     "old": 45
+    },
+    [],
+    12
+   ],
+   [
+    6,
+    {
+     "name": "Asha",
+     "score": 55,
+     "old": 45
+    },
+    [],
+    12
+   ],
+   [
+    7,
+    {
+     "name": "Asha",
+     "score": 55,
+     "old": 45
+    },
+    [],
+    15
+   ],
+   [
+    -1,
+    {
+     "name": "Asha",
+     "score": 55,
+     "old": 45
+    },
+    [],
+    18
+   ]
+  ],
+  "printed": "Asha has 40\n45\n55\n"
+ },
+ "problems": [
+  {
+   "slug": "name-on-screen",
+   "level": "easy",
+   "name": "Show the name",
+   "teaches": "Printing a variable shows the value inside it.",
+   "story": "The name of a student is already in the variable `name`. Print it. Nothing else.",
+   "because": "The box `name` holds the text Asha, so the screen shows Asha.",
+   "think": "Do you want to show the label of the box or the thing inside the box?",
+   "hints": [
+    "You need one line: the print command of your language.",
+    "The variable is called `name`.",
+    "Write `name` in the print command without quote marks."
+   ],
+   "plan": [
+    "Take the variable `name`.",
+    "Print its value."
+   ],
+   "why": "Without quote marks, `name` means the box. The computer opens the box and prints what is inside.",
+   "tests": [
+    [
+     "Asha",
+     "Asha"
+    ],
+    [
+     "Ravi Kumar",
+     "Ravi Kumar"
+    ],
+    [
+     "Om",
+     "Om"
+    ]
+   ],
+   "answer": {
+    "python": "name = input()\nprint(name)",
+    "javascript": "let name = prompt();\nconsole.log(name);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String name = in.nextLine();\n        System.out.println(name);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    char name[100];\n    scanf(\" %99[^\\n]\", name);\n    printf(\"%s\\n\", name);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string name;\n    getline(cin, name);\n    cout << name << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "name = input()\n# Write your code here\n",
+    "javascript": "let name = prompt();\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String name = in.nextLine();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    char name[100];\n    scanf(\" %99[^\\n]\", name);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string name;\n    getline(cin, name);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You printed the word name, which is the label of the box. Take the quote marks away, then the computer shows the value.",
+     [
+      "name",
+      "name",
+      "name"
+     ]
+    ],
+    [
+     "The name is there two times. Print the variable only once.",
+     [
+      "Asha Asha",
+      "Ravi Kumar Ravi Kumar",
+      "Om Om"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "welcome-board",
+   "level": "easy",
+   "name": "The welcome board",
+   "teaches": "Your own text needs quote marks, a variable does not. Each print makes a new line.",
+   "story": "A hotel has a board at the door. The name of the guest is in the variable `guest`. Print two lines: first the word `Welcome`, then the name of the guest.",
+   "because": "The first line is always Welcome. The second line is the value of `guest`, here Meena.",
+   "think": "Which of the two lines is the same for every guest, and which one changes?",
+   "hints": [
+    "You need two print commands, one below the other.",
+    "The word Welcome is your own text, so it needs quote marks.",
+    "First print `\"Welcome\"`, then print `guest` without quote marks."
+   ],
+   "plan": [
+    "Print the text Welcome.",
+    "Print the value of `guest`."
+   ],
+   "why": "The computer works from top to bottom. The first print ends its line, so the second one starts a new line.",
+   "tests": [
+    [
+     "Meena",
+     "Welcome\nMeena"
+    ],
+    [
+     "Arjun Rao",
+     "Welcome\nArjun Rao"
+    ],
+    [
+     "Li",
+     "Welcome\nLi"
+    ]
+   ],
+   "answer": {
+    "python": "guest = input()\nprint(\"Welcome\")\nprint(guest)",
+    "javascript": "let guest = prompt();\nconsole.log(\"Welcome\");\nconsole.log(guest);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String guest = in.nextLine();\n        System.out.println(\"Welcome\");\n        System.out.println(guest);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    char guest[100];\n    scanf(\" %99[^\\n]\", guest);\n    printf(\"Welcome\\n\");\n    printf(\"%s\\n\", guest);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string guest;\n    getline(cin, guest);\n    cout << \"Welcome\" << endl;\n    cout << guest << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "guest = input()\n# Write your code here\n",
+    "javascript": "let guest = prompt();\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String guest = in.nextLine();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    char guest[100];\n    scanf(\" %99[^\\n]\", guest);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string guest;\n    getline(cin, guest);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Look at the first letter: it must be a capital W. For the computer, `W` and `w` are two different letters.",
+     [
+      "welcome\nMeena",
+      "welcome\nArjun Rao",
+      "welcome\nLi"
+     ]
+    ],
+    [
+     "The two lines are in the wrong order. What should be on top must be printed first.",
+     [
+      "Meena\nWelcome",
+      "Arjun Rao\nWelcome",
+      "Li\nWelcome"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "hello-with-name",
+   "level": "easy",
+   "name": "Say hello",
+   "teaches": "Joining your own text and a value in one line.",
+   "story": "The name of a person is in `name`. Greet this person in one line, like this: `Hello, Asha!` There is a comma and a space before the name, and the `!` comes directly after the name.",
+   "because": "The line has three parts: `Hello, ` and then Asha and then `!`.",
+   "think": "The line has three parts. Which part is the variable?",
+   "hints": [
+    "One print command is enough. Look at the notes to see how your language joins text and a value.",
+    "The first part is `\"Hello, \"` with a space at the end.",
+    "Put the three parts in this order: `\"Hello, \"`, `name`, `\"!\"`."
+   ],
+   "plan": [
+    "Start with the text before the name.",
+    "Add the value of `name`.",
+    "Add the `!` and print it all as one line."
+   ],
+   "why": "The computer puts the parts side by side exactly as you give them. It never adds a space by itself inside the line.",
+   "tests": [
+    [
+     "Asha",
+     "Hello, Asha!"
+    ],
+    [
+     "Farhan",
+     "Hello, Farhan!"
+    ],
+    [
+     "Anna Maria",
+     "Hello, Anna Maria!"
+    ]
+   ],
+   "answer": {
+    "python": "name = input()\nprint(f\"Hello, {name}!\")",
+    "javascript": "let name = prompt();\nconsole.log(\"Hello, \" + name + \"!\");",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String name = in.nextLine();\n        System.out.println(\"Hello, \" + name + \"!\");\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    char name[100];\n    scanf(\" %99[^\\n]\", name);\n    printf(\"Hello, %s!\\n\", name);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string name;\n    getline(cin, name);\n    cout << \"Hello, \" << name << \"!\" << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "name = input()\n# Write your code here\n",
+    "javascript": "let name = prompt();\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String name = in.nextLine();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    char name[100];\n    scanf(\" %99[^\\n]\", name);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string name;\n    getline(cin, name);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You greeted the word name. The variable got stuck inside your text. Let the value come from the variable.",
+     [
+      "Hello, name!",
+      "Hello, name!",
+      "Hello, name!"
+     ]
+    ],
+    [
+     "There is a space between the name and the `!`. Your print command may add one between two parts. Join them without a space.",
+     [
+      "Hello, Asha !",
+      "Hello, Farhan !",
+      "Hello, Anna Maria !"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "runs-on-the-board",
+   "level": "easy",
+   "name": "Runs on the board",
+   "teaches": "A number can stand next to a text in one line.",
+   "story": "The runs of a cricket team are in the variable `runs`. This time the value is a number, not a text. Print it with a label, like this: `Runs: 45`",
+   "because": "The label `Runs: ` comes first, then the value of `runs`, here 45.",
+   "think": "What must stand between the sign `:` and the number?",
+   "hints": [
+    "This works like the greeting, only with a number.",
+    "The text part is `\"Runs: \"`, and a space is its last sign.",
+    "Join `\"Runs: \"` and the variable `runs` in one print command."
+   ],
+   "plan": [
+    "Write the label with a space at the end.",
+    "Put the value of `runs` after it.",
+    "Print it as one line."
+   ],
+   "why": "A number alone says little. A label tells the reader what the number means, and the space makes it easy to read.",
+   "tests": [
+    [
+     "45",
+     "Runs: 45"
+    ],
+    [
+     "0",
+     "Runs: 0"
+    ],
+    [
+     "312",
+     "Runs: 312"
+    ]
+   ],
+   "answer": {
+    "python": "runs = int(input())\nprint(f\"Runs: {runs}\")",
+    "javascript": "let runs = Number(prompt());\nconsole.log(\"Runs: \" + runs);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int runs = in.nextInt();\n        System.out.println(\"Runs: \" + runs);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int runs;\n    scanf(\"%d\", &runs);\n    printf(\"Runs: %d\\n\", runs);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int runs;\n    cin >> runs;\n    cout << \"Runs: \" << runs << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "runs = int(input())\n# Write your code here\n",
+    "javascript": "let runs = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int runs = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int runs;\n    scanf(\"%d\", &runs);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int runs;\n    cin >> runs;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The space after the `:` is missing. It belongs inside your text, before the quote marks end.",
+     [
+      "Runs:45",
+      "Runs:0",
+      "Runs:312"
+     ]
+    ],
+    [
+     "Only the number is there. Print the label `Runs: ` in front of it, in the same line.",
+     [
+      "45",
+      "0",
+      "312"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "next-birthday",
+   "level": "easy",
+   "name": "The next birthday",
+   "teaches": "Changing a variable: take the old value, add to it, store it again.",
+   "story": "The age of a child is in the variable `age`. Today is the birthday, so the child is one year older. Change `age` and print the new value.",
+   "because": "The child was 14. One year more makes 15.",
+   "think": "The box holds 14. What must you do so that the box holds 15?",
+   "hints": [
+    "On the right side of `=` you can use the old value.",
+    "`age + 1` is the new age. It must go back into the box.",
+    "Write `age = age + 1` in the style of your language, then print `age`."
+   ],
+   "plan": [
+    "Add 1 to `age` and store the result in `age`.",
+    "Print `age`."
+   ],
+   "why": "The computer works out the right side first, with the old value 14. Then it puts the result 15 into the box on the left.",
+   "tests": [
+    [
+     "14",
+     "15"
+    ],
+    [
+     "0",
+     "1"
+    ],
+    [
+     "99",
+     "100"
+    ]
+   ],
+   "answer": {
+    "python": "age = int(input())\nage = age + 1\nprint(age)",
+    "javascript": "let age = Number(prompt());\nage = age + 1;\nconsole.log(age);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int age = in.nextInt();\n        age = age + 1;\n        System.out.println(age);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int age;\n    scanf(\"%d\", &age);\n    age = age + 1;\n    printf(\"%d\\n\", age);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int age;\n    cin >> age;\n    age = age + 1;\n    cout << age << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "age = int(input())\n# Write your code here\n",
+    "javascript": "let age = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int age = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int age;\n    scanf(\"%d\", &age);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int age;\n    cin >> age;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You still print the old age. Either the new value was not stored in `age`, or you print before you change it.",
+     [
+      "14",
+      "0",
+      "99"
+     ]
+    ],
+    [
+     "The digit 1 was glued to the end of the age, like text. Add the number 1, without quote marks.",
+     [
+      "141",
+      "01",
+      "991"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "new-price-old-price",
+   "level": "medium",
+   "name": "New price, old price",
+   "teaches": "Copy a value before you change it, if you need it later.",
+   "story": "A shop makes its rice more expensive. `price` holds the price of one kilo now, and `rise` says how many rupees are added. Add `rise` to `price`. Then print the new price and below it the old one:\n`New: 60`\n`Old: 50`",
+   "because": "The price was 50. With 10 more it is 60. The line with Old shows the 50 from before.",
+   "think": "After you change `price`, where can you still find the old price?",
+   "hints": [
+    "Changing a box throws away what was in it. Save the old value first.",
+    "Make a new variable and copy `price` into it before the change.",
+    "First copy `price` to the new variable, then add `rise` to `price`, then print both lines."
+   ],
+   "plan": [
+    "Copy `price` into a second variable.",
+    "Add `rise` to `price`.",
+    "Print the new price with its label.",
+    "Print the copy with its label."
+   ],
+   "why": "The copy is its own box. It keeps the 50 while `price` moves on to 60.",
+   "tests": [
+    [
+     "50\n10",
+     "New: 60\nOld: 50"
+    ],
+    [
+     "99\n1",
+     "New: 100\nOld: 99"
+    ],
+    [
+     "40\n0",
+     "New: 40\nOld: 40"
+    ]
+   ],
+   "answer": {
+    "python": "price = int(input())\nrise = int(input())\nold_price = price\nprice = price + rise\nprint(f\"New: {price}\")\nprint(f\"Old: {old_price}\")",
+    "javascript": "let price = Number(prompt());\nlet rise = Number(prompt());\nlet oldPrice = price;\nprice = price + rise;\nconsole.log(\"New: \" + price);\nconsole.log(\"Old: \" + oldPrice);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int price = in.nextInt();\n        int rise = in.nextInt();\n        int oldPrice = price;\n        price = price + rise;\n        System.out.println(\"New: \" + price);\n        System.out.println(\"Old: \" + oldPrice);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int price, rise;\n    scanf(\"%d\", &price);\n    scanf(\"%d\", &rise);\n    int old_price = price;\n    price = price + rise;\n    printf(\"New: %d\\n\", price);\n    printf(\"Old: %d\\n\", old_price);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int price, rise;\n    cin >> price;\n    cin >> rise;\n    int old_price = price;\n    price = price + rise;\n    cout << \"New: \" << price << endl;\n    cout << \"Old: \" << old_price << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "price = int(input())\nrise = int(input())\n# Write your code here\n",
+    "javascript": "let price = Number(prompt());\nlet rise = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int price = in.nextInt();\n        int rise = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int price, rise;\n    scanf(\"%d\", &price);\n    scanf(\"%d\", &rise);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int price, rise;\n    cin >> price;\n    cin >> rise;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Both lines show the new price. You made the copy too late, when the price was already changed. Copy first, change after.",
+     [
+      "New: 60\nOld: 60",
+      "New: 100\nOld: 100",
+      "New: 40\nOld: 40"
+     ]
+    ],
+    [
+     "The numbers are right, but the lines are in the wrong order. The new price comes first.",
+     [
+      "Old: 50\nNew: 60",
+      "Old: 99\nNew: 100",
+      "Old: 40\nNew: 40"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "ticket-code",
+   "level": "medium",
+   "name": "The code on the ticket",
+   "teaches": "Joining several values without spaces.",
+   "story": "Every bus ticket has a short code. It is made of the city, the number of the bus and the number of the seat, with a `-` between them and no spaces. The values are in `city`, `bus` and `seat`. Print the code, for example `Pune-12-7`.",
+   "because": "The city is Pune, the bus is 12 and the seat is 7. Joined with `-` this is Pune-12-7.",
+   "think": "How many parts does the line have, if you count each `-` as one part?",
+   "hints": [
+    "There are five parts: city, `-`, bus, `-`, seat.",
+    "Each `-` is your own text, so it stands in the text part of your print.",
+    "Write all five parts in one print command, with no space anywhere."
+   ],
+   "plan": [
+    "Start with `city`.",
+    "Add a `-` and then `bus`.",
+    "Add a `-` and then `seat`.",
+    "Print it as one line."
+   ],
+   "why": "You decide about every sign between the values. Where you write no space, no space appears.",
+   "tests": [
+    [
+     "Pune\n12\n7",
+     "Pune-12-7"
+    ],
+    [
+     "Delhi\n5\n40",
+     "Delhi-5-40"
+    ],
+    [
+     "Kochi\n100\n1",
+     "Kochi-100-1"
+    ]
+   ],
+   "answer": {
+    "python": "city = input()\nbus = int(input())\nseat = int(input())\nprint(f\"{city}-{bus}-{seat}\")",
+    "javascript": "let city = prompt();\nlet bus = Number(prompt());\nlet seat = Number(prompt());\nconsole.log(city + \"-\" + bus + \"-\" + seat);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String city = in.nextLine();\n        int bus = in.nextInt();\n        int seat = in.nextInt();\n        System.out.println(city + \"-\" + bus + \"-\" + seat);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    char city[100];\n    int bus, seat;\n    scanf(\" %99[^\\n]\", city);\n    scanf(\"%d\", &bus);\n    scanf(\"%d\", &seat);\n    printf(\"%s-%d-%d\\n\", city, bus, seat);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string city;\n    int bus, seat;\n    getline(cin, city);\n    cin >> bus;\n    cin >> seat;\n    cout << city << \"-\" << bus << \"-\" << seat << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "city = input()\nbus = int(input())\nseat = int(input())\n# Write your code here\n",
+    "javascript": "let city = prompt();\nlet bus = Number(prompt());\nlet seat = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String city = in.nextLine();\n        int bus = in.nextInt();\n        int seat = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    char city[100];\n    int bus, seat;\n    scanf(\" %99[^\\n]\", city);\n    scanf(\"%d\", &bus);\n    scanf(\"%d\", &seat);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string city;\n    int bus, seat;\n    getline(cin, city);\n    cin >> bus;\n    cin >> seat;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "There are spaces around the `-`. The code must have no spaces, so take them out of your text.",
+     [
+      "Pune - 12 - 7",
+      "Delhi - 5 - 40",
+      "Kochi - 100 - 1"
+     ]
+    ],
+    [
+     "Bus and seat changed places. First comes the number of the bus, then the number of the seat.",
+     [
+      "Pune-7-12",
+      "Delhi-40-5",
+      "Kochi-1-100"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "three-things-in-the-bag",
+   "level": "medium",
+   "name": "Three things in the bag",
+   "teaches": "A running total: start at 0 and add one value after the other.",
+   "story": "You put three things into your bag: `rice`, `sugar` and `salt`. Each variable holds a weight in grams. Make a variable `total` that starts at 0. Add the three weights to it, one after the other. Print the total weight, only the number.",
+   "because": "The total goes from 0 to 500, then to 750, then to 850.",
+   "think": "The bag is empty at first. Which number is in `total` before the first thing goes in?",
+   "hints": [
+    "Make `total` with the value 0.",
+    "For each thing, add its weight to `total` and store the result in `total`.",
+    "You need the same kind of line three times: `total = total + rice`, then with `sugar`, then with `salt`."
+   ],
+   "plan": [
+    "Set `total` to 0.",
+    "Add `rice`, then `sugar`, then `salt` to it.",
+    "Print `total`."
+   ],
+   "why": "`total` always holds the weight of all things so far. After the third line that is the weight of the whole bag.",
+   "tests": [
+    [
+     "500\n250\n100",
+     "850"
+    ],
+    [
+     "1\n2\n3",
+     "6"
+    ],
+    [
+     "0\n0\n75",
+     "75"
+    ],
+    [
+     "1000\n1000\n1000",
+     "3000"
+    ]
+   ],
+   "answer": {
+    "python": "rice = int(input())\nsugar = int(input())\nsalt = int(input())\ntotal = 0\ntotal = total + rice\ntotal = total + sugar\ntotal = total + salt\nprint(total)",
+    "javascript": "let rice = Number(prompt());\nlet sugar = Number(prompt());\nlet salt = Number(prompt());\nlet total = 0;\ntotal = total + rice;\ntotal = total + sugar;\ntotal = total + salt;\nconsole.log(total);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int rice = in.nextInt();\n        int sugar = in.nextInt();\n        int salt = in.nextInt();\n        int total = 0;\n        total = total + rice;\n        total = total + sugar;\n        total = total + salt;\n        System.out.println(total);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int rice, sugar, salt;\n    scanf(\"%d\", &rice);\n    scanf(\"%d\", &sugar);\n    scanf(\"%d\", &salt);\n    int total = 0;\n    total = total + rice;\n    total = total + sugar;\n    total = total + salt;\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int rice, sugar, salt;\n    cin >> rice;\n    cin >> sugar;\n    cin >> salt;\n    int total = 0;\n    total = total + rice;\n    total = total + sugar;\n    total = total + salt;\n    cout << total << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "rice = int(input())\nsugar = int(input())\nsalt = int(input())\n# Write your code here\n",
+    "javascript": "let rice = Number(prompt());\nlet sugar = Number(prompt());\nlet salt = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int rice = in.nextInt();\n        int sugar = in.nextInt();\n        int salt = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int rice, sugar, salt;\n    scanf(\"%d\", &rice);\n    scanf(\"%d\", &sugar);\n    scanf(\"%d\", &salt);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int rice, sugar, salt;\n    cin >> rice;\n    cin >> sugar;\n    cin >> salt;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "You print only the last weight. The old total was thrown away. Write `total` on the right side too, so that the old value is kept.",
+     [
+      "100",
+      "3",
+      "75",
+      "1000"
+     ]
+    ],
+    [
+     "The three numbers stand side by side as text. They must be added as numbers first, and then you print the sum.",
+     [
+      "500250100",
+      "123",
+      "0075",
+      "100010001000"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "money-left",
+   "level": "medium",
+   "name": "Money left",
+   "teaches": "The same print shows a different value after the variable has changed.",
+   "story": "You go to a shop with some rupees in `money`. You buy a book for `book` rupees, and after that a pen for `pen` rupees. After each of the two things, print how much money is left, like this: `Left: 80`",
+   "because": "100 rupees minus 20 for the book leaves 80. Then 80 minus 5 for the pen leaves 75.",
+   "think": "You print two times. What must happen between the two prints?",
+   "hints": [
+    "Take the price of the book away from `money` and store the result in `money`.",
+    "Print now. Then do the same with the pen.",
+    "The order is: change, print, change, print."
+   ],
+   "plan": [
+    "Take `book` away from `money`, then print the line.",
+    "Take `pen` away from `money`, then print the line again."
+   ],
+   "why": "The print command looks into the box at that moment. The box changed between the two prints, so the same command shows two different values.",
+   "tests": [
+    [
+     "100\n20\n5",
+     "Left: 80\nLeft: 75"
+    ],
+    [
+     "50\n50\n0",
+     "Left: 0\nLeft: 0"
+    ],
+    [
+     "500\n120\n30",
+     "Left: 380\nLeft: 350"
+    ]
+   ],
+   "answer": {
+    "python": "money = int(input())\nbook = int(input())\npen = int(input())\nmoney = money - book\nprint(f\"Left: {money}\")\nmoney = money - pen\nprint(f\"Left: {money}\")",
+    "javascript": "let money = Number(prompt());\nlet book = Number(prompt());\nlet pen = Number(prompt());\nmoney = money - book;\nconsole.log(\"Left: \" + money);\nmoney = money - pen;\nconsole.log(\"Left: \" + money);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int money = in.nextInt();\n        int book = in.nextInt();\n        int pen = in.nextInt();\n        money = money - book;\n        System.out.println(\"Left: \" + money);\n        money = money - pen;\n        System.out.println(\"Left: \" + money);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int money, book, pen;\n    scanf(\"%d\", &money);\n    scanf(\"%d\", &book);\n    scanf(\"%d\", &pen);\n    money = money - book;\n    printf(\"Left: %d\\n\", money);\n    money = money - pen;\n    printf(\"Left: %d\\n\", money);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int money, book, pen;\n    cin >> money;\n    cin >> book;\n    cin >> pen;\n    money = money - book;\n    cout << \"Left: \" << money << endl;\n    money = money - pen;\n    cout << \"Left: \" << money << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "money = int(input())\nbook = int(input())\npen = int(input())\n# Write your code here\n",
+    "javascript": "let money = Number(prompt());\nlet book = Number(prompt());\nlet pen = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int money = in.nextInt();\n        int book = in.nextInt();\n        int pen = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int money, book, pen;\n    scanf(\"%d\", &money);\n    scanf(\"%d\", &book);\n    scanf(\"%d\", &pen);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int money, book, pen;\n    cin >> money;\n    cin >> book;\n    cin >> pen;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The second number is too small. The book was paid two times. After the first change, `money` already knows about the book.",
+     [
+      "Left: 80\nLeft: 55",
+      "Left: 0\nLeft: -50",
+      "Left: 380\nLeft: 230"
+     ]
+    ],
+    [
+     "The first line shows all the money. You printed before you paid for the book. Change the value first, then print it.",
+     [
+      "Left: 100\nLeft: 75",
+      "Left: 50\nLeft: 0",
+      "Left: 500\nLeft: 350"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "who-said-it",
+   "level": "medium",
+   "name": "Who said it?",
+   "teaches": "How to print quote marks.",
+   "story": "In a story book, the words that a person says stand in quote marks. The person is in `name` and the words are in `words`. Print one line like this, with the two `\"` signs: `Ravi said: \"Come fast\"`",
+   "because": "Ravi is the person and Come fast are his words. The quote marks belong to the output.",
+   "think": "The computer uses `\"` to see where a text ends. How can you tell it that this one is a normal sign?",
+   "hints": [
+    "The notes of your language show how to print a quote mark.",
+    "The parts are: name, ` said: \"`, words, and one more `\"`.",
+    "Mark each quote mark you want to see in the way of your language, and join the four parts in one print."
+   ],
+   "plan": [
+    "Start with the name.",
+    "Add the text said, the sign `:`, a space and the first quote mark.",
+    "Add the words.",
+    "Add the last quote mark and print the line."
+   ],
+   "why": "A quote mark usually starts or ends a text in your code. With the special way of writing it, the computer takes it as a sign to print.",
+   "tests": [
+    [
+     "Ravi\nCome fast",
+     "Ravi said: \"Come fast\""
+    ],
+    [
+     "Grandma\nDinner is ready",
+     "Grandma said: \"Dinner is ready\""
+    ],
+    [
+     "Tara\nNo",
+     "Tara said: \"No\""
+    ]
+   ],
+   "answer": {
+    "python": "name = input()\nwords = input()\nprint(f'{name} said: \"{words}\"')",
+    "javascript": "let name = prompt();\nlet words = prompt();\nconsole.log(name + \" said: \\\"\" + words + \"\\\"\");",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String name = in.nextLine();\n        String words = in.nextLine();\n        System.out.println(name + \" said: \\\"\" + words + \"\\\"\");\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    char name[100], words[100];\n    scanf(\" %99[^\\n]\", name);\n    scanf(\" %99[^\\n]\", words);\n    printf(\"%s said: \\\"%s\\\"\\n\", name, words);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string name, words;\n    getline(cin, name);\n    getline(cin, words);\n    cout << name << \" said: \\\"\" << words << \"\\\"\" << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "name = input()\nwords = input()\n# Write your code here\n",
+    "javascript": "let name = prompt();\nlet words = prompt();\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String name = in.nextLine();\n        String words = in.nextLine();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    char name[100], words[100];\n    scanf(\" %99[^\\n]\", name);\n    scanf(\" %99[^\\n]\", words);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string name, words;\n    getline(cin, name);\n    getline(cin, words);\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The quote marks are missing in the output. The ones in your code only show where the text starts and ends. You must add two that are printed.",
+     [
+      "Ravi said: Come fast",
+      "Grandma said: Dinner is ready",
+      "Tara said: No"
+     ]
+    ],
+    [
+     "The quote mark before the words is missing. You need one before the words and one after them.",
+     [
+      "Ravi said: Come fast\"",
+      "Grandma said: Dinner is ready\"",
+      "Tara said: No\""
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "swap-two-glasses",
+   "level": "hard",
+   "name": "Swap two glasses",
+   "teaches": "Two variables change places with the help of a third one.",
+   "story": "Two glasses stand on a table. `left` and `right` hold how many millilitres are in them. Swap the two values, so that `left` holds what was in `right`, and `right` holds what was in `left`. Then print both:\n`Left: 300`\n`Right: 200`",
+   "because": "At the start the left glass has 200 and the right glass has 300. After the swap it is the other way round.",
+   "think": "How would you swap tea and milk between two real glasses? What do you need on the table?",
+   "hints": [
+    "With real glasses you need a third, empty glass.",
+    "First save `left` in a third variable. Now you can fill `left` with something else.",
+    "Three steps: `keep` gets `left`, `left` gets `right`, `right` gets `keep`."
+   ],
+   "plan": [
+    "Copy `left` into a helper variable.",
+    "Put the value of `right` into `left`.",
+    "Put the saved value into `right`.",
+    "Print both lines."
+   ],
+   "why": "When `left` gets a new value, its old value is gone. The helper variable saved it, so it can still go to `right`.",
+   "tests": [
+    [
+     "200\n300",
+     "Left: 300\nRight: 200"
+    ],
+    [
+     "0\n150",
+     "Left: 150\nRight: 0"
+    ],
+    [
+     "90\n90",
+     "Left: 90\nRight: 90"
+    ]
+   ],
+   "answer": {
+    "python": "left = int(input())\nright = int(input())\nkeep = left\nleft = right\nright = keep\nprint(f\"Left: {left}\")\nprint(f\"Right: {right}\")",
+    "javascript": "let left = Number(prompt());\nlet right = Number(prompt());\nlet keep = left;\nleft = right;\nright = keep;\nconsole.log(\"Left: \" + left);\nconsole.log(\"Right: \" + right);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int left = in.nextInt();\n        int right = in.nextInt();\n        int keep = left;\n        left = right;\n        right = keep;\n        System.out.println(\"Left: \" + left);\n        System.out.println(\"Right: \" + right);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int left, right;\n    scanf(\"%d\", &left);\n    scanf(\"%d\", &right);\n    int keep = left;\n    left = right;\n    right = keep;\n    printf(\"Left: %d\\n\", left);\n    printf(\"Right: %d\\n\", right);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int left, right;\n    cin >> left;\n    cin >> right;\n    int keep = left;\n    left = right;\n    right = keep;\n    cout << \"Left: \" << left << endl;\n    cout << \"Right: \" << right << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "left = int(input())\nright = int(input())\n# Write your code here\n",
+    "javascript": "let left = Number(prompt());\nlet right = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int left = in.nextInt();\n        int right = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int left, right;\n    scanf(\"%d\", &left);\n    scanf(\"%d\", &right);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int left, right;\n    cin >> left;\n    cin >> right;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Both glasses have the same value. The old value of `left` was lost in the first step. Save it in a third variable before you change it.",
+     [
+      "Left: 300\nRight: 300",
+      "Left: 150\nRight: 150",
+      "Left: 90\nRight: 90"
+     ]
+    ],
+    [
+     "The values are still in their old places. Swap them first, and print after that.",
+     [
+      "Left: 200\nRight: 300",
+      "Left: 0\nRight: 150",
+      "Left: 90\nRight: 90"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "small-shop-bill",
+   "level": "hard",
+   "name": "A small shop bill",
+   "teaches": "An output of several lines, built from text, values and a sum.",
+   "story": "A tea stall sells two things to you. Their names are in `first_item` and `second_item`, their prices in `first_price` and `second_price` (in JavaScript and Java: `firstItem` and so on). Print a bill of four lines: each item with its price, then a line of five `-` signs, then the total:\n`Tea: 10`\n`Samosa: 25`\n`-----`\n`Total: 35`",
+   "because": "Tea costs 10 and a samosa costs 25. Together that is 35.",
+   "think": "Which of the four lines never changes, whatever you buy?",
+   "hints": [
+    "Go line by line. Each line of the bill is one print command.",
+    "An item line has three parts: the name, the text `\": \"` and the price.",
+    "Work out the total first and store it in a variable. Then print it in the last line."
+   ],
+   "plan": [
+    "Add the two prices and store the sum.",
+    "Print one line for each item.",
+    "Print the five `-` signs.",
+    "Print the total with its label."
+   ],
+   "why": "A long output is only a few small lines, one after the other. When each line is right, the whole bill is right.",
+   "tests": [
+    [
+     "Tea\n10\nSamosa\n25",
+     "Tea: 10\nSamosa: 25\n-----\nTotal: 35"
+    ],
+    [
+     "Lemon water\n30\nBun\n15",
+     "Lemon water: 30\nBun: 15\n-----\nTotal: 45"
+    ],
+    [
+     "Milk\n28\nBag\n0",
+     "Milk: 28\nBag: 0\n-----\nTotal: 28"
+    ]
+   ],
+   "answer": {
+    "python": "first_item = input()\nfirst_price = int(input())\nsecond_item = input()\nsecond_price = int(input())\ntotal = first_price + second_price\nprint(f\"{first_item}: {first_price}\")\nprint(f\"{second_item}: {second_price}\")\nprint(\"-----\")\nprint(f\"Total: {total}\")",
+    "javascript": "let firstItem = prompt();\nlet firstPrice = Number(prompt());\nlet secondItem = prompt();\nlet secondPrice = Number(prompt());\nlet total = firstPrice + secondPrice;\nconsole.log(firstItem + \": \" + firstPrice);\nconsole.log(secondItem + \": \" + secondPrice);\nconsole.log(\"-----\");\nconsole.log(\"Total: \" + total);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String firstItem = in.nextLine();\n        int firstPrice = Integer.parseInt(in.nextLine());\n        String secondItem = in.nextLine();\n        int secondPrice = Integer.parseInt(in.nextLine());\n        int total = firstPrice + secondPrice;\n        System.out.println(firstItem + \": \" + firstPrice);\n        System.out.println(secondItem + \": \" + secondPrice);\n        System.out.println(\"-----\");\n        System.out.println(\"Total: \" + total);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    char first_item[100], second_item[100];\n    int first_price, second_price;\n    scanf(\" %99[^\\n]\", first_item);\n    scanf(\"%d\", &first_price);\n    scanf(\" %99[^\\n]\", second_item);\n    scanf(\"%d\", &second_price);\n    int total = first_price + second_price;\n    printf(\"%s: %d\\n\", first_item, first_price);\n    printf(\"%s: %d\\n\", second_item, second_price);\n    printf(\"-----\\n\");\n    printf(\"Total: %d\\n\", total);\n    return 0;\n}",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string first_item, second_item;\n    int first_price, second_price;\n    getline(cin, first_item);\n    cin >> first_price;\n    getline(cin >> ws, second_item);\n    cin >> second_price;\n    int total = first_price + second_price;\n    cout << first_item << \": \" << first_price << endl;\n    cout << second_item << \": \" << second_price << endl;\n    cout << \"-----\" << endl;\n    cout << \"Total: \" << total << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "first_item = input()\nfirst_price = int(input())\nsecond_item = input()\nsecond_price = int(input())\n# Write your code here\n",
+    "javascript": "let firstItem = prompt();\nlet firstPrice = Number(prompt());\nlet secondItem = prompt();\nlet secondPrice = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String firstItem = in.nextLine();\n        int firstPrice = Integer.parseInt(in.nextLine());\n        String secondItem = in.nextLine();\n        int secondPrice = Integer.parseInt(in.nextLine());\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    char first_item[100], second_item[100];\n    int first_price, second_price;\n    scanf(\" %99[^\\n]\", first_item);\n    scanf(\"%d\", &first_price);\n    scanf(\" %99[^\\n]\", second_item);\n    scanf(\"%d\", &second_price);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string first_item, second_item;\n    int first_price, second_price;\n    getline(cin, first_item);\n    cin >> first_price;\n    getline(cin >> ws, second_item);\n    cin >> second_price;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "In the total the two prices stand side by side. They were joined like text. Add them as numbers and store the sum before you print.",
+     [
+      "Tea: 10\nSamosa: 25\n-----\nTotal: 1025",
+      "Lemon water: 30\nBun: 15\n-----\nTotal: 3015",
+      "Milk: 28\nBag: 0\n-----\nTotal: 280"
+     ]
+    ],
+    [
+     "The line with the five `-` signs is missing. It is your own text and needs its own print command.",
+     [
+      "Tea: 10\nSamosa: 25\nTotal: 35",
+      "Lemon water: 30\nBun: 15\nTotal: 45",
+      "Milk: 28\nBag: 0\nTotal: 28"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "score-after-each-over",
+   "level": "hard",
+   "name": "Score after each over",
+   "teaches": "Showing a running total after every step.",
+   "story": "An over is a group of six balls in cricket. `first`, `second` and `third` hold the runs that a team made in its first three overs. The score board always shows all runs so far. Print it after each over:\n`After over 1: 8`\n`After over 2: 13`\n`After over 3: 25`",
+   "because": "After the first over the team has 8 runs. Then 8 + 5 is 13, and 13 + 12 is 25.",
+   "think": "You add three times and you print three times. In which order do these six steps stand?",
+   "hints": [
+    "Use one variable `runs` that starts at 0 and grows.",
+    "Add the runs of the first over, then print. Go on with the second over.",
+    "Every over needs two lines: `runs = runs + first` and then the print with the number of the over."
+   ],
+   "plan": [
+    "Set `runs` to 0.",
+    "Add the first over and print the line.",
+    "Do the same for the second and the third over."
+   ],
+   "why": "`runs` never forgets the overs before. Each print shows the sum up to this moment.",
+   "tests": [
+    [
+     "8\n5\n12",
+     "After over 1: 8\nAfter over 2: 13\nAfter over 3: 25"
+    ],
+    [
+     "0\n0\n6",
+     "After over 1: 0\nAfter over 2: 0\nAfter over 3: 6"
+    ],
+    [
+     "10\n4\n0",
+     "After over 1: 10\nAfter over 2: 14\nAfter over 3: 14"
+    ]
+   ],
+   "answer": {
+    "python": "first = int(input())\nsecond = int(input())\nthird = int(input())\nruns = 0\nruns = runs + first\nprint(f\"After over 1: {runs}\")\nruns = runs + second\nprint(f\"After over 2: {runs}\")\nruns = runs + third\nprint(f\"After over 3: {runs}\")",
+    "javascript": "let first = Number(prompt());\nlet second = Number(prompt());\nlet third = Number(prompt());\nlet runs = 0;\nruns = runs + first;\nconsole.log(\"After over 1: \" + runs);\nruns = runs + second;\nconsole.log(\"After over 2: \" + runs);\nruns = runs + third;\nconsole.log(\"After over 3: \" + runs);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int first = in.nextInt();\n        int second = in.nextInt();\n        int third = in.nextInt();\n        int runs = 0;\n        runs = runs + first;\n        System.out.println(\"After over 1: \" + runs);\n        runs = runs + second;\n        System.out.println(\"After over 2: \" + runs);\n        runs = runs + third;\n        System.out.println(\"After over 3: \" + runs);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int first, second, third;\n    scanf(\"%d\", &first);\n    scanf(\"%d\", &second);\n    scanf(\"%d\", &third);\n    int runs = 0;\n    runs = runs + first;\n    printf(\"After over 1: %d\\n\", runs);\n    runs = runs + second;\n    printf(\"After over 2: %d\\n\", runs);\n    runs = runs + third;\n    printf(\"After over 3: %d\\n\", runs);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int first, second, third;\n    cin >> first;\n    cin >> second;\n    cin >> third;\n    int runs = 0;\n    runs = runs + first;\n    cout << \"After over 1: \" << runs << endl;\n    runs = runs + second;\n    cout << \"After over 2: \" << runs << endl;\n    runs = runs + third;\n    cout << \"After over 3: \" << runs << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "first = int(input())\nsecond = int(input())\nthird = int(input())\n# Write your code here\n",
+    "javascript": "let first = Number(prompt());\nlet second = Number(prompt());\nlet third = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int first = in.nextInt();\n        int second = in.nextInt();\n        int third = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int first, second, third;\n    scanf(\"%d\", &first);\n    scanf(\"%d\", &second);\n    scanf(\"%d\", &third);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int first, second, third;\n    cin >> first;\n    cin >> second;\n    cin >> third;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "After over 2 the runs of the first over are gone. Add to the old value of `runs`, don't replace it.",
+     [
+      "After over 1: 8\nAfter over 2: 5\nAfter over 3: 17",
+      "After over 1: 0\nAfter over 2: 0\nAfter over 3: 6",
+      "After over 1: 10\nAfter over 2: 4\nAfter over 3: 4"
+     ]
+    ],
+    [
+     "The last line shows only the runs of the third over. The board needs all runs together.",
+     [
+      "After over 1: 8\nAfter over 2: 13\nAfter over 3: 12",
+      "After over 1: 0\nAfter over 2: 0\nAfter over 3: 6",
+      "After over 1: 10\nAfter over 2: 14\nAfter over 3: 0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "money-between-friends",
+   "level": "hard",
+   "name": "Money between friends",
+   "teaches": "One event can change two variables.",
+   "story": "Asha and Ravi have some rupees, in `asha` and `ravi`. First Asha gives `gift` rupees to Ravi. Later Ravi gives `back` rupees back to Asha. Print how much each of them has at the end:\n`Asha: 90`\n`Ravi: 60`",
+   "because": "Asha gives 30: she has 70 and Ravi has 80. Then Ravi gives 20 back: Asha has 90 and Ravi has 60.",
+   "think": "When one friend gives money away, how many of the two boxes change?",
+   "hints": [
+    "Money that leaves one person arrives at the other. Both boxes change.",
+    "For the gift: take it away from `asha` and add it to `ravi`.",
+    "For the money that comes back do the opposite: take `back` away from `ravi` and add it to `asha`."
+   ],
+   "plan": [
+    "Move `gift` from `asha` to `ravi`, in two lines.",
+    "Move `back` from `ravi` to `asha`, in two lines.",
+    "Print both values."
+   ],
+   "why": "Every move has a minus on one side and a plus on the other side. So no rupee gets lost, and together they have as much as at the start.",
+   "tests": [
+    [
+     "100\n50\n30\n20",
+     "Asha: 90\nRavi: 60"
+    ],
+    [
+     "40\n0\n40\n0",
+     "Asha: 0\nRavi: 40"
+    ],
+    [
+     "25\n75\n5\n80",
+     "Asha: 100\nRavi: 0"
+    ]
+   ],
+   "answer": {
+    "python": "asha = int(input())\nravi = int(input())\ngift = int(input())\nback = int(input())\nasha = asha - gift\nravi = ravi + gift\nravi = ravi - back\nasha = asha + back\nprint(f\"Asha: {asha}\")\nprint(f\"Ravi: {ravi}\")",
+    "javascript": "let asha = Number(prompt());\nlet ravi = Number(prompt());\nlet gift = Number(prompt());\nlet back = Number(prompt());\nasha = asha - gift;\nravi = ravi + gift;\nravi = ravi - back;\nasha = asha + back;\nconsole.log(\"Asha: \" + asha);\nconsole.log(\"Ravi: \" + ravi);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int asha = in.nextInt();\n        int ravi = in.nextInt();\n        int gift = in.nextInt();\n        int back = in.nextInt();\n        asha = asha - gift;\n        ravi = ravi + gift;\n        ravi = ravi - back;\n        asha = asha + back;\n        System.out.println(\"Asha: \" + asha);\n        System.out.println(\"Ravi: \" + ravi);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int asha, ravi, gift, back;\n    scanf(\"%d\", &asha);\n    scanf(\"%d\", &ravi);\n    scanf(\"%d\", &gift);\n    scanf(\"%d\", &back);\n    asha = asha - gift;\n    ravi = ravi + gift;\n    ravi = ravi - back;\n    asha = asha + back;\n    printf(\"Asha: %d\\n\", asha);\n    printf(\"Ravi: %d\\n\", ravi);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int asha, ravi, gift, back;\n    cin >> asha;\n    cin >> ravi;\n    cin >> gift;\n    cin >> back;\n    asha = asha - gift;\n    ravi = ravi + gift;\n    ravi = ravi - back;\n    asha = asha + back;\n    cout << \"Asha: \" << asha << endl;\n    cout << \"Ravi: \" << ravi << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "asha = int(input())\nravi = int(input())\ngift = int(input())\nback = int(input())\n# Write your code here\n",
+    "javascript": "let asha = Number(prompt());\nlet ravi = Number(prompt());\nlet gift = Number(prompt());\nlet back = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int asha = in.nextInt();\n        int ravi = in.nextInt();\n        int gift = in.nextInt();\n        int back = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int asha, ravi, gift, back;\n    scanf(\"%d\", &asha);\n    scanf(\"%d\", &ravi);\n    scanf(\"%d\", &gift);\n    scanf(\"%d\", &back);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int asha, ravi, gift, back;\n    cin >> asha;\n    cin >> ravi;\n    cin >> gift;\n    cin >> back;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "Asha gave the gift, but Ravi never got it. When money moves, one box goes down and the other goes up.",
+     [
+      "Asha: 90\nRavi: 30",
+      "Asha: 0\nRavi: 0",
+      "Asha: 100\nRavi: -5"
+     ]
+    ],
+    [
+     "Asha has too little. The money comes back to her, so her box goes up at the end, not down.",
+     [
+      "Asha: 50\nRavi: 60",
+      "Asha: 0\nRavi: 40",
+      "Asha: -60\nRavi: 0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "wrong-mark",
+   "level": "hard",
+   "name": "The wrong mark",
+   "teaches": "Undo a wrong step, then do the right one.",
+   "story": "A teacher added all marks of a student. The sum is in `total`. Then she sees that one mark was wrong: she added `wrong`, but the real mark is `right`. Correct the total without adding everything again. Print three lines: the total before, the total after, and the change. The change is after minus before, so it can be below 0.\n`Before: 210`\n`After: 228`\n`Change: 18`",
+   "because": "210 without the wrong 54 is 156. With the real mark 72 it is 228. That is 18 more than before.",
+   "think": "The wrong mark is already inside the total. How do you get it out?",
+   "hints": [
+    "Save the old total first, you need it two times later.",
+    "Take the wrong mark away from the total. Then add the right mark.",
+    "The change is the new total minus the saved old total."
+   ],
+   "plan": [
+    "Copy `total` into `before`.",
+    "Take `wrong` away from `total`.",
+    "Add `right` to `total`.",
+    "Print before, after, and after minus before."
+   ],
+   "why": "Adding can be undone by taking the same number away. After that it looks as if the wrong mark was never there.",
+   "tests": [
+    [
+     "210\n54\n72",
+     "Before: 210\nAfter: 228\nChange: 18"
+    ],
+    [
+     "300\n90\n60",
+     "Before: 300\nAfter: 270\nChange: -30"
+    ],
+    [
+     "150\n40\n40",
+     "Before: 150\nAfter: 150\nChange: 0"
+    ]
+   ],
+   "answer": {
+    "python": "total = int(input())\nwrong = int(input())\nright = int(input())\nbefore = total\ntotal = total - wrong\ntotal = total + right\nchange = total - before\nprint(f\"Before: {before}\")\nprint(f\"After: {total}\")\nprint(f\"Change: {change}\")",
+    "javascript": "let total = Number(prompt());\nlet wrong = Number(prompt());\nlet right = Number(prompt());\nlet before = total;\ntotal = total - wrong;\ntotal = total + right;\nlet change = total - before;\nconsole.log(\"Before: \" + before);\nconsole.log(\"After: \" + total);\nconsole.log(\"Change: \" + change);",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int total = in.nextInt();\n        int wrong = in.nextInt();\n        int right = in.nextInt();\n        int before = total;\n        total = total - wrong;\n        total = total + right;\n        int change = total - before;\n        System.out.println(\"Before: \" + before);\n        System.out.println(\"After: \" + total);\n        System.out.println(\"Change: \" + change);\n    }\n}",
+    "c": "#include <stdio.h>\n\nint main() {\n    int total, wrong, right;\n    scanf(\"%d\", &total);\n    scanf(\"%d\", &wrong);\n    scanf(\"%d\", &right);\n    int before = total;\n    total = total - wrong;\n    total = total + right;\n    int change = total - before;\n    printf(\"Before: %d\\n\", before);\n    printf(\"After: %d\\n\", total);\n    printf(\"Change: %d\\n\", change);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int total, wrong, right;\n    cin >> total;\n    cin >> wrong;\n    cin >> right;\n    int before = total;\n    total = total - wrong;\n    total = total + right;\n    int change = total - before;\n    cout << \"Before: \" << before << endl;\n    cout << \"After: \" << total << endl;\n    cout << \"Change: \" << change << endl;\n    return 0;\n}"
+   },
+   "start": {
+    "python": "total = int(input())\nwrong = int(input())\nright = int(input())\n# Write your code here\n",
+    "javascript": "let total = Number(prompt());\nlet wrong = Number(prompt());\nlet right = Number(prompt());\n// Write your code here\n",
+    "java": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int total = in.nextInt();\n        int wrong = in.nextInt();\n        int right = in.nextInt();\n        // Write your code here\n\n    }\n}\n",
+    "c": "#include <stdio.h>\n\nint main() {\n    int total, wrong, right;\n    scanf(\"%d\", &total);\n    scanf(\"%d\", &wrong);\n    scanf(\"%d\", &right);\n    // Write your code here\n\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int total, wrong, right;\n    cin >> total;\n    cin >> wrong;\n    cin >> right;\n    // Write your code here\n\n    return 0;\n}\n"
+   },
+   "slips": [
+    [
+     "The new total is too big. The wrong mark is still inside. Take it away before you add the right one.",
+     [
+      "Before: 210\nAfter: 282\nChange: 72",
+      "Before: 300\nAfter: 360\nChange: 60",
+      "Before: 150\nAfter: 190\nChange: 40"
+     ]
+    ],
+    [
+     "The change has the wrong sign. Start with the new total and take the old one away.",
+     [
+      "Before: 210\nAfter: 228\nChange: -18",
+      "Before: 300\nAfter: 270\nChange: 30",
+      "Before: 150\nAfter: 150\nChange: 0"
+     ]
+    ]
+   ]
+  }
+ ]
+}

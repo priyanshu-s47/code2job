@@ -9,12 +9,12 @@
     const local = () => { const now = new Date(); return new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 
     /** "1 years" is wrong in English and Spanish. The other languages use the same word for one and many. */
-    const one = text => text.replace(/\b1 (year|month|año)s\b/g, "1 $1").replace(/\b1 meses\b/, "1 mes");
+    const one = text => text.replace(/\b1 (year|month|day|año|día)s\b/g, "1 $1").replace(/\b1 meses\b/, "1 mes");
     const big = (value, text) => [el("p", {class: "calc-big"}, el("strong", {translate: "no"}, value), el("span", {}, text))];
     const rows = items => el("table", {class: "calc-rows"}, items.map(([name, value, strong]) => el("tr", {class: strong ? "sum" : ""}, el("th", {}, name), el("td", {translate: "no"}, value))));
     const note = text => el("p", {class: "help"}, text);
 
-    /** Income tax for a salaried person in the new regime, April 2026 to March 2027. */
+    /** Income tax for a salaried person in the new regime, April 2026 to March 2027. New rules: also change the table in content/calculators.json. */
     function incomeTax(salary) {
         const taxable = Math.max(0, salary - 75000);
         if (taxable <= 1200000) return 0;
@@ -104,6 +104,44 @@
                 el("p", {class: "bubble mentor"}, now >= need - 1e-9
                     ? (canMiss > 0 ? `You can miss the next ${canMiss} classes and still be safe.` : "You are exactly on the line. Don't miss the next class.")
                     : `Attend the next ${mustAttend} classes without a break to reach your goal.`)];
+        },
+
+        percentage() {
+            const total = number("total");
+            if (!total) return [note("Enter the total marks.")];
+            return [big(Math.round(number("got") / total * 10000) / 100 + "%", "is your percentage"),
+                rows([60, 75, 90].map(goal => [`Marks for ${goal}%`, String(Math.ceil(total * goal / 100 - 1e-9))]))];
+        },
+
+        "sgpa-to-cgpa"() {
+            const list = name => (form.elements[name].value.match(/\d+([.]\d+)?/g) || []).map(Number);
+            const marks = list("sgpa"), credits = list("credits");
+            if (!marks.length) return [note("Enter the SGPA of each semester, such as 7.8 8.1 8.4.")];
+            if (credits.length && credits.length !== marks.length) return [note("Enter one credit number for each semester.")];
+            const weight = i => credits.length ? credits[i] : 1;
+            const all = marks.reduce((sum, _, i) => sum + weight(i), 0);
+            if (!all) return [note("Enter one credit number for each semester.")];
+            return [big(String(Math.round(marks.reduce((sum, mark, i) => sum + mark * weight(i), 0) / all * 100) / 100), "is your CGPA"),
+                el("a", {class: "button quiet", href: "/calculators/cgpa-to-percentage"}, "CGPA to percentage")];
+        },
+
+        age() {
+            if (!form.on.value) form.on.value = local();
+            const born = form.born.value, on = form.on.value;
+            if (!born || born > on) return [note("Enter your date of birth.")];
+            const [y, m, d] = born.split("-").map(Number), [Y, M, D] = on.split("-").map(Number);
+            let months = (Y - y) * 12 + M - m, days = D - d;
+            // The days of the month before are borrowed, as on paper. Born on the 31st, a short month ends on its last day.
+            if (days < 0) { months--; const length = new Date(Date.UTC(Y, M - 1, 0)).getUTCDate(); days = D + Math.max(0, length - d); }
+            return [big(one(t(`${Math.floor(months / 12)} years ${months % 12} months ${days} days`)), "is your age on that day"),
+                rows([["Days since your birth", Math.round((Date.parse(on) - Date.parse(born)) / 86400000).toLocaleString("en-IN")]])];
+        },
+
+        gratuity() {
+            const each = number("last") * 15 / 26, years = Math.floor(number("years")) + (number("months") > 6 ? 1 : 0);
+            return [big(rupees(each * years), "is your gratuity"),
+                rows([["Years that count", String(years)], ["For each year", rupees(each)]]),
+                number("years") < 5 && note("Before five years only fixed-term employees usually get gratuity. Ask HR which rule is yours.")];
         }
     };
 

@@ -16,8 +16,9 @@ import org.unbescape.html.HtmlEscape;
 
 import java.util.List;
 import java.util.Set;
+import java.util.regex.Pattern;
 
-/** The last step before a page is sent: swaps English sentences for the visitor's language and keeps links in it. */
+/** The last step before a page is sent: swaps English sentences for the visitor's language, keeps links in it, and shows `this` as code. */
 @Component
 public class TranslateDialect implements IPostProcessorDialect {
 
@@ -48,6 +49,8 @@ public class TranslateDialect implements IPostProcessorDialect {
         private static final Set<String> KEEP = Set.of("pre", "code", "textarea", "script", "style");
         private static final List<String> SPOKEN = List.of("placeholder", "aria-label", "title", "content", "label");
 
+        private static final Pattern CODE = Pattern.compile("`([^`]+)`");
+
         private ITemplateContext context;
         private Words.Language language = Words.LANGUAGES.getFirst();
         private int kept;
@@ -67,13 +70,15 @@ public class TranslateDialect implements IPostProcessorDialect {
 
         @Override
         public void handleText(IText text) {
-            if (english() || kept > 0) {
+            boolean hasCode = text.getText().indexOf('`') >= 0;
+            if (kept > 0 || english() && !hasCode) {
                 super.handleText(text);
                 return;
             }
             String before = HtmlEscape.unescapeHtml(text.getText());
             String after = words.say(language.code(), before);
-            super.handleText(after.equals(before) ? text : context.getModelFactory().createText(HtmlEscape.escapeHtml4Xml(after)));
+            super.handleText(after.equals(before) && !hasCode ? text
+                    : context.getModelFactory().createText(CODE.matcher(HtmlEscape.escapeHtml4Xml(after)).replaceAll("<code>$1</code>")));
         }
 
         @Override

@@ -6,7 +6,7 @@
 <main id="main">
     <section class="wrap intro short">
         <nav class="crumbs" aria-label="You are here"><a href="/calculators">Calculators</a></nav>
-        <h1 th:text="${page.menu}">Salary</h1>
+        <h1 th:text="${heading}">Salary</h1>
         <p class="lead" th:text="${page.description}">What it does</p>
     </section>
     <div class="wrap calc">
@@ -43,9 +43,35 @@
                 <div class="field"><label for="went">Classes you attended</label><input id="went" name="went" type="number" inputmode="decimal" value="50" min="0"></div>
                 <div class="field"><label for="need">Attendance you need, percent</label><input id="need" name="need" type="number" inputmode="decimal" value="75" min="1" max="99"></div>
             </th:block>
+            <th:block th:case="'Marks percentage'">
+                <div class="field"><label for="got">Your marks</label><input id="got" name="got" type="number" inputmode="decimal" value="412" min="0"></div>
+                <div class="field"><label for="total">Total marks</label><input id="total" name="total" type="number" inputmode="decimal" value="500" min="1"></div>
+            </th:block>
+            <th:block th:case="'SGPA to CGPA'">
+                <div class="field"><label for="sgpa">SGPA of each semester, with a space between</label><input id="sgpa" name="sgpa" inputmode="text" autocomplete="off" value="7.8 8.1 8.4"></div>
+                <div class="field"><label for="credits">Credits of each semester (you can leave it empty)</label><input id="credits" name="credits" inputmode="text" autocomplete="off" placeholder="20 22 24"></div>
+            </th:block>
+            <th:block th:case="'Age on a date'">
+                <div class="field"><label for="born">Date of birth</label><input id="born" name="born" type="date"></div>
+                <div class="field"><label for="on">Age on this date</label><input id="on" name="on" type="date"></div>
+            </th:block>
+            <th:block th:case="'Gratuity'">
+                <div class="field"><label for="last">Last monthly basic pay and DA</label><input id="last" name="last" type="number" inputmode="decimal" value="40000" min="0" step="1000"></div>
+                <div class="field"><label for="years">Years of service</label><input id="years" name="years" type="number" inputmode="numeric" value="6" min="0" max="60"></div>
+                <div class="field"><label for="months">Extra months</label><input id="months" name="months" type="number" inputmode="numeric" value="0" min="0" max="11"></div>
+            </th:block>
         </form>
         <div class="calc-answer" id="answer" aria-live="polite"></div>
     </div>
+    <section class="wrap counted">
+        <h2>How it is counted</h2>
+        <p th:each="h : ${counted.how}" th:text="${h}">Formula</p>
+        <div class="table-scroll" th:unless="${counted.rows.empty}"><table class="calc-rows">
+            <thead><tr><th scope="col" th:each="h : ${counted.head}" th:text="${h}">Yearly CTC</th></tr></thead>
+            <tbody translate="no"><tr th:each="r : ${counted.rows}"><td th:each="v : ${r}" th:text="${v}">1</td></tr></tbody>
+        </table></div>
+        <p class="help" th:if="${counted.note}" th:text="${counted.note}">Note</p>
+    </section>
     <section class="wrap also">
         <h2>Other calculators</h2>
         <ul><li th:each="c : ${calculators}" th:if="${c.path != page.path}"><a th:href="${c.path}" th:text="${c.menu}">Salary</a></li></ul>

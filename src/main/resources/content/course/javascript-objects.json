@@ -1,0 +1,1673 @@
+{
+ "slug": "objects",
+ "langs": [
+  "javascript"
+ ],
+ "name": "Objects and JSON",
+ "group": "Going deeper",
+ "words": "object key value property destructuring spread json parse stringify nested optional chaining javascript",
+ "line": "An object keeps all facts about one thing together, each fact under its own name.",
+ "picture": "Open a contact in your phone. One card holds the name, the number and the city of one person. You don't ask for \"the second thing on the card\", you ask for the city. An object is such a card. The names on the card are called keys, and what stands behind them are the values. To send the card to another program it is written as one line of text. That text is called JSON.",
+ "idea": [
+  "`const card = { name: \"Asha\", city: \"Pune\" };` makes an object with two keys.",
+  "`card.city` reads a value. If the key is stored in a variable, use square brackets: `card[key]`.",
+  "`const { name, city } = card;` takes values out into variables. This is called destructuring.",
+  "`{ ...card, city: \"Delhi\" }` makes a copy with one change. The three dots are called spread.",
+  "`JSON.parse(text)` turns JSON text into an object. `JSON.stringify(object)` turns an object into JSON text."
+ ],
+ "mistakes": [
+  [
+   "`const copy = card;` and then changing `copy`. The card changes too!",
+   "Both names mean the same card. Make a real copy: `{ ...card }`."
+  ],
+  [
+   "Writing `card.key` when the name of the key is in the variable `key`.",
+   "`card.key` looks for a key called \"key\". Use `card[key]`."
+  ],
+  [
+   "Putting your change before the spread: `{ city: \"Delhi\", ...card }`.",
+   "What comes later wins. Write `{ ...card, city: \"Delhi\" }`."
+  ],
+  [
+   "Reading values from JSON text as if it was an object.",
+   "Text has no keys of yours. Use `JSON.parse` first."
+  ]
+ ],
+ "doubts": [
+  [
+   "Object or list, which one do I use?",
+   "A list is for many things of the same kind, such as marks. An object is for different facts about one thing. Often you need both: a list of objects."
+  ],
+  [
+   "Why can I change an object that is `const`?",
+   "`const` means the name always points to the same card. You may still write on the card."
+  ],
+  [
+   "What is JSON?",
+   "A way to write objects and lists as plain text, with double quotes around the keys. Almost all programs and websites can read it."
+  ],
+  [
+   "Dot or square brackets?",
+   "Use the dot when you know the key while you write the program. Use brackets when the key is in a variable or has a space in it."
+  ],
+  [
+   "Does spread copy objects inside the object too?",
+   "No. It copies only the first level. An object inside is still shared by both cards."
+  ],
+  [
+   "Object or Map?",
+   "Use an object for a fixed set of facts, such as name and age. A Map is good for counting, when any word can be a key."
+  ]
+ ],
+ "notes": {
+  "javascript": [
+   "A key that does not exist gives `undefined`. That is no error. Reading something from `undefined` is one.",
+   "`Object.keys(card)` is a list of the keys. `Object.entries(card)` is a list of pairs: `[key, value]`.",
+   "`{ name, city }` is short for `{ name: name, city: city }`.",
+   "`a ?? b` gives `b` only if `a` is `undefined` or `null`. `a || b` also throws away 0 and empty text.",
+   "`order.customer?.city` stops and gives `undefined` if there is no customer. Without the `?` the program would stop with an error."
+  ]
+ },
+ "code": {
+  "javascript": "const pen = { name: \"pen\", price: 10 };\npen.stock = 25;\n\nconst { name, price } = pen;\nconsole.log(name + \" costs \" + price);\n\nconst sale = { ...pen, price: 8 };\nconsole.log(pen.price + \" \" + sale.price);\n\nfor (const [key, value] of Object.entries(sale)) {\n    console.log(key + \" = \" + value);\n}\n\nconst text = JSON.stringify(sale);\nconsole.log(text);\nconsole.log(JSON.parse(text).stock);"
+ },
+ "prints": "pen costs 10\n10 8\nname = pen\nprice = 8\nstock = 25\n{\"name\":\"pen\",\"price\":8,\"stock\":25}\n25",
+ "demo": [
+  {
+   "say": "One card with two facts about one person.",
+   "javascript": "const card = { name: \"Asha\", city: \"Pune\" };"
+  },
+  {
+   "say": "Writing to a new key adds it to the card.",
+   "javascript": "card.age = 21;"
+  },
+  {
+   "say": "Destructuring takes two values out into variables.",
+   "javascript": "const { name, city } = card;"
+  },
+  {
+   "say": "Spread copies all keys. The key written after it wins. The old card stays as it is.",
+   "javascript": "const moved = { ...card, city: \"Delhi\" };"
+  },
+  {
+   "say": "The object becomes one line of text, ready to be sent or saved.",
+   "javascript": "const text = JSON.stringify(moved);"
+  },
+  {
+   "say": "The text becomes an object again.",
+   "javascript": "const back = JSON.parse(text);"
+  },
+  {
+   "say": "Walk over all keys, one after another.",
+   "javascript": "for (const key of Object.keys(back)) {"
+  },
+  {
+   "say": "The key is in a variable, so we need square brackets.",
+   "javascript": "    console.log(key + \" \" + back[key]);\n}"
+  }
+ ],
+ "view": {
+  "draw": [
+   "card",
+   "moved",
+   "back"
+  ],
+  "marks": {},
+  "graph": "",
+  "now": "",
+  "done": "",
+  "steps": [
+   [
+    0,
+    {},
+    [],
+    0
+   ],
+   [
+    1,
+    {
+     "card": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Pune"
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "card": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Pune"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    2,
+    {
+     "card": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Pune"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "name": "Asha"
+    },
+    [],
+    0
+   ],
+   [
+    3,
+    {
+     "card": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Pune"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "name": "Asha",
+     "city": "Pune"
+    },
+    [],
+    0
+   ],
+   [
+    4,
+    {
+     "card": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Pune"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "name": "Asha",
+     "city": "Pune",
+     "moved": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Delhi"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    5,
+    {
+     "card": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Pune"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "name": "Asha",
+     "city": "Pune",
+     "moved": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Delhi"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "text": "{\"name\":\"Asha\",\"city\":\"Delhi\",\"age\":21}"
+    },
+    [],
+    0
+   ],
+   [
+    6,
+    {
+     "card": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Pune"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "name": "Asha",
+     "city": "Pune",
+     "moved": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Delhi"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "text": "{\"name\":\"Asha\",\"city\":\"Delhi\",\"age\":21}",
+     "back": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Delhi"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     }
+    },
+    [],
+    0
+   ],
+   [
+    7,
+    {
+     "card": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Pune"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "name": "Asha",
+     "city": "Pune",
+     "moved": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Delhi"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "text": "{\"name\":\"Asha\",\"city\":\"Delhi\",\"age\":21}",
+     "back": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Delhi"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "key": "name"
+    },
+    [],
+    0
+   ],
+   [
+    6,
+    {
+     "card": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Pune"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "name": "Asha",
+     "city": "Pune",
+     "moved": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Delhi"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "text": "{\"name\":\"Asha\",\"city\":\"Delhi\",\"age\":21}",
+     "back": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Delhi"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "key": "name"
+    },
+    [],
+    10
+   ],
+   [
+    7,
+    {
+     "card": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Pune"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "name": "Asha",
+     "city": "Pune",
+     "moved": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Delhi"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "text": "{\"name\":\"Asha\",\"city\":\"Delhi\",\"age\":21}",
+     "back": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Delhi"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "key": "city"
+    },
+    [],
+    10
+   ],
+   [
+    6,
+    {
+     "card": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Pune"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "name": "Asha",
+     "city": "Pune",
+     "moved": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Delhi"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "text": "{\"name\":\"Asha\",\"city\":\"Delhi\",\"age\":21}",
+     "back": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Delhi"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "key": "city"
+    },
+    [],
+    21
+   ],
+   [
+    7,
+    {
+     "card": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Pune"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "name": "Asha",
+     "city": "Pune",
+     "moved": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Delhi"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "text": "{\"name\":\"Asha\",\"city\":\"Delhi\",\"age\":21}",
+     "back": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Delhi"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "key": "age"
+    },
+    [],
+    21
+   ],
+   [
+    6,
+    {
+     "card": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Pune"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "name": "Asha",
+     "city": "Pune",
+     "moved": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Delhi"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "text": "{\"name\":\"Asha\",\"city\":\"Delhi\",\"age\":21}",
+     "back": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Delhi"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "key": "age"
+    },
+    [],
+    28
+   ],
+   [
+    -1,
+    {
+     "card": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Pune"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "name": "Asha",
+     "city": "Pune",
+     "moved": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Delhi"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "text": "{\"name\":\"Asha\",\"city\":\"Delhi\",\"age\":21}",
+     "back": {
+      "$d": [
+       [
+        "name",
+        "Asha"
+       ],
+       [
+        "city",
+        "Delhi"
+       ],
+       [
+        "age",
+        21
+       ]
+      ]
+     },
+     "key": "age"
+    },
+    [],
+    28
+   ]
+  ],
+  "printed": "name Asha\ncity Delhi\nage 21\n"
+ },
+ "problems": [
+  {
+   "slug": "make-a-contact",
+   "level": "easy",
+   "name": "Make a contact card",
+   "teaches": "An object keeps facts together under names.",
+   "story": "You get a name and a city, one per line. Make an object with the name `card` and two keys: `name` and `city`. The line that prints is already there. It reads `card.name` and `card.city`.",
+   "because": "The card holds `Ravi` under `name` and `Pune` under `city`.",
+   "think": "Which two facts stand on the card, and what are they called?",
+   "hints": [
+    "An object is written in curly brackets.",
+    "Each fact is written as `key: value`, with a comma between the facts.",
+    "`const card = { name: name, city: city };`"
+   ],
+   "plan": [
+    "Open curly brackets.",
+    "Write the key `name` with its value and the key `city` with its value.",
+    "Store the object in `card`."
+   ],
+   "why": "The printing line looks up the two keys on your card, so the keys must have exactly these names.",
+   "tests": [
+    [
+     "Ravi\nPune",
+     "Ravi lives in Pune"
+    ],
+    [
+     "Meena Kumari\nNew Delhi",
+     "Meena Kumari lives in New Delhi"
+    ],
+    [
+     "Om\nAgra",
+     "Om lives in Agra"
+    ]
+   ],
+   "answer": {
+    "javascript": "const name = prompt();\nconst city = prompt();\nconst card = { name: name, city: city };\nconsole.log(card.name + \" lives in \" + card.city);"
+   },
+   "start": {
+    "javascript": "const name = prompt();\nconst city = prompt();\n// Write your code here\n\nconsole.log(card.name + \" lives in \" + card.city);\n"
+   },
+   "slips": [
+    [
+     "The two values are swapped. The key stands on the left, its value on the right.",
+     [
+      "Pune lives in Ravi",
+      "New Delhi lives in Meena Kumari",
+      "Agra lives in Om"
+     ]
+    ],
+    [
+     "You see `undefined`. The card has no key with the name `city`. Use exactly the names from the story.",
+     [
+      "Ravi lives in undefined",
+      "Meena Kumari lives in undefined",
+      "Om lives in undefined"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "sell-from-the-shelf",
+   "level": "easy",
+   "name": "Sell from the shelf",
+   "teaches": "Change a value and add a new key.",
+   "story": "You get the name of a thing, how many are in stock and how many are sold today. The object `item` is ready with `name` and `stock`. Make `stock` smaller by the number sold, and add a new key `sold` with the number sold.",
+   "because": "20 - 5 is 15, so 15 pens are left.",
+   "think": "Which key already exists, and which one is new?",
+   "hints": [
+    "You change a value with `=`, like a variable: `item.stock = ...`.",
+    "The new stock is `item.stock - sold`.",
+    "A new key needs no special word. `item.sold = sold;` adds it."
+   ],
+   "plan": [
+    "Store the smaller number in `item.stock`.",
+    "Store the number sold in `item.sold`."
+   ],
+   "why": "Writing to a key that exists replaces its value. Writing to a key that does not exist creates it.",
+   "tests": [
+    [
+     "pen\n20\n5",
+     "pen: 15 left, 5 sold"
+    ],
+    [
+     "milk\n3\n3",
+     "milk: 0 left, 3 sold"
+    ],
+    [
+     "soap\n8\n0",
+     "soap: 8 left, 0 sold"
+    ]
+   ],
+   "answer": {
+    "javascript": "const name = prompt();\nconst stock = Number(prompt());\nconst sold = Number(prompt());\nconst item = { name: name, stock: stock };\nitem.stock = item.stock - sold;\nitem.sold = sold;\nconsole.log(item.name + \": \" + item.stock + \" left, \" + item.sold + \" sold\");"
+   },
+   "start": {
+    "javascript": "const name = prompt();\nconst stock = Number(prompt());\nconst sold = Number(prompt());\nconst item = { name: name, stock: stock };\n// Write your code here\n\nconsole.log(item.name + \": \" + item.stock + \" left, \" + item.sold + \" sold\");\n"
+   },
+   "slips": [
+    [
+     "The stock did not change. You worked out the new number but did not store it. You need `item.stock = ...`.",
+     [
+      "pen: 20 left, 5 sold",
+      "milk: 3 left, 3 sold",
+      "soap: 8 left, 0 sold"
+     ]
+    ],
+    [
+     "You see `undefined`. The printing line looks for the key `sold`, so the key must have this exact name.",
+     [
+      "pen: 15 left, undefined sold",
+      "milk: 0 left, undefined sold",
+      "soap: 8 left, undefined sold"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "marks-in-a-subject",
+   "level": "easy",
+   "name": "Marks in one subject",
+   "teaches": "Square brackets read a key that is in a variable.",
+   "story": "The first line has the marks in hindi, maths and science. They are already stored in the object `marks`. The second line is the name of one of these subjects. Print the marks in this subject.",
+   "because": "The value under the key `maths` is 85.",
+   "think": "The name of the key is in the variable `subject`. Can the dot use it?",
+   "hints": [
+    "`marks.subject` looks for a key that is called \"subject\". There is none.",
+    "With square brackets, JavaScript first looks into the variable.",
+    "`console.log(marks[subject]);`"
+   ],
+   "plan": [
+    "Use the variable `subject` as the key.",
+    "Print the value you get."
+   ],
+   "why": "In `marks[subject]` the variable is replaced by its text, for example `maths`. Then that key is looked up.",
+   "tests": [
+    [
+     "70 85 60\nmaths",
+     "85"
+    ],
+    [
+     "70 85 60\nscience",
+     "60"
+    ],
+    [
+     "0 50 99\nhindi",
+     "0"
+    ]
+   ],
+   "answer": {
+    "javascript": "const [hindi, maths, science] = prompt().split(\" \").map(Number);\nconst marks = { hindi: hindi, maths: maths, science: science };\nconst subject = prompt();\nconsole.log(marks[subject]);"
+   },
+   "start": {
+    "javascript": "const [hindi, maths, science] = prompt().split(\" \").map(Number);\nconst marks = { hindi: hindi, maths: maths, science: science };\nconst subject = prompt();\n// Write your code here\n"
+   },
+   "slips": [
+    [
+     "You see `undefined`. After a dot the word itself is the key. Use `marks[subject]` when the key is in a variable.",
+     [
+      "undefined",
+      "undefined",
+      "undefined"
+     ]
+    ],
+    [
+     "You printed the name of the subject. That is the key. Use it to look up the value in `marks`.",
+     [
+      "maths",
+      "science",
+      "hindi"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "unpack-an-order",
+   "level": "easy",
+   "name": "Unpack an order",
+   "teaches": "Destructuring takes several values out at once.",
+   "story": "You get a name, a price and a count. They are already stored in the object `order` under the keys `name`, `price` and `count`. Take the three values out of `order` with one line. Then print the name, a colon and the amount to pay, which is price times count.",
+   "because": "3 bulbs for 90 rupees each cost 270.",
+   "think": "What are the three keys called?",
+   "hints": [
+    "Curly brackets on the left side of `=` take values out.",
+    "The names inside must be the same as the keys.",
+    "`const { name, price, count } = order;`"
+   ],
+   "plan": [
+    "Take `name`, `price` and `count` out of `order`.",
+    "Multiply price and count.",
+    "Print the name, a colon, a space and the amount."
+   ],
+   "why": "For each name in the curly brackets, JavaScript looks up the same key and makes a variable with its value.",
+   "tests": [
+    [
+     "bulb\n90\n3",
+     "bulb: 270"
+    ],
+    [
+     "pen\n10\n1",
+     "pen: 10"
+    ],
+    [
+     "bag\n450\n0",
+     "bag: 0"
+    ]
+   ],
+   "answer": {
+    "javascript": "const order = { name: prompt(), price: Number(prompt()), count: Number(prompt()) };\nconst { name, price, count } = order;\nconsole.log(name + \": \" + price * count);"
+   },
+   "start": {
+    "javascript": "const order = { name: prompt(), price: Number(prompt()), count: Number(prompt()) };\n// Write your code here\n"
+   },
+   "slips": [
+    [
+     "You see `NaN`, which means \"not a number\". You asked for a key that `order` does not have. Use the exact key names.",
+     [
+      "bulb: NaN",
+      "pen: NaN",
+      "bag: NaN"
+     ]
+    ],
+    [
+     "You added price and count. Three bulbs cost three times the price, so multiply.",
+     [
+      "bulb: 903",
+      "pen: 101",
+      "bag: 4500"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "next-birthday",
+   "level": "easy",
+   "name": "Read a card from JSON",
+   "teaches": "`JSON.parse` turns text into an object.",
+   "story": "A phone sends you one card as JSON text, with the keys `name` and `age`. Print the name, the word `turns` and the age after the next birthday.",
+   "because": "Asha is 21 now, so she will be 22.",
+   "think": "You hold a text that looks like an object. What must happen first?",
+   "hints": [
+    "A text has no key `name`. Turn it into an object first.",
+    "`const person = JSON.parse(line);`",
+    "Print `person.name + \" turns \" + (person.age + 1)`. Mind the round brackets."
+   ],
+   "plan": [
+    "Turn the text into an object.",
+    "Read the name and the age.",
+    "Print the sentence with the age plus 1."
+   ],
+   "why": "After `JSON.parse` the age is a real number, so `+ 1` counts up. The order of the keys in the text does not matter.",
+   "tests": [
+    [
+     "{\"name\":\"Asha\",\"age\":21}",
+     "Asha turns 22"
+    ],
+    [
+     "{\"name\":\"Ravi\",\"age\":9}",
+     "Ravi turns 10"
+    ],
+    [
+     "{\"age\":0,\"name\":\"Baby\"}",
+     "Baby turns 1"
+    ]
+   ],
+   "answer": {
+    "javascript": "const line = prompt();\nconst person = JSON.parse(line);\nconsole.log(person.name + \" turns \" + (person.age + 1));"
+   },
+   "start": {
+    "javascript": "const line = prompt();\n// Write your code here\n"
+   },
+   "slips": [
+    [
+     "You see `undefined` and `NaN`. The line is still text. Turn it into an object with `JSON.parse` first.",
+     [
+      "undefined turns NaN",
+      "undefined turns NaN",
+      "undefined turns NaN"
+     ]
+    ],
+    [
+     "A 1 stands behind the age. Without round brackets, the age is first joined to the text and then the 1 is joined too.",
+     [
+      "Asha turns 211",
+      "Ravi turns 91",
+      "Baby turns 01"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "zero-or-unknown",
+   "level": "medium",
+   "name": "Zero or unknown",
+   "teaches": "A missing key is not the same as 0.",
+   "story": "You get a JSON text about one thing in a shop. It has the key `name`. The key `stock` may be there or not. Print the name, a colon and the stock. If the key `stock` is missing, print the word `unknown` instead. A stock of 0 is a real number and must be printed as 0.",
+   "because": "The key `stock` is there and holds 12.",
+   "think": "What do you get when you read a key that is not there?",
+   "hints": [
+    "`item.stock` gives `undefined` if the key is missing.",
+    "An `if (item.stock)` is not enough, because 0 also counts as no.",
+    "Ask `item.stock === undefined`, or use `item.stock ?? \"unknown\"`."
+   ],
+   "plan": [
+    "Turn the text into an object.",
+    "Check if the stock is `undefined`.",
+    "Print the name with the word `unknown` or with the stock."
+   ],
+   "why": "Only a missing key gives `undefined`. The number 0 is a value like any other, so it is printed.",
+   "tests": [
+    [
+     "{\"name\":\"rice\",\"stock\":12}",
+     "rice: 12"
+    ],
+    [
+     "{\"name\":\"dal\",\"stock\":0}",
+     "dal: 0"
+    ],
+    [
+     "{\"name\":\"oil\"}",
+     "oil: unknown"
+    ]
+   ],
+   "answer": {
+    "javascript": "const item = JSON.parse(prompt());\nif (item.stock === undefined) {\n    console.log(item.name + \": unknown\");\n} else {\n    console.log(item.name + \": \" + item.stock);\n}"
+   },
+   "start": {
+    "javascript": "const item = JSON.parse(prompt());\n// Write your code here\n"
+   },
+   "slips": [
+    [
+     "A stock of 0 became `unknown`. In a yes or no question, 0 counts as no. Ask for `undefined`.",
+     [
+      "rice: 12",
+      "dal: unknown",
+      "oil: unknown"
+     ]
+    ],
+    [
+     "You printed the word `undefined`. A missing key gives `undefined`, and that is not the same as `null`.",
+     [
+      "rice: 12",
+      "dal: 0",
+      "oil: undefined"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "your-settings-win",
+   "level": "medium",
+   "name": "Your settings win",
+   "teaches": "Spread puts two objects together, and the later one wins.",
+   "story": "An app has normal settings. You changed some of them. The first line is a JSON object with the normal settings, the second line has your own. Make a new object with all settings, where your own win. Print it as JSON. Then print the normal settings as JSON. They must not have changed.",
+   "because": "You did not touch the size, so it stays 14. Your color `green` wins over `blue`.",
+   "think": "If both objects have the same key, which value must be written last?",
+   "hints": [
+    "`{ ...a, ...b }` puts all keys of `a` and then all keys of `b` into a new object.",
+    "If a key comes twice, the later value stays. So your own settings must come second.",
+    "`const final = { ...normal, ...mine };` and print it with `JSON.stringify(final)`."
+   ],
+   "plan": [
+    "Make a new object from the normal settings.",
+    "Put your own settings on top.",
+    "Print the new object and the normal one as JSON."
+   ],
+   "why": "Spread copies into a new object. So the object `normal` is only read and stays the same.",
+   "tests": [
+    [
+     "{\"size\":14,\"color\":\"blue\"}\n{\"color\":\"green\"}",
+     "{\"size\":14,\"color\":\"green\"}\n{\"size\":14,\"color\":\"blue\"}"
+    ],
+    [
+     "{\"sound\":true}\n{}",
+     "{\"sound\":true}\n{\"sound\":true}"
+    ],
+    [
+     "{\"size\":14}\n{\"size\":20,\"bold\":true}",
+     "{\"size\":20,\"bold\":true}\n{\"size\":14}"
+    ]
+   ],
+   "answer": {
+    "javascript": "const normal = JSON.parse(prompt());\nconst mine = JSON.parse(prompt());\nconst final = { ...normal, ...mine };\nconsole.log(JSON.stringify(final));\nconsole.log(JSON.stringify(normal));"
+   },
+   "start": {
+    "javascript": "const normal = JSON.parse(prompt());\nconst mine = JSON.parse(prompt());\n// Write your code here\n"
+   },
+   "slips": [
+    [
+     "The normal settings won. What comes later in the curly brackets wins, so put your own settings last.",
+     [
+      "{\"color\":\"blue\",\"size\":14}\n{\"size\":14,\"color\":\"blue\"}",
+      "{\"sound\":true}\n{\"sound\":true}",
+      "{\"size\":14,\"bold\":true}\n{\"size\":14}"
+     ]
+    ],
+    [
+     "The normal settings changed too. `Object.assign` writes into its first object. Make a new object with spread.",
+     [
+      "{\"size\":14,\"color\":\"green\"}\n{\"size\":14,\"color\":\"green\"}",
+      "{\"sound\":true}\n{\"sound\":true}",
+      "{\"size\":20,\"bold\":true}\n{\"size\":20,\"bold\":true}"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "read-the-bill",
+   "level": "medium",
+   "name": "Read the whole bill",
+   "teaches": "`Object.entries` lets you walk over keys and values.",
+   "story": "A bill comes as one JSON object. Each key is a thing, and its value is the price. You don't know the keys before. Print one line for each thing with its name and price, in the order of the bill. Then print the word `total` and the sum.",
+   "because": "10 + 40 + 300 is 350.",
+   "think": "You can't write `bill.pen`, because you don't know the keys. How can you get all of them?",
+   "hints": [
+    "`Object.entries(bill)` is a list of pairs such as `[\"pen\", 10]`.",
+    "`for (const [thing, price] of Object.entries(bill))` takes each pair apart.",
+    "Start `total` at 0 before the loop and add `price` in each round."
+   ],
+   "plan": [
+    "Start the total at 0.",
+    "Walk over all pairs of key and value.",
+    "Print each pair and add the price to the total.",
+    "Print the total."
+   ],
+   "why": "`Object.entries` makes a list out of the object, and you already know how to walk over a list.",
+   "tests": [
+    [
+     "{\"pen\":10,\"book\":40,\"bag\":300}",
+     "pen 10\nbook 40\nbag 300\ntotal 350"
+    ],
+    [
+     "{\"tea\":15}",
+     "tea 15\ntotal 15"
+    ],
+    [
+     "{\"bus\":20,\"snack\":0}",
+     "bus 20\nsnack 0\ntotal 20"
+    ]
+   ],
+   "answer": {
+    "javascript": "const bill = JSON.parse(prompt());\nlet total = 0;\nfor (const [thing, price] of Object.entries(bill)) {\n    console.log(thing + \" \" + price);\n    total += price;\n}\nconsole.log(\"total \" + total);"
+   },
+   "start": {
+    "javascript": "const bill = JSON.parse(prompt());\n// Write your code here\n"
+   },
+   "slips": [
+    [
+     "Your total is only the last price. Use `+=` to add to the sum you already have.",
+     [
+      "pen 10\nbook 40\nbag 300\ntotal 300",
+      "tea 15\ntotal 15",
+      "bus 20\nsnack 0\ntotal 0"
+     ]
+    ],
+    [
+     "The prices are missing in the lines. Each pair has a key and a value. Print both.",
+     [
+      "pen\nbook\nbag\ntotal 350",
+      "tea\ntotal 15",
+      "bus\nsnack\ntotal 20"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "best-student-card",
+   "level": "medium",
+   "name": "The best student",
+   "teaches": "A variable can hold a whole object out of a list.",
+   "story": "You get a list of students as JSON. Each student is an object with `name` and `marks`. Print the name and the marks of the student with the highest marks. If two are equal, take the one who comes first in the list. There is at least one student.",
+   "because": "90 is the highest number, and it belongs to Asha.",
+   "think": "Is it enough to remember the highest marks? What else do you need at the end?",
+   "hints": [
+    "Remember the whole student, not only the number.",
+    "Start with `let best = students[0];`.",
+    "If `student.marks > best.marks`, then `best = student;`."
+   ],
+   "plan": [
+    "Take the first student as the best so far.",
+    "Walk over all students.",
+    "If one has more marks, remember this student.",
+    "Print name and marks of the best."
+   ],
+   "why": "`best` holds a complete card. So the name and the marks at the end always belong to the same student.",
+   "tests": [
+    [
+     "[{\"name\":\"Ravi\",\"marks\":55},{\"name\":\"Asha\",\"marks\":90},{\"name\":\"Sonu\",\"marks\":72}]",
+     "Asha 90"
+    ],
+    [
+     "[{\"name\":\"Tara\",\"marks\":80},{\"name\":\"Gopi\",\"marks\":80}]",
+     "Tara 80"
+    ],
+    [
+     "[{\"name\":\"Meena\",\"marks\":0}]",
+     "Meena 0"
+    ]
+   ],
+   "answer": {
+    "javascript": "const students = JSON.parse(prompt());\nlet best = students[0];\nfor (const student of students) {\n    if (student.marks > best.marks) {\n        best = student;\n    }\n}\nconsole.log(best.name + \" \" + best.marks);"
+   },
+   "start": {
+    "javascript": "const students = JSON.parse(prompt());\n// Write your code here\n"
+   },
+   "slips": [
+    [
+     "You took the last one of two equal students. With `>` the first one stays.",
+     [
+      "Asha 90",
+      "Gopi 80",
+      "Meena 0"
+     ]
+    ],
+    [
+     "The marks are right but the name is wrong. You copied only the number. Remember the whole student.",
+     [
+      "Ravi 90",
+      "Tara 80",
+      "Meena 0"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "hide-the-password",
+   "level": "medium",
+   "name": "Hide the password",
+   "teaches": "The rest dots collect all keys you did not name.",
+   "story": "A program wants to show a user on the screen, but never the password. You get the user as a JSON object with any keys. Print the same object as JSON without the key `password`. The other keys keep their order. If there is no password, print the object as it is.",
+   "because": "`name` and `city` stay. `password` is gone.",
+   "think": "Can you take one key out and keep the others together?",
+   "hints": [
+    "Destructuring can take out one key by its name.",
+    "Three dots on the left side collect the rest: `{ one, ...others }`.",
+    "`const { password, ...safe } = user;` Then print `safe` as JSON."
+   ],
+   "plan": [
+    "Take `password` out of the user.",
+    "Collect all other keys in a new object.",
+    "Print the new object as JSON."
+   ],
+   "why": "The named key goes into its own variable. The dots put every key that is left into a new object.",
+   "tests": [
+    [
+     "{\"name\":\"Asha\",\"password\":\"mango7\",\"city\":\"Pune\"}",
+     "{\"name\":\"Asha\",\"city\":\"Pune\"}"
+    ],
+    [
+     "{\"password\":\"x\",\"id\":7}",
+     "{\"id\":7}"
+    ],
+    [
+     "{\"name\":\"Ravi\"}",
+     "{\"name\":\"Ravi\"}"
+    ]
+   ],
+   "answer": {
+    "javascript": "const user = JSON.parse(prompt());\nconst { password, ...safe } = user;\nconsole.log(JSON.stringify(safe));"
+   },
+   "start": {
+    "javascript": "const user = JSON.parse(prompt());\n// Write your code here\n"
+   },
+   "slips": [
+    [
+     "The password is still there. The dots only leave out keys that you name before them.",
+     [
+      "{\"name\":\"Asha\",\"password\":\"mango7\",\"city\":\"Pune\"}",
+      "{\"password\":\"x\",\"id\":7}",
+      "{\"name\":\"Ravi\"}"
+     ]
+    ],
+    [
+     "You see `[object Object]`. That is how an object looks as normal text. Use `JSON.stringify` to see its keys.",
+     [
+      "[object Object]",
+      "[object Object]",
+      "[object Object]"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "two-shops-one-stock",
+   "level": "hard",
+   "name": "Two shops, one stock",
+   "teaches": "Spread replaces values. To add them you need a loop.",
+   "story": "Two shops become one. Each line is a JSON object with the stock of one shop: the key is a thing, the value is the count. Print one JSON object with the stock of both shops. If both have the same thing, add the counts. Things of the first shop come first, then the new things of the second shop, each in their old order.",
+   "because": "Both shops have `dal`: 4 + 6 is 10. `rice` and `oil` are only in one shop.",
+   "think": "What is the old count of a thing that the first shop does not have?",
+   "hints": [
+    "Start with a copy of the first shop: `{ ...first }`.",
+    "Walk over `Object.entries(second)` and change the copy with `all[item] = ...`.",
+    "For a new thing `all[item]` is `undefined`. `(all[item] || 0) + count` starts with 0 then."
+   ],
+   "plan": [
+    "Copy the stock of the first shop.",
+    "Walk over the things of the second shop.",
+    "Store the old count, or 0, plus the new count.",
+    "Print the result as JSON."
+   ],
+   "why": "Each thing of the second shop is added to what is already there. A new key always goes to the end of the object.",
+   "tests": [
+    [
+     "{\"rice\":10,\"dal\":4}\n{\"dal\":6,\"oil\":3}",
+     "{\"rice\":10,\"dal\":10,\"oil\":3}"
+    ],
+    [
+     "{}\n{\"tea\":1}",
+     "{\"tea\":1}"
+    ],
+    [
+     "{\"tea\":0,\"salt\":2}\n{\"salt\":5,\"tea\":5}",
+     "{\"tea\":5,\"salt\":7}"
+    ]
+   ],
+   "answer": {
+    "javascript": "const first = JSON.parse(prompt());\nconst second = JSON.parse(prompt());\nconst all = { ...first };\nfor (const [item, count] of Object.entries(second)) {\n    all[item] = (all[item] || 0) + count;\n}\nconsole.log(JSON.stringify(all));"
+   },
+   "start": {
+    "javascript": "const first = JSON.parse(prompt());\nconst second = JSON.parse(prompt());\n// Write your code here\n"
+   },
+   "slips": [
+    [
+     "The count of the first shop is lost. You replaced it. Add the two counts.",
+     [
+      "{\"rice\":10,\"dal\":6,\"oil\":3}",
+      "{\"tea\":1}",
+      "{\"tea\":5,\"salt\":5}"
+     ]
+    ],
+    [
+     "New things show `null`. Their old count was `undefined`, and that can't be added. Start with 0 in this case.",
+     [
+      "{\"rice\":10,\"dal\":10,\"oil\":null}",
+      "{\"tea\":null}",
+      "{\"tea\":5,\"salt\":7}"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "city-of-each-order",
+   "level": "hard",
+   "name": "The city of each order",
+   "teaches": "`?.` walks safely into objects inside objects.",
+   "story": "The first line is `n`. Then come `n` orders, each as JSON in its own line. An order has an `id`. It can have a `customer`, a customer can have an `address`, and an address can have a `city`. Any of these three can be missing. For each order print the id and the city. If you can't find the city, print the id and `unknown`.",
+   "because": "Order 1 has all three levels. Order 2 has no customer, so there is no city.",
+   "think": "On the way from the order to the city, where can the way end?",
+   "hints": [
+    "The way is `order.customer.address.city`. If one part is missing, this stops with an error.",
+    "`?.` goes on only if there is something. Else the whole way gives `undefined`.",
+    "`const city = order.customer?.address?.city ?? \"unknown\";`"
+   ],
+   "plan": [
+    "Turn each line into an object.",
+    "Walk to the city with `?.` at each step that can fail.",
+    "Use `unknown` if the result is `undefined`.",
+    "Print the id and the city."
+   ],
+   "why": "`?.` turns every broken way into `undefined`, and `??` turns `undefined` into your word. So one line covers all cases.",
+   "tests": [
+    [
+     "2\n{\"id\":1,\"customer\":{\"address\":{\"city\":\"Pune\"}}}\n{\"id\":2}",
+     "1 Pune\n2 unknown"
+    ],
+    [
+     "2\n{\"id\":5,\"customer\":{\"name\":\"Ravi\"}}\n{\"id\":6,\"customer\":{\"address\":{\"pin\":411001}}}",
+     "5 unknown\n6 unknown"
+    ],
+    [
+     "1\n{\"id\":9,\"customer\":{\"name\":\"Asha\",\"address\":{\"city\":\"Agra\"}}}",
+     "9 Agra"
+    ]
+   ],
+   "answer": {
+    "javascript": "const n = Number(prompt());\nfor (let i = 0; i < n; i++) {\n    const order = JSON.parse(prompt());\n    const city = order.customer?.address?.city ?? \"unknown\";\n    console.log(order.id + \" \" + city);\n}"
+   },
+   "start": {
+    "javascript": "const n = Number(prompt());\nfor (let i = 0; i < n; i++) {\n    const order = JSON.parse(prompt());\n    // Write your code here\n\n}\n"
+   },
+   "slips": [
+    [
+     "You printed the word `undefined`. Give a second choice with `?? \"unknown\"`.",
+     [
+      "1 Pune\n2 undefined",
+      "5 undefined\n6 undefined",
+      "9 Agra"
+     ]
+    ],
+    [
+     "All your cities are unknown. The city is not on the order itself. Go through `customer` and `address`.",
+     [
+      "1 unknown\n2 unknown",
+      "5 unknown\n6 unknown",
+      "9 unknown"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "children-by-team",
+   "level": "hard",
+   "name": "Children by team",
+   "teaches": "An object can hold a list under every key.",
+   "story": "On sports day each child is in a team. You get a list of children as JSON. Each child is an object with `name` and `team`. For each team print the team, a colon and the names with a comma and a space between them, such as `red: Asha, Meena`. Print the teams in alphabetical order, and the names in the order of the input.",
+   "because": "Asha and Meena are in red, Ravi is in blue. `blue` comes before `red` in the alphabet.",
+   "think": "What must exist before you can add the first child to a team?",
+   "hints": [
+    "Start with an empty object `teams`. Each key is a team, each value is a list of names.",
+    "If `teams[team] === undefined`, store an empty list there first.",
+    "`Object.keys(teams).sort()` gives the teams in order. `join(\", \")` makes the line of names."
+   ],
+   "plan": [
+    "Start with an empty object.",
+    "For each child, make the list of the team if it is missing, and push the name.",
+    "Sort the teams.",
+    "Print each team with its names."
+   ],
+   "why": "The empty list is made only once for each team. After that, every child finds the list and is added to it.",
+   "tests": [
+    [
+     "[{\"name\":\"Asha\",\"team\":\"red\"},{\"name\":\"Ravi\",\"team\":\"blue\"},{\"name\":\"Meena\",\"team\":\"red\"}]",
+     "blue: Ravi\nred: Asha, Meena"
+    ],
+    [
+     "[{\"name\":\"Om\",\"team\":\"green\"}]",
+     "green: Om"
+    ],
+    [
+     "[{\"name\":\"Zoya\",\"team\":\"blue\"},{\"name\":\"Anu\",\"team\":\"blue\"}]",
+     "blue: Zoya, Anu"
+    ]
+   ],
+   "answer": {
+    "javascript": "const children = JSON.parse(prompt());\nconst teams = {};\nfor (const { name, team } of children) {\n    if (teams[team] === undefined) {\n        teams[team] = [];\n    }\n    teams[team].push(name);\n}\nfor (const team of Object.keys(teams).sort()) {\n    console.log(team + \": \" + teams[team].join(\", \"));\n}"
+   },
+   "start": {
+    "javascript": "const children = JSON.parse(prompt());\n// Write your code here\n"
+   },
+   "slips": [
+    [
+     "Only the last child of each team is left. You started a new list for every child. Do it only if the team has no list yet.",
+     [
+      "blue: Ravi\nred: Meena",
+      "green: Om",
+      "blue: Anu"
+     ]
+    ],
+    [
+     "The teams are in the order of the input. Sort the keys before you print.",
+     [
+      "red: Asha, Meena\nblue: Ravi",
+      "green: Om",
+      "blue: Zoya, Anu"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "shopping-cart",
+   "level": "hard",
+   "name": "The shopping cart",
+   "teaches": "A list of objects that changes with every command.",
+   "story": "Write the cart of an online shop. The first line is `n`, then come `n` commands. `add pen 2` puts 2 pens into the cart. If pens are already there, their count grows by 2. `remove pen` takes all pens out. If there are none, nothing happens. At the end print the cart as JSON: a list of objects with the keys `name` and `count`, in the order in which they were added.",
+   "because": "2 pens and 3 pens make 5. The book was added and taken out again.",
+   "think": "When you add a pen, what are the two cases?",
+   "hints": [
+    "`cart.find(item => item.name === name)` gives the object in the cart, or `undefined`.",
+    "If you found it, raise its `count`. If not, push a new object `{ name: name, count: count }`.",
+    "To remove, keep all others: `cart = cart.filter(item => item.name !== name)`."
+   ],
+   "plan": [
+    "Start with an empty list.",
+    "Cut each command into words.",
+    "For `add`, raise the count of the object you find, or push a new one.",
+    "For `remove`, keep only the other things.",
+    "Print the cart as JSON."
+   ],
+   "why": "`find` gives you the object itself, not a copy. So when you change its `count`, the cart changes too.",
+   "tests": [
+    [
+     "4\nadd pen 2\nadd book 1\nadd pen 3\nremove book",
+     "[{\"name\":\"pen\",\"count\":5}]"
+    ],
+    [
+     "2\nremove tea\nadd tea 1",
+     "[{\"name\":\"tea\",\"count\":1}]"
+    ],
+    [
+     "1\nremove soap",
+     "[]"
+    ],
+    [
+     "3\nadd dal 1\nadd oil 2\nadd oil 2",
+     "[{\"name\":\"dal\",\"count\":1},{\"name\":\"oil\",\"count\":4}]"
+    ]
+   ],
+   "answer": {
+    "javascript": "const n = Number(prompt());\nlet cart = [];\nfor (let i = 0; i < n; i++) {\n    const parts = prompt().split(\" \");\n    const command = parts[0];\n    const name = parts[1];\n    if (command === \"add\") {\n        const count = Number(parts[2]);\n        const found = cart.find(item => item.name === name);\n        if (found === undefined) {\n            cart.push({ name: name, count: count });\n        } else {\n            found.count += count;\n        }\n    } else {\n        cart = cart.filter(item => item.name !== name);\n    }\n}\nconsole.log(JSON.stringify(cart));"
+   },
+   "start": {
+    "javascript": "const n = Number(prompt());\nlet cart = [];\nfor (let i = 0; i < n; i++) {\n    const parts = prompt().split(\" \");\n    const command = parts[0];\n    const name = parts[1];\n    // Write your code here\n\n}\nconsole.log(JSON.stringify(cart));\n"
+   },
+   "slips": [
+    [
+     "The old count is lost. The story says it grows, so add with `+=`.",
+     [
+      "[{\"name\":\"pen\",\"count\":3}]",
+      "[{\"name\":\"tea\",\"count\":1}]",
+      "[]",
+      "[{\"name\":\"dal\",\"count\":1},{\"name\":\"oil\",\"count\":2}]"
+     ]
+    ],
+    [
+     "The counts are texts in quotes, and 2 and 3 became 23. Turn the count into a number first.",
+     [
+      "[{\"name\":\"pen\",\"count\":\"23\"}]",
+      "[{\"name\":\"tea\",\"count\":\"1\"}]",
+      "[]",
+      "[{\"name\":\"dal\",\"count\":\"1\"},{\"name\":\"oil\",\"count\":\"22\"}]"
+     ]
+    ],
+    [
+     "You kept what should go and lost the rest. To remove a thing, keep all items with a different name.",
+     [
+      "[{\"name\":\"book\",\"count\":1}]",
+      "[{\"name\":\"tea\",\"count\":1}]",
+      "[]",
+      "[{\"name\":\"dal\",\"count\":1},{\"name\":\"oil\",\"count\":4}]"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "what-changed",
+   "level": "hard",
+   "name": "What changed?",
+   "teaches": "Compare two objects key by key.",
+   "story": "A profile was edited. The first line is the old profile as JSON, the second line is the new one. All values are numbers or texts. Look at all keys in alphabetical order. If a key is only in the new profile, print `added` and the key. If it is only in the old one, print `removed` and the key. If the value is different, print it like this: `changed age: 20 -> 21`. Keys with the same value print nothing. If nothing is different at all, print `no change`.",
+   "because": "The order is age, city, name, phone. The name is the same, so it prints nothing.",
+   "think": "How do you get a list with the keys of both profiles, each key only once?",
+   "hints": [
+    "Put both objects together with spread and take the keys: `Object.keys({ ...before, ...after }).sort()`.",
+    "A key is new if `before[key] === undefined`. It was removed if `after[key] === undefined`.",
+    "Count the lines you print. If the count is still 0 at the end, print `no change`."
+   ],
+   "plan": [
+    "Collect the keys of both objects and sort them.",
+    "For each key, check in this order: added, removed, changed.",
+    "Count each difference.",
+    "If there was none, print `no change`."
+   ],
+   "why": "An object can't have the same key twice, so after the spread each key is there once. Each key is then in exactly one of the four cases.",
+   "tests": [
+    [
+     "{\"name\":\"Asha\",\"age\":20,\"city\":\"Pune\"}\n{\"name\":\"Asha\",\"age\":21,\"phone\":\"98\"}",
+     "changed age: 20 -> 21\nremoved city\nadded phone"
+    ],
+    [
+     "{\"id\":1}\n{\"id\":1}",
+     "no change"
+    ],
+    [
+     "{}\n{\"pin\":5,\"city\":\"Agra\"}",
+     "added city\nadded pin"
+    ],
+    [
+     "{\"b\":1}\n{\"a\":1}",
+     "added a\nremoved b"
+    ]
+   ],
+   "answer": {
+    "javascript": "const before = JSON.parse(prompt());\nconst after = JSON.parse(prompt());\nconst keys = Object.keys({ ...before, ...after }).sort();\nlet differences = 0;\nfor (const key of keys) {\n    if (before[key] === undefined) {\n        console.log(\"added \" + key);\n        differences++;\n    } else if (after[key] === undefined) {\n        console.log(\"removed \" + key);\n        differences++;\n    } else if (before[key] !== after[key]) {\n        console.log(\"changed \" + key + \": \" + before[key] + \" -> \" + after[key]);\n        differences++;\n    }\n}\nif (differences === 0) {\n    console.log(\"no change\");\n}"
+   },
+   "start": {
+    "javascript": "const before = JSON.parse(prompt());\nconst after = JSON.parse(prompt());\n// Write your code here\n"
+   },
+   "slips": [
+    [
+     "The removed keys are missing. They are only in the old profile, so you need the keys of both.",
+     [
+      "changed age: 20 -> 21\nadded phone",
+      "no change",
+      "added city\nadded pin",
+      "added a"
+     ]
+    ],
+    [
+     "Your lines are in the wrong order. Sort the keys before you walk over them.",
+     [
+      "changed age: 20 -> 21\nremoved city\nadded phone",
+      "no change",
+      "added pin\nadded city",
+      "removed b\nadded a"
+     ]
+    ]
+   ]
+  }
+ ]
+}
